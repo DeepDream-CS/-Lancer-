@@ -78,11 +78,13 @@ function fixture(ll = 0, frame = EVEREST) {
 var p = fixture(), m = p.mechs[0];
 `);
 
-test("Exotics bundle loaded with all 15 packs and 147 entries without mutating D.*", () => {
-	assert.equal(run("window.LANCER_EXOTICS.packs.length"), 15);
+test("Exotics bundle loaded with all 14 packs and 120 entries without mutating D.*", () => {
+	assert.equal(run("window.LANCER_EXOTICS.packs.length"), 14);
 	assert.equal(run("window.LANCER_EXOTICS.packs.filter(x=>x.official).length"), 6);
-	assert.equal(run("window.LANCER_EXOTICS.packs.filter(x=>!x.official).length"), 9);
-	assert.equal(run("allExoticEntries().length"), 147);
+	assert.equal(run("window.LANCER_EXOTICS.packs.filter(x=>!x.official).length"), 8);
+	assert.equal(run("allExoticEntries().length"), 120);
+	assert.equal(run("window.LANCER_EXOTICS.rewards"), undefined);
+	assert.equal(run("EXO_CATS.some(c=>c.id==='reward')"), false);
 	assert.equal(run("window.LANCER_EXOTICS.systems.filter(s=>s.is_nhp).length"), 7);
 	// D.* stays completely untouched
 	assert.equal(run("D.weapons.some(w=>w.exotic) || D.systems.some(s=>s.exotic) || D.mods.some(x=>x.exotic) || D.pilot_gear.some(g=>g.exotic)"), false);
@@ -143,17 +145,16 @@ test("Special paired rules: ID-820 unlimited copies = 1 exotic; Hand of Gold + C
 	`), true);
 });
 
-test("Order of Leander & Madrigal Boarding Carapace count as 1 exotic; Madrigal sub-items do not", () => {
+test("Madrigal Boarding Carapace counts as 1 exotic; Madrigal sub-items do not", () => {
 	assert.equal(run(`
 		p = fixture(6); m = p.mechs[0];
 		p.exoticUnlocked = ['ms_madrigal_boarding_carapace_armor', 'ms_madrigal_precision_rifle', 'ms_madrigal_jump_system'];
 		p.gear.armor = 'ms_madrigal_boarding_carapace_armor';
 		p.gear.weapons = ['ms_madrigal_precision_rifle', ''];
 		p.gear.items = ['ms_madrigal_jump_system', '', ''];
-		p.exoticRewards = ['cb_order_of_leander'];
 		const sum = mechExoticSummary(p, m);
 		const ps = pilotStats(p); // LL6 -> grit = 3 -> evasion/edef = 7 + 3 = 10
-		sum.used === 2 && ps.evasion === 10 && ps.edef === 10 && ps.armor === 3 && ps.hp === 12 && creationChecks(p).filter(c => c[1].includes('牧歌')).length === 0;
+		sum.used === 1 && ps.evasion === 10 && ps.edef === 10 && ps.armor === 3 && ps.hp === 12 && creationChecks(p).filter(c => c[1].includes('牧歌')).length === 0;
 	`), true);
 });
 
@@ -186,15 +187,14 @@ test("Exotic mod restrictions: BOUNDER no-AoE; Supercool Energy-only; Icebreaker
 	`), true);
 });
 
-test("Static bonuses from exotic systems (Damien +2 Speed) and rewards (Oba Cloak +2 Evasion)", () => {
+test("Static bonuses from exotic systems (Damien +2 Speed)", () => {
 	assert.equal(run(`
 		p = fixture(2); m = p.mechs[0];
 		const base = mechStats(p, m);
 		p.exoticUnlocked = ['ms_exo_cp_damiens_special'];
 		m.systems = ['ms_exo_cp_damiens_special'];
-		p.exoticRewards = ['rw_ssmr_oba_cloak'];
 		const after = mechStats(p, m);
-		after.speed === base.speed + 2 && after.evasion === base.evasion + 2;
+		after.speed === base.speed + 2;
 	`), true);
 });
 
@@ -215,7 +215,6 @@ test("Render Exotics tab, Play Sheet, Text Sheet, Lore Codex, and Quick Lookup w
 	assert.equal(run(`
 		p = fixture(3); m = p.mechs[0];
 		p.exoticUnlocked = ['mw_xc_br_battle_rifle', 'ms_exo_opportunity'];
-		p.exoticRewards = ['cb_order_of_leander', 'rw_exo_eternal_vow'];
 		m.loadout.m0 = { slots: [{ w: 'mw_xc_br_battle_rifle' }], link: '' };
 		m.systems = ['ms_exo_opportunity'];
 		const tabHtml = renderExotics(p);
@@ -223,21 +222,21 @@ test("Render Exotics tab, Play Sheet, Text Sheet, Lore Codex, and Quick Lookup w
 		const txtSheet = sheetText(p);
 		const loreHits = window.LANCER_LORE_CODEX.visibleLoreEntries({ cat: 'exotic', q: '', maker: '', src: '', ownedOnly: false, mergeShared: true }, p);
 		const qlHits = quickLookupSearch('马尔杜克', 'exotic');
-		tabHtml.includes('利安德骑士团勋章') && tabHtml.includes('马尔杜克级 NHP') &&
-		playHtml.includes('利安德骑士团勋章') && playHtml.includes('机不可失') &&
-		txtSheet.includes('利安德骑士团勋章') && txtSheet.includes('海誓山盟') &&
-		loreHits.length > 80 && qlHits.some(x => x.id === 'ms_exo_leg_marduk_nhp');
+		!tabHtml.includes('核心奖励与战役特权') && tabHtml.includes('马尔杜克级 NHP') &&
+		playHtml.includes('机不可失') && txtSheet.includes('机不可失') &&
+		loreHits.length > 60 && qlHits.some(x => x.id === 'ms_exo_leg_marduk_nhp');
 	`), true);
 });
 
-test("Save & normalizePilot roundtrip preserves exoticUnlocked and exoticRewards", () => {
+test("Save & normalizePilot roundtrip preserves exoticUnlocked and safely ignores legacy exoticRewards", () => {
 	assert.equal(run(`
 		p = fixture(3);
 		p.exoticUnlocked = ['mw_xc_br_battle_rifle', 'ms_exo_opportunity', 'ms_madrigal_boarding_carapace_armor'];
-		p.exoticRewards = ['cb_order_of_leander', 'rw_exo_eternal_vow'];
-		const restored = normalizePilot(JSON.parse(JSON.stringify(p)), []);
-		restored.exoticUnlocked.length === 3 && restored.exoticRewards.length === 2 &&
-		restored.exoticRewards.includes('cb_order_of_leander');
+		const raw = JSON.parse(JSON.stringify(p));
+		raw.exoticRewards = ['cb_order_of_leander'];
+		const warnings = [];
+		const restored = normalizePilot(raw, warnings);
+		restored.exoticUnlocked.length === 3 && warnings.length === 0;
 	`), true);
 });
 
@@ -245,7 +244,6 @@ test("Foundry export emits official exotic IDs natively and moves third-party ex
 	assert.equal(run(`
 		p = fixture(3); m = p.mechs[0];
 		p.exoticUnlocked = ['mw_xc_br_battle_rifle', 'mw_exo_hand_of_gold', 'ms_exo_opportunity', 'ms_exo_leg_marduk_nhp'];
-		p.exoticRewards = ['cb_order_of_leander', 'rw_exo_eternal_vow'];
 		m.loadout.m0 = { slots: [{ w: 'mw_xc_br_battle_rifle' }], link: '' };
 		m.loadout.m1 = { slots: [{ w: 'mw_exo_hand_of_gold' }], link: '' };
 		m.systems = ['ms_exo_opportunity', 'ms_exo_leg_marduk_nhp'];
@@ -255,9 +253,8 @@ test("Foundry export emits official exotic IDs natively and moves third-party ex
 		const no3pW = lo.mounts[1].slots[0].weapon === null;
 		const hasOffS = lo.systems.some(s => s.id === 'ms_exo_opportunity');
 		const no3pS = !lo.systems.some(s => s.id === 'ms_exo_leg_marduk_nhp');
-		const hasOffCB = exp.core_bonuses.includes('cb_order_of_leander');
-		const notesHave3p = exp.mechs[0].notes.includes('黄金之手') && exp.mechs[0].notes.includes('马尔杜克级 NHP') && exp.history.includes('海誓山盟');
-		hasOffW && no3pW && hasOffS && no3pS && hasOffCB && notesHave3p;
+		const notesHave3p = exp.mechs[0].notes.includes('黄金之手') && exp.mechs[0].notes.includes('马尔杜克级 NHP');
+		hasOffW && no3pW && hasOffS && no3pS && notesHave3p;
 	`), true);
 });
 

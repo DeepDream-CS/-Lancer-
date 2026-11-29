@@ -101,7 +101,6 @@ const data = {
 	systems: mergeCategory("systems", partOfficial.systems, partThirdA.systems, partThirdB.systems),
 	mods: mergeCategory("mods", partOfficial.mods, partThirdA.mods, partThirdB.mods),
 	pilot_gear: mergeCategory("pilot_gear", partOfficial.pilot_gear, partThirdA.pilot_gear, partThirdB.pilot_gear),
-	rewards: mergeCategory("rewards", partOfficial.rewards, partThirdA.rewards, partThirdB.rewards),
 };
 
 // 校验成对武器互指有效
@@ -116,7 +115,7 @@ const outPath = path.join(ROOT, "assets/js/exotics-data.js");
 const banner = "// 自动生成，请勿手动编辑：由 tools/build-exotics.js 从 source/exotics/*.js 构建。\n";
 fs.writeFileSync(outPath, banner + "window.LANCER_EXOTICS = " + JSON.stringify(data) + ";\n", "utf8");
 
-const total = data.weapons.length + data.systems.length + data.mods.length + data.pilot_gear.length + data.rewards.length;
+const total = data.weapons.length + data.systems.length + data.mods.length + data.pilot_gear.length;
 const nhpCount = data.systems.filter(s => s.is_nhp).length;
 console.log(`Built ${outPath}`);
 console.log(`  Packs: ${data.packs.length} (${data.packs.filter(p => p.official).length} official, ${data.packs.filter(p => !p.official).length} third-party)`);
@@ -124,5 +123,4 @@ console.log(`  Weapons: ${data.weapons.length}`);
 console.log(`  Systems: ${data.systems.length} (incl. ${nhpCount} Exotic NHPs)`);
 console.log(`  Mods: ${data.mods.length}`);
 console.log(`  Pilot Gear: ${data.pilot_gear.length}`);
-console.log(`  Rewards: ${data.rewards.length}`);
 console.log(`  TOTAL: ${total} entries`);

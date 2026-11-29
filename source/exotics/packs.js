@@ -1,6 +1,6 @@
 "use strict";
 
-// 全部包含异域装备、异域 NHP 与战役奖励的模组／设定书目录
+// 全部包含异域装备与异域 NHP 的模组／设定书目录
 // official: true = Massif Press 官方战役模组（ID 与官方 LCP 保持一致，可原生导出至 Foundry）
 // official: false = 第三方中文模组与扩展设定
 module.exports = [
@@ -12,7 +12,7 @@ module.exports = [
 		official: true,
 		group: "official",
 		source_book: "《枪骑兵》模组：壁花不容【正式版V1.6】",
-		spoiler: "含海西尼亚战役剧透（第 1–5 任务奖励与异域 NHP）",
+		spoiler: "含海西尼亚战役剧透（第 1–5 任务异域装备与异域 NHP）",
 	},
 	{
 		id: "dustgrave",
@@ -21,7 +21,7 @@ module.exports = [
 		official: true,
 		group: "official",
 		source_book: "《枪骑兵》模组：尘墓【正式版V1.1】",
-		spoiler: "含康罗伊港 NPC 关系奖励、牧歌登舰外甲与尘埃市场表",
+		spoiler: "含康罗伊港异域武器、系统与“牧歌”登舰外甲套装",
 	},
 	{
 		id: "osr",
@@ -39,7 +39,7 @@ module.exports = [
 		official: true,
 		group: "official",
 		source_book: "《枪骑兵》模组：冬痕行动v1.0",
-		spoiler: "含《至日雨》续篇异域装备与「利安德骑士团勋章」异域核心奖励",
+		spoiler: "含《至日雨》续篇异域武器、系统与武器改装",
 	},
 	{
 		id: "sotw",
@@ -48,7 +48,7 @@ module.exports = [
 		official: true,
 		group: "official",
 		source_book: "《枪骑兵》模组：狼之影",
-		spoiler: "含卡拉金骑士学院关系奖励与贵族异域装备",
+		spoiler: "含卡拉金骑士学院异域系统与贵族随身装备",
 	},
 	{
 		id: "ssmr",
@@ -57,10 +57,10 @@ module.exports = [
 		official: true,
 		group: "official",
 		source_book: "《枪骑兵》模组：塞壬之歌【正式版V1.0】",
-		spoiler: "含宜保星异域系统、灵能阀与灯塔回收消耗装备",
+		spoiler: "含宜保星异域系统与灵能阀驾驶员装备",
 	},
 
-	// ---------- 第三方中文模组与设定（9 部） ----------
+	// ---------- 第三方中文模组与设定（8 部） ----------
 	{
 		id: "golden_flame",
 		name: "浴金焰",
@@ -68,7 +68,7 @@ module.exports = [
 		official: false,
 		group: "thirdparty",
 		source_book: "《枪骑兵》第三方模组：浴金焰【正式版V1.1】",
-		spoiler: "含卡利俄珀星系 15 件异域装备、金与深红配对奖励与设定装备",
+		spoiler: "含卡利俄珀星系 18 件异域武器、系统、改装与驾驶员装备",
 	},
 	{
 		id: "lrbt",
@@ -86,7 +86,7 @@ module.exports = [
 		official: false,
 		group: "thirdparty",
 		source_book: "《枪骑兵》第三方模组：午夜伊菲革涅亚",
-		spoiler: "含戴安娜号二委军械库异域装备、支线储备与伊菲革涅亚碎片",
+		spoiler: "含戴安娜号二委军械库异域武器、系统与伊菲革涅亚碎片",
 	},
 	{
 		id: "legionnaire",
@@ -113,7 +113,7 @@ module.exports = [
 		official: false,
 		group: "thirdparty",
 		source_book: "《枪骑兵》第三方域指南：卡斯特与帕勒克2.45【正式版v1.0】",
-		spoiler: "含 3 件任务异域系统与阿迪卡物资支援奖励",
+		spoiler: "含 3 件任务异域系统（达米安的特调、山寨老爹与副官单元）",
 	},
 	{
 		id: "suldan",
@@ -131,15 +131,6 @@ module.exports = [
 		official: false,
 		group: "thirdparty",
 		source_book: "《枪骑兵》第三方模组：天堂末班车",
-		spoiler: "含定制重型手枪「玛格纳·费鲁姆」与雷米尔 13 号射击教练子程序",
-	},
-	{
-		id: "horus_hubris",
-		name: "荷鲁斯：汝之傲慢显露无疑",
-		en: "HORUS: Thy Hubris Manifest",
-		official: false,
-		group: "thirdparty",
-		source_book: "《枪骑兵》第三方资源扩展：荷鲁斯：汝之傲慢显露无疑",
-		spoiler: "含 4 台可作异域奖励发放的荷鲁斯变体骨架档案与「致盲/感染」规则",
+		spoiler: "含定制重型手枪「玛格纳·费鲁姆」",
 	},
 ];

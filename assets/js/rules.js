@@ -47,11 +47,9 @@ function evalPilotBonusVal(val, grit) {
 }
 function buildBonuses(p, m) {
   const f = FRAMES[m.frame];
-  const exoMap = typeof EXOTIC_REWARDS === 'object' && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
   const sources = [
     ...new Set(p.coreBonuses.map(id => CBS[id]).filter(Boolean)),
     ...new Set(m.systems.map(id => SYSTEMS[id]).filter(Boolean)),
-    ...new Set((p.exoticRewards || []).map(id => exoMap[id]).filter(Boolean)),
     ...mechTraits(m),
     ...Object.entries(p.talents).flatMap(([id, rank]) => (TALENTS[id]?.ranks || []).slice(0, rank)),
   ];
@@ -78,11 +76,6 @@ function staticBonusEntries(p, m, id) {
     const s = SYSTEMS[sysId];
     if (s) collect(`系统「${plain('item', s)}」`, s.bonuses);
   }
-  const exoMap = typeof EXOTIC_REWARDS === 'object' && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
-  for (const rwId of new Set(p.exoticRewards || [])) {
-    const rw = exoMap[rwId];
-    if (rw) collect(`战役奖励「${plain('item', rw)}」`, rw.bonuses);
-  }
   for (const t of mechTraits(m)) collect(`骨架特征「${t.name}」`, t.bonuses);
   for (const [tid, rank] of Object.entries(p.talents || {})) {
     const t = TALENTS[tid];
@@ -100,7 +93,6 @@ function mechAiSummary(p, m) {
 }
 function mechExoticSummary(p, m) {
   const entries = [];
-  const exoMap = typeof EXOTIC_REWARDS === 'object' && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
   if (m && FRAMES[m.frame]) {
     const eq = equippedWeapons(p, m);
     const groupCounts = {};
@@ -141,10 +133,6 @@ function mechExoticSummary(p, m) {
   for (const id of [pg.armor, ...(pg.weapons || []), ...(pg.items || [])].filter(Boolean)) {
     const it = GEAR[id];
     if (it?.counts_as_exotic) entries.push({ id: it.id, name: plain('gear', it), kind: 'pilot_gear', note: it.madrigal_suit ? '含牧歌子装备' : '驾驶员装备' });
-  }
-  for (const id of p?.exoticRewards || []) {
-    const rw = exoMap[id];
-    if (rw?.counts_as_exotic) entries.push({ id: rw.id, name: plain('item', rw), kind: 'reward', note: '异域核心奖励' });
   }
   return { used: entries.length, cap: 2, entries };
 }

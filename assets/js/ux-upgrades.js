@@ -736,7 +736,7 @@ function quickLookupSearch(q, cat) {
 		}
 	}
 	if ((!cat || cat === "exotic") && typeof allExoticEntries === "function") {
-		const kindName = { weapon: "异域武器", system: "异域系统", mod: "异域改装", pilot_gear: "异域驾驶装备", reward: "战役奖励" };
+		const kindName = { weapon: "异域武器", system: "异域系统", mod: "异域改装", pilot_gear: "异域驾驶装备" };
 		for (const { kind, it } of allExoticEntries()) {
 			const hay = `${it.zh_name || ""} ${it.name || ""} ${it.pack_name || ""} ${it.is_nhp ? "nhp ai" : ""} ${tagsPlain(it.tags)} ${stripHtml(it.effect || "")}`.toLocaleLowerCase();
 			if (match(hay)) {
@@ -1115,25 +1115,6 @@ function collectActionSheet(p, m) {
 			const html = z ? z.html : `<p>${esc(c.effect || "")}</p>`;
 			const bks = inferBucketsFromText(html);
 			push(bks[0], { title: plain("cb", c), source: `核心奖励 · ${c.source}`, meta: "永久改造", body: html });
-		}
-
-		// 6b. 已启用的异域核心奖励与战役特权
-		const exoRwMap = typeof EXOTIC_REWARDS === "object" && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
-		for (const id of p.exoticRewards || []) {
-			const rw = exoRwMap[id];
-			if (!rw) continue;
-			const hadActs = pushActionsOf(rw, `战役奖励 · ${plain("item", rw)}`);
-			const html = rw.effect ? `<p>${rw.effect}</p>` : "";
-			if (html || !hadActs) {
-				const bks = hadActs ? ["passive"] : inferBucketsFromText(html);
-				push(bks[0], {
-					title: plain("item", rw),
-					source: `异域/战役奖励 · ${rw.pack_name || ""}`,
-					meta: rw.subtype === "core_bonus" ? "异域核心奖励" : rw.subtype === "salvage_reserve" ? "回收/储备" : "战役特权",
-					tags: tagsHtml(rw.tags),
-					body: html,
-				});
-			}
 		}
 
 		// 7. 驾驶员装备

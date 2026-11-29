@@ -430,7 +430,7 @@ function buildLoreCatalog() {
 		});
 	}
 
-	// 10. 异域装备、异域 NHP 与战役奖励风味档案
+	// 10. 异域装备与异域 NHP 风味档案
 	const exoBundle = (typeof window !== "undefined" && window.LANCER_EXOTICS) || null;
 	if (exoBundle) {
 		const pkMap = Object.fromEntries((exoBundle.packs || []).map(pk => [pk.id, pk]));
@@ -439,7 +439,6 @@ function buildLoreCatalog() {
 			["system", "异域系统", exoBundle.systems || []],
 			["mod", "异域改装", exoBundle.mods || []],
 			["pilot_gear", "异域驾驶员装备", exoBundle.pilot_gear || []],
-			["reward", "战役奖励", exoBundle.rewards || []],
 		];
 		for (const [kind, kindLbl, list] of exoGroups) {
 			for (const it of list) {
@@ -458,7 +457,7 @@ function buildLoreCatalog() {
 					sourceText: `${pk?.source_book || it.pack_name || "异域档案"}${it.pdf_page ? ` · 第 ${it.pdf_page} 页` : ""}`,
 					plainBody: text,
 					bodyHtml: paraHtml(text),
-					ownCheck: p => (kind === "reward" ? (p.exoticRewards || []).includes(it.id) : (p.exoticUnlocked || []).includes(it.id)),
+					ownCheck: p => (p.exoticUnlocked || []).includes(it.id),
 					rulesPeek: () => (kind === "weapon" ? weaponEffectHtml(it) : `<div class="desc">${it.effect || ""}${actsHtml(it)}</div>`),
 				});
 				itemToEntryId.set(it.id, e.id);

@@ -734,34 +734,4 @@ module.exports = {
 			description: "佩瑞格林侦探事务所为间谍与颠覆行动开发的反电子隐身徽章。",
 		},
 	],
-
-	rewards: [
-		// ==================== 浴金焰（1 项永久奖励） ====================
-		{
-			id: "rw_exo_eternal_vow",
-			name: "Until Death Do Us Part",
-			zh_name: "海誓山盟",
-			pack: "golden_flame",
-			official: false,
-			subtype: "permanent_reward",
-			counts_as_exotic: false,
-			pdf_page: 256,
-			effect: "（永久活跃奖励 · 不消耗 SP、不占异域槽位）<b>只要「黄金之手」和「深红之手」同时安装在你的机甲上，它们就永远不会因为结构伤害而损坏。</b>",
-			description: "你让金和深红重聚，就像它们命中注定那样。有樱桃酒和威士忌，咖啡和雪茄，玫瑰香水和檀香木——这是玛丽卡·雷恩与林芷好举行婚礼的日子。她们或许已死去，但她们对彼此的爱并没有。",
-		},
-
-		// ==================== 天堂末班车（1 项任务奖励） ====================
-		{
-			id: "rw_exo_remiel13_subroutine",
-			name: "Remiel-13 Marksmanship Subroutine",
-			zh_name: "雷米尔 13 号射击教练子程序",
-			pack: "last_train",
-			official: false,
-			subtype: "permanent_reward",
-			counts_as_exotic: false,
-			pdf_page: 12,
-			effect: "（《天堂末班车》任务奖励 · 持续至接下来的任务）获得<b>神枪手</b>天赋全部 3 个等级；若已拥有神枪手 3 级，则可改为获得另一个天赋的 3 个等级；若已有神枪手 1 或 2 级，则将剩余等级自由分配至其他天赋（推荐：羁绊、混合作战、模范或先锋）。",
-			description: "雷米尔 13 号对玩家在避难所防卫战中的坚韧表现印象深刻，授权提供自身一小部分射击教练子程序用于后续任务。",
-		},
-	],
 };

@@ -49,17 +49,7 @@ function foundryPilotData(p) {
 		}
 		return true;
 	}).map(id => ({ id: foundryLid(id), destroyed: false, uses: limitedOf(GEAR[id].tags) }));
-	const exoRewardMap = typeof EXOTIC_REWARDS === "object" && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
 	const exportedCoreBonuses = p.coreBonuses.filter(id => CBS[id]).map(foundryLid);
-	for (const rwId of p.exoticRewards || []) {
-		const rw = exoRewardMap[rwId];
-		if (!rw) continue;
-		if (rw.official && rw.subtype === "core_bonus") {
-			exportedCoreBonuses.push(foundryLid(rw.id));
-		} else {
-			pilotNotes.push(`战役奖励「${itemName("item", rw)}」（${rw.pack_name || ""}）：${stripHtml(rw.effect || "")}`);
-		}
-	}
 	const bg = BGS[p.background];
 
 	const mechs = p.mechs.map((m, i) => {

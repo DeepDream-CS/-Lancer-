@@ -11,16 +11,14 @@ const _statTile = (k, v, n, bd, hl) => (typeof statTileHtml === "function" ? sta
 const _uxCall = (fn, fallback, ...args) => (typeof fn === "function" ? fn(...args) : fallback);
 const by = (arr, key = "id") => Object.fromEntries(arr.map(x => [x[key], x]));
 
-const EXO_DATA = (typeof window !== "undefined" && window.LANCER_EXOTICS) || { packs: [], weapons: [], systems: [], mods: [], pilot_gear: [], rewards: [] };
+const EXO_DATA = (typeof window !== "undefined" && window.LANCER_EXOTICS) || { packs: [], weapons: [], systems: [], mods: [], pilot_gear: [] };
 const allWeapons = () => [...D.weapons, ...EXO_DATA.weapons];
 const allSystems = () => [...D.systems, ...EXO_DATA.systems];
 const allMods = () => [...D.mods, ...EXO_DATA.mods];
 const allPilotGear = () => [...D.pilot_gear, ...EXO_DATA.pilot_gear];
-const allExoticRewards = () => EXO_DATA.rewards;
 
 const FRAMES = by(D.frames), WEAPONS = by(allWeapons()), SYSTEMS = by(allSystems()), MODS = by(allMods());
 const CBS = by(D.core_bonuses), TALENTS = by(D.talents), GEAR = by(allPilotGear()), SKILLS = by(D.skills);
-const EXOTIC_REWARDS = by(allExoticRewards());
 const BGS = by(D.backgrounds), TAGS = by(D.tags);
 const FRAME_BY_NAME = Object.fromEntries(D.frames.map(f => [nk(f.name).toLowerCase(), f]));
 const MAKERS = D.manufacturers.map(m => m.id);
@@ -121,7 +119,7 @@ function blankPilot() {
 		triggers: [{ id: "", custom: "", val: 2 }, { id: "", custom: "", val: 2 }, { id: "", custom: "", val: 2 }, { id: "", custom: "", val: 2 }],
 		hase: { hull: 0, agi: 0, sys: 0, eng: 0 },
 		talents: {}, licenses: {}, professionalLicenses: [], extraLicenseRanks: 0, coreBonuses: [],
-		exoticUnlocked: [], exoticRewards: [],
+		exoticUnlocked: [],
 		gear: { armor: "", weapons: ["", ""], items: ["", "", ""] },
 		mechs: [blankMech()], activeMech: 0,
 		wizard: null, // 引导式车卡当前步骤 id；null 表示用自定义编辑器
@@ -817,8 +815,6 @@ function sheetText(p) {
 	lines.push(...(p.professionalLicenses||[]).map(x=>`专业牌照：${x.source} ${x.name} ${x.rank}级（额外奖励 ${x.rewardRanks}级）${x.notes?"；"+x.notes:""}`));
 	lines.push(`牌照：GMS${Object.entries(p.licenses).filter(([, r]) => r).map(([id, r]) => `、${plain("frame", FRAMES[id])} ${["", "I", "II", "III"][r]}`).join("")}`);
 	lines.push(`核心奖励：${p.coreBonuses.map(id => plain("cb", CBS[id])).join("、") || "—"}`);
-	const activeExoRewards = (p.exoticRewards || []).map(id => EXOTIC_REWARDS[id]).filter(Boolean);
-	if (activeExoRewards.length) lines.push(`异域核心奖励与战役特权：${activeExoRewards.map(r => `${plain("item", r)}（${r.pack_name}）`).join("、")}`);
 	const g = p.gear, gearIds = [g.armor, ...g.weapons, ...g.items].filter(id => id && GEAR[id]);
 	lines.push(`驾驶员装备：${gearIds.map(id => { const it = GEAR[id], act = pilotGearActionText(it); return plain("gear", it) + (act ? `（${act}）` : ""); }).join("、") || "—"}`);
 	if (p.bio) lines.push(`经历：${p.bio}`);
@@ -830,9 +826,6 @@ function sheetText(p) {
 	for (const id of p.coreBonuses) {
 		const c=CBS[id];
 		if(c) lines.push(`${plain('cb',c)}：${stripHtml((Z.cb[nk(c.name)]?.html || "").replace(/<p><i>[\s\S]*?<\/i><\/p>/g, "") || c.effect)}`);
-	}
-	for (const r of activeExoRewards) {
-		lines.push(`${plain('item', r)}（${r.pack_name}）：${stripHtml(r.effect || '')} ${stripHtml(actsHtml(r))}`.trim());
 	}
 	for (const id of gearIds) {
 		const it = GEAR[id], z = Z.gear[it.name];
@@ -1121,7 +1114,6 @@ function normalizePilot(raw, warn) {
 	const hasExoBundle = EXO_DATA.packs.length > 0;
 	const validExoUnlock = id => !!(WEAPONS[id]?.exotic || SYSTEMS[id]?.exotic || MODS[id]?.exotic || GEAR[id]?.exotic);
 	p.exoticUnlocked = [...new Set((Array.isArray(raw.exoticUnlocked) ? raw.exoticUnlocked : []).filter(id => typeof id === "string" && id && (!hasExoBundle || validExoUnlock(id) || (drop("异域装备", id), false))))];
-	p.exoticRewards = [...new Set((Array.isArray(raw.exoticRewards) ? raw.exoticRewards : []).filter(id => typeof id === "string" && id && (!hasExoBundle || EXOTIC_REWARDS[id] || (drop("异域战役奖励", id), false))))];
 	if (raw.gear) {
 		const g = (id, type) => (!id ? "" : GEAR[id]?.type === type ? id : (drop("该栏位可用的驾驶员装备", id), ""));
 		p.gear.armor = g(raw.gear.armor, "Armor");
