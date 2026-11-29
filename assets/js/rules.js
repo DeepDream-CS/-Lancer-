@@ -39,11 +39,19 @@ function talentEquipment(p, field) {
   }
   return [...new Set(ids)].map(id => WEAPONS[id] || SYSTEMS[id]).filter(Boolean);
 }
+function evalPilotBonusVal(val, grit) {
+  if (typeof val === 'number') return val;
+  const s = String(val ?? '').replace(/\{grit\}/g, String(grit || 0));
+  if (/^[\d\s+-]+$/.test(s)) return s.split('+').reduce((a, b) => a + (Number(b.trim()) || 0), 0);
+  return Number(s) || 0;
+}
 function buildBonuses(p, m) {
   const f = FRAMES[m.frame];
+  const exoMap = typeof EXOTIC_REWARDS === 'object' && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
   const sources = [
     ...new Set(p.coreBonuses.map(id => CBS[id]).filter(Boolean)),
     ...new Set(m.systems.map(id => SYSTEMS[id]).filter(Boolean)),
+    ...new Set((p.exoticRewards || []).map(id => exoMap[id]).filter(Boolean)),
     ...mechTraits(m),
     ...Object.entries(p.talents).flatMap(([id, rank]) => (TALENTS[id]?.ranks || []).slice(0, rank)),
   ];
@@ -70,6 +78,11 @@ function staticBonusEntries(p, m, id) {
     const s = SYSTEMS[sysId];
     if (s) collect(`系统「${plain('item', s)}」`, s.bonuses);
   }
+  const exoMap = typeof EXOTIC_REWARDS === 'object' && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
+  for (const rwId of new Set(p.exoticRewards || [])) {
+    const rw = exoMap[rwId];
+    if (rw) collect(`战役奖励「${plain('item', rw)}」`, rw.bonuses);
+  }
   for (const t of mechTraits(m)) collect(`骨架特征「${t.name}」`, t.bonuses);
   for (const [tid, rank] of Object.entries(p.talents || {})) {
     const t = TALENTS[tid];
@@ -84,6 +97,56 @@ function mechAiSummary(p, m) {
   const used = all.filter(x => (x.tags || []).some(t => t.id === 'tg_ai')).length;
   const cap = 1 + staticBonus(p, m, 'ai_cap');
   return { used, cap };
+}
+function mechExoticSummary(p, m) {
+  const entries = [];
+  const exoMap = typeof EXOTIC_REWARDS === 'object' && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
+  if (m && FRAMES[m.frame]) {
+    const eq = equippedWeapons(p, m);
+    const groupCounts = {};
+    const pairHandled = new Set();
+    for (let idx = 0; idx < eq.length; idx++) {
+      const e = eq[idx], w = e.w;
+      if (w.counts_as_exotic) {
+        if (w.exotic_group) {
+          groupCounts[w.exotic_group] = groupCounts[w.exotic_group] || { name: plain('item', w), id: w.id, n: 0 };
+          groupCounts[w.exotic_group].n++;
+        } else if (w.exotic_pair_same_mount) {
+          if (!pairHandled.has(idx)) {
+            const partnerIdx = eq.findIndex((o, j) => j > idx && !pairHandled.has(j) && o.mount.key === e.mount.key && o.w.id === w.exotic_pair_same_mount);
+            if (partnerIdx >= 0) {
+              pairHandled.add(idx); pairHandled.add(partnerIdx);
+              entries.push({ id: `${w.id}+${eq[partnerIdx].w.id}`, name: `${plain('item', w)}＋${plain('item', eq[partnerIdx].w)}`, kind: 'weapon', note: '同挂载点计 1 件' });
+            } else {
+              entries.push({ id: w.id, name: plain('item', w), kind: 'weapon' });
+            }
+          }
+        } else {
+          entries.push({ id: w.id, name: plain('item', w), kind: 'weapon' });
+        }
+      }
+      for (const md of (e.mods || (e.mod ? [e.mod] : []))) {
+        if (md.counts_as_exotic) entries.push({ id: md.id, name: plain('item', md), kind: 'mod' });
+      }
+    }
+    for (const g of Object.values(groupCounts)) {
+      entries.push({ id: g.id, name: g.n > 1 ? `${g.name} ×${g.n}` : g.name, kind: 'weapon', note: g.n > 1 ? '合并计 1 件' : '' });
+    }
+    for (const id of m.systems || []) {
+      const s = SYSTEMS[id];
+      if (s?.counts_as_exotic) entries.push({ id: s.id, name: plain('item', s), kind: 'system' });
+    }
+  }
+  const pg = p?.gear || {};
+  for (const id of [pg.armor, ...(pg.weapons || []), ...(pg.items || [])].filter(Boolean)) {
+    const it = GEAR[id];
+    if (it?.counts_as_exotic) entries.push({ id: it.id, name: plain('gear', it), kind: 'pilot_gear', note: it.madrigal_suit ? '含牧歌子装备' : '驾驶员装备' });
+  }
+  for (const id of p?.exoticRewards || []) {
+    const rw = exoMap[id];
+    if (rw?.counts_as_exotic) entries.push({ id: rw.id, name: plain('item', rw), kind: 'reward', note: '异域核心奖励' });
+  }
+  return { used: entries.length, cap: 2, entries };
 }
 function mechStatBreakdown(p, m) {
   const f = FRAMES[m.frame];
@@ -185,7 +248,11 @@ function pilotStatBreakdown(p) {
     const rows = [['驾驶员基础', String(baseMap[k])]];
     if (k === 'hp' && L.grit) rows.push([`毅力 (LL${p.ll})`, `+${L.grit}`]);
     for (const b of (a?.bonuses || [])) {
-      if (b.id === 'pilot_' + k) rows.push([armorName, b.replace ? `设为 ${b.val}` : `+${b.val}`]);
+      if (b.id === 'pilot_' + k) {
+        const v = evalPilotBonusVal(b.val, L.grit);
+        const exprNote = String(b.val).includes('{grit}') ? `（${String(b.val).replace(/\{grit\}/g, `毅力 +${L.grit}`)}）` : '';
+        rows.push([armorName, b.replace ? `设为 ${v}${exprNote}` : `+${v}${exprNote}`]);
+      }
     }
     out[k] = { label: labelMap[k], value: ps[k], base: baseMap[k], delta: ps[k] - baseMap[k], rows, note: '' };
   }
@@ -215,10 +282,21 @@ function mechWeaponTypes(w, m, base) {
 }
 function canModify(w, mod, mount, m) {
   const wtypes = mechWeaponTypes(w, m);
-  return !mount.noMods && !w.no_mods &&
-    (!mod.allowed_types?.length || wtypes.some(t=>mod.allowed_types.includes(t))) &&
-    (!mod.allowed_sizes?.length || mod.allowed_sizes.includes(w.mount)) &&
-    wtypes.some(t=>!(mod.restricted_types||[]).includes(t)) && !(mod.restricted_sizes || []).includes(w.mount);
+  if (mount.noMods || w.no_mods) return false;
+  if (mod.allowed_types?.length && !wtypes.some(t => mod.allowed_types.includes(t))) return false;
+  if (mod.allowed_sizes?.length && !mod.allowed_sizes.includes(w.mount)) return false;
+  if (!wtypes.some(t => !(mod.restricted_types || []).includes(t))) return false;
+  if ((mod.restricted_sizes || []).includes(w.mount)) return false;
+  if (mod.no_aoe) {
+    const aoeTypes = ['Blast', 'Burst', 'Line', 'Cone'];
+    const ranges = [...(w.range || []), ...(w.profiles || []).flatMap(pf => pf.range || [])];
+    if (ranges.some(r => aoeTypes.includes(r.type))) return false;
+  }
+  if (mod.allowed_damage_types?.length) {
+    const dmgs = [...(w.damage || []), ...(w.profiles || []).flatMap(pf => pf.damage || [])];
+    if (!dmgs.some(d => mod.allowed_damage_types.includes(d.type))) return false;
+  }
+  return true;
 }
 // 超重型武器可另占的挂载点。扩展核心奖励「超重挂载」的超重型挂载点：机甲有重型挂载点时，必须占用它。
 function superheavyLinkTargets(mounts, mt) {
@@ -325,6 +403,12 @@ function creationChecks(p) {
   if (new Set(p.coreBonuses).size !== p.coreBonuses.length) out.push(['err','核心奖励不能重复选择']);
   const gear = [[p.gear.armor, 'Armor'], ...p.gear.weapons.map(id => [id,'Weapon']), ...p.gear.items.map(id => [id,'Gear'])];
   if (gear.some(([id,type]) => id && GEAR[id]?.type !== type)) out.push(['err','驾驶员装备放入了错误的栏位']);
+  const armorObj = GEAR[p.gear.armor];
+  const carriedSub = [...p.gear.weapons, ...p.gear.items].filter(Boolean).map(id => GEAR[id]).filter(Boolean);
+  if (armorObj?.madrigal_suit && carriedSub.some(g => !g.madrigal_sub)) out.push(['err', '驾驶员装备：穿戴「“牧歌”登舰外甲」时，只能携带名称含“牧歌”的驾驶员武器与装备']);
+  if (!armorObj?.madrigal_suit && carriedSub.some(g => g.madrigal_sub)) out.push(['err', '驾驶员装备：“牧歌”系列驾驶员武器与装备只能在穿戴「“牧歌”登舰外甲」时装备']);
+  const equippedPilotWeapons = p.gear.weapons.filter(Boolean).map(id => GEAR[id]).filter(Boolean);
+  if (equippedPilotWeapons.some(g => g.exclusive_pilot_weapon) && equippedPilotWeapons.length > 1) out.push(['err', '驾驶员装备：携带「反器材招牌武器」时无法携带任何其他驾驶员武器']);
   return out;
 }
 function loadoutChecks(p, m) {
@@ -355,6 +439,8 @@ function loadoutChecks(p, m) {
   const all = [...eq.map(e=>e.w),...eq.flatMap(e=>e.mods || (e.mod?[e.mod]:[])),...m.systems.map(id=>SYSTEMS[id]).filter(Boolean)];
   const ai = all.filter(x=>(x.tags||[]).some(t=>t.id==='tg_ai')).length;
   if (ai > 1 + staticBonus(p,m,'ai_cap')) error(`AI 数量超限（${ai}/${1 + staticBonus(p,m,'ai_cap')}，含武器模块）`);
+  const exo = mechExoticSummary(p, m);
+  if (exo.used > exo.cap) error(`异域装备数量超限（${exo.used}/${exo.cap}：${exo.entries.map(x => x.name).join('、')}）`);
   for (const id of m.systems) if (SYSTEMS[id] && !itemAvailable(p,SYSTEMS[id])) error(`${plain('item',SYSTEMS[id])} 未解锁或已由天赋内建提供`);
   const families = all.filter(x=>x.talent_item).map(x=>x.talent_id);
   if (new Set(families).size < families.length) error('同一天赋提供的装备不能重复安装或同时安装多个等级');

@@ -20,6 +20,7 @@ const LORE_CATS = [
 	{ id: "cb", label: "核心奖励" },
 	{ id: "pilot", label: "背景与随身装备" },
 	{ id: "pro", label: "专业牌照" },
+	{ id: "exotic", label: "异域与战役档案" },
 ];
 
 const loreState = {
@@ -427,6 +428,42 @@ function buildLoreCatalog() {
 			dossierSections: parts,
 			ownCheck: p => professionalLicenseRank(p, def.id) > 0,
 		});
+	}
+
+	// 10. 异域装备、异域 NHP 与战役奖励风味档案
+	const exoBundle = (typeof window !== "undefined" && window.LANCER_EXOTICS) || null;
+	if (exoBundle) {
+		const pkMap = Object.fromEntries((exoBundle.packs || []).map(pk => [pk.id, pk]));
+		const exoGroups = [
+			["weapon", "异域武器", exoBundle.weapons || []],
+			["system", "异域系统", exoBundle.systems || []],
+			["mod", "异域改装", exoBundle.mods || []],
+			["pilot_gear", "异域驾驶员装备", exoBundle.pilot_gear || []],
+			["reward", "战役奖励", exoBundle.rewards || []],
+		];
+		for (const [kind, kindLbl, list] of exoGroups) {
+			for (const it of list) {
+				const text = cleanLoreText(it.description || "");
+				if (!text) continue;
+				const pk = pkMap[it.pack];
+				const e = add({
+					id: `exotic:${it.id}`,
+					cat: "exotic",
+					kindLabel: it.is_nhp ? "异域 NHP" : kindLbl,
+					title: it.zh_name || it.name,
+					en: it.name,
+					maker: "",
+					ext: true,
+					sub: `${it.official ? "官方模组" : "第三方扩展"}《${it.pack_name || ""}》${it.pdf_page ? ` · 第 ${it.pdf_page} 页` : ""}`,
+					sourceText: `${pk?.source_book || it.pack_name || "异域档案"}${it.pdf_page ? ` · 第 ${it.pdf_page} 页` : ""}`,
+					plainBody: text,
+					bodyHtml: paraHtml(text),
+					ownCheck: p => (kind === "reward" ? (p.exoticRewards || []).includes(it.id) : (p.exoticUnlocked || []).includes(it.id)),
+					rulesPeek: () => (kind === "weapon" ? weaponEffectHtml(it) : `<div class="desc">${it.effect || ""}${actsHtml(it)}</div>`),
+				});
+				itemToEntryId.set(it.id, e.id);
+			}
+		}
 	}
 
 	loreCatalogCache = { entries, byId: new Map(entries.map(e => [e.id, e])), itemToEntryId };

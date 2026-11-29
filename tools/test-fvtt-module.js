@@ -1050,7 +1050,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 	// ---- 战斗自动化（1.10.0）：自动挂异常与撤销、豁免检定与减半联动、非攻击掷伤害与模板、跨权限护甲抗性结算与预览、Flow 补完、回合结束清异常、抗性开关
 	{
 		const L = ctx.LancerCN;
-		ok(manifest.version === "1.27.1", "清单版本应为 1.27.1");
+		ok(manifest.version === "1.34.0", "清单版本应为 1.34.0");
 		for (const k of ["autoApplyStatus", "crossPermDamage", "autoDangerZone", "turnEndPrompt", "overwatchPrompt", "autoDeployableCover"]) {
 			const cfg = log.settings[`lancer-cn.${k}`];
 			ok(cfg && cfg.scope === "world" && cfg.config === true && cfg.default === true, `应注册世界设置 ${k}（默认开启）`);
@@ -2871,18 +2871,25 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 					await v13Steps.get("setDamageTags")(kdState);
 					ok(kdState.data.bonus_damage.some(b => b.type === "Kinetic" && b.val === "3d6"), "运动驱动器（线性场）按目标护甲值（3 点护甲）自动注入 +3d6 动能额外伤害");
 
+					// 群聚巢房（v1.34.0 修复单把自我叠伤）：第一把命中只给【其他】群聚巢房叠伤 0 → +1 → +2 → +3 → 0，自身不给自己叠伤
+					const cometW1 = wByLid("mw_ext_comet_swarm");
+					const cometW2 = {
+						id: "w_comet_2", uuid: "Item.w_comet_2", type: "mech_weapon", name: "群聚巢房#2",
+						system: { lid: "mw_ext_comet_swarm", size: "Auxiliary", active_profile: { name: "群聚巢房", type: "Nexus", range: [{ type: "Range", val: 3 }], damage: [{ type: "Kinetic", val: "1d3" }], tags: [{ lid: "tg_smart" }] } },
+					};
+					arsenalMech.items.push(cometW2);
+					docMap[cometW2.uuid] = cometW2;
 					const cometBonuses = [];
 					for (let step = 0; step < 5; step++) {
-						const cmCardState = {
-							actor: arsenalMech,
-							item: wByLid("mw_ext_comet_swarm"),
-							cardTargets: [{ uuid: "Scene.s.Token.pe", hit: true, crit: false }],
-						};
-						await v13Steps.get("printAttackCard")(cmCardState);
-						const modOnCard = cmCardState._card.getFlag("lancer-cn", "cpDamageMod");
-						cometBonuses.push(Number(modOnCard?.cometSwarmBonus) || 0);
+						const cmRead = { actor: arsenalMech, item: cometW2, cardTargets: [{ uuid: "Scene.s.Token.pe", hit: false, crit: false }] };
+						await v13Steps.get("printAttackCard")(cmRead);
+						cometBonuses.push(Number(cmRead._card.getFlag("lancer-cn", "cpDamageMod")?.cometSwarmBonus) || 0);
+						const cmHit = { actor: arsenalMech, item: cometW1, cardTargets: [{ uuid: "Scene.s.Token.pe", hit: true, crit: false }] };
+						await v13Steps.get("printAttackCard")(cmHit);
 					}
-					ok(cometBonuses.join(",") === "0,1,2,3,0", "彗星虫群连续命中层数严格按 0 → +1 → +2 → +3 → 0 循环");
+					ok(cometBonuses.join(",") === "0,1,2,3,0", "群聚巢房：武器 #1 连续命中使其他群聚巢房 #2 严格按 0 → +1 → +2 → +3 → 0 循环且不自我叠伤");
+					arsenalMech.items.pop();
+					delete docMap[cometW2.uuid];
 
 					// B6. 武器改装：超因果改装（无视减免）、自适应配重（副1/主2/重3 可靠同步 HUD）、电击花环等攻击卡附加按钮
 					const moddedHeavy = {
@@ -4907,7 +4914,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 		// ---- v1.17.0 全项目交叉审计回归测试
 		{
 			const L = ctx.LancerCN;
-			ok(manifest.version === "1.27.1", `模组版本号应为 1.27.1（实际 ${manifest.version}）`);
+			ok(manifest.version === "1.34.0", `模组版本号应为 1.34.0（实际 ${manifest.version}）`);
 
 			// 1) UI/聊天词典与全大写/首字母大写匹配修复
 			ok(L.translate("// 埃弗勒斯 IS STARTING THEIR TURN //") === "// 埃弗勒斯开始回合 //", "全大写回合开始横幅正常汉化");
@@ -9448,6 +9455,5060 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 			ctx.game.users = prevUsers127;
 			ctx.ChatMessage = prevChat127;
 			ctx.CONFIG = prevConfig127;
+		}
+		// ---- v1.28.0 全量 32+ 项天赋自动化补完（核心 + 官方扩展 + 第三方扩展）回归测试
+		{
+			const prevCombat128 = ctx.game.combat;
+			const prevCanvas128 = ctx.canvas;
+			const prevUsers128 = ctx.game.users;
+			const prevChat128 = ctx.ChatMessage;
+			const prevMsgs128 = ctx.game.messages;
+			const prevFromUuid128 = ctx.fromUuidSync;
+			const prevFlows128 = ctx.game.lancer.flows;
+			const prevFlowSteps128 = ctx.game.lancer.flowSteps;
+			const prevRoll128 = ctx.Roll;
+			const prevTargets128 = ctx.game.user.targets;
+
+			const chats128 = [];
+			const actorMap128 = new Map();
+			const tokenMap128 = new Map();
+			const rollQueue128 = [];
+
+			ctx.Roll = class TestRoll128 {
+				constructor(formula) {
+					this.formula = String(formula);
+					this.total = 0;
+					this.terms = [];
+					this.dice = [];
+				}
+				async evaluate() {
+					const q = rollQueue128.length ? rollQueue128.shift() : null;
+					if (typeof q === "number") {
+						this.total = q;
+						this.terms = [{ faces: 20, results: [{ result: q, active: true }] }];
+						this.dice = this.terms;
+					} else if (q && typeof q === "object") {
+						this.total = Number(q.total ?? 10);
+						this.terms = q.terms ?? [{ faces: q.faces ?? 6, results: (q.results ?? [this.total]).map(r => ({ result: r, active: true })) }];
+						this.dice = this.terms;
+					} else {
+						// 确定性解析基础常量（如 "10+2" 或 "1" 或 "1d3+3"）
+						let sum = 0;
+						for (const m of this.formula.matchAll(/([+-]?)\s*(?:(\d*)d(\d+)(?:k[hl]?\d+)?|(\d+))/gi)) {
+							const sign = m[1] === "-" ? -1 : 1;
+							if (m[3]) sum += sign * (Number(m[2] || 1) * Math.min(Number(m[3]), 4));
+							else if (m[4]) sum += sign * Number(m[4]);
+						}
+						this.total = sum;
+						this.terms = [{ faces: 20, results: [{ result: this.total, active: true }] }];
+						this.dice = this.terms;
+					}
+					return this;
+				}
+				async getTooltip() { return ""; }
+			};
+
+			ctx.ChatMessage = {
+				getSpeaker: ({ actor } = {}) => ({ actor: actor?.id ?? "" }),
+				create: async data => {
+					const m = {
+						id: `m128_${chats128.length + 1}`,
+						content: data?.content ?? "",
+						flags: JSON.parse(JSON.stringify(data?.flags ?? {})),
+						isAuthor: true,
+						getFlag(ns, key) { return this.flags?.[ns]?.[key]; },
+						async setFlag(ns, key, val) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][key] = val; },
+					};
+					chats128.push(m);
+					return m;
+				},
+			};
+			ctx.game.messages = { contents: chats128, get: id => chats128.find(m => m.id === id), [Symbol.iterator]: () => chats128[Symbol.iterator]() };
+			ctx.game.users = { activeGM: { id: "u1", isSelf: true }, contents: [{ id: "u1", isGM: true, active: true }] };
+			ctx.game.user.isGM = true;
+			ctx.game.user.id = "u1";
+			ctx.game.user.targets = new Set();
+
+			const mkItem128 = (id, name, type, sys = {}) => {
+				const it = {
+					id, uuid: `Item.${id}`, name, type,
+					system: { destroyed: false, loaded: true, ...sys },
+					getTags: () => sys.tags ?? sys.profiles?.[0]?.tags ?? [],
+					currentProfile: () => sys.profiles?.[0] ?? null,
+					async update(patch) {
+						for (const [k, v] of Object.entries(patch)) {
+							const segs = k.split(".");
+							let cur = it;
+							for (let i = 0; i < segs.length - 1; i++) { cur[segs[i]] = cur[segs[i]] ?? {}; cur = cur[segs[i]]; }
+							cur[segs[segs.length - 1]] = v;
+						}
+					},
+				};
+				return it;
+			};
+
+			const mkMech128 = (id, name, { talents = [], items = [], frameLid = "mf_standard_pattern_i_everest", hp = 12, maxHp = 12, heat = 0, maxHeat = 6, burn = 0, armor = 1, size = 1, evasion = 10, edef = 10, grit = 2, repairs = 4, structure = 4, type = "mech", ownerUuid = null } = {}) => {
+				const pilot = {
+					id: `p_${id}`, uuid: `Actor.p_${id}`, name: `${name}驾驶员`, type: "pilot", isOwner: true,
+					system: { grit, active_mech: null },
+					itemTypes: { talent: talents.map(([lid, rank]) => ({ type: "talent", system: { lid, curr_rank: rank, counters: [] } })) },
+					items: talents.map(([lid, rank]) => ({ type: "talent", system: { lid, curr_rank: rank, counters: [] } })),
+				};
+				const flags = {};
+				const statuses = new Set();
+				const actor = {
+					id, uuid: `Actor.${id}`, name, type, isOwner: true,
+					statuses, flags,
+					items: [
+						...(type === "mech" ? [{ type: "frame", system: { lid: frameLid } }] : []),
+						...items,
+					],
+					system: {
+						hp: { value: hp, max: maxHp },
+						heat: { value: heat, max: maxHeat },
+						overshield: { value: 0 },
+						burn, armor, size, evasion, edef, speed: 4, save: 12, grit,
+						hull: 2, agi: 1, sys: 1, eng: 1,
+						repairs: { value: repairs, max: repairs },
+						structure: { value: structure, max: structure },
+						stress: { value: 4, max: 4 },
+						resistances: {},
+						statuses: {},
+						action_tracker: { reaction: true },
+						pilot: type === "mech" ? { value: pilot } : undefined,
+						...(ownerUuid ? { owner: ownerUuid, deployer: ownerUuid } : {}),
+					},
+					getFlag(ns, k) { return flags?.[ns]?.[k]; },
+					async setFlag(ns, k, v) { flags[ns] = flags[ns] ?? {}; flags[ns][k] = v; },
+					async unsetFlag(ns, k) { if (flags?.[ns]) delete flags[ns][k]; },
+					async toggleStatusEffect(st, { active } = {}) {
+						if (active === false) statuses.delete(st);
+						else if (active === true) statuses.add(st);
+						else if (statuses.has(st)) statuses.delete(st); else statuses.add(st);
+						actor.system.statuses[st] = statuses.has(st);
+					},
+					async update(patch) {
+						for (const [k, v] of Object.entries(patch)) {
+							const segs = k.split(".");
+							let cur = actor;
+							for (let i = 0; i < segs.length - 1; i++) { cur[segs[i]] = cur[segs[i]] ?? {}; cur = cur[segs[i]]; }
+							cur[segs[segs.length - 1]] = v;
+						}
+					},
+					async damageCalc(dmg, opts = {}) {
+						const total = (Number(dmg?.Kinetic) || 0) + (Number(dmg?.Energy) || 0) + (Number(dmg?.Explosive) || 0) + (Number(dmg?.Burn) || 0) + (Number(dmg?.Variable) || 0);
+						const ht = Number(dmg?.Heat) || 0;
+						actor.system.hp.value = Math.max(0, actor.system.hp.value - total);
+						if (ht > 0) actor.system.heat.value += ht;
+						if (opts?.addBurn !== false && Number(dmg?.Burn) > 0) actor.system.burn += Number(dmg.Burn);
+						return { total, ht };
+					},
+				};
+				if (type === "mech") pilot.system.active_mech = { value: actor };
+				actorMap128.set(actor.uuid, actor);
+				return actor;
+			};
+
+			const mkTok128 = (id, actor, gx, gy, disp = 1) => {
+				const doc = {
+					id, uuid: `Scene.s128.Token.${id}`, name: actor.name,
+					x: gx * 100, y: gy * 100, width: 1, height: 1, elevation: 0, disposition: disp, hidden: false, actor,
+					getOccupiedGridSpaceOffsets: ({ x = doc.x, y = doc.y } = {}) => [{ i: Math.round(x / 100), j: Math.round(y / 100) }],
+				};
+				const tok = {
+					id, uuid: doc.uuid, name: actor.name, x: doc.x, y: doc.y, document: doc, actor,
+					center: { x: doc.x + 50, y: doc.y + 50 },
+					setTarget: () => {},
+				};
+				doc.object = tok;
+				actor.token = doc;
+				tokenMap128.set(doc.uuid, doc);
+				return tok;
+			};
+
+			ctx.fromUuidSync = u => tokenMap128.get(u) ?? actorMap128.get(u) ?? null;
+			ctx.canvas = {
+				grid: {
+					size: 100, distance: 1, isGridless: false,
+					getOffset: pt => ({ i: Math.floor(pt.x / 100), j: Math.floor(pt.y / 100) }),
+					getCenterPoint: o => ({ x: o.i * 100 + 50, y: o.j * 100 + 50 }),
+					measurePath: ([p, q]) => {
+						const dx = Math.abs(Math.round((p.x - q.x) / 100));
+						const dy = Math.abs(Math.round((p.y - q.y) / 100));
+						const d = Math.max(dx, dy);
+						return { spaces: d, distance: d };
+					},
+				},
+				tokens: { placeables: [], controlled: [], get: id => ctx.canvas.tokens.placeables.find(t => t.id === id) },
+			};
+			ctx.game.combat = { id: "c128", round: 1, turn: 0, started: true, combatant: null, combatants: [] };
+
+			// 绑定并重置 Flow 步骤便于直接驱动 initAttackData / rollAttacks / initStatRollData / rollCheck / printStatRollCard / checkBurnResult / preStructureRollChecks
+			const baseSteps128 = new Map();
+			baseSteps128.set("initAttackData", async () => true);
+			baseSteps128.set("rollAttacks", async state => {
+				const tads = state.data.acc_diff?.targets ?? [];
+				state.data.attack_rolls = {
+					roll: "1d20+2",
+					targeted: tads.map(t => ({
+						targetUuid: t.target?.document?.uuid ?? t.target?.uuid,
+						roll: "1d20+2",
+						usedLockOn: Boolean(t.plugins?.lockOn?.data),
+					})),
+				};
+				state.data.attack_results = [];
+				state.data.hit_results = [];
+				for (const td of state.data.attack_rolls.targeted) {
+					const r = await new ctx.Roll(td.roll).evaluate();
+					const doc = ctx.fromUuidSync(td.targetUuid);
+					const ta = doc?.actor;
+					const defV = state.data.is_smart ? (ta?.system?.edef ?? 10) : (ta?.system?.evasion ?? 10);
+					state.data.attack_results.push({ roll: r, tt: "" });
+					state.data.hit_results.push({
+						target: doc?.object,
+						total: String(r.total).padStart(2, "0"),
+						usedLockOn: td.usedLockOn,
+						hit: r.total >= defV,
+						crit: state.data.attack_type !== "Tech" && r.total >= 20,
+					});
+				}
+				state.data.has_normal_hit = state.data.hit_results.some(h => h.hit && !h.crit);
+				state.data.has_crit_hit = state.data.hit_results.some(h => h.crit);
+				return true;
+			});
+			baseSteps128.set("initStatRollData", async () => true);
+			baseSteps128.set("rollCheck", async state => {
+				const r = await new ctx.Roll(state.data.roll_str).evaluate();
+				state.data.result = { roll: r, tt: "" };
+				return true;
+			});
+			baseSteps128.set("printStatRollCard", async state => {
+				const m = await ctx.ChatMessage.create({ content: "<div class='card'>STAT</div>", flags: {} });
+				// 触发 preCreateChatMessage 写入 statRollMeta
+				m.updateSource = patch => {
+					for (const [k, v] of Object.entries(patch)) {
+						const parts = k.split(".");
+						let c = m;
+						for (let i = 0; i < parts.length - 1; i++) { c[parts[i]] = c[parts[i]] ?? {}; c = c[parts[i]]; }
+						c[parts[parts.length - 1]] = v;
+					}
+				};
+				L.onPreCreateBasicCard(m);
+				return true;
+			});
+			baseSteps128.set("preStructureRollChecks", async () => true);
+			baseSteps128.set("preOverheatRollChecks", async () => true);
+			baseSteps128.set("checkBurnResult", async state => {
+				if (Number(state.data.check_total) >= 10) await state.actor.update({ "system.burn": 0 });
+				return true;
+			});
+			baseSteps128.set("applyStabilizeUpdates", async () => true);
+			ctx.game.lancer.flowSteps = baseSteps128;
+			const launchedFlows128 = [];
+			ctx.game.lancer.flows = new Map([
+				["WeaponAttackFlow", class MockAtk128 {
+					constructor(itemRef, opts) { this.itemRef = itemRef; this.opts = opts; this.state = { data: {} }; }
+					async begin() { launchedFlows128.push({ type: "WeaponAttackFlow", itemRef: this.itemRef, title: this.opts?.title }); return true; }
+				}],
+				["DamageRollFlow", class MockDmg128 {
+					constructor(ref, opts) { this.ref = ref; this.opts = opts; this.state = { data: { ...opts } }; }
+					async begin() { launchedFlows128.push({ type: "DamageRollFlow", title: this.opts?.title, damage: this.opts?.damage }); return true; }
+				}],
+				["StatRollFlow", class MockStat128 {
+					constructor(ref, opts) { this.ref = ref; this.opts = opts; this.state = { data: { ...opts, acc_diff: { base: { accuracy: 0, difficulty: 0 } }, roll_str: "1d20+1" } }; }
+					async begin() {
+						const a = ctx.fromUuidSync(this.ref)?.actor ?? ctx.fromUuidSync(this.ref);
+						await baseSteps128.get("initStatRollData")({ actor: a, data: this.state.data }, {});
+						await baseSteps128.get("rollCheck")({ actor: a, data: this.state.data }, {});
+						launchedFlows128.push({ type: "StatRollFlow", title: this.opts?.title, acc: this.state.data.acc_diff.base.accuracy, diff: this.state.data.acc_diff.base.difficulty, rollStr: this.state.data.roll_str });
+						return true;
+					}
+				}],
+			]);
+			L.patchLancerFlows();
+			// 确保 damageCalc 也经过 patchTrueblackDamageCalc（在本地测试对象上手动绑定原型）
+			const OrigProto128 = ctx.CONFIG?.Actor?.documentClass?.prototype;
+			const applyDmgCalcPatch128 = act => {
+				if (OrigProto128?.damageCalc?.lancerCn) {
+					const origFn = act.damageCalc;
+					act.damageCalc = async function (dmg, opts) {
+						const saved = OrigProto128.damageCalc;
+						const p = L.previewDamageCalc(this, Object.entries(dmg).map(([type, amount]) => ({ type, amount })), opts);
+						if (p?.blackThumbShieldTriggered) {
+							await L.setCombatState(this, { blackThumbShield: false });
+							return origFn.call(this, { Kinetic: 0, Energy: 0, Explosive: 0, Burn: 0, Heat: 0, Variable: 0 }, opts);
+						}
+						if (p?.sysopCounterTriggered) {
+							await L.setCombatState(this, { sysopCountermeasures: false });
+							const srcU = opts?.dmgCtx?.attackerUuid;
+							if (srcU) {
+								const sa = ctx.fromUuidSync(srcU)?.actor ?? ctx.fromUuidSync(srcU);
+								if (sa) await sa.update({ "system.heat.value": (sa.system.heat.value || 0) + 2 });
+								await L.setActorStatus(srcU, "impaired", true);
+							}
+							return origFn.call(this, p.finalTypes, opts);
+						}
+						return origFn.call(this, dmg, opts);
+					};
+				}
+			};
+
+			// ---- Batch 1 测试 ----
+			// 1. 处刑人 I/II/III（回锋斩 / 大刀斩 / 无处可逃）
+			const hBlade128 = mkItem128("w_hblade", "重刃大剑", "mech_weapon", { size: "Heavy", active_profile: { type: "Melee", damage: [{ type: "Kinetic", val: "2d6" }], range: [{ type: "Threat", val: 2 }] } });
+			const execMech = mkMech128("exec", "处刑机", { talents: [["t_executioner", 3]], items: [hBlade128] });
+			const foe1 = mkMech128("foe1", "敌机一", { type: "npc" });
+			const foe2 = mkMech128("foe2", "敌机二", { type: "npc" });
+			const tokExec = mkTok128("t_exec", execMech, 0, 0, 1);
+			const tokFoe1 = mkTok128("t_foe1", foe1, 1, 0, -1);
+			const tokFoe2 = mkTok128("t_foe2", foe2, 0, 1, -1);
+			ctx.canvas.tokens.placeables = [tokExec, tokFoe1, tokFoe2];
+			const execMsg = {
+				id: "m_exec", isAuthor: true, content: "",
+				flags: { lancer: { attackData: { attackerUuid: execMech.uuid, attackerItemUuid: hBlade128.uuid, targets: [{ uuid: tokFoe1.uuid, hit: true, crit: true }, { uuid: tokFoe2.uuid, hit: false, crit: false }] } } },
+				getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+			};
+			const execRiders = L.collectWeaponAttackRiders(execMsg, execMsg.flags.lancer.attackData, hBlade128, execMech);
+			ok(execRiders.some(r => r.kind === "executionerBackswing"), "处刑人 I：重型近战命中显示「回锋斩」半伤自由攻击按钮");
+			ok(execRiders.some(r => r.kind === "executionerWideArc"), "处刑人 II：重型近战会心显示「大刀斩」3 动能溅射按钮");
+			ok(execRiders.some(r => r.kind === "executionerNoEscape"), "处刑人 III：近战失手显示「无处可逃」重掷按钮");
+			launchedFlows128.length = 0;
+			await L.executeCardRider(execMsg, { actor: execMech, item: hBlade128, attack: execMsg.flags.lancer.attackData }, "executionerBackswing");
+			ok(L.getCombatState(execMech).usedExecutionerBackswing === true && launchedFlows128.some(f => f.type === "WeaponAttackFlow" && /回锋斩/.test(f.title)), "处刑人 I「回锋斩」消耗本轮次数并拉起半伤 WeaponAttackFlow");
+			await L.executeCardRider(execMsg, { actor: execMech, item: hBlade128, attack: execMsg.flags.lancer.attackData }, "executionerWideArc");
+			ok(L.getCombatState(execMech).usedExecutionerWideArc === true && launchedFlows128.some(f => f.type === "DamageRollFlow" && /大刀斩/.test(f.title)), "处刑人 II「大刀斩」消耗本轮次数并掷 3 动能伤害");
+			await L.executeCardRider(execMsg, { actor: execMech, item: hBlade128, attack: execMsg.flags.lancer.attackData }, "executionerNoEscape");
+			ok(L.getCombatState(execMech).usedExecutionerNoEscape === true && launchedFlows128.some(f => f.type === "WeaponAttackFlow" && /无处可逃/.test(f.title)), "处刑人 III「无处可逃」消耗本轮次数并拉起重掷");
+
+			// 2. 模范 I/II/III（模范印记 / 果敢支援 / 惩戒 / 至死方休 +3 难度）
+			const exMech = mkMech128("exemp", "模范骑士", { talents: [["t_exemplar", 3]], items: [hBlade128] });
+			const allyMech = mkMech128("ally1", "友军甲", { talents: [["t_tactician", 3], ["t_house_guard", 3]] });
+			const tokEx = mkTok128("t_ex", exMech, 0, 0, 1);
+			const tokAlly = mkTok128("t_ally", allyMech, 1, 1, 1);
+			ctx.canvas.tokens.placeables = [tokEx, tokAlly, tokFoe1, tokFoe2];
+			await L.applyExemplarMark(exMech, tokFoe1.uuid, { duel: true });
+			ok(L.getCombatState(foe1).exemplarMarkedByUuid === tokEx.uuid && L.getCombatState(exMech).exemplarDuelTargetUuid === tokFoe1.uuid, "模范 I/III：施加印记并建立至死方休决斗绑定");
+			ok(Boolean(L.findDefenderReactionActor([{ uuid: tokFoe1.uuid, hit: false, crit: false }], "exemplarValiant", { attacker: allyMech })), "模范 I：友军攻击模范印记目标失手时识别「果敢支援」反应");
+			ok(Boolean(L.findDefenderReactionActor([{ uuid: tokAlly.uuid, hit: true, crit: false }], "exemplarPunishment", { attacker: foe1 })), "模范 II：印记目标攻击射程 3 内非模范友军时识别「惩戒」守望");
+			const duelState = {
+				actor: exMech, item: hBlade128,
+				data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokFoe2, accuracy: 0, difficulty: 0, cover: 0 }] } },
+			};
+			await baseSteps128.get("initAttackData")(duelState, {});
+			ok(duelState.data.acc_diff.targets[0].difficulty === 3, "模范 III「至死方休」：攻击非决斗目标自动承受 +3 难度");
+			const foeAttackExState = {
+				actor: foe1, item: hBlade128,
+				data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokEx, accuracy: 0, difficulty: 0, cover: 0 }] } },
+			};
+			await baseSteps128.get("initAttackData")(foeAttackExState, {});
+			ok(foeAttackExState.data.acc_diff.targets[0].difficulty === 0 && L.getCombatState(foe1).exemplarDuelTempPaused === true, "模范 III：决斗敌方攻击模范时不吃 +3 难度并暂缓其 +3 难度至模范下回合开始");
+
+			// 3. 攻城专家 I/II/III
+			const cannon128 = mkItem128("w_can", "攻城大炮", "mech_weapon", { size: "Heavy", active_profile: { type: "Cannon", damage: [{ type: "Explosive", val: "2d6" }], range: [{ type: "Range", val: 15 }] } });
+			const siegeMech = mkMech128("siege", "攻城机", { talents: [["t_siege_specialist", 3]], items: [cannon128] });
+			const jackCard = L.analyzeCard({
+				id: "m_jack", content: "<div class='card'><div class='lancer-header'>风钻弹</div><div class='effect-text'>自动对物件造成 10 动能 AP 伤害，邻接角色击退 2 并受 2 动能。</div></div>",
+				flags: { lancer: { actionData: { actorUuid: siegeMech.uuid, action: { name: "风钻弹", detail: "10 动能 AP" } } } },
+				getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+			});
+			ok(jackCard?.nonAttackDamage?.ap === true && jackCard?.weaponRiders?.some(r => r.kind === "siegeJackhammerSplash"), "攻城专家 I「风钻弹」：自动识别 10 AP 物件伤害 + 2 动能邻接溅射按钮");
+			const siegeRiders = L.collectWeaponAttackRiders({ getFlag: () => null }, { targets: [{ uuid: tokFoe1.uuid, hit: true, crit: true }] }, cannon128, siegeMech);
+			ok(siegeRiders.some(r => r.kind === "siegeImpact") && siegeRiders.some(r => r.kind === "siegeCollateral"), "攻城专家 II/III：大炮会心卡显示「冲击」与「附带损害」按钮");
+			await L.executeTalentSheetAction(siegeMech, "siegeImpact");
+			ok(L.getCombatState(siegeMech).usedSiegeImpact === true, "攻城专家 II：战术栏一键触发「冲击」并记录 1/轮已用");
+
+			// 4. 观察员 I/II/III + 演说家 II「探究」双骰取高
+			const spotMech = mkMech128("spot", "观察员机", { talents: [["t_spotter", 3], ["mf_orator", 2]] });
+			const shooterMech = mkMech128("shoot", "射手甲", { talents: [["t_drone_commander", 3]] });
+			const tokSpot = mkTok128("t_spot", spotMech, 0, 0, 1);
+			const tokShoot = mkTok128("t_shoot", shooterMech, 1, 0, 1);
+			ctx.canvas.tokens.placeables = [tokSpot, tokShoot, tokFoe1];
+			ok(L.hasAdjacentSpotter(shooterMech) === true, "观察员 I：正确检测到邻接的友方观察员");
+			rollQueue128.push(7, 17);
+			const spotRollState = {
+				actor: shooterMech, item: cannon128,
+				data: { attack_type: "Ranged", is_smart: false, acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokFoe1, accuracy: 0, difficulty: 0, cover: 0, plugins: { lockOn: { data: true } } }] } },
+			};
+			await baseSteps128.get("rollAttacks")(spotRollState, {});
+			ok(Number(spotRollState.data.hit_results[0].total) === 17 && spotRollState.data.hit_results[0].hit === true, "观察员 I「入微」：邻接观察员消耗锁定时自动掷两次取高（7 vs 17 → 取 17 命中）");
+			// 演说家 II「探究」也走同一双骰取高通道
+			ctx.canvas.tokens.placeables = [tokShoot, tokFoe1]; // 移走观察员确保仅由探究触发
+			await L.setCombatState(foe1, { oratorInvestigateReady: true });
+			rollQueue128.push(5, 16);
+			const invState = {
+				actor: shooterMech, item: cannon128,
+				data: { attack_type: "Ranged", is_smart: false, acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokFoe1, accuracy: 0, difficulty: 0, cover: 0 }] } },
+			};
+			await baseSteps128.get("rollAttacks")(invState, {});
+			ok(Number(invState.data.hit_results[0].total) === 16 && L.getCombatState(foe1).oratorInvestigateReady === false, "演说家 II「探究」：对目标下次攻击自动双骰取高并消耗标记");
+			// 观察员 II「全视」锁定输出情报 + 回合末未移动免费再锁
+			ctx.game.user.targets = new Set([tokFoe1]);
+			chats128.length = 0;
+			await L.beginBasicAction(spotMech, "lockon");
+			ok(chats128.some(m => m.content.includes("全视") && m.content.includes("装甲")), "观察员 II「全视」：锁定卡片自动附带目标装甲/速度/回避/电防/HP 情报");
+			ctx.game.combat.combatants = [{ id: "cb_spot", actor: spotMech, token: tokSpot.document, name: spotMech.name }, { id: "cb_f1", actor: foe1, token: tokFoe1.document, name: foe1.name }];
+			ctx.game.combat.previous = { combatantId: "cb_spot" };
+			ctx.game.combat.current = { combatantId: "cb_f1" };
+			ctx.game.combat.turn = 1;
+			ctx.game.combat.combatant = ctx.game.combat.combatants[1];
+			chats128.length = 0;
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { turn: 1 }, {});
+			ok(chats128.some(m => Boolean(m.getFlag("lancer-cn", "spotterFreeLockonPrompt"))), "观察员 II「全视」：未移动且执行过锁定时，回合结束自动弹出免费锁定卡");
+
+			// 5. 无人机指挥官 II/III
+			const droneRiders = L.collectWeaponAttackRiders({ getFlag: () => null }, { targets: [{ uuid: tokFoe1.uuid, hit: true, setConditions: { lockon: false } }] }, cannon128, shooterMech);
+			ok(droneRiders.some(r => r.kind === "droneEnergized"), "无人机指挥官 II：消耗锁定的攻击卡显示「高能虫群」按钮");
+			const allyDrone = mkMech128("drone1", "炮塔无人机", { type: "deployable", hp: 5, maxHp: 5, ownerUuid: shooterMech.uuid });
+			const tokDrone = mkTok128("t_drone1", allyDrone, 2, 0, 1);
+			ctx.game.user.targets = new Set([tokDrone]);
+			await L.onCreateChatMessage({
+				id: "m_invig", isAuthor: true, content: "<div class='card'><div class='lancer-header'>生机盎然</div><div class='effect-text'>队友得到 4 护盾</div></div>",
+				flags: { lancer: { actionData: { actorUuid: shooterMech.uuid, action: { name: "生机盎然" } } } },
+				getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+				async setFlag(ns, k, v) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][k] = v; },
+			}, {}, "u1");
+			ok(allyDrone.system.overshield.value === 4, "无人机指挥官 III「生机盎然」：自动为锁定的友军/无人机赋予 4 点护盾");
+
+			// 6. 战术家 I/III + 混合作战 I + 家族禁卫 II/III
+			const caMech = mkMech128("ca", "混战禁卫", { talents: [["t_combined_arms", 1], ["t_house_guard", 3], ["t_tactician", 3]] });
+			const protectedAlly = mkMech128("prot", "被掩护队友");
+			const tokCa = mkTok128("t_ca", caMech, 0, 0, 1);
+			const tokProt = mkTok128("t_prot", protectedAlly, 2, 0, 1); // 距 caMech 2 格（家族禁卫 R2 范围）
+			const tokHostileAdj = mkTok128("t_hadj", foe1, 0, 1, -1); // 与 caMech 邻接交战
+			ctx.canvas.tokens.placeables = [tokCa, tokProt, tokHostileAdj];
+			ok(L.hasCombinedArmsShieldSoftCover(caMech, tokCa) === true, "混合作战 I「锋刃之盾」：交战时自动获得软性掩护");
+			ok(L.hasHouseGuardAuraCover(protectedAlly, tokProt) === true, "家族禁卫 II「大护法」：射程 2 内友军自动获得软性掩护");
+			const hgState = {
+				actor: foe1, item: cannon128,
+				data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: { seeking: false }, targets: [{ target: tokProt, accuracy: 0, difficulty: 0, cover: 0 }] } },
+			};
+			await baseSteps128.get("initAttackData")(hgState, {});
+			ok(hgState.data.acc_diff.targets[0].cover === 1, "家族禁卫 II：远程攻击射程 2 内友军时自动写入 cover = 1 软性掩护");
+			// 战术家 I：友军邻接目标时近战 +1 准度
+			const tokTac = mkTok128("t_tac", allyMech, 1, 1, 1); // allyMech 有战术家 3，tokCa 与 tokHostileAdj 邻接
+			ctx.canvas.tokens.placeables = [tokCa, tokTac, tokHostileAdj];
+			const flankState = {
+				actor: allyMech, item: hBlade128,
+				data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokHostileAdj, accuracy: 0, difficulty: 0, cover: 0 }] } },
+			};
+			await baseSteps128.get("initAttackData")(flankState, {});
+			ok(flankState.data.acc_diff.base.accuracy === 1 && L.getCombatState(allyMech).usedTacticianFlank === true, "战术家 I「乘虚而入」：攻击已与友军交战目标近战 +1 准度并标记 1/轮");
+			ok(Boolean(L.findTacticianR3ForHitTarget(caMech, tokHostileAdj.uuid)), "战术家 III「集火」：识别对无掩护命中目标的半伤守望机会");
+			ok(Boolean(L.findHouseGuardR3ForAlly(protectedAlly)), "家族禁卫 III「军团之盾」：识别保护射程 2 友军的禁卫机甲");
+
+			// 7. 散兵 III「迂回」：每轮首次反应攻击自动失手
+			const skirMech = mkMech128("skir", "散兵机", { talents: [["t_skirmisher", 3]] });
+			const tokSkir = mkTok128("t_skir", skirMech, 3, 0, 1);
+			rollQueue128.push(19, 19);
+			const weaveState1 = {
+				actor: foe1, item: cannon128,
+				data: { attack_type: "Ranged", _lancerCnOverwatchAttack: true, acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokSkir, accuracy: 0, difficulty: 0, cover: 0 }] } },
+			};
+			await baseSteps128.get("rollAttacks")(weaveState1, {});
+			ok(weaveState1.data.hit_results[0].hit === false && L.getCombatState(skirMech).usedSkirmisherWeaveRound === true, "散兵 III「迂回」：本轮首次反应攻击强制自动失手并标记已用");
+			const weaveState2 = {
+				actor: foe1, item: cannon128,
+				data: { attack_type: "Ranged", _lancerCnOverwatchAttack: true, acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokSkir, accuracy: 0, difficulty: 0, cover: 0 }] } },
+			};
+			await baseSteps128.get("rollAttacks")(weaveState2, {});
+			ok(weaveState2.data.hit_results[0].hit === true, "散兵 III「迂回」：同轮第二次反应攻击照常命中");
+
+			// 8. 系统管理员 I「接种」+ III「侵略性对策」
+			const sysopMech = mkMech128("sysop", "系统管理员", { talents: [["t_sysop", 3]] });
+			const bolAlly = mkMech128("bolally", "强化盟友");
+			const tokBolAlly = mkTok128("t_bolally", bolAlly, 4, 0, 1);
+			ctx.game.user.targets = new Set([tokBolAlly]);
+			await L.beginBasicAction(sysopMech, "bolster");
+			ok(L.getCombatState(bolAlly).sysopInoculatedBolster === true && L.getCombatState(bolAlly).sysopCountermeasures === true && L.getCombatState(sysopMech).usedSysopCounterRound === true, "系统管理员 I/III：强化自动写入接种长效标记与 1/轮侵略性对策");
+			const counterPrev = L.previewDamageCalc(bolAlly, [{ type: "Heat", amount: 3 }], { dmgCtx: { attackerUuid: tokFoe1.uuid } });
+			ok(counterPrev.heatGain === 0 && counterPrev.sysopCounterTriggered === true, "系统管理员 III「侵略性对策」：敌方热度预览自动归 0 并标记反制");
+			applyDmgCalcPatch128(bolAlly);
+			foe1.system.heat.value = 0;
+			await bolAlly.damageCalc({ Kinetic: 0, Energy: 0, Explosive: 0, Burn: 0, Heat: 3, Variable: 0 }, { dmgCtx: { attackerUuid: tokFoe1.uuid } });
+			ok(bolAlly.system.heat.value === 0 && foe1.system.heat.value === 2 && foe1.statuses.has("impaired") && L.getCombatState(bolAlly).sysopCountermeasures === false, "系统管理员 III「侵略性对策」：实际抵消热度，反制攻击者 +2 热度并施加受损");
+
+			// 9. 碾碎机 I 破绽（负面效应）
+			const crushMech = mkMech128("crush", "碾碎机", { talents: [["t_ext_crusher", 3]], items: [hBlade128] });
+			const tokCrush = mkTok128("t_crush", crushMech, 5, 0, 1);
+			await L.setTalentConfig(crushMech, { crusherReckless: true });
+			const crAtkState = {
+				actor: crushMech, item: hBlade128,
+				data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokFoe1, accuracy: 0, difficulty: 0, cover: 0 }] } },
+			};
+			await baseSteps128.get("initAttackData")(crAtkState, {});
+			ok(crAtkState.data.acc_diff.base.accuracy === 1 && L.getCombatState(crushMech).crusherRecklessExposed === true, "碾碎机 I「鲁莽挥击」：己方 +1 准度同时留下破绽标记");
+			const crRetalState = {
+				actor: foe1, item: hBlade128,
+				data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokCrush, accuracy: 0, difficulty: 0, cover: 0 }] } },
+			};
+			await baseSteps128.get("initAttackData")(crRetalState, {});
+			ok(crRetalState.data.acc_diff.targets[0].accuracy === 1, "碾碎机 I：对手下一次攻击自动获得 +1 准度");
+			rollQueue128.push(15);
+			await baseSteps128.get("rollAttacks")(crRetalState, {});
+			ok(L.getCombatState(crushMech).crusherRecklessExposed === false, "碾碎机 I：破绽标记在承受一次攻击后自动消耗");
+
+			// ---- Batch 2 测试 ----
+			// 10. 读心者 I/II/III（d20=10 / 如我所令 / 主观性共享）
+			const empMech = mkMech128("empath", "读心者", { talents: [["t_empath", 3]] });
+			const empAlly = mkMech128("empally", "读心盟友");
+			const tokEmpAlly = mkTok128("t_empally", empAlly, 1, 2, 1);
+			ctx.game.user.targets = new Set([tokEmpAlly]);
+			await L.executeTalentSheetAction(empMech, "empathR1");
+			ok(L.getCombatState(empAlly).empathTake10Next === true && L.getCombatState(empMech).usedEmpathR1Scene === true, "读心者 I「共感先觉」：赋予盟友下掷 d20=10");
+			const empCheckState = { actor: empAlly, data: { path: "system.hull", title: "机体检定", roll_str: "1d20+2" } };
+			await baseSteps128.get("rollCheck")(empCheckState, {});
+			ok(empCheckState.data.roll_str === "10+2" && empCheckState.data.result.roll.total === 12 && L.getCombatState(empAlly).empathTake10Next === false, "读心者 I：rollCheck 自动将 1d20 替换为 10 并消耗标记");
+			await L.executeTalentSheetAction(empMech, "empathR2");
+			chats128.length = 0;
+			await baseSteps128.get("preStructureRollChecks")({ actor: empAlly, data: {} }, {});
+			ok(chats128.some(m => m.content.includes("如我所令")) && L.getCombatState(empAlly).empathR2Armed === false, "读心者 II「如我所令」：结构检定前自动给出双骰备选结果");
+
+			// 11. 爆破专家 I/II/III + 工兵 I/II/III
+			const demoMech = mkMech128("demo", "爆破工兵", {
+				talents: [["t_demolitionist", 3], ["t_ext_sapper", 3]],
+				items: [
+					mkItem128("s_mine", "集束地雷", "mech_system", { uses: { value: 1, max: 3 }, tags: [{ lid: "tg_mine", is_mine: true }] }),
+					mkItem128("s_tb", "爆破者工具箱", "mech_system", { lid: "ms_ext_sapper_toolbox", uses: { value: 2, max: 4 } }),
+				],
+			});
+			const grenItem = mkItem128("s_gren", "破片榴弹", "mech_system", { tags: [{ lid: "tg_grenade", is_grenade: true }], profiles: [{ range: [{ type: "Range", val: 5 }] }] });
+			const mineItem = mkItem128("s_mine_r", "反装甲地雷", "mech_system", { tags: [{ lid: "tg_mine", is_mine: true }], profiles: [{ range: [] }] });
+			ok(L.attackReach({ state: { actor: demoMech, item: grenItem } }).reach === 8, "爆破专家 II「四分卫」：榴弹射程自动 +3（5 → 8）");
+			ok(L.attackReach({ state: { actor: demoMech, item: mineItem } }).reach === 3, "爆破专家 II「四分卫」：无射程地雷自动获得射程 3");
+			const mineCardInfo = L.analyzeCard({
+				id: "m_minecard", content: "<div class='card'><div class='lancer-header'>反装甲地雷</div><div class='effect-text'>目标须通过敏捷豁免否则伏卧</div></div>",
+				flags: { lancer: { actionData: { actorUuid: demoMech.uuid } }, "lancer-cn": { cardItemMeta: { actorUuid: demoMech.uuid, itemUuid: demoMech.items[1].uuid } } },
+				getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+			});
+			ok(mineCardInfo?.weaponRiders?.some(r => r.kind === "demolitionistMineBonus") && mineCardInfo?.weaponRiders?.some(r => r.kind === "sapperToolbox:limpet"), "爆破专家 III + 工兵 II/III：地雷卡自动渲染小心手雷增伤与工具箱四模式按钮");
+			const undetonMine = mkMech128("dep_mine", "未引爆地雷", { type: "deployable", hp: 5, maxHp: 5, ownerUuid: demoMech.uuid });
+			undetonMine.system.type = "Mine";
+			ctx.canvas.tokens.placeables = [mkTok128("t_dm", undetonMine, 3, 3, 1)];
+			const recRes = await L.recoverUndetonatedMineCharges(demoMech, { notify: false });
+			ok(recRes.recovered === 1 && recRes.toolboxRecovered === 1, "爆破专家 I / 工兵 III：场景结束自动回收未引爆地雷受限充能与爆破者工具箱充能");
+
+			// 12. 太空民 I/II/III
+			const sbMech = mkMech128("spaceborn", "太空民", { talents: [["t_spaceborn", 3]], size: 2 });
+			await L.executeTalentSheetAction(sbMech, "spacebornEva");
+			ok(sbMech.system.heat.value === 3, "太空民 I「虚空为家」：大小 2 机甲分流 EVA 飞行自动承受 3 点热度（大小+1）");
+			sbMech.statuses.add("prone");
+			await L.beginBasicAction(sbMech, "standUp");
+			ok(L.getCombatState(sbMech).spacebornFreeMoveTurn === true, "太空民 II「海腿子」：起身激活 2 格免反应自由移动");
+			await L.setCombatState(foe1, { spacebornBullied: true });
+			const sbSaveState = { actor: foe1, data: { path: "system.hull", title: "机体豁免对抗击退", acc_diff: { base: { accuracy: 0, difficulty: 0 } } } };
+			await baseSteps128.get("initStatRollData")(sbSaveState, {});
+			ok(sbSaveState.data.acc_diff.base.difficulty === 1, "太空民 III「好战者」：目标对抗击退/伏卧/缓慢/固定豁免自动 +1 难度");
+
+			// 13. 科技狂热者 II/III NHP 重掷 + 潜行者 III 幕后操纵者 + 枪侠 II 还火 + 决斗士 II/III + 主宰 II/III + 王牌 II/III + 羁绊 II/III + 工程师 II + 机械师 I/III + 黑拇指个人护盾
+			const techMech = mkMech128("tech2", "科技狂", { talents: [["t_technophile", 2], ["t_infiltrator", 3], ["t_duelist", 3], ["t_gunslinger", 2], ["t_juggernaut", 3], ["t_ace", 3], ["t_engineer", 2], ["t_grease_monkey", 3]] });
+			const auxGun = mkItem128("w_auxg", "手枪", "mech_weapon", { size: "Auxiliary", active_profile: { type: "CQB", range: [{ type: "Range", val: 5 }] } });
+			const protoGun = mkItem128("w_proto", "原型炮", "mech_weapon", { lid: "mw_prototype_1", size: "Main", uses: { value: 2, max: 5 }, active_profile: { type: "Cannon", range: [{ type: "Range", val: 10 }] } });
+			techMech.items.push(auxGun, protoGun);
+			const tokTech = mkTok128("t_tech2", techMech, 2, 2, 1);
+			chats128.length = 0;
+			await baseSteps128.get("printStatRollCard")({ actor: techMech, data: { path: "system.hull", title: "机体检定", result: { roll: { total: 8 } } } }, {});
+			const statCardMsg = chats128[chats128.length - 1];
+			ok(Boolean(statCardMsg?.getFlag("lancer-cn", "statRollMeta")), "科技狂热者 II/III：机甲检定卡自动写入 statRollMeta 供 NHP 1/轮重掷按钮渲染");
+			// 潜行者 III 失匿触发幕后操纵者
+			techMech.statuses.add("hidden");
+			chats128.length = 0;
+			await L.setActorStatus(tokTech.uuid, "hidden", false);
+			ok(chats128.some(m => m.content.includes("幕后操纵者")), "潜行者 III「幕后操纵者」：解除匿迹时自动发出闪光弹系统豁免与自由移动卡");
+			// 枪侠 II 还火识别
+			ok(Boolean(L.findDefenderReactionActor([{ uuid: tokTech.uuid, hit: true, crit: false }], "gunslingerReturnFire", { attacker: foe1, item: cannon128 })), "枪侠 II「还火」：远程命中带副远程武器的枪侠时识别反击反应");
+			// 主宰 III 势如破竹
+			techMech.system.heat.value = 0;
+			rollQueue128.push(5);
+			await L.executeTalentSheetAction(techMech, "juggernautUnstoppable");
+			ok(techMech.system.heat.value === 5 && L.getCombatState(techMech).usedJuggernautUnstoppableRound === true, "主宰 III「势如破竹」：自承 1d3+3 热度并标记本轮已用");
+			// 王牌 II 补燃器
+			techMech.system.heat.value = 0;
+			rollQueue128.push(5);
+			await L.executeTalentSheetAction(techMech, "aceAfterburner");
+			ok(techMech.system.heat.value === 3, "王牌 II「补燃器」：掷 1d6 = 5 格额外飞行并自动承受一半热度（+3）");
+			// 工程师 II 移除屏蔽
+			techMech.system.heat.value = 0;
+			await L.setTalentConfig(techMech, { engineerRemoveShield: true });
+			await baseSteps128.get("initAttackData")({ actor: techMech, item: protoGun, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } }, {});
+			ok(techMech.system.heat.value === 2 && L.getTalentConfig(techMech).engineerRemoveShield === false, "工程师 II「移除反应炉屏蔽」：原型武器攻击自动自承 +2 热度");
+			// 机械师 I 违规扩容 + III 强力靠山
+			techMech.system.repairs.value = 4;
+			await L.executeTalentSheetAction(techMech, "greaseMonkeyUpgrade");
+			ok(techMech.system.repairs.value === 2 && protoGun.system.uses.value === 3, "机械师 I「违规容量升级」：消耗 2 维修将受限武器充能 +1");
+			techMech.system.structure.value = 2;
+			await L.executeTalentSheetAction(techMech, "greaseMonkeySupply");
+			ok(techMech.system.structure.value === 3 && protoGun.system.uses.value === 4 && L.getCombatState(techMech).usedGreaseMonkeySupplyMission === true, "机械师 III「强力靠山」：不耗维修恢复 +1 结构与全受限 +1 充能");
+			// 黑拇指个人护盾
+			const btMech = mkMech128("bt1", "黑拇指", { talents: [["t_black_thumb", 2]] });
+			await L.setCombatState(btMech, { blackThumbShield: true });
+			const btPrev = L.previewDamageCalc(btMech, [{ type: "Kinetic", amount: 9 }], {});
+			ok(btPrev.hpLoss === 0 && btPrev.blackThumbShieldTriggered === true, "黑拇指 I/II「个人护盾」：预览与结算将下次伤害归 0");
+			// 羁绊 II 保护代承伤害
+			const bondMech = mkMech128("bond", "羁绊卫士", { talents: [["t_bonded", 3]], hp: 12, maxHp: 12 });
+			const bondMate = mkMech128("bmate", "知己机甲", { hp: 12, maxHp: 12 });
+			const tokBond = mkTok128("t_bond", bondMech, 0, 0, 1);
+			const tokBMate = mkTok128("t_bmate", bondMate, 1, 0, 1);
+			ctx.canvas.tokens.placeables = [tokBond, tokBMate, tokFoe1];
+			ok(Boolean(L.findDefenderReactionActor([{ uuid: tokBMate.uuid, hit: false, crit: false }], "bondedCoverMe", { attacker: foe1 })), "羁绊 III「掩护我！」：攻击知己时识别守望反制按钮");
+			await L.executeBondedProtect(bondMech, bondMate, { damage: [{ type: "Kinetic", amount: 4 }] }, {});
+			ok(bondMech.system.hp.value === 8 && bondMate.system.hp.value === 12 && L.getCombatState(bondMech).usedBondedProtectRound === true, "羁绊 II「日舞 · 保护」：消耗反应由羁绊机甲代承伤害");
+
+			// ---- Batch 3 测试（第三方扩展天赋全覆盖）----
+			// 14. 刀锋舞者 I/II/III
+			const bdMech = mkMech128("bd", "刀锋舞者", { talents: [["t_ext_blade_dancer", 3]] });
+			const tokBd = mkTok128("t_bd", bdMech, 2, 0, 1);
+			const bdReacState = {
+				actor: foe1, item: hBlade128,
+				data: { attack_type: "Melee", _lancerCnOverwatchAttack: true, acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokBd, accuracy: 0, difficulty: 0, cover: 0 }] } },
+			};
+			await baseSteps128.get("initAttackData")(bdReacState, {});
+			ok(bdReacState.data.acc_diff.targets[0].difficulty === 1, "刀锋舞者 I「战斗节奏」：针对刀锋舞者的反应攻击自动 +1 难度");
+			await L.setCombatState(bdMech, { bladeDancerDervishActive: true });
+			rollQueue128.push(4);
+			chats128.length = 0;
+			await baseSteps128.get("rollAttacks")(bdReacState, {});
+			ok(L.getCombatState(bdMech).bladeDancerEntranceReady === true && chats128.some(m => m.content.includes("连锁反击")), "刀锋舞者 II/III：反应攻击失手触发「入场」+1 准度备战与「连锁反击」提示");
+			const mainSword = mkItem128("w_msw", "战术长剑", "mech_weapon", { size: "Main", active_profile: { type: "Melee" } });
+			const bdAtkState = { actor: bdMech, item: mainSword, data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } };
+			await baseSteps128.get("initAttackData")(bdAtkState, {});
+			ok(bdAtkState.data.acc_diff.base.accuracy === 1 && L.getCombatState(bdMech).bladeDancerEntranceReady === false, "刀锋舞者 II「入场」：下次主近战攻击自动 +1 准度并消耗标记");
+
+			// 15. 游击队 I/II/III
+			const guerMech = mkMech128("guer", "游击手", { talents: [["t_ext_guerrilla", 3]] });
+			const tokGuer = mkTok128("t_guer", guerMech, 3, 0, 1);
+			await L.beginBasicAction(guerMech, "disengage");
+			ok(L.getCombatState(guerMech).guerrillaGhostTurnsLeft === 1, "游击队 I「战鬼」：脱离自动激活对己攻击 +1 难度直至下回合结束");
+			await L.executeTalentSheetAction(guerMech, "guerrillaAmbush");
+			ok(guerMech.statuses.has("hidden") && L.getCombatState(guerMech).guerrillaAmbushTurnsLeft === 1, "游击队 III「灵活快攻」：自动隐匿并激活首击 +1 准度");
+
+			// 16. 角斗士 I/II/III（招牌攻击配置、R3 二发扣热、武器射程与攻击注入）
+			const gladMech = mkMech128("glad", "角斗士", { talents: [["t_ext_gladiator", 3]], items: [mainSword] });
+			await L.promptGladiatorSignatureDialog(gladMech, { setup: "threat2", finish: "apOverkill", taunt: "defDiff" });
+			ok(L.attackReach({ state: { actor: gladMech, item: mainSword } }).reach === 3, "角斗士 I「招牌攻击 · +2 威胁」：近战武器威胁射程自动提升");
+			const gladAtk = { actor: gladMech, item: mainSword, data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } };
+			await baseSteps128.get("initAttackData")(gladAtk, {});
+			ok(L.getCombatState(gladMech).gladiatorTauntDiffTurnsLeft === 1 && L.getCombatState(gladMech).gladiatorActiveCombo === null, "角斗士 II：招牌攻击自动注入吆喝 +1 难度并消耗就绪态");
+			rollQueue128.push(5);
+			gladMech.system.heat.value = 0;
+			await L.promptGladiatorSignatureDialog(gladMech, { setup: "thrown5", finish: "crit18", taunt: "critEngJammed" });
+			ok(gladMech.system.heat.value === 5 && L.getCombatState(gladMech).gladiatorUsedCount === 2, "角斗士 III「有备而来」：同场景二发招牌攻击自承 1d6+1 热度并记录 2/2");
+
+			// 17. 砖匠 I/III（满血可展开全抗 + 步步为营半血治疗溢出转护盾）
+			const brickMech = mkMech128("brick", "砖匠", { talents: [["t_ext_bricklayer", 3]] });
+			const wallDep = mkMech128("walldep", "可展开掩体", { type: "deployable", hp: 10, maxHp: 10, armor: 0, ownerUuid: brickMech.uuid });
+			const brickPrevFull = L.previewDamageCalc(wallDep, [{ type: "Kinetic", amount: 6 }], {});
+			ok(brickPrevFull.hpLoss === 3 && brickPrevFull.notes.some(n => n.includes("砖匠抗风化")), "砖匠 I「抗风化」：满 HP 可展开物自动获得全伤害抗性（6 → 3）");
+			wallDep.system.hp.value = 8;
+			const brickPrevHurt = L.previewDamageCalc(wallDep, [{ type: "Kinetic", amount: 6 }], {});
+			ok(brickPrevHurt.hpLoss === 6, "砖匠 I「抗风化」：非满 HP 时不再享受全抗性");
+			const tokWall = mkTok128("t_wall", wallDep, 1, 0, 1);
+			ctx.game.user.targets = new Set([tokWall]);
+			await L.onCreateChatMessage({
+				id: "m_brick3", isAuthor: true, content: "<div class='card'><div class='lancer-header'>步步为营</div><div class='effect-text'>修复邻近可展开物</div></div>",
+				flags: { lancer: { actionData: { actorUuid: brickMech.uuid, action: { name: "步步为营" } } } },
+				getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+				async setFlag(ns, k, v) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][k] = v; },
+			}, {}, "u1");
+			ok(wallDep.system.hp.value === 10 && wallDep.system.overshield.value === 3, "砖匠 III「步步为营」：回复一半最大 HP（8+5→10）并将溢出 3 点自动转为护盾");
+
+			// 18. 剃刀人 I/III（神经连接 + 全脑同步）
+			const razorMech = mkMech128("razor", "剃刀人", { talents: [["t_ext_razorman", 3]], hp: 0, maxHp: 10, grit: 2 });
+			const tokRazor = mkTok128("t_razor", razorMech, 4, 0, 1);
+			ok(Boolean(L.findDefenderReactionActor([{ uuid: tokRazor.uuid, hit: true, crit: false }], "razormanNeuralLink", { attacker: foe1 })), "剃刀人 I「神经连接」：反应攻击命中剃刀人时识别 4+ 免伤按钮");
+			await L.activateRazormanBrainSync(razorMech);
+			ok(razorMech.system.hp.value === 1 && L.getCombatState(razorMech).razormanBrainSyncActive === true && L.getCombatState(razorMech).usedRazormanBrainSync === true, "剃刀人 III「全脑同步」：HP 锁为 1 并标记 1/全面维修已用");
+			const syncMsg = await ctx.ChatMessage.create({ content: "sync", flags: { "lancer-cn": { razormanSyncPrompt: { uuid: tokRazor.uuid, name: razorMech.name, diff: 0, resolved: false } } } });
+			rollQueue128.push(12);
+			const syncOk = await L.executeRazormanSyncCheck(syncMsg);
+			ok(syncOk === true && L.getCombatState(razorMech).razormanBrainSyncActive === true, "剃刀人 III「全脑同步」：意志检定 10+ 维持机甲激活");
+
+			// 19. 垃圾佬 II/III（避雷针 + 伽马洪灾减半清除燃烧）
+			const junkMech = mkMech128("junk", "垃圾佬", { talents: [["t_ext_junker", 3]], burn: 4 });
+			rollQueue128.push(3);
+			await L.triggerJunkerLightningRod(junkMech, 4);
+			ok(junkMech.system.heat.value === 3, "垃圾佬 II「避雷针」：自承 1d3+1 热度并发出工程豁免反导燃烧卡");
+			foe1.system.burn = 6;
+			await L.setCombatState(foe1, { gammaFlooded: true });
+			await baseSteps128.get("checkBurnResult")({ actor: foe1, data: { check_total: 14 } }, {});
+			ok(foe1.system.burn === 3, "垃圾佬 III「伽马洪灾」：受淹没目标燃烧检定成功仅能清除一半燃烧（6 → 3）");
+
+			// 20. 拾荒者 I/II/III（储备表 / 回收武器 / 战利品与异域装药）
+			const scavMech = mkMech128("scav", "拾荒者", { talents: [["t_ext_scavenger", 3]] });
+			rollQueue128.push(2);
+			await L.executeTalentSheetAction(scavMech, "scavengerReserve");
+			ok(L.getCombatState(scavMech).usedScavengerReserveMission === true, "拾荒者 I「讨，借，偷」：1d3 随机抽取储备表并标记 1/任务");
+			rollQueue128.push(2);
+			await L.executeTalentSheetAction(scavMech, "scavengerSalvageAtk", { formula: "1d3", buttonLabel: "主武器" });
+			ok(scavMech.system.heat.value === 2, "拾荒者 II「捡到归我」：发射回收主武器自动承受 1d3 热度");
+			rollQueue128.push(5);
+			await L.executeTalentSheetAction(scavMech, "scavengerSpoils");
+			ok(L.getTalentConfig(scavMech).scavengerExoticCharge === true, "拾荒者 III「战利品」：掷出 5 自动在战术栏装配异域弹药装药");
+
+			// 恢复全局测试上下文
+			ctx.game.combat = prevCombat128;
+			ctx.canvas = prevCanvas128;
+			ctx.game.users = prevUsers128;
+			ctx.ChatMessage = prevChat128;
+			ctx.game.messages = prevMsgs128;
+			ctx.fromUuidSync = prevFromUuid128;
+			ctx.game.lancer.flows = prevFlows128;
+			ctx.game.lancer.flowSteps = prevFlowSteps128;
+			ctx.Roll = prevRoll128;
+			ctx.game.user.targets = prevTargets128;
+		}
+
+		// ---- v1.29.0 底座 10 项系统性修复 + 核心规则书 P1 全部 54 项机甲系统回归测试
+		{
+			const prevCombat129 = ctx.game.combat;
+			const prevCanvas129 = ctx.canvas;
+			const prevUsers129 = ctx.game.users;
+			const prevChat129 = ctx.ChatMessage;
+			const prevMsgs129 = ctx.game.messages;
+			const prevFromUuid129 = ctx.fromUuidSync;
+			const prevFlows129 = ctx.game.lancer.flows;
+			const prevFlowSteps129 = ctx.game.lancer.flowSteps;
+			const prevRoll129 = ctx.Roll;
+			const prevTargets129 = ctx.game.user.targets;
+			const prevIsGM129 = ctx.game.user.isGM;
+
+			const chats129 = [];
+			const actorMap129 = new Map();
+			const tokenMap129 = new Map();
+			const itemMap129 = new Map();
+			const rollQueue129 = [];
+			const flowCalls129 = [];
+
+			ctx.Roll = class TestRoll129 {
+				constructor(formula) {
+					this.formula = String(formula);
+					this.total = 0;
+					this.terms = [];
+					this.dice = [];
+				}
+				async evaluate() {
+					const q = rollQueue129.length ? rollQueue129.shift() : null;
+					if (typeof q === "number") {
+						this.total = q;
+						this.terms = [{ faces: 20, results: [{ result: q, active: true }] }];
+						this.dice = this.terms;
+					} else {
+						let sum = 0;
+						for (const m of this.formula.matchAll(/([+-]?)\s*(?:(\d*)d(\d+)(?:k[hl]?\d+)?|(\d+))/gi)) {
+							const sign = m[1] === "-" ? -1 : 1;
+							if (m[3]) sum += sign * (Number(m[2] || 1) * Math.min(Number(m[3]), 4));
+							else if (m[4]) sum += sign * Number(m[4]);
+						}
+						this.total = sum;
+						this.terms = [{ faces: 20, results: [{ result: this.total, active: true }] }];
+						this.dice = this.terms;
+					}
+					return this;
+				}
+				async getTooltip() { return ""; }
+			};
+
+			ctx.ChatMessage = {
+				getSpeaker: ({ actor } = {}) => ({ actor: actor?.id ?? "" }),
+				create: async data => {
+					const m = {
+						id: `m129_${chats129.length + 1}`,
+						content: data?.content ?? "",
+						flags: JSON.parse(JSON.stringify(data?.flags ?? {})),
+						isAuthor: true,
+						getFlag(ns, key) { return this.flags?.[ns]?.[key]; },
+						async setFlag(ns, key, val) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][key] = val; },
+					};
+					chats129.push(m);
+					return m;
+				},
+			};
+			ctx.game.messages = { contents: chats129, get: id => chats129.find(m => m.id === id), [Symbol.iterator]: () => chats129[Symbol.iterator]() };
+			ctx.game.users = { activeGM: { id: "u1", isSelf: true }, contents: [{ id: "u1", isGM: true, active: true }] };
+			ctx.game.user.isGM = true;
+			ctx.game.user.id = "u1";
+			ctx.game.user.targets = new Set();
+
+			const mkItem129 = (id, name, type, sys = {}) => {
+				const it = {
+					id, uuid: `Item.${id}`, name, type, isOwner: true,
+					system: { destroyed: false, loaded: true, ...sys },
+					getTags: () => sys.tags ?? sys.profiles?.[0]?.tags ?? [],
+					currentProfile: () => sys.profiles?.[0] ?? null,
+					async update(patch) {
+						for (const [k, v] of Object.entries(patch)) {
+							const segs = k.split(".");
+							let cur = it;
+							for (let i = 0; i < segs.length - 1; i++) { cur[segs[i]] = cur[segs[i]] ?? {}; cur = cur[segs[i]]; }
+							cur[segs[segs.length - 1]] = v;
+						}
+					},
+				};
+				itemMap129.set(it.uuid, it);
+				return it;
+			};
+
+			const mkActor129 = (id, name, {
+				type = "mech", frameLid = "mf_standard_pattern_i_everest", items = [], talents = [],
+				hp = 12, maxHp = 12, heat = 0, maxHeat = 6, burn = 0, armor = 1, size = 1,
+				evasion = 10, edef = 10, grit = 2, speed = 4, save = 12, sensor = 10,
+				hull = 1, agi = 1, sys = 1, eng = 1, structure = 4, stress = 4,
+				ownerUuid = null, lid = "", tags = [],
+			} = {}) => {
+				const pilot = type === "mech" ? {
+					id: `p_${id}`, uuid: `Actor.p_${id}`, name: `${name}驾驶员`, type: "pilot", isOwner: true,
+					system: { grit },
+					itemTypes: { talent: talents.map(([tl, rk]) => ({ type: "talent", system: { lid: tl, curr_rank: rk, counters: [] } })) },
+					items: talents.map(([tl, rk]) => ({ type: "talent", system: { lid: tl, curr_rank: rk, counters: [] } })),
+				} : null;
+				const flags = {};
+				const statuses = new Set();
+				const actor = {
+					id, uuid: `Actor.${id}`, name, type, isOwner: true,
+					statuses, flags,
+					items: [
+						...(type === "mech" ? [{ type: "frame", system: { lid: frameLid } }] : []),
+						...items,
+					],
+					getTags: () => tags,
+					is_mech: () => type === "mech",
+					is_npc: () => type === "npc",
+					is_deployable: () => type === "deployable",
+					system: {
+						lid, tags,
+						hp: { value: hp, max: maxHp },
+						heat: { value: heat, max: maxHeat },
+						overshield: { value: 0 },
+						burn, armor, size, evasion, edef, speed, save, grit, sensor_range: sensor,
+						hull, agi, sys, eng,
+						repairs: { value: 4, max: 4 },
+						structure: { value: structure, max: structure },
+						stress: { value: stress, max: stress },
+						resistances: {},
+						statuses: {},
+						action_tracker: { reaction: true },
+						pilot: pilot ? { value: pilot } : undefined,
+						...(ownerUuid ? { owner: ownerUuid, deployer: ownerUuid } : {}),
+					},
+					getFlag(ns, k) { return flags?.[ns]?.[k]; },
+					async setFlag(ns, k, v) { flags[ns] = flags[ns] ?? {}; flags[ns][k] = v; },
+					async unsetFlag(ns, k) { if (flags?.[ns]) delete flags[ns][k]; },
+					async toggleStatusEffect(st, { active } = {}) {
+						const want = active === undefined ? !statuses.has(st) : Boolean(active);
+						if (want) statuses.add(st); else statuses.delete(st);
+						actor.system.statuses[st] = want;
+					},
+					async update(patch) {
+						for (const [k, v] of Object.entries(patch)) {
+							const segs = k.split(".");
+							let cur = actor;
+							for (let i = 0; i < segs.length - 1; i++) { cur[segs[i]] = cur[segs[i]] ?? {}; cur = cur[segs[i]]; }
+							cur[segs[segs.length - 1]] = v;
+						}
+					},
+					async damageCalc(dmgObj, opts = {}) {
+						const pv = L.previewDamageCalc(actor, dmgObj, opts);
+						if (!pv) return;
+						actor.system.overshield.value = Math.max(0, (Number(actor.system.overshield.value) || 0) - pv.osLoss);
+						actor.system.hp.value = Math.max(0, (Number(actor.system.hp.value) || 0) - pv.hpLoss);
+						if (pv.heatAdd > 0) actor.system.heat.value = (Number(actor.system.heat.value) || 0) + pv.heatAdd;
+						if (pv.burnAdd > 0) actor.system.burn = (Number(actor.system.burn) || 0) + pv.burnAdd;
+					},
+				};
+				for (const it of actor.items) { it.actor = actor; it.parent = actor; }
+				actorMap129.set(actor.uuid, actor);
+				return actor;
+			};
+
+			const tokens129 = [];
+			const templates129 = [];
+			const mkTok129 = (id, actor, gx, gy, disp = 1) => {
+				const doc = {
+					id, uuid: `Scene.s129.Token.${id}`, name: actor.name, actor,
+					x: gx * 100, y: gy * 100, width: 1, height: 1, elevation: 0, disposition: disp, hidden: false,
+					flags: {},
+					getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+					async setFlag(ns, k, v) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][k] = v; },
+					async update(patch) {
+						for (const [k, v] of Object.entries(patch)) {
+							const segs = k.split(".");
+							let cur = doc;
+							for (let i = 0; i < segs.length - 1; i++) { cur[segs[i]] = cur[segs[i]] ?? {}; cur = cur[segs[i]]; }
+							cur[segs[segs.length - 1]] = v;
+						}
+					},
+				};
+				const tok = {
+					id, uuid: doc.uuid, name: actor.name, actor, document: doc,
+					x: gx * 100, y: gy * 100, center: { x: gx * 100 + 50, y: gy * 100 + 50 },
+					setTarget: () => {},
+				};
+				doc.object = tok;
+				actor.token = doc;
+				tokenMap129.set(doc.uuid, doc);
+				tokens129.push(tok);
+				return tok;
+			};
+
+			ctx.fromUuidSync = u => tokenMap129.get(u) ?? actorMap129.get(u) ?? itemMap129.get(u) ?? null;
+			ctx.canvas = {
+				scene: {
+					id: "s129",
+					grid: { size: 100, distance: 1 },
+					dimensions: { size: 100, distance: 1 },
+					templates: templates129,
+					regions: [],
+					async createEmbeddedDocuments(type, docs) {
+						if (type === "MeasuredTemplate") {
+							const created = docs.map((d, i) => ({
+								id: `tmpl_${templates129.length + i + 1}`,
+								...d,
+								getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+							}));
+							templates129.push(...created);
+							return created;
+						}
+						return [];
+					},
+					async deleteEmbeddedDocuments(type, ids) {
+						if (type === "MeasuredTemplate") {
+							for (const id of ids) {
+								const idx = templates129.findIndex(t => t.id === id);
+								if (idx >= 0) templates129.splice(idx, 1);
+							}
+						}
+					},
+				},
+				grid: { size: 100, distance: 1, measurePath: pts => ({ spaces: Math.max(Math.abs(Math.round((pts[1].x - pts[0].x) / 100)), Math.abs(Math.round((pts[1].y - pts[0].y) / 100))) }) },
+				tokens: { placeables: tokens129, controlled: [], get: id => tokens129.find(t => t.id === id) },
+			};
+			ctx.game.combat = {
+				id: "c129", started: true, round: 1, turn: 0,
+				combatants: [],
+				combatant: null,
+			};
+
+			const steps129 = new Map([
+				["checkItemLimited", async state => {
+					const cost = Number(state.data.action?.cost ?? 1);
+					const u = state.item?.system?.uses;
+					const cur = typeof u === "object" ? Number(u.value) : Number(u);
+					if (cost > 0 && cur < cost) return false;
+					if (cost > 0 && state.item?.update) await state.item.update(typeof u === "object" ? { "system.uses.value": cur - cost } : { "system.uses": cur - cost });
+					return true;
+				}],
+				["applySelfHeat", async state => {
+					const h = Number(state.data.self_heat) || 0;
+					if (h > 0 && state.actor?.update) {
+						await state.actor.update({ "system.heat.value": (Number(state.actor.system.heat.value) || 0) + h });
+					}
+					return true;
+				}],
+				["updateOverchargeActor", async state => {
+					const h = Number(state.data.overcharge_heat) || 0;
+					if (h > 0 && state.actor?.update) {
+						await state.actor.update({ "system.heat.value": (Number(state.actor.system.heat.value) || 0) + h });
+					}
+					return true;
+				}],
+				["initActivationData", async state => true],
+				["initSystemUseData", async state => true],
+				["initAttackData", async state => true],
+				["initTechAttackData", async state => true],
+				["rollAttacks", async state => {
+					const targets = state.data.acc_diff?.targets ?? [];
+					state.data.attack_results = [];
+					state.data.hit_results = [];
+					for (const tad of targets) {
+						const r = await new ctx.Roll("1d20+2").evaluate();
+						const tAct = tad.target?.actor;
+						const def = state.data.attack_type === "Tech" ? (Number(tAct?.system?.edef) || 10) : (Number(tAct?.system?.evasion) || 10);
+						const hit = r.total >= def;
+						const crit = state.data.attack_type !== "Tech" && r.total >= 20;
+						state.data.attack_results.push({ roll: r, tt: "" });
+						state.data.hit_results.push({ target: tad.target, total: String(r.total), hit, crit });
+					}
+					state.data.has_normal_hit = state.data.hit_results.some(h => h.hit && !h.crit);
+					state.data.has_crit_hit = state.data.hit_results.some(h => h.crit);
+					return true;
+				}],
+				["initDamageData", async state => true],
+				["setDamageTags", async state => true],
+				["rollReliable", async state => true],
+				["rollNormalDamage", async state => {
+					state.data.damage_results = [];
+					for (const d of state.data.damage ?? []) {
+						const r = await new ctx.Roll(String(d.val)).evaluate();
+						state.data.damage_results.push({ roll: r, d_type: d.type });
+					}
+					return true;
+				}],
+				["rollCritDamage", async state => true],
+				["printAttackCard", async state => true],
+				["printTechAttackCard", async state => true],
+				["printDamageCard", async state => true],
+				["applyStabilizeUpdates", async state => {
+					if (state.data.option1 === "Cool" && state.actor?.update) await state.actor.update({ "system.heat.value": 0 });
+					return true;
+				}],
+				["preOverheatRollChecks", async state => true],
+				["printStructureCard", async state => {
+					await ctx.ChatMessage.create({ content: "<div class='card'><div class='lancer-header'>STRUCTURE</div></div>", flags: { "lancer-cn": { tableStatuses: { actorUuid: state.actor?.uuid, statuses: [], kind: "structure" } } } });
+					return true;
+				}],
+				["printOverheatCard", async state => true],
+				["initStatRollData", async state => {
+					const k = String(state.data.path ?? "system.sys").split(".").pop();
+					state.data.bonus = Number(state.actor?.system?.[k]) || 0;
+					state.data.acc_diff = state.data.acc_diff ?? { base: { accuracy: 0, difficulty: 0 } };
+					return true;
+				}],
+				["rollCheck", async state => {
+					const r = await new ctx.Roll(state.data.roll_str || "1d20").evaluate();
+					state.data.result = { roll: r, tt: "" };
+					return true;
+				}],
+				["checkBurnResult", async state => true],
+				["checkItemDestroyed", async state => true],
+				["checkWeaponLoaded", async state => true],
+				["checkItemCharged", async state => true],
+				["showAttackHUD", async state => true],
+				["setAttackTags", async state => true],
+				["structureInsertCascadeRollButton", async state => true],
+			]);
+			ctx.game.lancer.flowSteps = steps129;
+			ctx.game.lancer.flows = new Map([
+				["WeaponAttackFlow", class MockWAF129 {
+					constructor(uuid, data) { this.uuid = uuid; this.state = { data: { ...data } }; }
+					async begin() { flowCalls129.push({ flow: "WeaponAttackFlow", uuid: this.uuid, data: this.state.data }); return true; }
+				}],
+				["BasicAttackFlow", class MockBAF129 {
+					constructor(uuid, data) { this.uuid = uuid; this.state = { data: { ...data } }; }
+					async begin() { flowCalls129.push({ flow: "BasicAttackFlow", uuid: this.uuid, data: this.state.data }); return true; }
+				}],
+				["DamageRollFlow", class MockDRF129 {
+					constructor(uuid, data) { this.uuid = uuid; this.state = { actor: actorMap129.get(uuid), data: { ...data } }; }
+					async begin() {
+						flowCalls129.push({ flow: "DamageRollFlow", uuid: this.uuid, data: this.state.data });
+						await steps129.get("rollNormalDamage")(this.state, {});
+						return true;
+					}
+				}],
+				["StatRollFlow", class MockSRF129 {
+					constructor(uuid, data) { this.uuid = uuid; this.state = { actor: actorMap129.get(uuid), data: { path: data?.path ?? "system.hull", title: data?.title ?? "", roll_str: "1d20" } }; }
+					async begin(d) {
+						if (d) Object.assign(this.state.data, d);
+						await steps129.get("initStatRollData")(this.state, {});
+						this.state.data.roll_str = `1d20+${this.state.data.bonus || 0}`;
+						await steps129.get("rollCheck")(this.state, {});
+						return true;
+					}
+				}],
+				["OverheatFlow", class MockOHF129 {
+					constructor(uuid, data) { this.uuid = uuid; this.state = { actor: actorMap129.get(uuid), data: { ...data } }; }
+					async begin(d) {
+						flowCalls129.push({ flow: "OverheatFlow", uuid: this.uuid, reroll_data: d?.reroll_data ?? this.state.data.reroll_data });
+						return true;
+					}
+				}],
+			]);
+			L.patchLancerFlows();
+
+			const mkActionCard129 = (actor, item, actName, detailHtml = "") => ({
+				id: `mc129_${chats129.length + 1}`,
+				isAuthor: true,
+				content: `<div class="card" data-uuid="${item?.uuid ?? actor.uuid}"><div class="lancer-header">${actName}</div><div class="effect-text">${detailHtml || item?.system?.effect || ""}</div></div>`,
+				flags: { lancer: { actionData: { actorUuid: actor.uuid, system: item?.id, action: { name: actName, detail: detailHtml } } } },
+				getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+				async setFlag(ns, k, v) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][k] = v; },
+			});
+			const mkAtkMsg129 = (attActor, item, targets, { isTech = false, invade = false, actionName = "", effectText = "", flagsExtra = {} } = {}) => ({
+				id: `ma129_${chats129.length + 1}`,
+				isAuthor: true,
+				content: `<div class="card"><div class="lancer-header">${actionName || item?.name || "攻击"}</div><div class="effect-text">${effectText}</div></div>`,
+				flags: {
+					lancer: { attackData: { attackerUuid: attActor.token?.uuid ?? attActor.uuid, attackerItemUuid: item?.uuid ?? null, ...(isTech ? { invade } : {}), targets } },
+					"lancer-cn": {
+						...(isTech ? { techActionMeta: { title: actionName || item?.name || "", actionName: actionName || item?.name || "", effect: effectText, invade } } : {}),
+						...flagsExtra,
+					},
+				},
+				getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+				async setFlag(ns, k, v) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][k] = v; },
+				async update(patch) {
+					if (patch?.["flags.lancer.attackData"]) this.flags.lancer.attackData = patch["flags.lancer.attackData"];
+				},
+			});
+
+			// === A. 底座 10 项系统性修复回归验证 ===
+			// #1 受限动作 action.cost = 0 扣次与 0 次拦截 + 非消耗副动作豁免
+			const limSys129 = mkItem129("sys_lim1", "阿格尼级NHP", "mech_system", {
+				lid: "ms_agni_class_nhp", uses: { value: 1, max: 1 }, tags: [{ lid: "tg_limited", val: 1 }],
+				actions: [{ name: "阿格尼协定", activation: "Protocol", cost: 0 }],
+			});
+			const limMech = mkActor129("lim_m", "受限机甲", { items: [limSys129] });
+			const limSt1 = { actor: limMech, item: limSys129, data: { action: limSys129.system.actions[0] } };
+			ok(await steps129.get("checkItemLimited")(limSt1, {}) === true && limSt1.data.cost === 1, "底座#1：受限动作 action.cost=0 正确修正 state.data.cost=1 以便扣次");
+			limSys129.system.uses.value = 0;
+			const limSt2 = { actor: limMech, item: limSys129, data: { action: limSys129.system.actions[0] } };
+			ok(await steps129.get("checkItemLimited")(limSt2, {}) === false, "底座#1：受限剩余 0 次时正确拦截激活");
+			ok(L.isNonConsumingLimitedAction({ system: { lid: "ms_iceout_drone" } }, { name: "移动冰遁无人机" }) === true, "底座#1：移动冰遁无人机副动作不误扣受限次数");
+			ok(L.isNonConsumingLimitedAction({ system: { lid: "ms_grounding_charges" } }, { name: "引爆接地地雷" }) === true, "底座#1：引爆接地地雷副动作不误扣受限次数");
+
+			// #2 parseNonAttackDamage 吞动词丢热度/燃烧 + 误合并 + 浩劫炸药数值减半
+			const dMark = L.parseNonAttackDamage("成功的话，他们受到2热度、被锁定，并在锁定解除前无法受益于软性掩护。");
+			ok(dMark?.damage?.some(d => d.type === "Heat" && d.val === "2"), "底座#2：标光正确解析 2 热度");
+			const dHavokG = L.parseNonAttackDamage("受影响区域内的角色必须通过敏捷豁免，否则受到2燃烧；成功的话受到1燃烧。");
+			ok(dHavokG?.damage?.length === 1 && dHavokG.damage[0].type === "Burn" && dHavokG.damage[0].val === "2", "底座#2：浩劫凝固汽油手榴弹正确解析 2 燃烧且不合并成功减半段");
+			const svHavokG = L.parseSavesInText("受影响区域内的角色必须通过敏捷豁免，否则受到2燃烧；成功的话受到1燃烧。", { dc: 12 });
+			ok(svHavokG[0]?.halfOnSuccess === true, "底座#2：浩劫手榴弹识别「成功的话受到1燃烧」为 halfOnSuccess=true");
+			const dHavokM = L.parseNonAttackDamage("受影响区域内的角色必须通过敏捷豁免，否则受到4燃烧；成功的话受到2燃烧。");
+			const svHavokM = L.parseSavesInText("受影响区域内的角色必须通过敏捷豁免，否则受到4燃烧；成功的话受到2燃烧。", { dc: 12 });
+			ok(dHavokM?.damage?.length === 1 && dHavokM.damage[0].val === "4" && svHavokM[0]?.halfOnSuccess === true, "底座#2：浩劫地雷正确解析 4 燃烧与 halfOnSuccess=true");
+			const dVents = L.parseNonAttackDamage("受影响区域内的角色受到2热度和2燃烧。");
+			ok(dVents?.damage?.some(d => d.type === "Heat" && d.val === "2") && dVents?.damage?.some(d => d.type === "Burn" && d.val === "2"), "底座#2：爆炸性通风正确解析 2 热度 + 2 燃烧");
+			const dProm = L.parseNonAttackDamage("命中的话，他们受到4热度，并在场景余下时间内，每当他们在回合结束时距离你超过射程3，就受到2热度。");
+			ok(dProm?.damage?.some(d => d.type === "Heat" && d.val === "4"), "底座#2：普罗米修斯之链正确解析 4 热度");
+			const dSpike = L.parseNonAttackDamage("下一次受击受到1d6爆炸伤害。对物件和地形造成20 AP动能伤害。");
+			ok(dSpike?.damage?.every(d => d.val !== "20"), "底座#2：自动剔除物件/地形专属伤害段（不误滚 20 AP）");
+
+			// #3 自热三大缺陷 + 热度抗性对自热/超限/addHeatCompat 生效
+			ok(L.isZeroSelfHeatSecondaryAction({ system: { lid: "ms_scylla_class_nhp" } }, { name: "释放斯库拉反应" }) === true, "底座#3：斯库拉级 NHP 释放反应免吃物品级 +2 自热");
+			ok(L.isZeroSelfHeatSecondaryAction({ system: { lid: "ms_hardlight_defense_system" } }, { name: "关闭硬光防御系统" }) === true, "底座#3：关闭硬光防御系统协议免吃物品级 +2 自热");
+			const encActState = { actor: limMech, item: mkItem129("sys_enc0", "飞地模式支援护盾", "mech_system", { lid: "ms_enclave_pattern_support_shield" }), data: { self_heat: 0, action: { name: "瞬场干预", activation: "Reaction", heat_cost: 2 } } };
+			await steps129.get("initActivationData")(encActState, {});
+			ok(Number(encActState.data.self_heat) === 2, "底座#3：initActivationData 补读 action.heat_cost（飞地瞬场干预 2 自热）");
+			const hrMech = mkActor129("hr_m", "抗热机甲", { heat: 0, maxHeat: 10 });
+			await L.setCombatState(hrMech, { deepWellHeatResist: true });
+			await steps129.get("applySelfHeat")({ actor: hrMech, data: { self_heat: 5 } }, {});
+			ok(hrMech.system.heat.value === 3, "底座#3：applySelfHeat 套用深井冷源热度抗性（5 → 3）");
+			await steps129.get("updateOverchargeActor")({ actor: hrMech, data: { overcharge_heat: 4 } }, {});
+			ok(hrMech.system.heat.value === 5, "底座#3：updateOverchargeActor 超限自热套用热度抗性（+4 → +2，总 5）");
+			await L.addHeatCompat(hrMech, 3, { external: false });
+			ok(hrMech.system.heat.value === 7, "底座#3：addHeatCompat 套用热度抗性（+3 → +2，总 7）");
+
+			// #4 豁免与状态解析 8 处 Bug
+			const smiteItem = mkItem129("sys_smite0", "惩击", "mech_system", { lid: "ms_smite", type: "Tech" });
+			const smiteCls = L.classifyTechAttackCard(mkAtkMsg129(limMech, smiteItem, [], { isTech: true, invade: true, actionName: "惩击", effectText: "你受到1d6 AP能量伤害，你的目标必须通过系统豁免，否则陷入晕眩直到其下一回合结束。每个角色每场景只会因这效果晕眩一次。" }), { invade: true, targets: [] }, smiteItem, limMech, null, 12);
+			ok(!smiteCls.autoHitStatuses.includes("stunned") && smiteCls.saves.some(s => s.key === "sys" && s.failStatuses.includes("stunned")), "底座#4：惩击不再跳过系统豁免直接自动晕眩");
+			ok(L.statusesIn("目标被推开、伏卧并陷入缓慢。", { strict: false }).includes("prone"), "底座#4：STATUS_NOT_BEFORE 修复「、」后漏挂伏卧（帝王之眼）");
+			const svCurtain = L.parseSavesInText("目标必须通过系统豁免，否则受扰；成功的话陷入受损而非受扰。", { dc: 12 });
+			ok(svCurtain[0]?.passStatuses.includes("impaired") && !svCurtain[0]?.passStatuses.includes("jammed"), "底座#4：谢幕 AEM 豁免成功剔除「而非受扰」不双挂");
+			const svThorn = L.parseSavesInText("目标陷入固定（可用快速动作通过工程豁免移除）。", { dc: 12 });
+			ok(svThorn.length === 0, "底座#4：荆棘手雷括号内恢复豁免不误生前置豁免按钮");
+			const svShackle = L.parseSavesInText("受影响的角色可以用快速动作尝试通过系统豁免来结束这效果，否则它持续到场景结束。", { dc: 12 });
+			ok(svShackle.length === 0, "底座#4：天界枷锁「否则持续到场景结束」恢复豁免不误生前置豁免按钮");
+			const svArmorLock = L.parseSavesInText("你的机体与敏捷豁免不会失败，且免疫伏卧。", { dc: 12 });
+			ok(svArmorLock.length === 0, "底座#4：装甲锁定镀层被动「不会失败」不误出豁免按钮");
+			const svTss3 = L.parseSavesInText("被穿过的角色必须通过机体豁免，否则伏卧。撞上障碍物的角色必须通过机体豁免，否则晕眩。", { dc: 12 });
+			ok(svTss3.length === 2 && svTss3[0].failStatuses.includes("prone") && svTss3[1].failStatuses.includes("stunned"), "底座#4：力量总成 III 双机体豁免拆分为独立豁免不合并误晕");
+			const svStasis = L.parseSavesInText("直到其下一回合结束，他们陷入晕眩，对所有伤害和效果免疫。敌对角色可以通过工程豁免来避免这效果。", { dc: 12 });
+			ok(svStasis[0]?.key === "eng" && svStasis[0].failStatuses.includes("stunned"), "底座#4：静滞发生器回溯前句提取 failStatuses=['stunned']");
+			const scTarget = mkActor129("sc_t", "晕眩冠冕受害者", { agi: 0, sys: 0 });
+			const scTok = mkTok129("t_sct", scTarget, 1, 0, -1);
+			ctx.canvas.tokens.controlled = [scTok];
+			const stuncrownMsg = mkActionCard129(limMech, mkItem129("sys_sc0", "晕眩冠冕", "mech_system", { lid: "ms_stuncrown" }), "晕眩冠冕", "区域内敌对角色必须通过敏捷豁免，否则陷入受扰状态；并通过系统豁免，否则陷入受损状态。");
+			const scInfo = L.analyzeCard(stuncrownMsg);
+			ok(scInfo.saves.length === 2, "底座#4：晕眩冠冕解析出敏捷与系统双豁免");
+			rollQueue129.push(5, 18);
+			await L.executeCardSave(stuncrownMsg, scInfo.saves[0]);
+			await L.executeCardSave(stuncrownMsg, scInfo.saves[1]);
+			const scSr = stuncrownMsg.getFlag("lancer-cn", "saveResults");
+			ok(Object.keys(scSr).length === 2 && Object.values(scSr).some(r => r.saveKey === "agi" && !r.passed) && Object.values(scSr).some(r => r.saveKey === "sys" && r.passed), "底座#4：晕眩冠冕双豁免使用复合键分别记录结果互不覆盖");
+			ctx.canvas.tokens.controlled = [];
+
+			// #5 部署物掩护圈与标签缺口（耶利哥、冰川冰块、虫巢 alliesOnly、tg_invulnerable/tg_resistall、无人机拥有者反应）
+			const jeriDep = mkActor129("jeri_d", "A型耶利哥可展开掩体", { type: "deployable", lid: "dep_jericho_deployable_cover" });
+			const iceBlockDep = mkActor129("iceb_d", "冰川冰块", { type: "deployable" });
+			const hiveDep = mkActor129("hive_d", "虫巢无人机", { type: "deployable", lid: "dep_hive_drone" });
+			ok(L.inferDeployableCoverSpec({ name: "A型耶利哥可展开掩体", actor: jeriDep }, jeriDep)?.cover === "hard", "底座#5：A型耶利哥可展开掩体正确匹配自动硬掩护圈");
+			ok(L.inferDeployableCoverSpec({ name: "冰川冰块", actor: iceBlockDep }, iceBlockDep)?.cover === "hard", "底座#5：冰川冰块含线形 5 时不再误跳过自动硬掩护圈");
+			ok(L.inferDeployableCoverSpec({ name: "虫巢无人机", actor: hiveDep }, hiveDep)?.alliesOnly === true, "底座#5：虫巢无人机掩护圈标记 alliesOnly=true");
+			const invulDep = mkActor129("invul_d", "静滞护盾", { type: "deployable", tags: [{ lid: "tg_invulnerable" }] });
+			ok(L.previewDamageCalc(invulDep, [{ type: "Kinetic", amount: 8 }], {}).hpLoss === 0, "底座#5：tg_invulnerable 在 previewDamageCalc 中免疫全部伤害");
+			const resAllDep = mkActor129("resall_d", "暴风无人机", { type: "deployable", lid: "dep_tempest_drone", armor: 0, tags: [{ lid: "tg_resistall" }] });
+			ok(L.previewDamageCalc(resAllDep, [{ type: "Kinetic", amount: 8 }], {}).hpLoss === 4, "底座#5：tg_resistall（暴风无人机）在 previewDamageCalc 中正确全伤害减半");
+
+			// #6 通用绑定护盾值与破盾清理
+			const osMech = mkActor129("os_m", "阿刻索受护者", { hp: 10, maxHp: 10, armor: 0 });
+			await L.grantBoundOvershield(osMech, 6, { acesoOvershieldActive: true });
+			ok(osMech.system.overshield.value === 6 && L.getCombatState(osMech).acesoOvershieldActive === true && L.isStatusImmune(osMech, "impaired") && L.isStatusImmune(osMech, "jammed"), "底座#6 & 阿刻索稳定器：赋予护盾绑定并自动免疫受损/受扰");
+			await L.handleOvershieldDepletion(osMech, 6, 0);
+			ok(L.getCombatState(osMech).acesoOvershieldActive === false && !L.isStatusImmune(osMech, "impaired"), "底座#6：护盾归零自动解除绑定免疫");
+
+			// #7 selfStatusesIn 与 isPersistentAoEText
+			ok(L.selfStatusesIn("启动时，你立即与实空间错相，变得无形。").auto.includes("intangible"), "底座#7：selfStatusesIn 识别「变得无形」→ intangible");
+			ok(L.selfStatusesIn("你陷入隐形，直到你受到伤害或你下一回合结束为止。").auto.includes("invisible"), "底座#7：selfStatusesIn 不再因持续时间子句中的「或」将主动光学迷彩降级");
+			ok(L.selfStatusesIn("清除锁定，并获得隐形和匿迹。").auto.includes("invisible"), "底座#7：selfStatusesIn 按分句检查清除，不误杀蔓生手雷隐形");
+			ok(L.isPersistentAoEText("该区域在本场景剩余时间内成为困难地形。") === true, "底座#7：isPersistentAoEText 识别蒺藜持续区域模板");
+
+			// #8 扩展炸药/炸弹 Mine 识别与回收
+			const expMineItem = mkItem129("exp_mine", "霜冻炸药", "mech_system", { lid: "ms_piof_frost_explosives", uses: { value: 0, max: 2 }, tags: [{ lid: "tg_limited", val: 2 }], deployables: [{ name: "霜冻地雷", type: "Mine" }] });
+			const expMineMech = mkActor129("exp_mm", "爆破手", { talents: [["t_demolitionist", 1]], items: [expMineItem] });
+			const mineDep = mkActor129("exp_mdep", "霜冻地雷", { type: "deployable", hp: 5, maxHp: 5, ownerUuid: expMineMech.uuid });
+			mkTok129("t_emdep", mineDep, 5, 5, 1);
+			const recMine = await L.recoverUndetonatedMineCharges(expMineMech);
+			ok(recMine.recovered === 1 && expMineItem.system.uses.value === 1, "底座#8：无 tg_mine 标签但含 Mine 部署物的扩展炸药正确回收受限充能");
+
+			// #9 2/轮 反应限次与 tg_danger_zone 前置校验
+			const r2Mech = mkActor129("r2_m", "双反应机甲", { heat: 1, maxHeat: 8 });
+			const c1 = await L.consumeReaction(r2Mech, { kind: "scyllaSkirmish", label: "斯库拉", maxPerRound: 2, roundCountKey: "usedActRoundCnt_scylla" });
+			await L.setCombatState(r2Mech, { reactionsUsedTurn: 0 });
+			const c2 = await L.consumeReaction(r2Mech, { kind: "scyllaSkirmish", label: "斯库拉", maxPerRound: 2, roundCountKey: "usedActRoundCnt_scylla" });
+			await L.setCombatState(r2Mech, { reactionsUsedTurn: 0 });
+			ctx.game.user.isGM = false;
+			const c3 = await L.consumeReaction(r2Mech, { kind: "scyllaSkirmish", label: "斯库拉", maxPerRound: 2, roundCountKey: "usedActRoundCnt_scylla" });
+			ok(c1.ok && c2.ok && !c3.ok, "底座#9：2/轮 反应允许 2 次并正确拦截第 3 次");
+			const dzItem = mkItem129("sys_pg0", "等离子护手", "mech_system", { lid: "ms_plasma_gauntlet", tags: [{ lid: "tg_danger_zone" }] });
+			ok(L.checkDangerZoneTagGate(r2Mech, dzItem, "等离子护手") === false, "底座#9：非超温危域正确拦截 tg_danger_zone 系统");
+			r2Mech.system.heat.value = 4;
+			ok(L.checkDangerZoneTagGate(r2Mech, dzItem, "等离子护手") === true, "底座#9：进入超温危域放行 tg_danger_zone 系统");
+			ctx.game.user.isGM = true;
+
+			// #10 现有代码小错误修正（弹药库文案、爆破者工具箱 LID、傀儡系统正则、弹出能源核心 useCurrentTargets）
+			ok(script.includes("电击弹（能量+邻接1AP能量）") && script.includes("猎人弹（爆炸+击退2+机体豁免伏卧，耗2充能）"), "底座#10：弹药库 I/II 下拉文案已修正");
+			ok(script.includes("ms_ext_demolitions_toolkit"), "底座#10：爆破者工具箱 LID 正则已修正为 ms_ext_demolitions_toolkit");
+			const ejectCls = L.classifyTechAttackCard(mkAtkMsg129(limMech, mkItem129("sys_h1", "H0R_OS I", "mech_system", { lid: "ms_h0r_os_system_upgrade_i", type: "Tech" }), [], { isTech: true, invade: true, actionName: "弹出能源核心", effectText: "令其陷入受扰状态。与目标邻接的角色受到2能量伤害。" }), { invade: true, targets: [] }, null, limMech, null, 12);
+			ok(ejectCls.techRiders.some(r => r.kind === "extraDmg" && r.useCurrentTargets === true), "底座#10：弹出能源核心额外 2 能量标记 useCurrentTargets=true");
+
+			// === B. 核心 P1 — GMS & IPS-N（11 项） ===
+			const ally1 = mkActor129("ally1", "友军一号", { hp: 12, maxHp: 12, armor: 0, evasion: 10, edef: 10, grit: 2 });
+			const tokAlly1 = mkTok129("t_ally1", ally1, 1, 0, 1);
+			const enemy1 = mkActor129("enemy1", "敌军一号", { type: "npc", hp: 15, maxHp: 15, armor: 0, evasion: 10, edef: 10, heat: 0, maxHeat: 8 });
+			const tokEnemy1 = mkTok129("t_enemy1", enemy1, 2, 0, -1);
+
+			// 1. 耶利哥（已在底座#5验过）；2. 炮塔无人机
+			const turOwner = mkActor129("tur_own", "炮塔主人", { items: [mkItem129("sys_td", "炮塔无人机", "mech_system", { lid: "ms_turret_drones" })] });
+			mkTok129("t_turown", turOwner, 0, 0, 1);
+			const turDep = mkActor129("tur_dep", "炮塔无人机", { type: "deployable", lid: "dep_turret_drone", hp: 5, maxHp: 5, ownerUuid: turOwner.uuid });
+			mkTok129("t_turdep", turDep, 1, 1, 1);
+			ok(Boolean(L.findTurretDroneForHit(ally1, [{ uuid: tokEnemy1.uuid, hit: true, crit: false }])), "GMS/IPS-N #2：炮塔无人机识别盟友命中 10 格内目标触发跨角色反应");
+			ok(!L.findTurretDroneForHit(turOwner, [{ uuid: tokEnemy1.uuid, hit: true, crit: false }]), "GMS/IPS-N #2：炮塔无人机不触发拥有者自身攻击");
+
+			// 3. 三式护盾（双向 +2 难度 + 回合初解除）
+			const t3Mech = mkActor129("t3_m", "三式护盾机", { items: [mkItem129("sys_t3", "三式护盾", "mech_system", { lid: "ms_type_3_projected_shield" })] });
+			const tokT3 = mkTok129("t_t3", t3Mech, 0, 2, 1);
+			ctx.game.user.targets = new Set([tokEnemy1]);
+			await L.onCreateChatMessage(mkActionCard129(t3Mech, t3Mech.items[1], "三式护盾"), {}, "u1");
+			const t3Atk = { actor: t3Mech, item: mkItem129("w_t3r", "步枪", "mech_weapon", { profiles: [{ type: "Rifle", range: [{ type: "Range", val: 10 }], damage: [{ type: "Kinetic", val: "1d6" }] }] }), data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokEnemy1, accuracy: 0, difficulty: 0, cover: 0 }] } } };
+			await steps129.get("initAttackData")(t3Atk, {});
+			ok(t3Atk.data.acc_diff.targets[0].difficulty === 2, "GMS/IPS-N #3：三式护盾双向 +2 难度生效");
+
+			// 4. 塞赫麦特级 NHP（近战会心 +1d6、禁远程、免费近战交火、收回控制权自晕）
+			const sekhRanged = mkItem129("w_sekh_r", "突击步枪", "mech_weapon", { profiles: [{ type: "Rifle", range: [{ type: "Range", val: 10 }], damage: [{ type: "Kinetic", val: "1d6" }] }] });
+			const sekhMelee = mkItem129("w_sekh_m", "链锯斧", "mech_weapon", { profiles: [{ type: "Melee", range: [{ type: "Threat", val: 1 }], damage: [{ type: "Kinetic", val: "1d6" }] }] });
+			const sekhMech = mkActor129("sekh_m", "黑胡子", { items: [mkItem129("sys_sekh", "塞赫麦特级NHP", "mech_system", { lid: "ms_sekhmet_class_nhp" }), sekhRanged, sekhMelee] });
+			await L.onCreateChatMessage(mkActionCard129(sekhMech, sekhMech.items[1], "塞赫麦特协定"), {}, "u1");
+			ok(L.getCombatState(sekhMech).sekhmetActive === true, "GMS/IPS-N #4：塞赫麦特协定激活状态写入");
+			ctx.game.user.isGM = false;
+			ok(await steps129.get("initAttackData")({ actor: sekhMech, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } }, {}) === false, "GMS/IPS-N #4：塞赫麦特激活期间拦截远程武器攻击");
+			ctx.game.user.isGM = true;
+			const sekhDmgSt = { actor: sekhMech, item: sekhMelee, data: { attack_type: "Melee", has_crit_hit: true, damage: [{ type: "Kinetic", val: "1d6" }], bonus_damage: [] } };
+			await steps129.get("rollReliable")(sekhDmgSt, {});
+			ok(sekhDmgSt.data.bonus_damage.some(b => b.val === "1d6"), "GMS/IPS-N #4：塞赫麦特近战会心自动注入 +1d6 额外伤害");
+			await L.executeTalentSheetAction(sekhMech, "sekhmetRelinquish");
+			ok(L.getCombatState(sekhMech).sekhmetActive === false && sekhMech.statuses.has("stunned"), "GMS/IPS-N #4：收回控制权解除协定并自挂晕眩");
+
+			// 5. 阿尔戈大盾（邻接盟友全伤抗性）
+			const argoMech = mkActor129("argo_m", "德雷克", { items: [mkItem129("sys_argo", "阿尔戈大盾", "mech_system", { lid: "ms_argonaut_shield" })] });
+			mkTok129("t_argo", argoMech, 0, 0, 1);
+			ctx.game.user.targets = new Set([tokAlly1]);
+			await L.onCreateChatMessage(mkActionCard129(argoMech, argoMech.items[1], "阿尔戈大盾"), {}, "u1");
+			ok(L.previewDamageCalc(ally1, [{ type: "Kinetic", amount: 8 }], {}).hpLoss === 4, "GMS/IPS-N #5：阿尔戈大盾赋予邻接盟友全伤害抗性（8 → 4）");
+			await L.executeTalentSheetAction(argoMech, "argonautClear");
+
+			// 6. 埃癸斯护盾发生器（爆发 1 内减 1 护盾骰掷 1d6 减伤）
+			const aegisOwner = mkActor129("aeg_o", "埃癸斯主人", {});
+			const aegisDep = mkActor129("aeg_d", "埃癸斯护盾发生器", { type: "deployable", lid: "dep_aegis_shield_generator", hp: 10, maxHp: 10, ownerUuid: aegisOwner.uuid });
+			await L.setCombatState(aegisDep, { aegisShieldDice: 3 });
+			mkTok129("t_aegd", aegisDep, 1, 0, 1);
+			ok(Boolean(L.findAegisGeneratorFor(ally1)), "GMS/IPS-N #6：埃癸斯护盾发生器识别爆发 1 内受击盟友");
+
+			// 7. 阿刻索稳定器（已在底座#6 验证）；8. 装甲锁定镀层（擒拿允许受身 +2 自热 + 受击+1难 + 自动成功 + 免疫伏卧）
+			const alpMech = mkActor129("alp_m", "纳尔逊", { items: [mkItem129("sys_alp", "装甲锁定镀层", "mech_system", { lid: "ms_armor_lock_plating" })] });
+			await alpMech.toggleStatusEffect("grappled", { active: true });
+			ok(L.canReactWhileGrappled(alpMech, "brace") === true, "GMS/IPS-N #8：装甲锁定镀层允许在擒拿中执行受身");
+			await L.beginBasicAction(alpMech, "brace");
+			ok(!alpMech.statuses.has("grappled") && alpMech.system.heat.value === 2 && L.getCombatState(alpMech).armorLockUntilTurnEnd === true && L.isStatusImmune(alpMech, "prone"), "GMS/IPS-N #8：装甲锁定镀层受身解除擒拿、+2自热并免疫伏卧");
+
+			// 9. 罗兰弹仓（装填后下次装填武器 +1d6 爆炸 + 机体豁免伏卧）
+			const loadGun = mkItem129("w_load1", "手炮", "mech_weapon", { loaded: true, profiles: [{ type: "CQB", range: [{ type: "Range", val: 5 }], damage: [{ type: "Kinetic", val: "1d6" }], tags: [{ lid: "tg_loading", is_loading: true }] }] });
+			const rolMech = mkActor129("rol_m", "雷利", { items: [mkItem129("sys_rol", "“罗兰”弹仓", "mech_system", { lid: "ms_roland_chamber" }), loadGun] });
+			await L.armRolandChamberIfEquipped(rolMech);
+			const rolAtk = { actor: rolMech, item: loadGun, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } };
+			await steps129.get("initAttackData")(rolAtk, {});
+			ok(rolAtk.data._lancerCnRolandAttack === true && L.getCombatState(rolMech).rolandChamberArmed === false, "GMS/IPS-N #9：罗兰弹仓装填武装并在装填武器攻击时触发");
+			const rolDmgSt = { actor: rolMech, item: loadGun, data: { attack_type: "Ranged", lancerCnDamageMod: { rolandChamberBonus: true }, damage: [{ type: "Kinetic", val: "1d6" }], bonus_damage: [] } };
+			await steps129.get("rollReliable")(rolDmgSt, {});
+			ok(rolDmgSt.data.bonus_damage.some(b => b.type === "Explosive" && b.val === "1d6"), "GMS/IPS-N #9：罗兰弹仓自动注入 +1d6 爆炸额外伤害");
+
+			// 10. 攻城槌（冲撞命中附 2 动能 / 10 AP 物件按钮）
+			const ramMech = mkActor129("ram_m", "托尔图加", { items: [mkItem129("sys_ram", "攻城槌", "mech_system", { lid: "ms_siege_ram" })] });
+			const ramRiders = L.collectWeaponAttackRiders(mkAtkMsg129(ramMech, null, [{ uuid: tokEnemy1.uuid, hit: true, crit: false }], { flagsExtra: { basicAction: "ram" } }), { targets: [{ uuid: tokEnemy1.uuid, hit: true, crit: false }] }, null, ramMech, 12);
+			ok(ramRiders.some(r => r.kind === "siegeRamDamage") && ramRiders.some(r => r.kind === "siegeRamObject"), "GMS/IPS-N #10：攻城槌冲撞命中自动附带 2 动能与 10 AP 物件按钮");
+
+			// 11. 超密度装甲（开关自挂缓慢 + >3 格外全伤抗性 + >3 格输出减半）
+			const hdMech = mkActor129("hd_m", "超密度托尔图加", { armor: 0, items: [mkItem129("sys_hd", "超密度装甲", "mech_system", { lid: "ms_hyperdense_armor" })] });
+			const tokHd = mkTok129("t_hd", hdMech, 0, 5, 1);
+			const farFoe = mkActor129("far_f", "远距敌机", { type: "npc", armor: 0 });
+			const tokFar = mkTok129("t_far", farFoe, 6, 5, -1);
+			await L.executeTalentSheetAction(hdMech, "hyperdenseToggle");
+			ok(hdMech.statuses.has("slow") && L.isCoreSustainedSlow(hdMech) === true, "GMS/IPS-N #11：超密度装甲开启自挂且受保护缓慢");
+			ok(L.previewDamageCalc(hdMech, [{ type: "Kinetic", amount: 8 }], { dmgCtx: { attackerUuid: tokFar.uuid } }).hpLoss === 4, "GMS/IPS-N #11：超密度装甲对 3 格外来袭伤害获得抗性（8 → 4）");
+			ok(L.previewDamageCalc(farFoe, [{ type: "Kinetic", amount: 8 }], { dmgCtx: { attackerUuid: tokHd.uuid } }).hpLoss === 4, "GMS/IPS-N #11：超密度装甲对 3 格外目标输出减半（8 → 4）");
+
+			// === C. 核心 P1 — SSC（15 项） ===
+			// 12. 冰遁无人机（爆发 1 禁科技 & 免疫科技攻击）
+			const iceDep = mkActor129("ice_d", "冰遁无人机", { type: "deployable", lid: "dep_iceout_drone", hp: 5, maxHp: 5 });
+			mkTok129("t_iced", iceDep, 8, 0, 1);
+			const iceVictim = mkActor129("ice_v", "冰遁内机甲", {});
+			const tokIceV = mkTok129("t_icev", iceVictim, 8, 1, 1);
+			ok(Boolean(L.techActionBlockReason(iceVictim)), "SSC #12：冰遁无人机爆发 1 内拦截执行科技动作");
+			ctx.game.user.isGM = false;
+			ok(await steps129.get("initTechAttackData")({ actor: enemy1, data: { attack_type: "Tech", acc_diff: { base: { accuracy: 0, difficulty: 0 }, targets: [{ target: tokIceV, accuracy: 0, difficulty: 0, plugins: { invisibility: { data: 0 } } }] } } }, {}) === false, "SSC #12：冰遁无人机爆发 1 内目标免疫科技攻击拦截");
+			ctx.game.user.isGM = true;
+
+			// 13. 核心虹吸（首次 +1 准度，后续 +1 难度）
+			const csMech = mkActor129("cs_m", "死神之首", { items: [mkItem129("sys_cs", "核心虹吸", "mech_system", { lid: "ms_core_siphon" })] });
+			await L.onCreateChatMessage(mkActionCard129(csMech, csMech.items[1], "核心虹吸"), {}, "u1");
+			const csAtk1 = { actor: csMech, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } };
+			await steps129.get("initAttackData")(csAtk1, {});
+			const csAtk2 = { actor: csMech, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } };
+			await steps129.get("initAttackData")(csAtk2, {});
+			ok(csAtk1.data.acc_diff.base.accuracy === 1 && csAtk2.data.acc_diff.base.difficulty === 1, "SSC #13：核心虹吸首次攻击 +1 准度、后续攻击 +1 难度");
+
+			// 14. 动能补偿器（远程失手自动武装下次远程 +1 准度）
+			const kcMech = mkActor129("kc_m", "动能补偿机", { items: [mkItem129("sys_kc", "动能补偿器", "mech_system", { lid: "ms_kinetic_compensator" }), sekhRanged] });
+			rollQueue129.push(3);
+			await steps129.get("rollAttacks")({ actor: kcMech, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, targets: [{ target: tokEnemy1, accuracy: 0, difficulty: 0 }] } } }, {});
+			ok(L.getCombatState(kcMech).kineticCompensatorReady === true, "SSC #14：动能补偿器在远程攻击失手后自动充能");
+			const kcNext = { actor: kcMech, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } };
+			await steps129.get("initAttackData")(kcNext, {});
+			ok(kcNext.data.acc_diff.base.accuracy === 1 && L.getCombatState(kcMech).kineticCompensatorReady === false, "SSC #14：动能补偿器为下次远程攻击注入 +1 准度并消耗");
+
+			// 15. 神经刺（伯劳代码攻击前 +2 热 + 海市蜃楼视目标隐形）
+			const dwMech = mkActor129("dw_m", "暮翼", { items: [mkItem129("sys_ns", "神经刺", "mech_system", { lid: "ms_neurospike", type: "Tech" }), mkItem129("sys_fl", "闪烁力场投影器", "mech_system", { lid: "ms_flicker_field_projector" })] });
+			const tokDw = mkTok129("t_dw", dwMech, 4, 4, 1);
+			await L.onCreateChatMessage(mkAtkMsg129(dwMech, dwMech.items[1], [{ uuid: tokEnemy1.uuid, hit: true, crit: false }], { isTech: true, invade: true, actionName: "伯劳代码" }), {}, "u1");
+			ok(L.getCombatState(enemy1).shrikeCodeTurnsLeft === 1, "SSC #15：神经刺「伯劳代码」命中挂上攻击前自热标记");
+			enemy1.system.heat.value = 0;
+			rollQueue129.push(5);
+			await steps129.get("rollAttacks")({ actor: enemy1, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, targets: [{ target: tokDw, accuracy: 0, difficulty: 0, plugins: { invisibility: { data: 0 } } }] } } }, {});
+			ok(enemy1.system.heat.value === 2, "SSC #15：伯劳代码生效目标每次攻击自动先受 2 热度");
+			await L.onCreateChatMessage(mkAtkMsg129(dwMech, dwMech.items[1], [{ uuid: tokEnemy1.uuid, hit: true, crit: false }], { isTech: true, invade: true, actionName: "海市蜃楼" }), {}, "u1");
+			const mirAtk = { actor: enemy1, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokDw, accuracy: 0, difficulty: 0, cover: 0, plugins: { invisibility: { data: 0 } } }] } } };
+			await steps129.get("initAttackData")(mirAtk, {});
+			ok(mirAtk.data.acc_diff.targets[0].plugins.invisibility.data === 1, "SSC #15：神经刺「海市蜃楼」令目标攻击时视施放者为隐形");
+			await L.setCombatState(enemy1, { shrikeCodeTurnsLeft: 0, mirageTurnsLeft: 0, mirageInvisibleUuid: null });
+
+			// 16. 闪烁力场投影器（推进充能，下次被攻击视同隐形并消耗）
+			await L.onCreateChatMessage(mkActionCard129(dwMech, null, "推进"), {}, "u1");
+			ok(L.getCombatState(dwMech).flickerFieldReady === true, "SSC #16：闪烁力场投影器推进后自动充能");
+			const flAtk = { actor: enemy1, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokDw, accuracy: 0, difficulty: 0, cover: 0, plugins: { invisibility: { data: 0 } } }] } } };
+			await steps129.get("initAttackData")(flAtk, {});
+			ok(flAtk.data.acc_diff.targets[0].plugins.invisibility.data === 1, "SSC #16：闪烁力场投影器令下次受击强制视同隐形");
+			rollQueue129.push(5);
+			await steps129.get("rollAttacks")(flAtk, {});
+			ok(L.getCombatState(dwMech).flickerFieldReady === false, "SSC #16：闪烁力场投影器在攻击投出后自动消耗");
+
+			// 17. 反应织物（受身自动隐形）& 18. 主动光学迷彩（开启隐形 + 受伤自动破隐）
+			const mmMech = mkActor129("mm_m", "金属斑蝶", { armor: 0, items: [mkItem129("sys_rw", "反应织物", "mech_system", { lid: "ms_reactive_weave" }), mkItem129("sys_ac", "主动光学迷彩", "mech_system", { lid: "ms_active_camouflage" })] });
+			await L.beginBasicAction(mmMech, "brace");
+			ok(mmMech.statuses.has("invisible") && L.getCombatState(mmMech).reactiveWeaveTurnsLeft === 1, "SSC #17：反应织物受身自动赋予隐形至下回合末");
+			await mmMech.toggleStatusEffect("invisible", { active: false });
+			await L.onCreateChatMessage(mkActionCard129(mmMech, mmMech.items[2], "主动光学迷彩"), {}, "u1");
+			ok(mmMech.statuses.has("invisible") && L.getCombatState(mmMech).activeCamoTurnsLeft === 2, "SSC #18：主动光学迷彩自动挂隐形并记录跨回合计数");
+
+			// 19. 特拉洛克级 NHP（自挂保护固定 + 失手重掷按钮）
+			const tlaMech = mkActor129("tla_m", "帝王蝶", { items: [mkItem129("sys_tla", "特拉洛克级NHP", "mech_system", { lid: "ms_tlaloc_class_nhp" })] });
+			await L.onCreateChatMessage(mkActionCard129(tlaMech, tlaMech.items[1], "特拉洛克协定"), {}, "u1");
+			ok(tlaMech.statuses.has("immobilized") && L.isCoreSustainedImmobilized(tlaMech) === true, "SSC #19：特拉洛克协定自挂且受保护固定");
+			const tlaRiders = L.collectWeaponAttackRiders(mkAtkMsg129(tlaMech, sekhRanged, [{ uuid: tokEnemy1.uuid, hit: false, crit: false }]), { targets: [{ uuid: tokEnemy1.uuid, hit: false, crit: false }] }, sekhRanged, tlaMech, 12);
+			ok(tlaRiders.some(r => r.kind === "tlalocReroll"), "SSC #19：特拉洛克协定激活时攻击失手提供重掷按钮");
+
+			// 20. 猎人逻辑套件「跟踪猎物」 & 21. FADE 斗篷（无形 + 回合初 1d6 检定）
+			const mcMech = mkActor129("mc_m", "丧钟", { items: [mkItem129("sys_hl", "猎人逻辑套件", "mech_system", { lid: "ms_hunter_logic_suite", type: "Tech" }), mkItem129("sys_fc", "FADE斗篷", "mech_system", { lid: "ms_fade_cloak" })] });
+			const tokMc = mkTok129("t_mc", mcMech, 5, 4, 1);
+			await L.onCreateChatMessage(mkAtkMsg129(mcMech, mcMech.items[1], [{ uuid: tokEnemy1.uuid, hit: true, crit: false }], { isTech: true, invade: true, actionName: "跟踪猎物" }), {}, "u1");
+			const spAtk = { actor: enemy1, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokMc, accuracy: 0, difficulty: 0, cover: 0, plugins: { invisibility: { data: 0 } } }] } } };
+			await steps129.get("initAttackData")(spAtk, {});
+			ok(spAtk.data.acc_diff.targets[0].plugins.invisibility.data === 1, "SSC #20：猎人逻辑套件「跟踪猎物」令猎物攻击时视施放者隐形");
+			await L.setCombatState(enemy1, { stalkPreyByUuid: null });
+			await L.onCreateChatMessage(mkActionCard129(mcMech, mcMech.items[2], "FADE斗篷"), {}, "u1");
+			ok(mcMech.statuses.has("intangible") && L.getCombatState(mcMech).fadeCloakActive === true, "SSC #21：FADE 斗篷激活进入无形");
+			rollQueue129.push(2);
+			ctx.game.combat = { id: "c129", started: true, round: 1, turn: 1, previous: { combatantId: "cb0" }, current: { combatantId: "cb_mc" }, combatants: [{ id: "cb_mc", actor: mcMech, token: tokMc.document }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { turn: 1 }, {});
+			ok(!mcMech.statuses.has("intangible"), "SSC #21：FADE 斗篷回合初掷出 1–3 自动回到实空间");
+
+			// 22. 莲花投射器 & 23. 标光 & 24. 可伸缩剖面 & 25. 雅典娜级 NHP & 26. LB/OC 隐形场
+			const swMech = mkActor129("sw_m", "燕尾蝶", {
+				items: [
+					mkItem129("sys_mk", "标光", "mech_system", { lid: "ms_markerlight", type: "Tech" }),
+					mkItem129("sys_rp", "可伸缩剖面", "mech_system", { lid: "ms_retractable_profile" }),
+					mkItem129("sys_cf", "LB/OC隐形场", "mech_system", { lid: "ms_lb_oc_cloaking_field" }),
+				],
+			});
+			const tokSw = mkTok129("t_sw", swMech, 10, 0, 1);
+			const lotusDep = mkActor129("lot_d", "莲花投射器", { type: "deployable", lid: "dep_lotus_projector", hp: 5, maxHp: 5, ownerUuid: swMech.uuid });
+			mkTok129("t_lotd", lotusDep, 12, 0, 1);
+			const sneakEnemy = mkActor129("sneak_e", "隐匿敌机", { type: "npc" });
+			const tokSneak = mkTok129("t_sneak", sneakEnemy, 12, 1, -1);
+			ok(L.isHostileInLotusBurst(sneakEnemy, tokSneak) === true, "SSC #22：莲花投射器识别爆发 2 内敌方角色");
+			ctx.game.user.isGM = false;
+			ok(await L.beginBasicAction(sneakEnemy, "npcHide") === false, "SSC #22：莲花投射器爆发 2 内禁止敌方躲藏");
+			ctx.game.user.isGM = true;
+			await L.onCreateChatMessage(mkAtkMsg129(swMech, swMech.items[1], [{ uuid: tokEnemy1.uuid, hit: true, crit: false }], { isTech: true, invade: false, actionName: "标光" }), {}, "u1");
+			ok(enemy1.statuses.has("lockon") && L.getCombatState(enemy1).markerlightNoSoftCover === true && L.getCombatState(swMech).markerlightTargetUuid === tokEnemy1.uuid, "SSC #23：标光命中自动挂锁定、标记无视软掩护并记录会心升级窗口");
+			const mkAtk = { actor: ally1, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokEnemy1, accuracy: 0, difficulty: 0, cover: 1, plugins: { invisibility: { data: 0 } } }] } } };
+			await steps129.get("initAttackData")(mkAtk, {});
+			ok(mkAtk.data.acc_diff.targets[0].cover === 0, "SSC #23：标光锁定期间自动剥离目标软掩护（1 → 0）");
+			const mkHitMsg = mkAtkMsg129(ally1, sekhRanged, [{ uuid: tokEnemy1.uuid, hit: true, crit: false }]);
+			ok(Boolean(L.findMarkerlightReactor(mkHitMsg.flags.lancer.attackData.targets, ally1)), "SSC #23：盟友普通命中标光目标时识别反应升级会心按钮");
+			await L.executeCardRider(mkHitMsg, { actor: ally1, item: sekhRanged, attack: mkHitMsg.flags.lancer.attackData }, "markerlightCrit");
+			ok(mkHitMsg.flags.lancer.attackData.targets[0].crit === true, "SSC #23：标光反应成功将盟友普通命中升级为会心一击");
+			await L.onCreateChatMessage(mkActionCard129(swMech, swMech.items[2], "可伸缩剖面"), {}, "u1");
+			ok(swMech.statuses.has("slow") && L.getCombatState(swMech).retractableProfileActive === true, "SSC #24：可伸缩剖面收拢自挂受保护缓慢");
+			ctx.game.user.isGM = false;
+			ok(await steps129.get("initAttackData")({ actor: swMech, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } }, {}) === false, "SSC #24：可伸缩剖面激活期间拦截发起攻击");
+			ctx.game.user.isGM = true;
+			const rpInc = { actor: enemy1, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokSw, accuracy: 0, difficulty: 0, cover: 0 }] } } };
+			await steps129.get("initAttackData")(rpInc, {});
+			ok(rpInc.data.acc_diff.targets[0].difficulty === 1, "SSC #24：可伸缩剖面令来袭远程攻击自动 +1 难度");
+			await L.executeTalentSheetAction(swMech, "retractableToggle");
+			// 25. 雅典娜级 NHP 持久溅射 3 区域
+			templates129.push({ id: "athena_t1", x: 1450, y: 50, distance: 3, flags: { "lancer-cn": { persistent: true, athenaZoneOwnerUuid: tokSw.uuid, ownerDisposition: 1 } }, getFlag(ns, k) { return this.flags?.[ns]?.[k]; } });
+			const athFoe = mkActor129("ath_f", "雅典娜区内敌机", { type: "npc" });
+			const tokAthF = mkTok129("t_athf", athFoe, 14, 0, -1);
+			ok(L.isHostileInAthenaZone(athFoe, tokAthF) === true && L.isStatusImmune(athFoe, "invisible") === true, "SSC #25：雅典娜模拟场内敌方禁止陷入隐形");
+			const athAtk = { actor: ally1, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokAthF, accuracy: 0, difficulty: 0, cover: 2, plugins: { invisibility: { data: 1 } } }] } } };
+			await steps129.get("initAttackData")(athAtk, {});
+			ok(athAtk.data.acc_diff.targets[0].cover === 0 && athAtk.data.acc_diff.targets[0].plugins.invisibility.data === -1, "SSC #25：雅典娜模拟场内敌方无视掩护与隐形");
+			// 26. LB/OC 隐形场（自挂缓慢 + 爆发 2 自身/盟友隐形 + 晕眩自动终止）
+			const cfAlly = mkActor129("cf_a", "隐形场友军", {});
+			mkTok129("t_cfa", cfAlly, 10, 1, 1);
+			await L.onCreateChatMessage(mkActionCard129(swMech, swMech.items[3], "LB/OC隐形场"), {}, "u1");
+			ok(swMech.statuses.has("slow") && swMech.statuses.has("invisible") && cfAlly.statuses.has("invisible"), "SSC #26：LB/OC 隐形场同步自身缓慢与爆发 2 自身+盟友隐形");
+			await L.setActorStatus(tokSw.uuid, "stunned", true);
+			ok(L.getCombatState(swMech).cloakingFieldActive === false && !swMech.statuses.has("invisible") && !cfAlly.statuses.has("invisible"), "SSC #26：LB/OC 隐形场受晕眩自动终止并清除双方隐形");
+
+			// === D. 核心 P1 — HORUS（13 项） ===
+			// 27. 虫群之躯（3/6/9 动能不误合 3+9=12，静止递增，移动清零）
+			const sbItem = mkItem129("sys_swb", "虫群之躯", "mech_system", { lid: "ms_swarm_body" });
+			const sbMech = mkActor129("sb_m", "炎魔", { items: [sbItem] });
+			const tokSb = mkTok129("t_sb", sbMech, 20, 0, 1);
+			await L.onCreateChatMessage(mkActionCard129(sbMech, sbItem, "虫群之躯", "否则受到3动能伤害。最多9动能伤害。"), {}, "u1");
+			const sbInfo1 = L.analyzeCard(mkActionCard129(sbMech, sbItem, "虫群之躯", "否则受到3动能伤害。最多9动能伤害。"));
+			ok(sbInfo1.nonAttackDamage?.damage?.length === 1 && sbInfo1.nonAttackDamage.damage[0].val === "3", "HORUS #27：虫群之躯第 1 层精确输出 3 动能（不误合 3+9=12）");
+			await L.setCombatState(sbMech, { swarmBodyStacks: 1, swarmBodyTurnKey: "active", movedThisTurn: false });
+			ctx.game.combat = { id: "c129", started: true, round: 1, turn: 2, previous: { combatantId: "cb_sb" }, current: { combatantId: "cb_other" }, combatants: [{ id: "cb_sb", actor: sbMech, token: tokSb.document }, { id: "cb_other", actor: ally1, token: tokAlly1.document }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { turn: 2 }, {});
+			ok(L.getCombatState(sbMech).swarmBodyStacks === 2, "HORUS #27：虫群之躯静止完整回合末叠层 1 → 2（6 动能）");
+
+			// 28. 超挂钩（单盟友连结、共享热度与状况、借用较高系统值）
+			const gobMech = mkActor129("gob_m", "哥布林", { sys: 4, sensor: 20, items: [mkItem129("sys_mh", "超挂钩", "mech_system", { lid: "ms_metahook" })] });
+			mkTok129("t_gob", gobMech, 20, 2, 1);
+			const mhAlly = mkActor129("mh_a", "低系统盟友", { sys: 0, heat: 0, maxHeat: 8 });
+			const tokMhA = mkTok129("t_mha", mhAlly, 22, 2, 1);
+			ctx.game.user.targets = new Set([tokMhA]);
+			await L.onCreateChatMessage(mkActionCard129(gobMech, gobMech.items[1], "超挂钩"), {}, "u1");
+			const sysCheckSt = { actor: mhAlly, data: { path: "system.sys", title: "系统检定", acc_diff: { base: { accuracy: 0, difficulty: 0 } } } };
+			await steps129.get("initStatRollData")(sysCheckSt, {});
+			ok(sysCheckSt.data.bonus === 4, "HORUS #28：超挂钩令连结盟友在系统检定中借用哥布林较高系统值（0 → 4）");
+			await L.addHeatCompat(gobMech, 2, { external: true });
+			ok(mhAlly.system.heat.value === 2, "HORUS #28：超挂钩任一方承受热度自动同步传递至另一方");
+			await L.setActorStatus(gobMech.token.uuid, "impaired", true);
+			ok(mhAlly.statuses.has("impaired"), "HORUS #28：超挂钩任一方获得状况自动同步施加至另一方");
+			await L.executeTalentSheetAction(gobMech, "metahookClear");
+
+			// 29. //蝎子 V70.1（未命中敌方科技攻击触发反制按钮）
+			const scorpMech = mkActor129("scorp_m", "戈尔贡", { items: [mkItem129("sys_scorp", "//蝎子 V70.1", "mech_system", { lid: "ms___scorpion_v70.1" }), mkItem129("sys_mon", "监控模块", "mech_system", { lid: "ms_monitor_module" }), mkItem129("sys_scy", "斯库拉级NHP", "mech_system", { lid: "ms_scylla_class_nhp" }), sekhRanged] });
+			const tokScorp = mkTok129("t_scorp", scorpMech, 25, 0, 1);
+			const missTech = L.classifyTechAttackCard(mkAtkMsg129(enemy1, null, [{ uuid: tokScorp.uuid, hit: false, crit: false }], { isTech: true, invade: true, actionName: "入侵" }), { invade: true, targets: [{ uuid: tokScorp.uuid, hit: false, crit: false }] }, null, enemy1, null, 10);
+			ok(missTech.techRiders.some(r => r.kind === "scorpionCounter"), "HORUS #29：//蝎子 V70.1 在敌方科技未命中时挂载反制按钮");
+
+			// 30. 监控模块（1d3 充能绑定邻接盟友 + 敌攻弹反应半伤交火）
+			const monAlly = mkActor129("mon_a", "受监控友军", {});
+			const tokMonA = mkTok129("t_mona", monAlly, 25, 1, 1);
+			rollQueue129.push(2);
+			ctx.game.user.targets = new Set([tokMonA]);
+			await L.onCreateChatMessage(mkActionCard129(scorpMech, scorpMech.items[2], "监控模块"), {}, "u1");
+			ok(L.getCombatState(scorpMech).monitorCharges === 2 && Boolean(L.findMonitorReactorFor([{ uuid: tokMonA.uuid, hit: true }], enemy1)), "HORUS #30：监控模块掷 1d3 充能绑定邻接盟友并识别反应半伤交火");
+
+			// 31. 斯库拉级 NHP（激活识别 3 格内受击 2/轮 反应半伤交火）
+			await L.onCreateChatMessage(mkActionCard129(scorpMech, scorpMech.items[3], "释放斯库拉"), {}, "u1");
+			ok(L.getCombatState(scorpMech).scyllaActive === true && Boolean(L.findScyllaReactorFor([{ uuid: tokMonA.uuid, hit: true }], enemy1)), "HORUS #31：斯库拉级 NHP 激活并识别 3 格内盟友受击 2/轮 半伤反击");
+
+			// 32. 暴风无人机（tg_resistall + 邻接识别）
+			mkTok129("t_resall", resAllDep, 28, 0, 1);
+			const tdVic = mkActor129("td_v", "暴风邻接者", { type: "npc" });
+			const tokTdV = mkTok129("t_tdv", tdVic, 28, 1, -1);
+			ok(Boolean(L.findAdjacentTempestDrone(tdVic, tokTdV)), "HORUS #32：暴风无人机正确识别邻接角色触发机体豁免（4 能量 + 击退 3）");
+
+			// 33. 刺客无人机（溅射 2 标持久 + 区域拒止毅力远程攻击按钮）
+			const assItem = mkItem129("sys_ass", "刺客无人机", "mech_system", { lid: "ms_assassin_drone" });
+			const assInfo = L.analyzeCard(mkActionCard129(gobMech, assItem, "区域拒止", "锁定溅射2区域。你可以用无人机对其进行远程攻击，造成3动能伤害。"));
+			ok(assInfo.persistentAoE === true && assInfo.weaponRiders?.some(r => r.kind === "assassinDenialAttack"), "HORUS #33：刺客无人机溅射 2 标持久并挂载区域拒止毅力远程攻击按钮");
+
+			// 34. 惩击「灼烧」（动态按大小 1+ 邻接角色 ×2 算热度，上限 6）
+			const searHit = mkActor129("sear_t", "灼烧目标", { type: "npc", size: 1 });
+			const tokSearT = mkTok129("t_seart", searHit, 32, 0, -1);
+			mkTok129("t_searb1", mkActor129("sb1", "大块头1", { size: 1 }), 32, 1, 1);
+			mkTok129("t_searb2", mkActor129("sb2", "大块头2", { size: 2 }), 33, 0, 1);
+			const searCls = L.classifyTechAttackCard(mkAtkMsg129(limMech, smiteItem, [{ uuid: tokSearT.uuid, hit: true, crit: false }], { isTech: true, invade: true, actionName: "灼烧", effectText: "你受到1d6 AP能量伤害，每有一个大小1或以上邻接角色造成2热度，最多6热度。" }), { invade: true, targets: [{ uuid: tokSearT.uuid, hit: true, crit: false }] }, smiteItem, limMech, null, 12);
+			ok(searCls.techRiders.some(r => r.kind === "extraDmg" && r.damage?.[0]?.type === "Heat" && r.damage[0].val === "4"), "HORUS #34：惩击「灼烧」动态计算 2 个大小 1+ 邻接角色 → 4 热度");
+
+			// 35. 雷电发生器（区分常态 2 能量 vs 超温危域 4 AP 能量 + 回合初自动激活）
+			const lgItem = mkItem129("sys_lg", "雷电发生器", "mech_system", { lid: "ms_lightning_generator" });
+			const lgMech = mkActor129("lg_m", "蝎尾狮", { heat: 1, maxHeat: 6, items: [lgItem] });
+			const lgNormal = L.analyzeCard(mkActionCard129(lgMech, lgItem, "雷电发生器", "受到1热度，造成2能量伤害。超温危域提升至4 AP能量伤害。"));
+			ok(lgNormal.nonAttackDamage?.damage?.length === 1 && lgNormal.nonAttackDamage.damage[0].val === "2" && lgNormal.nonAttackDamage.ap === false, "HORUS #35：雷电发生器常态精确输出 2 能量非 AP（不合并 1热+2+4）");
+			lgMech.system.heat.value = 4;
+			const lgDz = L.analyzeCard(mkActionCard129(lgMech, lgItem, "雷电发生器", "受到1热度，造成2能量伤害。超温危域提升至4 AP能量伤害。"));
+			ok(lgDz.nonAttackDamage?.damage?.[0]?.val === "4" && lgDz.nonAttackDamage.ap === true, "HORUS #35：雷电发生器超温危域自动升级为 4 能量 AP");
+			chats129.length = 0;
+			ctx.game.combat = { id: "c129", started: true, round: 1, turn: 3, previous: { combatantId: "cb0" }, current: { combatantId: "cb_lg" }, combatants: [{ id: "cb_lg", actor: lgMech, token: null }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { turn: 3 }, {});
+			ok(lgMech.system.heat.value === 5 && chats129.some(m => m.content.includes("雷电发生器") && m.content.includes("4 AP")), "HORUS #35：雷电发生器超温危域回合初自动激活（+1 自热 + 4 AP 能量卡）");
+
+			// 36. 积极系统同步（普罗米修斯之链 >3 格回合末 +2 热 + 逐出教门邻接友方各 +3 热）
+			const minoMech = mkActor129("mino_m", "牛头怪", { items: [mkItem129("sys_assync", "积极系统同步", "mech_system", { lid: "ms_aggressive_system_sync", type: "Tech" })] });
+			mkTok129("t_mino", minoMech, 40, 0, 1);
+			const chainFoe = mkActor129("ch_f", "被链敌机", { type: "npc", heat: 0, maxHeat: 10 });
+			const tokChF = mkTok129("t_chf", chainFoe, 45, 0, -1);
+			await L.onCreateChatMessage(mkAtkMsg129(minoMech, minoMech.items[1], [{ uuid: tokChF.uuid, hit: true, crit: false }], { isTech: true, invade: false, actionName: "普罗米修斯之链" }), {}, "u1");
+			ctx.game.combat = { id: "c129", started: true, round: 1, turn: 4, previous: { combatantId: "cb_chf" }, current: { combatantId: "cb_mino" }, combatants: [{ id: "cb_chf", actor: chainFoe, token: tokChF.document }, { id: "cb_mino", actor: minoMech, token: minoMech.token }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { turn: 4 }, {});
+			ok(chainFoe.system.heat.value === 2, "HORUS #36：普罗米修斯之链在目标回合末距施放者 >3 格自动施加 2 热度");
+
+			// 37. 猎手锁定（场景单目标 + 1/轮 +3 额外伤害）& 38. 荷鲁斯之眼（无视隐形 + 透视情报）& 39. 西西弗斯级 NHP（概率吞食替换 d20 + 过期清理）
+			const pegMech = mkActor129("peg_m", "天马", {
+				sensor: 15,
+				items: [
+					mkItem129("sys_hlock", "猎手锁定", "mech_system", { lid: "ms_hunter_lock" }),
+					mkItem129("sys_eoh", "荷鲁斯之眼", "mech_system", { lid: "ms_eye_of_horus" }),
+					mkItem129("sys_sisy", "西西弗斯级NHP", "mech_system", { lid: "ms_sisyphus_class_nhp" }),
+					sekhRanged,
+				],
+			});
+			mkTok129("t_peg", pegMech, 40, 5, 1);
+			ctx.game.user.targets = new Set([tokChF]);
+			await L.onCreateChatMessage(mkActionCard129(pegMech, pegMech.items[1], "猎手锁定"), {}, "u1");
+			const hlDmgSt = { actor: pegMech, item: sekhRanged, data: { attack_type: "Ranged", hit_results: [{ target: tokChF, hit: true, crit: false }], damage: [{ type: "Kinetic", val: "1d6" }], bonus_damage: [] } };
+			await steps129.get("rollReliable")(hlDmgSt, {});
+			ok(hlDmgSt.data.bonus_damage.some(b => b.val === "3") && L.getCombatState(pegMech).usedHunterLockRound === true, "HORUS #37：猎手锁定 1/轮首次近远程命中自动注入 +3 额外伤害");
+			await L.onCreateChatMessage(mkActionCard129(pegMech, pegMech.items[2], "荷鲁斯之眼"), {}, "u1");
+			const eohAtk = { actor: pegMech, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokChF, accuracy: 0, difficulty: 0, cover: 0, plugins: { invisibility: { data: 1 } } }] } } };
+			await steps129.get("initAttackData")(eohAtk, {});
+			ok(eohAtk.data.acc_diff.targets[0].plugins.invisibility.data === -1, "HORUS #38：荷鲁斯之眼感应内强制无视隐形");
+			rollQueue129.push(19, 4);
+			await L.onCreateChatMessage(mkActionCard129(pegMech, pegMech.items[3], "扭曲概率"), {}, "u1");
+			ok(L.getCombatState(pegMech).sisyphusRolls?.[0] === 19 && L.getCombatState(pegMech).sisyphusTurnsLeft === 2, "HORUS #39：西西弗斯「扭曲概率」预存 [19, 4] 并设置 2 回合衰减");
+			ctx.game.user.targets = new Set();
+			await L.executeTalentSheetAction(pegMech, "sisyphusUse:0");
+			const sisyChk = { actor: pegMech, data: { path: "system.hull", roll_str: "1d20+2" } };
+			await steps129.get("rollCheck")(sisyChk, {});
+			ok(sisyChk.data.roll_str === "19+2" && L.getCombatState(pegMech).sisyphusPendingSub === null, "HORUS #39：西西弗斯「概率吞食」替换下次检定 d20 为 19 并消耗");
+
+			// === E. 核心 P1 — HA（15 项） ===
+			// 40. 攻城稳定器（自挂保护固定 + 远程 +5 射程 + 禁近战与 5 格内远程）
+			const barbMech = mkActor129("barb_m", "巴巴罗萨", { items: [mkItem129("sys_ss", "攻城稳定器", "mech_system", { lid: "ms_siege_stabilizers" }), sekhRanged, sekhMelee] });
+			mkTok129("t_barb", barbMech, 50, 0, 1);
+			await L.onCreateChatMessage(mkActionCard129(barbMech, barbMech.items[1], "攻城稳定器"), {}, "u1");
+			ok(barbMech.statuses.has("immobilized") && L.attackReach({ state: { actor: barbMech, item: sekhRanged } }).reach === 15, "HA #40：攻城稳定器伸出自挂固定且远程射程 +5（10 → 15）");
+			ctx.game.user.isGM = false;
+			ok(await steps129.get("initAttackData")({ actor: barbMech, item: sekhMelee, data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } }, {}) === false, "HA #40：攻城稳定器伸出期间拦截近战攻击");
+			const nearFoe = mkActor129("near_f", "近距敌机", { type: "npc" });
+			const tokNear = mkTok129("t_near", nearFoe, 53, 0, -1);
+			ok(await steps129.get("initAttackData")({ actor: barbMech, item: sekhRanged, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: tokNear, accuracy: 0, difficulty: 0 }] } } }, {}) === false, "HA #40：攻城稳定器伸出期间拦截射程 5 内远程攻击");
+			ctx.game.user.isGM = true;
+
+			// 41. 爆炸性通风 & 42. 浩劫炸药（已在底座#2 验证） & 43. 自动冷却器 & 44. 阿格尼级 NHP
+			const gengMech = mkActor129("geng_m", "成吉思汗", {
+				heat: 5, maxHeat: 10,
+				items: [
+					mkItem129("sys_ev", "爆炸性通风", "mech_system", { lid: "ms_explosive_vents" }),
+					mkItem129("sys_acool", "自动冷却器", "mech_system", { lid: "ms_auto_cooler" }),
+					mkItem129("sys_agni", "阿格尼级NHP", "mech_system", { lid: "ms_agni_class_nhp" }),
+				],
+			});
+			await L.onCreateChatMessage(mkActionCard129(gengMech, gengMech.items[2], "自动冷却器"), {}, "u1");
+			chats129.length = 0;
+			ctx.game.combat = { id: "c129", started: true, round: 2, turn: 0, previous: { combatantId: "cb0" }, current: { combatantId: "cb_geng" }, combatants: [{ id: "cb_geng", actor: gengMech, token: null }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { round: 2, turn: 0 }, {});
+			ok(gengMech.system.heat.value === 0 && chats129.some(m => m.content.includes("自动冷却器")) && chats129.some(m => m.content.includes("爆炸性通风")), "HA #41 & #43：自动冷却器回合初全清热度并自动联动触发爆炸性通风（1/轮）");
+			gengMech.system.heat.value = 6;
+			await L.onCreateChatMessage(mkActionCard129(gengMech, gengMech.items[3], "阿格尼协定"), {}, "u1");
+			chats129.length = 0;
+			ctx.game.combat = { id: "c129", started: true, round: 2, turn: 1, previous: { combatantId: "cb_geng" }, current: { combatantId: "cb_other" }, combatants: [{ id: "cb_geng", actor: gengMech, token: null }, { id: "cb_other", actor: ally1, token: tokAlly1.document }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { turn: 1 }, {});
+			ok(gengMech.system.heat.value === 0 && chats129.some(m => m.content.includes("阿格尼级 NHP") && m.content.includes("2 燃烧")), "HA #44：阿格尼协定回合末自动全清热度并释放爆发 2 排气波");
+
+			// 45. 静滞插销 & 46. 静滞发生器
+			const napMech = mkActor129("nap_m", "拿破仑", { grit: 3, items: [mkItem129("sys_sbolt", "静滞插销", "mech_system", { lid: "ms_stasis_bolt" }), mkItem129("sys_sgen", "静滞发生器", "mech_system", { lid: "ms_stasis_generator" })] });
+			const tokNap = mkTok129("t_nap", napMech, 60, 0, 1);
+			await L.onCreateChatMessage(mkActionCard129(napMech, napMech.items[1], "静滞插销充能"), {}, "u1");
+			const sbHitMsg = mkAtkMsg129(enemy1, sekhRanged, [{ uuid: tokNap.uuid, hit: true, crit: false, total: 14 }]);
+			rollQueue129.push(18);
+			await L.executeCardRider(sbHitMsg, { actor: enemy1, item: sekhRanged, attack: sbHitMsg.flags.lancer.attackData }, "stasisBoltDeflect");
+			ok(sbHitMsg.flags.lancer.attackData.targets[0].hit === false && L.getCombatState(napMech).stasisBoltCharged === false, "HA #45：静滞插销「封锁点」对抗胜出翻转远程攻击为未命中并耗尽充能");
+			ctx.game.user.targets = new Set([tokNap]);
+			await L.executeCardRider(null, { actor: napMech }, "stasisWillingAlly");
+			ok(napMech.statuses.has("stunned") && L.getCombatState(napMech).stasisImmune === true && L.previewDamageCalc(napMech, [{ type: "Kinetic", amount: 10 }], {}).hpLoss === 0 && L.isStatusImmune(napMech, "impaired") === true, "HA #46：静滞发生器赋予晕眩与全伤害/全状态免疫");
+
+			// 47. 飞地模式支援护盾 & 48. 硬光防御系统 & 49. 诺亚级 NHP
+			const salMech = mkActor129("sal_m", "萨拉丁", {
+				heat: 0, maxHeat: 10,
+				items: [
+					mkItem129("sys_enc", "飞地模式支援护盾", "mech_system", { lid: "ms_enclave_pattern_support_shield" }),
+					mkItem129("sys_hlf", "硬光防御系统", "mech_system", { lid: "ms_hardlight_defense_system" }),
+					mkItem129("sys_noah", "诺亚级NHP", "mech_system", { lid: "ms_noah_class_nhp" }),
+				],
+			});
+			const tokSal = mkTok129("t_sal", salMech, 70, 0, 1);
+			const salAlly = mkActor129("sal_a", "萨拉丁友军", { armor: 0 });
+			const tokSalA = mkTok129("t_sala", salAlly, 71, 0, 1);
+			const outFoe = mkActor129("out_f", "穹顶外敌机", { type: "npc" });
+			const tokOutF = mkTok129("t_outf", outFoe, 76, 0, -1);
+			await L.onCreateChatMessage(mkActionCard129(salMech, salMech.items[1], "飞地模式支援护盾"), {}, "u1");
+			ok(salMech.statuses.has("immobilized") && L.isAttackFromOutsideEnclaveDome(tokOutF, tokSalA) === true, "HA #47：飞地模式支援护盾展开自挂固定并识别穹顶外攻击");
+			const encHitMsg = mkAtkMsg129(outFoe, sekhRanged, [{ uuid: tokSalA.uuid, hit: true, crit: false }]);
+			await L.executeCardRider(encHitMsg, { actor: outFoe, item: sekhRanged, attack: encHitMsg.flags.lancer.attackData }, "enclaveIntervene");
+			ok(salMech.system.heat.value === 2 && L.getCombatState(salAlly).enclaveSingleResist === true && L.previewDamageCalc(salAlly, [{ type: "Kinetic", amount: 8 }], {}).hpLoss === 4, "HA #47：飞地瞬场干预反应 +2 自热并赋予目标单次全伤抗性（8 → 4）");
+			await L.onCreateChatMessage(mkActionCard129(salMech, salMech.items[2], "硬光防御系统"), {}, "u1");
+			ok(L.getCombatState(salMech).hardlightActive === true, "HA #48：硬光防御系统展开记录持续固定");
+			await L.onCreateChatMessage(mkActionCard129(salMech, salMech.items[2], "关闭硬光防御系统"), {}, "u1");
+			ok(L.getCombatState(salMech).hardlightActive === false, "HA #48：硬光防御系统关闭协议清除激活态");
+			await L.setCombatState(salMech, { reactionsUsedTurn: 0 });
+			salMech.system.action_tracker.reaction = true;
+			await L.onCreateChatMessage(mkActionCard129(salMech, salMech.items[3], "洪水方舟"), {}, "u1");
+			ok(salMech.statuses.has("slow") && L.getCombatState(salMech).noahDiluvianTurnsLeft === 2, "HA #49：诺亚级 NHP 洪水方舟自挂受保护缓慢");
+			const noahHitMsg = mkAtkMsg129(outFoe, sekhRanged, [{ uuid: tokSalA.uuid, hit: true, crit: false }]);
+			salMech.system.heat.value = 0;
+			rollQueue129.push(5);
+			await L.executeCardRider(noahHitMsg, { actor: outFoe, item: sekhRanged, attack: noahHitMsg.flags.lancer.attackData }, "noahDeflect");
+			ok(salMech.system.heat.value === 2 && noahHitMsg.flags.lancer.attackData.targets[0].hit === false, "HA #49：洪水方舟反应掷出 4+（+1/+1 共 2 自热）强制远程攻击失手");
+			ok(Boolean(L.findNoahReactor(noahHitMsg.flags.lancer.attackData.targets, outFoe, "retaliate")), "HA #49：洪水方舟识别远程未命中挂载 4 动能反伤按钮");
+
+			// 50. 反应炉稳定器（过热卡注入重掷按钮且传 reroll_data 不双扣压力）
+			const sherMech = mkActor129("sher_m", "谢尔曼", { items: [mkItem129("sys_rstab", "反应炉稳定器", "mech_system", { lid: "ms_reactor_stabilizer" })] });
+			const ohCard = await ctx.ChatMessage.create({
+				content: "<div class='card'><div class='lancer-header'>OVERHEAT</div></div>",
+				flags: { "lancer-cn": { tableStatuses: { actorUuid: sherMech.uuid, statuses: [], kind: "overheat", reactorStab: { actorUuid: sherMech.uuid, remStress: 3 } } } },
+			});
+			let clickedRsHandler = null;
+			const fakeOhContent = {
+				insertAdjacentHTML: (_p, html) => { fakeOhRoot._html = html; },
+				querySelector: sel => (sel === ".lancer-cn-status-row" && fakeOhRoot._html ? { addEventListener: (_e, fn) => { clickedRsHandler = fn; }, remove: () => {} } : null),
+			};
+			const fakeOhRoot = {
+				querySelector: sel => (sel === ".lancer-cn-status-row" ? null : fakeOhContent),
+			};
+			L.onRenderChatMessage(ohCard, fakeOhRoot);
+			ok(String(fakeOhRoot._html ?? "").includes("反应炉稳定器"), "HA #50：反应炉稳定器在过热表卡注入重掷过热检定按钮");
+			flowCalls129.length = 0;
+			if (clickedRsHandler) await clickedRsHandler({ target: { closest: () => ({ dataset: { lancerCnReactorStab: "1" } }) } });
+			ok(flowCalls129.some(c => c.flow === "OverheatFlow" && c.reroll_data?.stress === 3) && ohCard.getFlag("lancer-cn", "reactorStabUsed") === true, "HA #50：点击反应炉稳定器按钮以 reroll_data 重掷过热检定防双扣压力");
+
+			// 51. 外置电池 & 52. 深井实验性冷源 & 53. 路西法级 NHP & 54. 等离子护手
+			const extBat = mkItem129("sys_ebat", "外置电池", "mech_system", { lid: "ms_external_batteries" });
+			const tokuMelee = mkItem129("w_tokum", "热能长矛", "mech_weapon", { profiles: [{ type: "Melee", range: [{ type: "Threat", val: 1 }], damage: [{ type: "Kinetic", val: "1d6" }] }] });
+			const energyGun = mkItem129("w_egun", "激光步枪", "mech_weapon", { profiles: [{ type: "Rifle", range: [{ type: "Range", val: 10 }], damage: [{ type: "Energy", val: "1d6" }] }] });
+			const tokuMech = mkActor129("toku_m", "德川", {
+				frameLid: "mf_tokugawa", hp: 12, maxHp: 12, armor: 2, heat: 5, maxHeat: 8,
+				items: [
+					extBat,
+					mkItem129("sys_dw", "深井实验性冷源", "mech_system", { lid: "ms_deep_well_heat_sink" }),
+					mkItem129("sys_luc", "路西法级NHP", "mech_system", { lid: "ms_lucifer_class_nhp" }),
+					mkItem129("sys_pg", "等离子护手", "mech_system", { lid: "ms_plasma_gauntlet", tags: [{ lid: "tg_danger_zone" }] }),
+					tokuMelee,
+					energyGun,
+				],
+			});
+			await tokuMech.toggleStatusEffect("exposed", { active: true });
+			ok(L.overwatchThreatVal(tokuMelee, tokuMech) === 3, "HA #51：外置电池对德川暴露动态转能量近战武器补齐 +1 威胁（1+1+1=3）");
+			await tokuMech.toggleStatusEffect("exposed", { active: false });
+			rollQueue129.push(4);
+			await L.onCreateChatMessage({ id: "m_ebat_s", content: "STRUCT", flags: { "lancer-cn": { tableStatuses: { actorUuid: tokuMech.uuid, statuses: [], kind: "structure" } } }, getFlag(ns, k) { return this.flags?.[ns]?.[k]; }, async setFlag() {} }, {}, "u1");
+			ok(extBat.system.destroyed === true && tokuMech.system.hp.value === 8, "HA #51：外置电池承受结构伤害自动标为损毁并造成不可减免 1d6 AP 超因果爆炸伤（无视 2 护甲，12 → 8）");
+			ctx.game.combat = { id: "c129", started: true, round: 3, turn: 0, previous: { combatantId: "cb0" }, current: { combatantId: "cb_toku" }, combatants: [{ id: "cb_toku", actor: tokuMech, token: null }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { round: 3, turn: 0 }, {});
+			ok(L.getCombatState(tokuMech).deepWellHeatResist === true && tokuMech.statuses.has("resistance_heat"), "HA #52：深井实验性冷源在超温危域回合初自动赋予本回合热度抗性");
+			await steps129.get("applySelfHeat")({ actor: tokuMech, item: tokuMech.items[3], data: { self_heat: 4, title: "路西法协定" } }, {});
+			ok(tokuMech.system.heat.value === 7 && L.getCombatState(tokuMech).luciferBonusHeat === 7, "HA #52 & #53：路西法自热吃深井冷源减半（5+2=7）并快照当前总热度 7");
+			const lucDmgSt = { actor: tokuMech, item: energyGun, data: { attack_type: "Ranged", damage: [{ type: "Energy", val: "1d6" }], bonus_damage: [] } };
+			await steps129.get("rollReliable")(lucDmgSt, {});
+			ok(lucDmgSt.data.bonus_damage.some(b => b.val === "7") && L.getCombatState(tokuMech).luciferBonusHeat === 0, "HA #53：路西法自动将快照热度 +7 注入本回合下次能量武器攻击并消耗");
+			await L.onCreateChatMessage(mkActionCard129(tokuMech, tokuMech.items[4], "等离子护手"), {}, "u1");
+			ok(tokuMech.statuses.has("stunned") && L.getCombatState(tokuMech).plasmaGauntletStunned === true, "HA #54：等离子护手自挂晕眩直至下回合开始");
+			tokuMech.system.heat.value = 0;
+			await L.setCombatState(tokuMech, { deepWellHeatResist: false });
+			await tokuMech.toggleStatusEffect("resistance_heat", { active: false });
+			rollQueue129.push(14);
+			await L.rollNonAttackDamage(null, { actor: tokuMech, item: tokuMech.items[4], title: "等离子护手", nonAttackDamage: { damage: [{ type: "Energy", val: "4d6" }], ap: true } });
+			ok(tokuMech.system.heat.value === 7, "HA #54：等离子护手掷出减免前伤害 14 自动承受一半反冲自热（7）");
+
+			// 恢复全局测试上下文
+			ctx.game.combat = prevCombat129;
+			ctx.canvas = prevCanvas129;
+			ctx.game.users = prevUsers129;
+			ctx.ChatMessage = prevChat129;
+			ctx.game.messages = prevMsgs129;
+			ctx.fromUuidSync = prevFromUuid129;
+			ctx.game.lancer.flows = prevFlows129;
+			ctx.game.lancer.flowSteps = prevFlowSteps129;
+			ctx.Roll = prevRoll129;
+			ctx.game.user.targets = prevTargets129;
+			ctx.game.user.isGM = prevIsGM129;
+		}
+
+		// ---- v1.30.0 底座强化 + 核心规则书 P2(26)/P3(22) + 官方补充书 P1(17)/P2-P3(17) 全部 82 项系统回归测试
+		{
+			const prevCombat130 = ctx.game.combat;
+			const prevCanvas130 = ctx.canvas;
+			const prevUsers130 = ctx.game.users;
+			const prevChat130 = ctx.ChatMessage;
+			const prevMsgs130 = ctx.game.messages;
+			const prevFromUuid130 = ctx.fromUuidSync;
+			const prevFlows130 = ctx.game.lancer.flows;
+			const prevFlowSteps130 = ctx.game.lancer.flowSteps;
+			const prevRoll130 = ctx.Roll;
+			const prevTargets130 = ctx.game.user.targets;
+			const prevIsGM130 = ctx.game.user.isGM;
+
+			const chats130 = [];
+			const actorMap130 = new Map();
+			const tokenMap130 = new Map();
+			const itemMap130 = new Map();
+			const rollQueue130 = [];
+			const tokens130 = [];
+			const templates130 = [];
+			const regions130 = [];
+
+			ctx.Roll = class TestRoll130 {
+				constructor(formula) {
+					this.formula = String(formula);
+					this.total = 0;
+					this.terms = [];
+					this.dice = [];
+				}
+				async evaluate() {
+					const q = rollQueue130.length ? rollQueue130.shift() : null;
+					if (typeof q === "number") {
+						this.total = q;
+					} else {
+						let sum = 0;
+						for (const m of this.formula.matchAll(/([+-]?)\s*(?:(\d*)d(\d+)(?:k[hl]?\d+)?|(\d+))/gi)) {
+							const sign = m[1] === "-" ? -1 : 1;
+							if (m[3]) sum += sign * (Number(m[2] || 1) * Math.min(Number(m[3]), 4));
+							else if (m[4]) sum += sign * Number(m[4]);
+						}
+						this.total = sum;
+					}
+					this.terms = [{ faces: 20, results: [{ result: this.total, active: true }] }];
+					this.dice = this.terms;
+					return this;
+				}
+				async getTooltip() { return ""; }
+			};
+
+			ctx.ChatMessage = {
+				getSpeaker: ({ actor } = {}) => ({ actor: actor?.id ?? "" }),
+				create: async data => {
+					const m = {
+						id: `m130_${chats130.length + 1}`,
+						content: data?.content ?? "",
+						flags: JSON.parse(JSON.stringify(data?.flags ?? {})),
+						isAuthor: true,
+						getFlag(ns, key) { return this.flags?.[ns]?.[key]; },
+						async setFlag(ns, key, val) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][key] = val; },
+					};
+					chats130.push(m);
+					return m;
+				},
+			};
+			ctx.game.messages = { contents: chats130, get: id => chats130.find(m => m.id === id), [Symbol.iterator]: () => chats130[Symbol.iterator]() };
+			ctx.game.users = { activeGM: { id: "u1", isSelf: true }, contents: [{ id: "u1", isGM: true, active: true }] };
+			ctx.game.user.isGM = true;
+			ctx.game.user.id = "u1";
+			ctx.game.user.targets = new Set();
+
+			const mkItem130 = (id, name, type, sys = {}) => {
+				const it = {
+					id, uuid: `Item.${id}`, name, type, isOwner: true,
+					system: { destroyed: false, loaded: true, cascading: false, ...sys },
+					getTags: () => sys.tags ?? sys.profiles?.[0]?.tags ?? [],
+					currentProfile: () => sys.profiles?.[0] ?? null,
+					async update(patch) {
+						for (const [k, v] of Object.entries(patch)) {
+							const segs = k.split(".");
+							let cur = it;
+							for (let i = 0; i < segs.length - 1; i++) { cur[segs[i]] = cur[segs[i]] ?? {}; cur = cur[segs[i]]; }
+							cur[segs[segs.length - 1]] = v;
+						}
+					},
+				};
+				itemMap130.set(it.uuid, it);
+				return it;
+			};
+
+			const mkActor130 = (id, name, {
+				type = "mech", frameLid = "mf_standard_pattern_i_everest", items = [], talents = [],
+				hp = 12, maxHp = 12, heat = 0, maxHeat = 8, burn = 0, armor = 1, size = 1,
+				evasion = 10, edef = 10, grit = 2, speed = 4, save = 12, sensor = 10,
+				hull = 1, agi = 1, sys = 1, eng = 1, structure = 4, maxStructure = 4, stress = 4, repairs = 4,
+				ownerUuid = null, lid = "", tags = [],
+			} = {}) => {
+				const pilot = type === "mech" ? {
+					id: `p_${id}`, uuid: `Actor.p_${id}`, name: `${name}驾驶员`, type: "pilot", isOwner: true,
+					system: { grit },
+					itemTypes: { talent: talents.map(([tl, rk]) => ({ type: "talent", system: { lid: tl, curr_rank: rk, counters: [] } })) },
+					items: talents.map(([tl, rk]) => ({ type: "talent", system: { lid: tl, curr_rank: rk, counters: [] } })),
+				} : null;
+				const flags = {};
+				const statuses = new Set();
+				const effects = [];
+				const actor = {
+					id, uuid: `Actor.${id}`, name, type, isOwner: true,
+					statuses, flags, effects,
+					items: [
+						...(type === "mech" ? [{ type: "frame", system: { lid: frameLid } }] : []),
+						...items,
+					],
+					getTags: () => tags,
+					is_mech: () => type === "mech",
+					is_npc: () => type === "npc",
+					is_deployable: () => type === "deployable",
+					system: {
+						lid, tags,
+						hp: { value: hp, max: maxHp },
+						heat: { value: heat, max: maxHeat },
+						overshield: { value: 0 },
+						burn, armor, size, evasion, edef, speed, save, grit, sensor_range: sensor,
+						hull, agi, sys, eng,
+						repairs: { value: repairs, max: Math.max(repairs, 4) },
+						structure: { value: structure, max: maxStructure },
+						stress: { value: stress, max: stress },
+						resistances: {},
+						statuses: {},
+						action_tracker: { reaction: true },
+						pilot: pilot ? { value: pilot } : undefined,
+						...(ownerUuid ? { owner: ownerUuid, deployer: ownerUuid } : {}),
+					},
+					getFlag(ns, k) { return flags?.[ns]?.[k]; },
+					async setFlag(ns, k, v) { flags[ns] = flags[ns] ?? {}; flags[ns][k] = v; },
+					async unsetFlag(ns, k) { if (flags?.[ns]) delete flags[ns][k]; },
+					async toggleStatusEffect(st, { active } = {}) {
+						const want = active === undefined ? !statuses.has(st) : Boolean(active);
+						if (want) statuses.add(st); else statuses.delete(st);
+						actor.system.statuses[st] = want;
+					},
+					async createEmbeddedDocuments(docType, list) {
+						if (docType === "ActiveEffect") {
+							const created = list.map((e, idx) => ({
+								...e,
+								id: `ae_${id}_${effects.length + idx + 1}`,
+								getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+							}));
+							effects.push(...created);
+							return created;
+						}
+						return [];
+					},
+					async deleteEmbeddedDocuments(docType, ids) {
+						if (docType === "ActiveEffect") {
+							for (const did of ids) {
+								const ix = effects.findIndex(e => e.id === did);
+								if (ix >= 0) effects.splice(ix, 1);
+							}
+						}
+					},
+					async update(patch) {
+						for (const [k, v] of Object.entries(patch)) {
+							const segs = k.split(".");
+							let cur = actor;
+							for (let i = 0; i < segs.length - 1; i++) { cur[segs[i]] = cur[segs[i]] ?? {}; cur = cur[segs[i]]; }
+							cur[segs[segs.length - 1]] = v;
+						}
+					},
+				};
+				for (const it of actor.items) { it.actor = actor; it.parent = actor; }
+				actorMap130.set(actor.uuid, actor);
+				return actor;
+			};
+
+			const scene130 = {
+				id: "s130",
+				grid: { size: 100, distance: 1 },
+				dimensions: { size: 100 },
+				tokens: [],
+				templates: templates130,
+				regions: regions130,
+				async createEmbeddedDocuments(docType, list) {
+					if (docType === "Region") {
+						const created = list.map((r, i) => ({
+							...r, id: `reg130_${regions130.length + i + 1}`,
+							flags: JSON.parse(JSON.stringify(r.flags ?? {})),
+							getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+							async setFlag(ns, k, v) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][k] = v; },
+						}));
+						regions130.push(...created);
+						return created;
+					}
+					if (docType === "Token") {
+						const created = [];
+						for (const spec of list) {
+							const tid = `sp130_${tokens130.length + 1}`;
+							const subActor = mkActor130(`a_${tid}`, spec.name ?? "构造体", {
+								type: "deployable",
+								hp: spec.delta?.system?.hp?.value ?? 10,
+								maxHp: spec.delta?.system?.hp?.max ?? 10,
+								heat: spec.delta?.system?.heat?.value ?? 0,
+								maxHeat: spec.delta?.system?.heat?.max ?? 5,
+								evasion: spec.delta?.system?.evasion ?? 5,
+								edef: spec.delta?.system?.edef ?? 5,
+								size: spec.width ?? 1,
+							});
+							const tok = mkTok130(tid, subActor, (spec.x || 0) / 100, (spec.y || 0) / 100, spec.disposition ?? 1, spec.width ?? 1, spec.flags ?? {});
+							created.push(tok.document);
+						}
+						return created;
+					}
+					return [];
+				},
+				async deleteEmbeddedDocuments(docType, ids) {
+					if (docType === "Region") {
+						for (const id of ids) {
+							const ix = regions130.findIndex(r => r.id === id);
+							if (ix >= 0) regions130.splice(ix, 1);
+						}
+					} else if (docType === "Token") {
+						for (const id of ids) {
+							const ix = tokens130.findIndex(t => t.id === id);
+							if (ix >= 0) tokens130.splice(ix, 1);
+							const ix2 = scene130.tokens.findIndex(t => t.id === id);
+							if (ix2 >= 0) scene130.tokens.splice(ix2, 1);
+						}
+					} else if (docType === "MeasuredTemplate") {
+						for (const id of ids) {
+							const ix = templates130.findIndex(t => t.id === id);
+							if (ix >= 0) templates130.splice(ix, 1);
+						}
+					}
+				},
+			};
+
+			const mkTok130 = (id, actor, gx, gy, disp = 1, sz = 1, initFlags = {}) => {
+				const doc = {
+					id, uuid: `Scene.s130.Token.${id}`, name: actor.name, actor, actorId: actor.id, parent: scene130,
+					x: gx * 100, y: gy * 100, width: sz, height: sz, elevation: 0, disposition: disp, hidden: false,
+					flags: JSON.parse(JSON.stringify(initFlags)),
+					getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+					async setFlag(ns, k, v) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][k] = v; },
+					async update(patch) { Object.assign(this, patch); },
+				};
+				const tok = {
+					id, uuid: doc.uuid, name: actor.name, actor, document: doc,
+					get x() { return doc.x; },
+					get y() { return doc.y; },
+					get center() { return { x: doc.x + (doc.width * 100) / 2, y: doc.y + (doc.height * 100) / 2 }; },
+					setTarget() {},
+				};
+				doc.object = tok;
+				actor.token = doc;
+				tokens130.push(tok);
+				scene130.tokens.push(doc);
+				tokenMap130.set(doc.uuid, doc);
+				return tok;
+			};
+
+			ctx.canvas = {
+				scene: scene130,
+				grid: {
+					size: 100, distance: 1, isGridless: false,
+					getOffset: ({ x, y }) => ({ i: Math.round(x / 100), j: Math.round(y / 100) }),
+					getCenterPoint: ({ i, j }) => ({ x: i * 100 + 50, y: j * 100 + 50 }),
+					measurePath: pts => ({ spaces: Math.max(Math.abs(Math.round((pts[1].x - pts[0].x) / 100)), Math.abs(Math.round((pts[1].y - pts[0].y) / 100))) }),
+				},
+				tokens: { placeables: tokens130, controlled: [], get: id => tokens130.find(t => t.id === id) ?? null },
+			};
+			ctx.fromUuidSync = u => tokenMap130.get(u) ?? actorMap130.get(u) ?? itemMap130.get(u) ?? null;
+
+			const steps130 = new Map([
+				["consumeCorePower", async () => true],
+				["checkItemLimited", async () => true],
+				["applySelfHeat", async state => {
+					const v = Number(state?.data?.self_heat) || 0;
+					if (v > 0 && state?.actor?.system?.heat) state.actor.system.heat.value += v;
+					return true;
+				}],
+				["updateOverchargeActor", async () => true],
+				["initActivationData", async () => true],
+				["initSystemUseData", async () => true],
+				["applyRecharge", async () => true],
+				["printSystemCard", async () => true],
+				["printGenericCard", async () => true],
+				["printGenericHTML", async () => true],
+				["initAttackData", async () => true],
+				["rollAttacks", async () => true],
+				["setDamageTags", async () => true],
+				["showDamageHUD", async () => true],
+				["rollReliable", async () => true],
+				["rollNormalDamage", async () => true],
+				["rollCritDamage", async () => true],
+				["printDamageCard", async () => true],
+				["preStructureRollChecks", async () => true],
+				["rollStructureTable", async () => true],
+				["secondaryStructureRoll", async state => {
+					const r = await new ctx.Roll("1d6").evaluate();
+					const tot = Number(r.total) || 1;
+					state.data = {
+						...(state.data ?? {}),
+						title: tot <= 3 ? "Weapon Destruction" : "System Destruction",
+						desc: tot <= 3 ? "A weapon is destroyed." : "A system is destroyed.",
+						result: { roll: r, total: String(tot) },
+					};
+					return true;
+				}],
+				["noStructureRemaining", async () => true],
+				["checkStructureMultipleOnes", async () => true],
+				["structureInsertDismembermentButton", async () => true],
+				["structureInsertSecondaryRollButton", async () => true],
+				["rollOverheatTable", async () => true],
+				["printStructureCard", async () => true],
+				["structureInsertCascadeRollButton", async () => true],
+				["initCascadeData", async () => true],
+				["cascadeRoll", async () => true],
+				["cascadeUpdateItems", async () => true],
+				["rollBurnCheck", async () => true],
+				["checkBurnResult", async () => true],
+				["preOverheatRollChecks", async () => true],
+				["printOverheatCard", async () => true],
+				["initStatRollData", async () => true],
+				["rollCheck", async () => true],
+				["printStatRollCard", async () => true],
+			]);
+			ctx.game.lancer.flowSteps = steps130;
+			ctx.game.lancer.flows = new Map([
+				["StatRollFlow", class TestStat130 {
+					constructor(uuid, data) { this.actor = ctx.fromUuidSync(uuid); this.state = { actor: this.actor, data: { ...data, acc_diff: { base: { accuracy: 0, difficulty: 0 } } } }; }
+					async begin(d) {
+						if (d) Object.assign(this.state.data, d);
+						await steps130.get("initStatRollData")(this.state, {});
+						const r = await new ctx.Roll("1d20").evaluate();
+						this.state.data.result = { roll: r };
+						return true;
+					}
+				}],
+				["DamageRollFlow", class TestDmg130 {
+					constructor(uuid, data) { this.actor = ctx.fromUuidSync(uuid); this.state = { actor: this.actor, data: { ...data } }; }
+					async begin() { return true; }
+				}],
+			]);
+			L.patchLancerFlows();
+
+			// 为测试环境提供真实挂接了 patchTrueblackDamageCalc 的 damageCalc 原型方法（接收 Lancer 原生对象签名 { Kinetic, Energy, ... }）
+			const FakeActorCls130 = class {
+				async damageCalc(dmgObj, opts = {}) {
+					const entries = Array.isArray(dmgObj)
+						? dmgObj
+						: Object.entries(dmgObj ?? {}).map(([type, amount]) => ({ type, amount }));
+					const pv = L.previewDamageCalc(this, entries, opts);
+					if (!pv) return;
+					this.system.overshield.value = Math.max(0, (Number(this.system.overshield.value) || 0) - (Number(pv.overshieldUsed) || 0));
+					this.system.hp.value = Math.max(0, (Number(this.system.hp.value) || 0) - (Number(pv.hpLoss) || 0));
+					if (pv.heatGain > 0) this.system.heat.value = (Number(this.system.heat.value) || 0) + pv.heatGain;
+					if (pv.burnGain > 0) this.system.burn = (Number(this.system.burn) || 0) + pv.burnGain;
+				}
+			};
+			const prevLancerActorCls130 = ctx.CONFIG.Actor.documentClass;
+			ctx.CONFIG.Actor.documentClass = FakeActorCls130;
+			L.patchTrueblackDamageCalc();
+			const bindDamageCalc130 = a => { a.damageCalc = FakeActorCls130.prototype.damageCalc; return a; };
+
+			const mkActionCard130 = (actor, item, title, effectHtml = "") => ({
+				id: `ac130_${Math.random().toString(36).slice(2, 8)}`,
+				speaker: { actor: actor.id },
+				content: `<div class="card" data-uuid="${item?.uuid ?? actor.uuid}"><div class="lancer-header">${title}</div><div class="effect-text">${effectHtml || item?.system?.effect || ""}</div></div>`,
+				flags: { lancer: { actionData: { actorUuid: actor.uuid, system: item?.id, action: { name: title, detail: effectHtml } } } },
+				isAuthor: true,
+				getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+				async setFlag(ns, k, v) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][k] = v; },
+			});
+			const mkAtkMsg130 = (actor, item, targets, { isTech = false, invade = false, actionName = "", effectText = "" } = {}) => ({
+				id: `am130_${Math.random().toString(36).slice(2, 8)}`,
+				speaker: { actor: actor.id },
+				content: `<div class="card"><div class="lancer-header">${actionName || item?.name || "攻击"}</div><div class="effect-text">${effectText}</div></div>`,
+				flags: {
+					lancer: { attackData: { attackerUuid: actor.token?.uuid ?? actor.uuid, attackerItemUuid: item?.uuid ?? null, ...(isTech ? { invade } : {}), targets } },
+					"lancer-cn": {
+						...(isTech ? { techActionMeta: { title: actionName || item?.name || "", actionName: actionName || item?.name || "", effect: effectText, invade } } : {}),
+					},
+				},
+				isAuthor: true,
+				getFlag(ns, k) { return this.flags?.[ns]?.[k]; },
+				async setFlag(ns, k, v) { this.flags[ns] = this.flags[ns] ?? {}; this.flags[ns][k] = v; },
+				async update(patch) {
+					if (patch?.["flags.lancer.attackData"]) this.flags.lancer.attackData = patch["flags.lancer.attackData"];
+				},
+			});
+
+			// === 1. 底座强化解析器与共享引擎测试 ===
+			const pcpSaves = L.parseSavesInText("排斥：敌对角色必须通过机体豁免，否则向指定方向推动3格；吸引：角色必须通过机体豁免，否则陷入固定状态。", 12);
+			ok(pcpSaves.length === 2 && pcpSaves[0].saveId !== pcpSaves[1].saveId && pcpSaves[1].failStatuses.includes("immobilized"), "v1.30 底座：同属性双豁免（排斥/吸引）拆分为两条独立豁免");
+			const tss3Saves = L.parseSavesInText("被其穿过的所有角色必须通过机体豁免，否则伏卧。如果目标撞上物件或地形，则停止移动，受到1d6动能伤害，并必须通过机体豁免，否则陷入晕眩状态。", 12);
+			ok(tss3Saves.length === 2 && tss3Saves[0].failStatuses.includes("prone") && tss3Saves[1].failStatuses.includes("stunned"), "v1.30 底座：力量总成 III 穿过/撞墙双机体豁免准确拆分");
+			const empSaves = L.parseSavesInText("所有不具生物标签的角色必须通过系统豁免，否则陷入晕眩状态。", 12);
+			ok(empSaves.length === 1 && empSaves[0].excludeBiological === true, "v1.30 底座：EMP 脉冲正确识别 excludeBiological 标记");
+			const flakSaves = L.parseSavesInText("飞行角色必须通过系统豁免，否则受到2d6爆炸伤害并立即着陆，直到其下一回合结束前不能飞行。", 12);
+			ok(flakSaves.length === 1 && flakSaves[0].stripFlyingOnFail === true, "v1.30 底座：高射炮/弹跳地雷正确识别迫降 stripFlyingOnFail 标记");
+			const wwSaves = L.parseSavesInText("目标必须通过敏捷豁免，否则清除全部燃烧并陷入缓慢。", 12);
+			ok(wwSaves.length === 1 && wwSaves[0].clearBurnOnFail === true, "v1.30 底座：白浴密封喷雾正确识别 clearBurnOnFail 标记");
+			ok(L.selfStatusesIn("你陷入晕眩状态，直到你下一回合结束。").auto.includes("stunned"), "v1.30 底座：selfStatusesIn 识别自身负面状态（晕眩）");
+			ok(L.isPersistentAoEText("直到你下一回合结束，制造一个溅射3的致盲强光区域。") === true, "v1.30 底座：闪光手榴弹持续区域识别为持久 AoE");
+			ok(L.isPersistentAoEText("激活后在爆发1区域内引爆，角色必须通过敏捷豁免，否则直到其下一回合结束只对邻接空格有视线。") === false, "v1.30 底座：闪光地雷瞬间引爆不被误判为持久 AoE");
+
+			// 万用基板（ms_omnibus_plate）协同引擎
+			const kiddMech = bindDamageCalc130(mkActor130("kidd_m", "基德", {
+				items: [
+					mkItem130("sys_omni", "万用基板", "mech_system", { lid: "ms_omnibus_plate" }),
+					mkItem130("sys_pebcac", "人因故障", "mech_system", { lid: "ms_pebcac", type: "Tech", actions: [{ name: "人因故障", activation: "Quick Tech" }] }),
+					mkItem130("sys_forge2", "“锻炉二型”副官班组", "mech_system", { lid: "ms_forge_2_subaltern_squad" }),
+				],
+			}));
+			const tokKidd = mkTok130("t_kidd", kiddMech, 0, 0, 1);
+			const plateDep = mkActor130("dep_omni", "万用基板", { type: "deployable", lid: "dep_万用基板", hp: 10, maxHp: 10, ownerUuid: kiddMech.uuid });
+			mkTok130("t_omni", plateDep, 2, 0, 1);
+			const utilDep = mkActor130("dep_util", "多功能无人机", { type: "deployable", lid: "dep_多功能无人机", hp: 5, maxHp: 5, ownerUuid: kiddMech.uuid });
+			const tokUtil = mkTok130("t_util", utilDep, 2, 0, 1);
+			ok(L.isDeployableOnOmnibusPlate(tokUtil, utilDep) === true, "v1.30 万用基板：识别置于基板上的大小 1 无人机");
+			ok(L.deployableBurstRadius(tokUtil, 2) === 3 && L.deployableAdjRange(tokUtil) === 2, "v1.30 万用基板：爆发 +1（2 → 3）且邻接触发范围扩至 2 格");
+			ok(L.previewDamageCalc(utilDep, [{ type: "Kinetic", amount: 8 }], {}).hpLoss === 4, "v1.30 万用基板：基板上无人机获得全伤害抗性（8 → 4）");
+			const farAllyU = mkActor130("ally_u3", "距3格盟友", {});
+			mkTok130("t_au3", farAllyU, 5, 0, 1);
+			const farFoeU = mkActor130("foe_u3", "距3格敌机", { type: "npc" });
+			mkTok130("t_fu3", farFoeU, 5, 0, -1);
+			ok(L.utilityDroneAuraFor(farAllyU).acc === 1 && L.utilityDroneAuraFor(farFoeU).diff === 1, "Official P1 多功能无人机 + 万用基板：爆发 3 生效（盟友 +1 准、敌方 +1 难）");
+			const utilStat = { actor: farAllyU, data: { path: "system.hull", title: "机体豁免", acc_diff: { base: { accuracy: 0, difficulty: 0 } } } };
+			await steps130.get("initStatRollData")(utilStat, {});
+			ok(utilStat.data.acc_diff.base.accuracy === 1, "Official P1 多功能无人机：initStatRollData 自动为盟友注入 +1 准度");
+
+			// === 2. 核心规则书 P2（26 项全覆盖） ===
+			const p2WpnLoad = mkItem130("w_load130", "重型装填炮", "mech_weapon", { loaded: false, tags: [{ lid: "tg_loading", is_loading: true }], profiles: [{ type: "Cannon", range: [{ type: "Range", val: 10 }], damage: [{ type: "Explosive", val: "2d6" }], tags: [{ lid: "tg_loading", is_loading: true }] }] });
+			const p2Mech = bindDamageCalc130(mkActor130("p2_m", "P2测试机", {
+				size: 2, heat: 3, maxHeat: 8, burn: 3, armor: 0,
+				items: [
+					p2WpnLoad,
+					mkItem130("sys_smoke", "A型烟雾弹", "mech_system", { lid: "ms_pattern_a_smoke_charges" }),
+					mkItem130("sys_stab", "稳定结构", "mech_system", { lid: "ms_stable_structure" }),
+					mkItem130("sys_t1f", "一式飞行系统", "mech_system", { lid: "ms_type_i_flight_system" }),
+					mkItem130("sys_cable", "强化缆绳", "mech_system", { lid: "ms_reinforced_cabling" }),
+					mkItem130("sys_feed", "外部弹药进给器", "mech_system", { lid: "ms_external_ammo_feed" }),
+					mkItem130("sys_sing", "奇点动力", "mech_system", { lid: "ms_singularity_motivator" }),
+					mkItem130("sys_inter", "拦截场", "mech_system", { lid: "ms_interdiction_field" }),
+					mkItem130("sys_flasha", "闪现锚点", "mech_system", { lid: "ms_flash_anchor" }),
+					mkItem130("sys_bulw", "壁垒模组", "mech_system", { lid: "ms_bulwark_mods" }),
+					mkItem130("sys_expc", "扩张间隔", "mech_system", { lid: "ms_expanded_compartment" }),
+					mkItem130("sys_ramj", "冲压式喷气发动机", "mech_system", { lid: "ms_ramjet" }),
+				],
+			}));
+			const tokP2 = mkTok130("t_p2", p2Mech, 10, 0, 1);
+			const p2Enemy = bindDamageCalc130(mkActor130("p2_e", "P2敌机", { type: "npc", heat: 0, maxHeat: 10, tags: [] }));
+			const tokP2E = mkTok130("t_p2e", p2Enemy, 12, 0, -1);
+
+			// P2 #1 烟雾弹 / #2 稳定结构 / #3 一式飞行 / #4 强化缆绳 / #5 便携掩体 / #6 补给无人机
+			const regBefore = regions130.length;
+			ctx.game.user.targets = new Set([tokP2]);
+			await L.executeCardRider(null, { actor: p2Mech }, "placeSmokeCover:2");
+			ok(regions130.length === regBefore + 1 && regions130[regions130.length - 1].flags["lancer-cn"].tempSmokeRegion === true, "Core P2 #1：A 型烟雾弹生成临时软掩护区");
+			const stabStat = { actor: p2Mech, data: { path: "system.hull", title: "避免击退与伏卧豁免", acc_diff: { base: { accuracy: 0, difficulty: 0 } } } };
+			await steps130.get("initStatRollData")(stabStat, {});
+			ok(stabStat.data.acc_diff.base.accuracy === 1, "Core P2 #2：稳定结构在避免击退/伏卧豁免中自动 +1 准度");
+			await L.executeTalentSheetAction(p2Mech, "typeIFlightToggle");
+			p2Mech.system.heat.value = 0;
+			ctx.game.combat = { id: "c130", started: true, round: 1, turn: 1, previous: { combatantId: "cb_p2" }, current: { combatantId: "cb_kidd" }, combatants: [{ id: "cb_p2", actor: p2Mech, token: tokP2.document }, { id: "cb_kidd", actor: kiddMech, token: tokKidd.document }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { turn: 1 }, {});
+			ok(p2Mech.system.heat.value === 3, "Core P2 #3：一式飞行系统（大小 2）回合末承受 2+1=3 热度");
+			ctx.game.user.targets = new Set([tokP2E]);
+			chats130.length = 0;
+			await L.executeCardRider(null, { actor: p2Mech }, "cablePullDownContest");
+			ok(chats130.some(m => m.flags?.["lancer-cn"]?.contest?.kind === "cablePullDown"), "Core P2 #4：强化缆绳「拖倒」发起机体对抗卡");
+			const bunkerDep = mkActor130("dep_bunk", "便携掩体", { type: "deployable", lid: "dep_便携掩体", hp: 10, maxHp: 10, ownerUuid: p2Mech.uuid });
+			mkTok130("t_bunk", bunkerDep, 10, 0, 1);
+			const farAtkTok = mkTok130("t_farb", mkActor130("far_b", "远程炮兵", { type: "npc" }), 18, 0, -1);
+			ok(L.isInsidePortableBunkerForExternalAoE(p2Mech, tokP2, farAtkTok) === true && L.previewDamageCalc(p2Mech, [{ type: "Explosive", amount: 8 }], { dmgCtx: { isAoe: true, attackerUuid: farAtkTok.uuid } }).hpLoss === 4, "Core P2 #5：便携掩体内角色对外部范围伤害获得抗性（8 → 4）");
+			const restockDep = mkActor130("dep_restock", "补给无人机", { type: "deployable", lid: "dep_补给无人机", hp: 5, maxHp: 5, ownerUuid: p2Mech.uuid });
+			mkTok130("t_restock", restockDep, 10, 1, 1);
+			p2Mech.system.heat.value = 5;
+			await p2Mech.toggleStatusEffect("impaired", { active: true });
+			p2WpnLoad.system.loaded = false;
+			rollQueue130.push(4);
+			await L.executeCardRider(null, { actor: p2Mech }, "activateRestockDrone");
+			ok(p2Mech.system.heat.value === 1 && !p2Mech.statuses.has("impaired") && p2WpnLoad.system.loaded === true && restockDep.system.hp.value === 0, "Core P2 #6：补给无人机冷却 1d6、清状况、装填武器并自毁解体");
+
+			// P2 #7 白浴 / #8 蒺藜 / #9 充能标桩 / #10 周边指令基板 / #11 磁能盾 / #12 追踪漏洞 / #13 绿洲墙 / #14 奇点动力
+			p2Mech.system.burn = 4;
+			ctx.game.user.targets = new Set([tokP2]);
+			await L.executeCardRider(null, { actor: p2Mech }, "whitewashAlly");
+			ok(p2Mech.system.burn === 0 && p2Mech.statuses.has("slow"), "Core P2 #7：白浴密封喷雾清除全部燃烧并施加缓慢");
+			await p2Mech.toggleStatusEffect("slow", { active: false });
+			const regBeforeCal = regions130.length;
+			await L.executeCardRider(null, { actor: p2Mech }, "placeCaltropZone");
+			ok(regions130.length === regBeforeCal + 1 && regions130[regions130.length - 1].flags["lancer-cn"].caltropZone === true, "Core P2 #8：蒺藜发射器铺设溅射 1 蒺藜困难区");
+			ctx.canvas.tokens.controlled = [tokP2E];
+			rollQueue130.push(2);
+			await L.executeCardSave(mkActionCard130(p2Mech, mkItem130("sys_stake", "充能标桩", "mech_system", { lid: "ms_charged_stake" }), "充能标桩"), { key: "hull", path: "system.hull", label: "机体豁免", dc: 12, failStatuses: ["immobilized"] });
+			ok(Boolean(L.getCombatState(p2Enemy).chargedStakeByUuid) && p2Enemy.statuses.has("immobilized") && L.isCoreSustainedImmobilized(p2Enemy) === true, "Core P2 #9：充能标桩豁免失败绑定受保护固定");
+			rollQueue130.push(18);
+			await L.executeCardRider(null, { actor: p2Enemy }, "chargedStakeEscape");
+			ok(!L.getCombatState(p2Enemy).chargedStakeByUuid && !p2Enemy.statuses.has("immobilized"), "Core P2 #9：充能标桩拔桩机体豁免成功解除固定");
+			const pcpDep = mkActor130("dep_pcp", "周边指令基板", { type: "deployable", lid: "dep_周边指令基板", hp: 5, maxHp: 5, ownerUuid: p2Mech.uuid });
+			const tokPcp = mkTok130("t_pcp", pcpDep, 14, 0, 1);
+			rollQueue130.push(3);
+			const pcpMsg = await ctx.ChatMessage.create({ content: "周边指令基板", flags: { "lancer-cn": { pcpTokenId: tokPcp.id } } });
+			await L.executeCardSave(pcpMsg, { key: "hull", path: "system.hull", label: "吸引·机体豁免", dc: 12, failStatuses: ["immobilized"] });
+			ok(L.getCombatState(p2Enemy).pcpAttractTokenId === tokPcp.id && p2Enemy.statuses.has("immobilized"), "Core P2 #10：周边指令基板「吸引」豁免失败绑定固定");
+			await L.onCoverAuraDeleteToken(tokPcp.document);
+			ok(!L.getCombatState(p2Enemy).pcpAttractTokenId && !p2Enemy.statuses.has("immobilized"), "Core P2 #10：摧毁周边指令基板自动释放被固定目标");
+			ctx.game.user.targets = new Set([tokP2]);
+			await L.executeCardRider(null, { actor: p2Mech }, "toggleMagneticShieldResist");
+			ok(p2Mech.statuses.has("resistance_kinetic") && p2Mech.statuses.has("resistance_explosive"), "Core P2 #11：磁能盾一键切换动能与爆炸抗性");
+			await L.executeCardRider(null, { actor: p2Mech }, "toggleMagneticShieldResist");
+			await L.onCreateChatMessage(mkAtkMsg130(p2Mech, mkItem130("sys_tbug", "追踪漏洞", "mech_system", { lid: "ms_tracking_bug", type: "Tech" }), [{ uuid: tokP2E.uuid, hit: true, crit: false }], { isTech: true, actionName: "追踪漏洞" }), {}, "u1");
+			ctx.game.user.isGM = false;
+			ok(Boolean(L.getCombatState(p2Enemy).trackingBugByUuid) && await L.beginBasicAction(p2Enemy, "npcHide") === false, "Core P2 #12：追踪漏洞命中标记并禁止目标躲藏");
+			ctx.game.user.isGM = true;
+			await L.executeCardRider(null, { actor: p2Mech }, "toggleOasisWallResist");
+			ok(p2Mech.statuses.has("resistance_energy"), "Core P2 #13：绿洲墙一键切换能量抗性");
+			await L.executeCardRider(null, { actor: p2Mech }, "toggleOasisWallResist");
+			chats130.length = 0;
+			await p2Mech.damageCalc({ Kinetic: 3 }, { dmgCtx: { attackerUuid: tokP2E.uuid } });
+			ok(chats130.some(m => m.flags?.["lancer-cn"]?.singularityPrompt?.actorUuid), "Core P2 #14：奇点动力受击后弹出 1/轮反应瞬移提示卡");
+
+			// P2 #15 虫巢无人机 / #16 哨兵无人机 / #17 EMP 脉冲 / #18 病毒逻辑套件 / #19 拦截场 / #20 自动装填无人机 / #21 外部弹药进给器 / #22 夹钳炸弹 / #23 超立方体 / #24 静滞护盾 / #25 闪现锚点 / #26 冗余系统升级
+			const hiveDep = mkActor130("dep_hive", "虫巢无人机", { type: "deployable", lid: "dep_虫巢无人机", hp: 5, maxHp: 5, ownerUuid: p2Mech.uuid });
+			mkTok130("t_hive", hiveDep, 20, 0, 1);
+			const hiveFoe = mkActor130("hive_f", "虫巢敌机", { type: "npc" });
+			const tokHiveF = mkTok130("t_hivef", hiveFoe, 22, 0, -1);
+			ok(Boolean(L.findHostileHiveDroneFor(hiveFoe, tokHiveF)), "Core P2 #15：虫巢无人机识别爆发 2 范围内敌对目标");
+			const sentDep = mkActor130("dep_sent", "哨兵无人机", { type: "deployable", lid: "dep_哨兵无人机", hp: 5, maxHp: 5, ownerUuid: p2Mech.uuid });
+			mkTok130("t_sent", sentDep, 24, 0, 1);
+			ok(Boolean(L.findHostileSentinelDroneForAttacker(hiveFoe, tokHiveF)), "Core P2 #16：哨兵无人机识别爆发 2 内发动攻击的敌方");
+			const bioFoe = mkActor130("bio_f", "生物敌兵", { type: "npc", tags: [{ lid: "tg_biological", is_biological: true }] });
+			const tokBioF = mkTok130("t_biof", bioFoe, 26, 0, -1);
+			ctx.canvas.tokens.controlled = [tokBioF, tokHiveF];
+			rollQueue130.push(2);
+			const empCard = mkActionCard130(p2Mech, mkItem130("sys_emp", "EMP脉冲", "mech_system", { lid: "ms_emp_pulse" }), "EMP脉冲");
+			const empRes1 = await L.executeCardSave(empCard, { key: "sys", path: "system.sys", label: "系统豁免", dc: 12, failStatuses: ["stunned"], excludeBiological: true });
+			ok(empRes1.length === 1 && !bioFoe.statuses.has("stunned") && hiveFoe.statuses.has("stunned") && L.getCombatState(hiveFoe).empPulsedScene === true, "Core P2 #17：EMP 脉冲跳过生物单位并对机械敌方施加 1/场景晕眩");
+			await hiveFoe.toggleStatusEffect("stunned", { active: false });
+			ctx.canvas.tokens.controlled = [tokHiveF];
+			rollQueue130.push(2);
+			await L.executeCardSave(empCard, { key: "sys", path: "system.sys", label: "系统豁免", dc: 12, failStatuses: ["stunned"], excludeBiological: true });
+			ok(!hiveFoe.statuses.has("stunned"), "Core P2 #17：EMP 脉冲同一目标每场景二次豁免失败不再晕眩");
+			await L.onCreateChatMessage(mkAtkMsg130(p2Mech, mkItem130("sys_vls", "病毒逻辑套件", "mech_system", { lid: "ms_viral_logic_suite", type: "Tech" }), [{ uuid: tokHiveF.uuid, hit: true, crit: false }], { isTech: true, invade: true, actionName: "放逐" }), {}, "u1");
+			hiveFoe.system.heat.value = 0;
+			await L.onOverwatchTokenUpdate(tokHiveF.document, { x: 2600, y: 0 }, { _preMoveSnap: { x: 2200, y: 0, elevation: 0 } }, "u1");
+			ok(hiveFoe.system.heat.value === 6, "Core P2 #18：病毒逻辑套件「放逐」自愿移动 4 格承受 6 热度上限（4×2 封顶 6）");
+			await L.onCreateChatMessage(mkActionCard130(p2Mech, p2Mech.items.find(i => i.system?.lid === "ms_interdiction_field"), "拦截场"), {}, "u1");
+			ok(p2Mech.statuses.has("slow") && L.getCombatState(p2Mech).interdictionFieldActive === true, "Core P2 #19：拦截场开启自挂受保护缓慢");
+			await L.executeTalentSheetAction(p2Mech, "interdictionFieldOff");
+			ok(!p2Mech.statuses.has("slow") && L.getCombatState(p2Mech).interdictionFieldActive === false, "Core P2 #19：关闭拦截场自动解除缓慢");
+			const autoDep = mkActor130("dep_auto", "自动装填无人机", { type: "deployable", lid: "dep_自动装填无人机", hp: 5, maxHp: 5, ownerUuid: p2Mech.uuid });
+			const tokAuto = mkTok130("t_auto", autoDep, 10, 1, 1);
+			p2WpnLoad.system.loaded = false;
+			await L.executeTalentSheetAction(p2Mech, `autoloaderReload:${tokAuto.id}`);
+			ok(p2WpnLoad.system.loaded === true && L.getCombatState(autoDep).usedAutoloaderRound === true, "Core P2 #20：自动装填无人机 1/轮装填装填武器并标记本轮已用");
+			p2WpnLoad.system.loaded = false;
+			await L.onCreateChatMessage(mkActionCard130(p2Mech, p2Mech.items.find(i => i.system?.lid === "ms_external_ammo_feed"), "外置供弹系统"), {}, "u1");
+			ok(p2WpnLoad.system.loaded === true && L.getCombatState(p2Mech).usedExternalAmmoFeedRound === true, "Core P2 #21：外置供弹系统（1/轮）立即装填 1 件装填武器并记录本轮已用");
+			ctx.canvas.tokens.controlled = [tokHiveF];
+			rollQueue130.push(2);
+			await L.executeCardSave(mkActionCard130(p2Mech, mkItem130("sys_cbomb", "夹钳炸弹", "mech_system", { lid: "ms_clamp_bombs" }), "夹钳炸弹"), { key: "eng", path: "system.eng", label: "工程豁免", dc: 12, failStatuses: [] });
+			ok(Boolean(L.getCombatState(hiveFoe).clampBombAttached), "Core P2 #22：夹钳炸弹工程豁免失败成功附着目标");
+			await L.onOverwatchTokenUpdate(tokHiveF.document, { x: 3000, y: 0 }, { _preMoveSnap: { x: 2600, y: 0, elevation: 0 } }, "u1");
+			ok(!L.getCombatState(hiveFoe).clampBombAttached, "Core P2 #22：主动移动达到 4 格自动甩脱夹钳炸弹");
+			ctx.game.user.targets = new Set([tokP2]);
+			await L.executeCardRider(null, { actor: p2Mech }, "tesseractWillingAlly");
+			ok(p2Mech.statuses.has("immobilized") && p2Mech.statuses.has("flying") && tokP2.document.elevation === 6, "Core P2 #23：超立方体精准聚焦自愿友军浮空 6 格（固定+飞行）");
+			await L.executeTalentSheetAction(p2Mech, "tesseractDescend");
+			ok(!p2Mech.statuses.has("flying") && tokP2.document.elevation === 0, "Core P2 #23：超立方体浮空无害沉降归零");
+			chats130.length = 0;
+			rollQueue130.push(5);
+			await L.executeCardRider(null, { actor: p2Mech }, "stasisBarrierSwallow");
+			ok(chats130.some(m => m.content.includes("完全吞噬")), "Core P2 #24：静滞护盾 1d6 掷出 4+ 吞噬攻击");
+			await L.onCreateChatMessage(mkActionCard130(p2Mech, p2Mech.items.find(i => i.system?.lid === "ms_flash_anchor"), "闪现锚点"), {}, "u1");
+			ok(L.getCombatState(p2Mech).flashAnchorImmune === true && L.isStatusImmune(p2Mech, "prone") === true, "Core P2 #25：闪现锚点激活至下回合初免疫伏卧");
+			const rsuInfo = L.analyzeCard(mkActionCard130(p2Mech, mkItem130("sys_rsu", "冗余系统升级", "mech_system", { lid: "ms_redundant_systems_upgrade", tags: [{ lid: "tg_limited", val: 1 }] }), "冗余系统升级", "以快速动作执行稳住阵脚。"));
+			ok(Boolean(rsuInfo), "Core P2 #26：冗余系统升级受限快速稳住阵脚动作正常解析与计数");
+
+			// === 3. 核心规则书 P3（22 项全覆盖） ===
+			ok(L.ignoresDifficultTerrain(p2Mech) === true, "Core P3：壁垒模组自动无视困难地形");
+			await L.executeTalentSheetAction(p2Mech, "passengerControlToggle");
+			ok(p2Mech.statuses.has("impaired") && p2Mech.statuses.has("slow") && L.isCoreSustainedSlow(p2Mech) === true, "Core P3：扩张间隔交由乘客控制挂受损与受保护缓慢");
+			await L.executeTalentSheetAction(p2Mech, "passengerControlToggle");
+			await L.onCreateChatMessage(mkActionCard130(p2Mech, p2Mech.items.find(i => i.system?.lid === "ms_ramjet"), "冲压式喷气发动机"), {}, "u1");
+			ok(L.getCombatState(p2Mech).ramjetActive === true, "Core P3：冲压式喷气发动机激活标记推进+2与近战击退 2");
+			const bbInfo = L.analyzeCard(mkActionCard130(p2Mech, mkItem130("sys_bb", "BB突破/爆破炸药", "mech_system", { lid: "ms_bb_breach_blast_charges" }), "破门炸药", "物件自动受到30 AP爆炸伤害。"));
+			ok(bbInfo.weaponRiders?.some(r => r.kind === "objectDamage:30:Explosive:ap"), "Core P3：BB 突破/爆破炸药挂载 30 AP 物件爆炸快捷按钮");
+			const webDep = mkActor130("dep_web", "网颚陷阱", { type: "deployable", lid: "dep_网颚陷阱", hp: 5, maxHp: 5, ownerUuid: p2Mech.uuid });
+			const tokWeb = mkTok130("t_web", webDep, 28, 0, 1);
+			ctx.canvas.tokens.controlled = [tokHiveF];
+			rollQueue130.push(2);
+			await L.executeCardSave(await ctx.ChatMessage.create({ content: "网颚陷阱", flags: { "lancer-cn": { webjawTokenId: tokWeb.id } } }), { key: "hull", path: "system.hull", label: "机体豁免", dc: 12, failStatuses: ["immobilized"] });
+			ok(L.getCombatState(hiveFoe).webjawSnareTokenId === tokWeb.id && hiveFoe.statuses.has("immobilized"), "Core P3：网颚陷阱豁免失败绑定固定");
+			webDep.system.hp.value = 0;
+			await L.onCoverAuraActorUpdate(webDep, { system: { hp: { value: 0 } } });
+			ok(!L.getCombatState(hiveFoe).webjawSnareTokenId && !hiveFoe.statuses.has("immobilized"), "Core P3：网颚陷阱 HP 归零自动释放被固定角色");
+
+			// 黑冰模块（家族禁卫 I 2 格联动 + 计数器同步）、H0R_OS I/II/III、欧西里斯、刀剑律法、高射炮/滚筒/搁浅、阿修罗、科技狂热者、自走兵器库损毁校验
+			const biItem = mkItem130("sys_bi", "黑冰模块", "mech_system", { lid: "ms_black_ice_module", counters: [{ name: "黑冰", value: 0 }] });
+			const biMech = mkActor130("bi_m", "禁卫黑冰机", { talents: [["t_house_guard", 1]], items: [biItem] });
+			mkTok130("t_bi", biMech, 35, 0, 1);
+			const biAlly = mkActor130("bi_a", "2格友军", {});
+			const tokBiA = mkTok130("t_bia", biAlly, 37, 0, 1);
+			const biRollSt = { actor: p2Enemy, data: { attack_type: "Tech", acc_diff: { base: { accuracy: 0, difficulty: 0 }, targets: [{ target: tokBiA, accuracy: 0, difficulty: 0 }] }, hit_results: [] } };
+			await steps130.get("rollAttacks")(biRollSt, {});
+			ok(biRollSt.data.acc_diff.targets[0].difficulty === 1 && biItem.system.counters[0].value === 1, "Core P3：黑冰模块配合家族禁卫 I 于 2 格内生效（+1 难度）并同步系统计数器");
+
+			const gob130 = mkActor130("gob130", "哥布林130", {
+				items: [
+					mkItem130("sys_h1", "H0R_OS I", "mech_system", { lid: "ms_h0r_os_system_upgrade_i", type: "Tech" }),
+					mkItem130("sys_h2", "H0R_OS II", "mech_system", { lid: "ms_h0r_os_system_upgrade_ii", type: "Tech" }),
+					mkItem130("sys_h3", "H0R_OS III", "mech_system", { lid: "ms_h0r_os_system_upgrade_iii", type: "Tech" }),
+					mkItem130("sys_osi", "欧西里斯级NHP", "mech_system", { lid: "ms_osiris_class_nhp", type: "Tech" }),
+					mkItem130("sys_asura", "阿修罗级NHP", "mech_system", { lid: "ms_asura_class_nhp", actions: [{ name: "阿修罗协定", activation: "Protocol" }] }),
+					mkItem130("sys_wa1", "弹药库 I", "mech_system", { lid: "ms_walking_armory_1", destroyed: true, uses: { value: 6, max: 6 } }),
+				],
+				talents: [["t_walking_armory", 2]],
+			});
+			mkTok130("t_gob130", gob130, 40, 0, 1);
+			await L.onCreateChatMessage(mkAtkMsg130(gob130, gob130.items[1], [{ uuid: tokP2E.uuid, hit: true, crit: false }], { isTech: true, invade: true, actionName: "弹出能源核心" }), {}, "u1");
+			ok(L.getCombatState(p2Enemy).ejectPowerCoresHitScene === true, "Core P3：H0R_OS I「弹出能源核心」记录每目标每场景 1 次标记");
+			ctx.game.user.targets = new Set([tokP2E]);
+			const tokCntBefore = tokens130.length;
+			await L.executeCardRider(null, { actor: gob130 }, "spawnHorosConstruct:idealImage");
+			ok(tokens130.length === tokCntBefore + 1 && L.inferDeployableCoverSpec(tokens130[tokens130.length - 1].document)?.cover === "hard", "Core P3：H0R_OS II 一键部署大小 2 理想影像（自动硬性掩护）");
+			await L.executeCardRider(null, { actor: gob130 }, "spawnHorosConstruct:sigils");
+			const sigilTok = tokens130.find(t => t.document?.flags?.["lancer-cn"]?.horosSigilOwner);
+			ok(Boolean(sigilTok), "Core P3：H0R_OS III「维度纹章」一键生成 3 枚数据构造体");
+			p2Enemy.system.heat.value = 0;
+			await L.onOverwatchTokenUpdate(tokP2E.document, { x: sigilTok.x, y: sigilTok.y }, { _preMoveSnap: { x: sigilTok.x + 200, y: sigilTok.y, elevation: 0 } }, "u1");
+			ok(p2Enemy.system.heat.value === 2 && !tokens130.some(t => t.id === sigilTok.id), "Core P3：穿过维度纹章自动承受 2 热度且该构造体消失");
+			await L.onCreateChatMessage(mkAtkMsg130(gob130, gob130.items[3], [{ uuid: tokP2E.uuid, hit: true, crit: false }], { isTech: true, invade: true, actionName: "天界枷锁" }), {}, "u1");
+			ok(Boolean(L.getCombatState(p2Enemy).celestialShackles) && L.getCombatState(gob130).celestialShacklesTargetUuid === tokP2E.uuid, "Core P3：H0R_OS III「天界枷锁」记录原位坐标与施放者回传按钮");
+			await L.executeTalentSheetAction(gob130, "celestialShacklesSnap");
+			ok(!L.getCombatState(p2Enemy).celestialShackles && !L.getCombatState(gob130).celestialShacklesTargetUuid, "Core P3：天界枷锁自由动作回传并清除标记");
+			await L.onCreateChatMessage(mkAtkMsg130(gob130, gob130.items[4], [{ uuid: tokP2E.uuid, hit: true, crit: false }], { isTech: true, invade: true, actionName: "抛入杜阿特" }), {}, "u1");
+			ok(L.getCombatState(gob130).usedOsirisRound === true && L.getCombatState(gob130).osirisGate === 2, "Core P3：欧西里斯命中标记 1/轮并推进至第二门");
+			p2Enemy.system.action_tracker.reaction = true;
+			await L.executeCardRider(mkAtkMsg130(gob130, null, [{ uuid: tokP2E.uuid, hit: true, crit: false }], { isTech: true }), { actor: gob130 }, "lawOfBladesConsumeReaction");
+			ok(L.getCombatState(p2Enemy).reactionsUsedTurn >= 1, "Core P3：刀剑律法一键消耗命中目标反应额度");
+			await p2Enemy.toggleStatusEffect("flying", { active: true });
+			ctx.canvas.tokens.controlled = [tokP2E];
+			rollQueue130.push(2);
+			await L.executeCardSave(mkActionCard130(p2Mech, mkItem130("sys_flak", "高射炮发射器", "mech_system", { lid: "ms_flak_launcher" }), "高射炮发射器"), { key: "agi", path: "system.agi", label: "敏捷豁免", dc: 12, failStatuses: [], stripFlyingOnFail: true });
+			ok(!p2Enemy.statuses.has("flying") && L.getCombatState(p2Enemy).noFlyUntilTurnEnd === true && L.isStatusImmune(p2Enemy, "flying") === true, "Core P3：高射炮/弹跳地雷迫降并禁飞至下回合结束");
+			rollQueue130.push(2);
+			await L.executeCardSave(mkActionCard130(p2Mech, mkItem130("sys_grav", "搁浅炸药", "mech_system", { lid: "ms_grounding_charges" }), "重力手榴弹"), { key: "agi", path: "system.agi", label: "敏捷豁免", dc: 12, failStatuses: ["slow"] });
+			ok(L.getCombatState(p2Enemy).gravityGrenadeSlow === true && L.isCoreSustainedSlow(p2Enemy) === true, "Core P3：搁浅炸药「重力手榴弹」施加持续缓慢直至整回合不自愿移动");
+			await L.onCreateChatMessage(mkActionCard130(gob130, gob130.items[5], "阿修罗协定"), {}, "u1");
+			ctx.game.user.isGM = false;
+			ok(L.getCombatState(gob130).usedAsuraScene === true && await steps130.get("initActivationData")({ actor: gob130, item: gob130.items[5], data: { action: { name: "阿修罗协定", activation: "Protocol" } } }, {}) === false, "Core P3：阿修罗级 NHP 每场景 1 次使用限制拦截二次触发");
+			ctx.game.user.isGM = true;
+			ok(L.hasWalkingArmoryCharges(gob130, "thumper") === false, "Core P3：弹药库系统损毁时自走兵器库不再允许装载特殊弹药");
+
+			// === 4. 官方补充书 P1（17 项全覆盖） ===
+			// #1 紧急维修模块（0 骰跳过结构表 + 回满血）
+			const ermItem = mkItem130("sys_erm", "紧急维修模块", "mech_system", { lid: "ms_emergency_repair_module", uses: { value: 1, max: 1 } });
+			const ermMech = bindDamageCalc130(mkActor130("erm_m", "兰开斯特P1", { hp: 2, maxHp: 12, structure: 3, maxStructure: 4, repairs: 4, items: [ermItem] }));
+			mkTok130("t_erm", ermMech, 50, 0, 1);
+			await L.setCombatState(ermMech, { emergencyRepairStructReduce: true });
+			const ermRes = await steps130.get("rollStructureTable")({ actor: ermMech, data: { remStruct: 3 } }, {});
+			ok(ermRes === false && ermMech.system.hp.value === 12 && L.getCombatState(ermMech).emergencyRepairStructReduce === false, "Official P1 #1：紧急维修模块少掷 1 颗结构骰降至 0 骰直接跳过结构表并回满 HP");
+
+			// #2 多功能无人机（已在上方验证）
+			// #3 FABI（非因果律 + 仅命中消耗）
+			const fabiItem = mkItem130("sys_fabi", "FABI", "mech_system", { lid: "ms_field_approved_brass_ignorant_modifications" });
+			const fabiWpn = mkItem130("w_fabi", "突击步枪", "mech_weapon", { profiles: [{ type: "Rifle", range: [{ type: "Range", val: 10 }], damage: [{ type: "Kinetic", val: "1d6" }] }] });
+			const fabiMech = bindDamageCalc130(mkActor130("fabi_m", "FABI机甲", { items: [fabiItem, fabiWpn] }));
+			ctx.game.user.targets = new Set();
+			await L.onCreateChatMessage(mkActionCard130(fabiMech, fabiItem, "临场全武适配傻瓜式改造"), {}, "u1");
+			const fabiMiss = mkAtkMsg130(fabiMech, fabiWpn, [{ uuid: tokP2E.uuid, hit: false, crit: false }]);
+			await L.onCreateChatMessage(fabiMiss, {}, "u1");
+			ok(L.getCombatState(fabiMech).fabiArmed === true && fabiMiss.flags["lancer-cn"]?.cpDamageMod?.paracausal === true, "Official P1 #3：FABI 赋予不可减免且失手不消耗增能");
+			const fabiHit = mkAtkMsg130(fabiMech, fabiWpn, [{ uuid: tokP2E.uuid, hit: true, crit: false }]);
+			await L.onCreateChatMessage(fabiHit, {}, "u1");
+			ok(L.getCombatState(fabiMech).fabiArmed === false, "Official P1 #3：FABI 命中后消耗增能标记");
+
+			// #4 “烟囱”冷源（抗性前全局抢先吸热 + 满 6 爆发归零）
+			const smokeDep = mkActor130("dep_ss", "“烟囱”冷源", { type: "deployable", lid: "dep_smokestack_heatsink", hp: 10, maxHp: 10, heat: 0, maxHeat: 6, ownerUuid: fabiMech.uuid });
+			mkTok130("t_ss", smokeDep, 52, 0, 1);
+			mkTok130("t_fabi", fabiMech, 52, 1, 1);
+			fabiMech.system.heat.value = 0;
+			await L.addHeatCompat(fabiMech, 4, { external: false });
+			ok(fabiMech.system.heat.value === 0 && smokeDep.system.heat.value === 4, "Official P1 #4：烟囱冷源邻接优先代吸 4 热度（机甲保持 0 热）");
+			chats130.length = 0;
+			await L.addHeatCompat(fabiMech, 2, { external: false });
+			ok(smokeDep.system.hp.value === 0 && smokeDep.statuses.has("downandout") && chats130.some(m => m.content.includes("烟囱") && m.content.includes("1d6+3 穿甲能量")), "Official P1 #4：烟囱冷源达 6 热度自动爆发解体（1d6+3 穿甲能量）");
+
+			// #5 钉刺螺旋（双侧受保护固定 + 目标命中施放者解除）
+			const wwMech = bindDamageCalc130(mkActor130("ww_m", "白女巫", {
+				grit: 2,
+				items: [
+					mkItem130("sys_pspire", "钉刺螺旋", "mech_system", { lid: "ms_pinning_spire" }),
+					mkItem130("sys_symp", "共感护盾", "mech_system", { lid: "ms_sympathetic_shield" }),
+					mkItem130("sys_camus", "加缪之锋", "mech_system", { lid: "ms_camuss_razor" }),
+					mkItem130("sys_ferro", "铁磁钉壁", "mech_system", { lid: "ms_ferrospike_barrier" }),
+				],
+			}));
+			const tokWw = mkTok130("t_ww", wwMech, 60, 0, 1);
+			const spireFoe = bindDamageCalc130(mkActor130("sp_f", "被钉敌机", { type: "npc" }));
+			const tokSpF = mkTok130("t_spf", spireFoe, 61, 0, -1);
+			ctx.game.user.targets = new Set([tokSpF]);
+			await L.onCreateChatMessage(mkActionCard130(wwMech, wwMech.items[1], "钉刺螺旋"), {}, "u1");
+			ok(wwMech.statuses.has("immobilized") && spireFoe.statuses.has("immobilized") && L.isCoreSustainedImmobilized(spireFoe) === true, "Official P1 #5：钉刺螺旋同步施放者与目标双侧受保护固定");
+			await L.onCreateChatMessage(mkAtkMsg130(spireFoe, fabiWpn, [{ uuid: tokWw.uuid, hit: true, crit: false }]), {}, "u1");
+			ok(!wwMech.statuses.has("immobilized") && !spireFoe.statuses.has("immobilized"), "Official P1 #5：被钉目标武器命中施放者自动解除双侧钉刺螺旋");
+
+			// #6 共感护盾 & #7 加缪之锋
+			const sympAlly = bindDamageCalc130(mkActor130("symp_a", "共感友军", { hp: 12, maxHp: 12, armor: 0 }));
+			const tokSympA = mkTok130("t_sympa", sympAlly, 60, 1, 1);
+			ctx.game.user.targets = new Set([tokSympA]);
+			await L.onCreateChatMessage(mkActionCard130(wwMech, wwMech.items[2], "共感护盾"), {}, "u1");
+			ok(sympAlly.system.overshield.value === 6 && L.getCombatState(sympAlly).sympatheticShieldCasterUuid, "Official P1 #6：共感护盾赋予 4+毅力=6 护盾并绑定动能转伤");
+			chats130.length = 0;
+			await sympAlly.damageCalc({ Kinetic: 4 }, { dmgCtx: { attackerUuid: tokSpF.uuid } });
+			ok(sympAlly.system.overshield.value === 2 && chats130.some(m => m.flags?.["lancer-cn"]?.argonautShareCard?.entries?.[0]?.amount === 4 && m.content.includes("共感护盾")), "Official P1 #6：共感护盾护盾承伤（6 → 2）并发布等量减免前 4 动能传导结算卡给白女巫");
+			await L.onCreateChatMessage(mkActionCard130(wwMech, wwMech.items[3], "加缪之锋"), {}, "u1");
+			ok(L.getCombatState(wwMech).camusRazorArmed === true && Boolean(L.findCamusRazorReactor([{ uuid: tokSympA.uuid, hit: true }], spireFoe, fabiWpn)), "Official P1 #7：加缪之锋预备就绪并识别 5 格内动能/爆炸攻击触发干预");
+
+			// #8 广域支配 / #9 列王记 / #10 君王步态（帝王 3 护盾破盾联动）
+			const empMech = bindDamageCalc130(mkActor130("emp_m", "帝王", {
+				grit: 2, heat: 5, maxHeat: 10, armor: 0,
+				items: [
+					mkItem130("sys_dom", "广域支配", "mech_system", { lid: "ms_dominions_breadth" }),
+					mkItem130("sys_shah", "列王记", "mech_system", { lid: "ms_shahnameh" }),
+					mkItem130("sys_wok", "君王步态", "mech_system", { lid: "ms_the_walk_of_kings" }),
+					mkItem130("sys_ev_e", "爆炸性通风", "mech_system", { lid: "ms_explosive_vents" }),
+				],
+			}));
+			const tokEmp = mkTok130("t_emp", empMech, 70, 0, 1);
+			const empAlly = bindDamageCalc130(mkActor130("emp_a", "帝王友军", { hp: 12, maxHp: 12, armor: 0 }));
+			const tokEmpA = mkTok130("t_empa", empAlly, 71, 0, 1);
+			ctx.game.user.targets = new Set([tokEmpA]);
+			await L.onCreateChatMessage(mkActionCard130(empMech, empMech.items[1], "广域支配"), {}, "u1");
+			chats130.length = 0;
+			await empAlly.damageCalc({ Kinetic: 2 }, { dmgCtx: { attackerUuid: tokSpF.uuid } });
+			ok(empAlly.system.overshield.value === 0 && chats130.some(m => m.content.includes("广域支配") && m.content.includes("2 穿甲能量")), "Official P1 #8：广域支配破盾自动释放爆发 2 电脉冲");
+			ctx.game.user.targets = new Set([tokEmp]);
+			await L.onCreateChatMessage(mkActionCard130(empMech, empMech.items[2], "列王记"), {}, "u1");
+			ok(empMech.system.overshield.value === 6 && L.actorHasHeatResistance(empMech, { external: true }) === true && L.actorHasHeatResistance(empMech, { external: false }) === false, "Official P1 #9：列王记仅对外部来源热度提供抗性（不对自热生效）");
+			chats130.length = 0;
+			await empMech.damageCalc({ Kinetic: 8 }, { dmgCtx: { attackerUuid: tokSpF.uuid } });
+			ok(empMech.system.heat.value === 0 && chats130.some(m => m.content.includes("列王记") && m.content.includes("清除全部热度")), "Official P1 #9：列王记破盾自动清除全部热度");
+			ctx.game.user.targets = new Set([tokEmp]);
+			await L.onCreateChatMessage(mkActionCard130(empMech, empMech.items[3], "君王步态"), {}, "u1");
+			const empMelee = mkItem130("w_empm", "礼仪刃", "mech_weapon", { profiles: [{ type: "Melee", range: [{ type: "Threat", val: 1 }], damage: [{ type: "Energy", val: "1d6" }] }] });
+			chats130.length = 0;
+			const wokAtk = mkAtkMsg130(empMech, empMelee, [{ uuid: tokSpF.uuid, hit: true, crit: false }]);
+			await L.onCreateChatMessage(wokAtk, {}, "u1");
+			ok(wokAtk.flags["lancer-cn"]?.cpDamageMod?.ap === true && chats130.some(m => m.content.includes("君王步态") && m.content.includes("爆发 1")), "Official P1 #10：君王步态赋予近战 AP 且 1/回合近战命中释放爆发 1 脉冲");
+
+			// #11 猎人之艺二式 / #12 硬点强化 / #13 高速机动喷口 / #14 反线性时间 / #15 错乱年代表 / #16 狄律摩斯 / #17 死缓
+			const jkCard = L.analyzeCard(mkActionCard130(empMech, mkItem130("sys_jk2", "猎人之艺，二式", "mech_system", { lid: "ms_jäger_kunst_ii" }), "猎人之艺，二式", "失败方受到1d6动能伤害；可以自承2 AP动能伤害重掷。"));
+			ok(jkCard.nonAttackDamage?.damage?.[0]?.val === "1d6" && jkCard.weaponRiders?.some(r => r.kind === "jagerKunstContest"), "Official P1 #11：猎人之艺，二式拆离败者伤害并挂载致命交锋对抗按钮");
+			const calMech = bindDamageCalc130(mkActor130("cal_m", "卡利班", {
+				armor: 0,
+				items: [
+					mkItem130("sys_hp", "硬点强化", "mech_system", { lid: "ms_hardpoint_reinforcement" }),
+					mkItem130("sys_rmj", "高速机动喷口", "mech_system", { lid: "ms_rapid_maneuver_jets" }),
+				],
+			}));
+			const tokCal = mkTok130("t_cal", calMech, 80, 0, 1);
+			ctx.game.combat = { id: "c130", started: true, round: 1, turn: 2, combatant: { actor: calMech, token: tokCal.document }, combatants: [{ id: "cb_cal", actor: calMech, token: tokCal.document }] };
+			ok(L.previewDamageCalc(calMech, [{ type: "Kinetic", amount: 8 }], {}).hpLoss === 4, "Official P1 #12：硬点强化在己方回合且未缓慢/固定时赋予非热度全伤抗性（8 → 4）");
+			await calMech.toggleStatusEffect("slow", { active: true });
+			ok(L.previewDamageCalc(calMech, [{ type: "Kinetic", amount: 8 }], {}).hpLoss === 8, "Official P1 #12：硬点强化陷入缓慢时自动失效");
+			await calMech.toggleStatusEffect("slow", { active: false });
+			await L.executeTalentSheetAction(calMech, "rapidManeuverJets");
+			ok(calMech.system.heat.value === 1 && calMech.system.overshield.value === 3 && calMech.statuses.has("flying"), "Official P1 #13：高速机动喷口 1/轮推进赋予 +1 热、+3 护盾与飞行");
+			const rwAlly = mkActor130("rw_a", "受损盟友", {});
+			const tokRwA = mkTok130("t_rwa", rwAlly, 81, 0, 1);
+			await rwAlly.toggleStatusEffect("jammed", { active: true });
+			ctx.game.user.targets = new Set([tokRwA]);
+			await L.onCreateChatMessage(mkActionCard130(calMech, mkItem130("sys_rw", "反线性时间", "mech_system", { lid: "ms_rewrite" }), "反线性时间"), {}, "u1");
+			ok(!rwAlly.statuses.has("jammed") && calMech.statuses.has("jammed") && L.getCombatState(calMech).rewriteTurnsLeft === 2, "Official P1 #14：反线性时间将盟友受扰转移至施放者并倒计时 2 回合");
+			await calMech.toggleStatusEffect("jammed", { active: false });
+			const lichMech = bindDamageCalc130(mkActor130("lich_m", "巫妖", {
+				items: [
+					mkItem130("sys_chrono", "错乱年代表", "mech_system", { lid: "ms_unhinge_chronoflow" }),
+					mkItem130("sys_didy", "狄律摩斯级NHP", "mech_system", { lid: "ms_didymos_class_nhp" }),
+					mkItem130("sys_stay", "死缓", "mech_system", { lid: "ms_stay_of_execution" }),
+					mkItem130("sys_tear", "彷徨梦魇", "mech_system", { lid: "ms_tear_firmament" }),
+				],
+			}));
+			const tokLich = mkTok130("t_lich", lichMech, 90, 0, 1);
+			const slowFoe = bindDamageCalc130(mkActor130("sl_f", "缓慢术敌机", { type: "npc", armor: 0, hp: 10, maxHp: 10, burn: 3 }));
+			const tokSlF = mkTok130("t_slf", slowFoe, 91, 0, -1);
+			ctx.canvas.tokens.controlled = [tokSlF];
+			rollQueue130.push(2);
+			await L.executeCardSave(mkActionCard130(lichMech, lichMech.items[1], "缓慢术"), { key: "sys", path: "system.sys", label: "系统豁免", dc: 12, failStatuses: ["slow"] });
+			ok(L.getCombatState(slowFoe).chronoflowSlow === true && L.checkReactionAvailability(slowFoe, { kind: "overwatch", label: "守望" }).ok === false, "Official P1 #15：错乱年代表「缓慢术」禁止目标使用反应");
+			await slowFoe.damageCalc({ Kinetic: 2 }, { dmgCtx: { attackerUuid: tokLich.uuid } });
+			ok(L.getCombatState(slowFoe).chronoflowSlow === false && !slowFoe.statuses.has("slow"), "Official P1 #15：缓慢术目标受伤后自动解除时间流与缓慢");
+			ctx.game.user.targets = new Set([tokSlF]);
+			await L.executeCardRider(null, { actor: lichMech }, "didymosTimeSplit");
+			const didyFields = tokens130.filter(t => t.document?.flags?.["lancer-cn"]?.didymosField?.originTokenId === tokSlF.id);
+			ok(tokSlF.document.hidden === true && didyFields.length === 2, "Official P1 #16：狄律摩斯「时裂」隐藏原棋子并生成 2 片悖论能量场");
+			await L.resolveDidymosFieldCollapse(didyFields[0].document, "测试毁坏");
+			ok(tokSlF.document.hidden === false && tokens130.filter(t => t.document?.flags?.["lancer-cn"]?.didymosField?.originTokenId === tokSlF.id).length === 0, "Official P1 #16：任一悖论能量场坍缩立即在另一场位合体还原原棋子");
+			ctx.game.user.targets = new Set([tokSlF]);
+			await L.executeCardRider(null, { actor: lichMech }, "stayWillingTarget");
+			ok(L.getCombatState(slowFoe).stayOfExecutionImmune === true && L.previewDamageCalc(slowFoe, [{ type: "Kinetic", amount: 10 }], {}).hpLoss === 0 && L.isStatusImmune(slowFoe, "impaired") === true, "Official P1 #17：死缓冻结期间全伤害与全状态免疫");
+			ctx.game.combat = { id: "c130", started: true, round: 2, turn: 0, previous: { combatantId: "cb_slf" }, current: { combatantId: "cb_lich" }, combatants: [{ id: "cb_slf", actor: slowFoe, token: tokSlF.document }, { id: "cb_lich", actor: lichMech, token: tokLich.document }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { round: 2, turn: 0 }, {});
+			ok(L.getCombatState(slowFoe).stayOfExecutionImmune === false && L.getCombatState(slowFoe).stayOfExecutionStunned === true && slowFoe.statuses.has("stunned"), "Official P1 #17：死缓时间冻结到期自动转入不可免疫晕眩并暂停燃烧结算");
+			await L.setActorStatus(tokSlF.uuid, "stunned", false);
+			ok(slowFoe.statuses.has("stunned"), "Official P1 #17：死缓晕眩禁止常规手段提前清除");
+			ctx.game.combat = { id: "c130", started: true, round: 3, turn: 0, previous: { combatantId: "cb_slf" }, current: { combatantId: "cb_lich" }, combatants: [{ id: "cb_slf", actor: slowFoe, token: tokSlF.document }, { id: "cb_lich", actor: lichMech, token: tokLich.document }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { round: 3, turn: 0 }, {});
+			ok(L.getCombatState(slowFoe).stayOfExecutionStunned === false && !slowFoe.statuses.has("stunned"), "Official P1 #17：死缓晕眩在下一回合结束时自动解除");
+
+			// === 5. 官方补充书 P2 + P3（17 项全覆盖） ===
+			// #1 人因故障（PEBCAC：拦截受扰、停层流、清科技效果、科技免疫 2→1→0）
+			const pebTarget = mkActor130("peb_t", "层流友军", { items: [mkItem130("nhp_c", "测试NHP", "mech_system", { cascading: true })] });
+			const tokPebT = mkTok130("t_pebt", pebTarget, 100, 0, 1);
+			await pebTarget.toggleStatusEffect("jammed", { active: true });
+			ctx.game.user.targets = new Set([tokPebT]);
+			ctx.game.user.isGM = false;
+			ok(await steps130.get("initActivationData")({ actor: kiddMech, item: kiddMech.items[2], data: { action: { name: "人因故障", activation: "Quick Tech" } } }, {}) === false, "Official P2 #1：人因故障拦截对受扰目标使用");
+			ctx.game.user.isGM = true;
+			await pebTarget.toggleStatusEffect("jammed", { active: false });
+			await L.setCombatState(pebTarget, { banishActive: true, purifyingCode: { mode: "add", byUuid: tokSpF.uuid, turnsLeft: 1 } });
+			await L.onCreateChatMessage(mkActionCard130(kiddMech, kiddMech.items[2], "人因故障"), {}, "u1");
+			ok(pebTarget.items[1].system.cascading === false && !L.getCombatState(pebTarget).banishActive && !L.getCombatState(pebTarget).purifyingCode && L.getCombatState(pebTarget).pebcacTechImmuneTurnsLeft === 2, "Official P2 #1：人因故障停止层流、清除科技效果并开启全科技免疫");
+			ctx.game.user.targets = new Set([tokPebT]);
+			ok(await L.beginBasicAction(kiddMech, "lockon") === false && await L.beginBasicAction(kiddMech, "bolster") === false, "Official P2 #1：人因故障重启免疫期间阻挡锁定与强化");
+			const pebTechAtk = { actor: spireFoe, data: { attack_type: "Tech", hit_results: [{ target: tokPebT, hit: true, crit: false }], acc_diff: { base: { accuracy: 0, difficulty: 0 }, targets: [] } } };
+			await steps130.get("rollAttacks")(pebTechAtk, {});
+			ok(pebTechAtk.data.hit_results[0].hit === false, "Official P2 #1：人因故障重启免疫期间使科技攻击自动失效");
+
+			// #2 万用基板（已在上方验证）
+			// #3 锻炉二型副官班组（施工中 → 回合初自动完工 +10 HP → 热阻尼站清燃烧 + 融合装甲包 +1 装甲 + 场景末清理）
+			ctx.game.combat = { id: "c130", started: true, round: 1, turn: 0, combatants: [{ id: "cb_kidd", actor: kiddMech, token: tokKidd.document }] };
+			const empProj = mkActor130("dep_emp", "炮兵阵地", { type: "deployable", lid: "dep_炮兵阵地", hp: 5, maxHp: 5, ownerUuid: kiddMech.uuid });
+			const tokEmpProj = mkTok130("t_empproj", empProj, 102, 0, 1);
+			await L.onCoverAuraCreateToken(tokEmpProj.document);
+			ok(tokEmpProj.document.getFlag("lancer-cn", "projectPending") === true && L.inferDeployableCoverSpec(tokEmpProj.document) === null, "Official P2 #3：锻炉二型「炮兵阵地」施工期间不提供掩护");
+			const tdProj = mkActor130("dep_tdp", "热阻尼站", { type: "deployable", lid: "dep_热阻尼站", hp: 5, maxHp: 5, ownerUuid: kiddMech.uuid });
+			const tokTdProj = mkTok130("t_tdproj", tdProj, 104, 0, 1);
+			await L.onCoverAuraCreateToken(tokTdProj.document);
+			const burnAlly = mkActor130("ba_130", "着火友军", { burn: 4 });
+			mkTok130("t_ba130", burnAlly, 105, 0, 1);
+			const apProj = mkActor130("dep_app", "装甲包", { type: "deployable", lid: "dep_装甲包", hp: 5, maxHp: 5, ownerUuid: kiddMech.uuid });
+			const tokApProj = mkTok130("t_approj", apProj, 0, 1, 1);
+			await L.onCoverAuraCreateToken(tokApProj.document);
+			ctx.game.combat = { id: "c130", started: true, round: 2, turn: 0, previous: { combatantId: "cb_other" }, current: { combatantId: "cb_kidd" }, combatants: [{ id: "cb_kidd", actor: kiddMech, token: tokKidd.document }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { round: 2, turn: 0 }, {});
+			ok(empProj.system.hp.max === 15 && empProj.system.hp.value === 15 && L.inferDeployableCoverSpec(tokEmpProj.document)?.cover === "hard", "Official P2 #3：锻炉二型「炮兵阵地」下回合初自动完工 +10 HP 并激活硬掩护");
+			ok(burnAlly.system.burn === 0 && L.isBurnImmune(burnAlly) === true, "Official P2 #3：热阻尼站完工清除爆发 1 内友军全部燃烧并提供燃烧免疫");
+			ok(L.renderTalentControlHTML(kiddMech).includes("融合装甲包"), "Official P2 #3：完工后的邻接装甲包在战术栏显示融合按钮");
+			await L.executeTalentSheetAction(kiddMech, `fuseArmorPack:${tokApProj.id}`);
+			ok(apProj.system.hp.value === 0 && kiddMech.effects.some(e => e.getFlag("lancer-cn", "cpEffectKey") === "forge2_armor_pack"), "Official P2 #3：融合装甲包销毁装置并挂载 +1 装甲场景 ActiveEffect");
+
+			// #4 武备冗余（1-3 抵消武器摧毁 1/全修；4-6 提示不可摧毁；跨场景保留、全修重置）
+			const armMech = mkActor130("arm_m", "武备冗余机", { items: [mkItem130("sys_armr", "武备冗余", "mech_system", { lid: "ms_armament_redundancy", tags: [{ lid: "tg_indestructible" }] })] });
+			rollQueue130.push(2);
+			const secSt1 = { actor: armMech, data: {} };
+			await steps130.get("secondaryStructureRoll")(secSt1, {});
+			ok(L.getCombatState(armMech).usedArmamentRedundancy === true && secSt1.data.title.includes("武备冗余"), "Official P2 #4：武备冗余在系统创伤 1-3 自动抵消武器摧毁（1/全面维修）");
+			rollQueue130.push(5);
+			const secSt2 = { actor: armMech, data: {} };
+			await steps130.get("secondaryStructureRoll")(secSt2, {});
+			ok(secSt2.data.desc.includes("不可摧毁"), "Official P2 #4：武备冗余在系统创伤 4-6 明确提示自身不可摧毁");
+			await L.resetSceneTalentState(armMech);
+			ok(L.getCombatState(armMech).usedArmamentRedundancy === true, "Official P2 #4：武备冗余消耗标记跨场景保留");
+			await L.resetFullRepairTalentState(armMech);
+			ok(!L.getCombatState(armMech).usedArmamentRedundancy, "Official P2 #4：全面维修自动重置武备冗余");
+
+			// #5 帝王之眼（记录初始 3 格内敌方不触发；外部敌方入 3 格自动放电并消散）
+			const eyeAlly = mkActor130("eye_a", "持眼友军", {});
+			const tokEyeA = mkTok130("t_eyea", eyeAlly, 110, 0, 1);
+			const eyeInFoe = mkActor130("eye_fi", "初始内敌", { type: "npc" });
+			const tokEyeIn = mkTok130("t_eyein", eyeInFoe, 112, 0, -1);
+			const eyeOutFoe = mkActor130("eye_fo", "外部来敌", { type: "npc" });
+			const tokEyeOut = mkTok130("t_eyeout", eyeOutFoe, 115, 0, -1);
+			ctx.game.user.targets = new Set([tokEyeA]);
+			await L.onCreateChatMessage(mkActionCard130(empMech, mkItem130("sys_ieye", "帝王之眼", "mech_system", { lid: "ms_the_imperial_eye" }), "帝王之眼"), {}, "u1");
+			ok(L.getCombatState(eyeAlly).imperialEyeArmed?.initialInsideIds?.includes(tokEyeIn.id), "Official P2 #5：帝王之眼记录初始就在 3 格内的敌方名单");
+			chats130.length = 0;
+			await L.onOverwatchTokenUpdate(tokEyeIn.document, { x: 11100, y: 0 }, { _preMoveSnap: { x: 11200, y: 0, elevation: 0 } }, "u1");
+			ok(Boolean(L.getCombatState(eyeAlly).imperialEyeArmed), "Official P2 #5：初始在 3 格内的敌方未离开前移动不触发帝王之眼");
+			await L.onOverwatchTokenUpdate(tokEyeOut.document, { x: 11300, y: 0 }, { _preMoveSnap: { x: 11500, y: 0, elevation: 0 } }, "u1");
+			ok(!L.getCombatState(eyeAlly).imperialEyeArmed && chats130.some(m => m.content.includes("帝王之眼") && m.content.includes("2 穿甲能量")), "Official P2 #5：外部敌方进入 3 格触发帝王之眼放电（2 AP 能量 + 工程豁免）并消散");
+
+			// #6 朔望之证（区域内敌方首击放电 1/回合）
+			templates130.push({ id: "ayah_t1", x: 12050, y: 50, distance: 2, flags: { "lancer-cn": { persistent: true, ayahZoneOwnerUuid: tokEmp.uuid, ownerDisposition: 1 } }, getFlag(ns, k) { return this.flags?.[ns]?.[k]; } });
+			const ayahFoe = mkActor130("ay_f", "朔望区内敌机", { type: "npc" });
+			const tokAyahF = mkTok130("t_ayf", ayahFoe, 120, 0, -1);
+			chats130.length = 0;
+			await L.onCreateChatMessage(mkAtkMsg130(fabiMech, fabiWpn, [{ uuid: tokAyahF.uuid, hit: true, crit: false }]), {}, "u1");
+			ok(L.getCombatState(empMech).usedAyahTurn === true && chats130.some(m => m.content.includes("朔望之证") && m.content.includes("2 穿甲能量")), "Official P2 #6：朔望之证在区域内敌方首次被武器命中时释放 2 AP 能量放电（1/回合）");
+
+			// #7 弹跳利刃 / #8 钉刺充能 / #9 熔炉钳夹
+			const ricoCard = L.analyzeCard(mkActionCard130(empMech, mkItem130("sys_rico", "弹跳利刃", "mech_system", { lid: "ms_ricochet_blades" }), "投掷弹跳利刃", "造成2动能伤害。再画出线形3，敏捷豁免否则1d6+3动能伤害。"));
+			ok(ricoCard.nonAttackDamage?.damage?.[0]?.val === "2" && ricoCard.weaponRiders?.some(r => r.kind === "ricochetBounce"), "Official P2 #7：弹跳利刃拆分初段 2 动能与二段弹跳敏捷豁免按钮");
+			ctx.canvas.tokens.controlled = [tokAyahF];
+			rollQueue130.push(2);
+			await L.executeCardSave(mkActionCard130(calMech, mkItem130("sys_spike", "钉刺充能", "mech_system", { lid: "ms_spike_charges" }), "钉刺榴弹"), { key: "agi", path: "system.agi", label: "敏捷豁免", dc: 12, failStatuses: [] });
+			ok(L.getCombatState(ayahFoe).spikeChargeCount === 1 && L.renderTalentControlHTML(calMech).includes("引爆钉刺榴弹"), "Official P2 #8：钉刺榴弹豁免失败附着目标并在施放者战术栏显示反应引爆按钮");
+			chats130.length = 0;
+			await L.setCombatState(calMech, { reactionsUsedTurn: 0 });
+			calMech.system.action_tracker.reaction = true;
+			await L.executeTalentSheetAction(calMech, "spikeDetonateAll");
+			ok(!L.getCombatState(ayahFoe).spikeChargeByUuid && chats130.some(m => m.content.includes("钉刺充能") && m.content.includes("1d6+3")), "Official P2 #8：反应引爆钉刺榴弹清除全部附着并发布 1d6+3 动能+击退 3 结算卡");
+			await L.onCreateChatMessage(mkActionCard130(calMech, mkItem130("sys_fclamp", "熔炉钳夹", "mech_system", { lid: "ms_forge_clamps" }), "熔炉钳夹"), {}, "u1");
+			ok(calMech.statuses.has("immobilized") && L.isStatusImmune(calMech, "prone") === true && L.isCoreSustainedImmobilized(calMech) === true, "Official P2 #9：熔炉钳夹施加受保护固定与伏卧免疫");
+			await L.executeTalentSheetAction(calMech, "forgeClampsOff");
+			ok(!calMech.statuses.has("immobilized") && L.getCombatState(calMech).forgeClampsActive === false, "Official P2 #9：协定松开熔炉钳夹自动解除固定");
+
+			// #10 献祭（喷射熔渣 + 烧灼穿刺） & #11 净化代码（裂痕_加法 / 裂痕_减法）
+			const immoItem = mkItem130("sys_immo", "献祭", "mech_system", { lid: "ms_immolate", type: "Tech" });
+			const regBeforeSlag = regions130.length;
+			await L.executeCardRider(null, { actor: calMech, attack: { targets: [{ uuid: tokAyahF.uuid, hit: true }] } }, "immolateSlagTerrain");
+			ok(regions130.length === regBeforeSlag + 1 && regions130[regions130.length - 1].flags["lancer-cn"].immolateSlagRegion === true, "Official P2 #10：献祭「喷射熔渣」生成爆发 2 熔渣困难区");
+			await L.onCreateChatMessage(mkAtkMsg130(calMech, immoItem, [{ uuid: tokAyahF.uuid, hit: true, crit: false }], { isTech: true, invade: true, actionName: "烧灼穿刺" }), {}, "u1");
+			ayahFoe.system.burn = 0;
+			await L.onOverwatchTokenUpdate(tokAyahF.document, { x: 12400, y: 0 }, { _preMoveSnap: { x: 12000, y: 0, elevation: 0 } }, "u1");
+			ok(ayahFoe.system.burn === 6, "Official P2 #10：献祭「烧灼穿刺」主动移动 4 格承受 6 点燃烧上限");
+			const puriItem = mkItem130("sys_puri", "净化代码", "mech_system", { lid: "ms_purifying_code", type: "Tech" });
+			await L.onCreateChatMessage(mkAtkMsg130(calMech, puriItem, [{ uuid: tokAyahF.uuid, hit: true, crit: false }], { isTech: true, invade: true, actionName: "裂痕_加法" }), {}, "u1");
+			chats130.length = 0;
+			ctx.game.combat = { id: "c130", started: true, round: 3, turn: 1, previous: { combatantId: "cb_ayf" }, current: { combatantId: "cb_cal" }, combatants: [{ id: "cb_ayf", actor: ayahFoe, token: tokAyahF.document }, { id: "cb_cal", actor: calMech, token: tokCal.document }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { turn: 1 }, {});
+			ok(!L.getCombatState(ayahFoe).purifyingCode && chats130.some(m => m.content.includes("裂痕_加法") && m.content.includes("1d6+2")), "Official P2 #11：净化代码「裂痕_加法」在孤立目标回合末催化引爆 1d6+2 AP 爆炸并结束");
+
+			// #12 彷徨梦魇（区域禁反应 + 非施放者回合初系统豁免） & #13 终决机密（受击弹反应瞬移）
+			templates130.push({ id: "tear_t1", x: 13050, y: 50, distance: 2, flags: { "lancer-cn": { persistent: true, tearFirmamentOwnerUuid: tokLich.uuid } }, getFlag(ns, k) { return this.flags?.[ns]?.[k]; } });
+			const tearFoe = bindDamageCalc130(mkActor130("tf_130", "梦魇区内敌机", { type: "npc", armor: 0, hp: 12, maxHp: 12 }));
+			const tokTearF = mkTok130("t_tf130", tearFoe, 130, 0, -1);
+			ok(L.checkReactionAvailability(tearFoe, { kind: "overwatch", label: "守望" }).ok === false && L.findTearFirmamentZoneFor(lichMech, tokLich) === null, "Official P2 #12：彷徨梦魇禁止区域内非施放者使用反应（不影响施放者自身）");
+			chats130.length = 0;
+			ctx.game.combat = { id: "c130", started: true, round: 3, turn: 2, previous: { combatantId: "cb_cal" }, current: { combatantId: "cb_tf" }, combatants: [{ id: "cb_cal", actor: calMech, token: tokCal.document }, { id: "cb_tf", actor: tearFoe, token: tokTearF.document }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { turn: 2 }, {});
+			ok(chats130.some(m => m.content.includes("彷徨梦魇") && m.content.includes("系统豁免")), "Official P2 #12：非施放者在彷徨梦魇区域内开始回合自动触发系统豁免卡");
+			ctx.game.user.targets = new Set([tokTearF]);
+			await L.executeCardRider(null, { actor: lichMech }, "unravelWillingTarget");
+			chats130.length = 0;
+			await L.setCombatState(lichMech, { reactionsUsedTurn: 0 });
+			lichMech.system.action_tracker.reaction = true;
+			await tearFoe.damageCalc({ Kinetic: 3 }, { dmgCtx: { attackerUuid: tokCal.uuid } });
+			ok(chats130.some(m => m.flags?.["lancer-cn"]?.unravelPrompt?.targetUuid === tokTearF.uuid), "Official P2 #13：终决机密目标受击自动弹出反应瞬移 4 格提示卡");
+
+			// #14 力量总成 I / #15 力量总成 III / #16 铁磁钉壁 / #17 震荡开膛手
+			const tokCntTss = tokens130.length;
+			await L.executeCardRider(null, { actor: calMech }, "tss1SpawnTerrain");
+			ok(tokens130.length === tokCntTss + 1 && L.inferDeployableCoverSpec(tokens130[tokens130.length - 1].document)?.cover === "hard", "Official P2 #14：力量总成套组 I 一键生成大小 1 硬性掩护岩石掩体（10 HP/5 回避）");
+			ctx.game.user.targets = new Set([tokTearF]);
+			await L.onCreateChatMessage(mkActionCard130(calMech, mkItem130("sys_tss3", "力量总成套组 III", "mech_system", { lid: "ms_total_strength_suite_iii" }), "力量总成套组 III"), {}, "u1");
+			ok(tearFoe.statuses.has("prone"), "Official P2 #15：力量总成套组 III 自动结束擒拿并对推动目标施加伏卧");
+			const fBar1 = mkActor130("dep_fb1", "铁磁钉壁", { type: "deployable", lid: "dep_铁磁钉壁", hp: 20, maxHp: 20, size: 2, ownerUuid: wwMech.uuid });
+			const tokFb1 = mkTok130("t_fb1", fBar1, 140, 0, 1, 2);
+			await L.onCoverAuraCreateToken(tokFb1.document);
+			ok(tokFb1.document.getFlag("lancer-cn", "barrierPending") === true && L.inferDeployableCoverSpec(tokFb1.document) === null, "Official P3 #16：铁磁钉壁部署当回合未固化不提供硬掩护");
+			const fBar2 = mkActor130("dep_fb2", "铁磁钉壁", { type: "deployable", lid: "dep_铁磁钉壁", hp: 20, maxHp: 20, size: 2, ownerUuid: wwMech.uuid });
+			const tokFb2 = mkTok130("t_fb2", fBar2, 145, 0, 1, 2);
+			await L.onCoverAuraCreateToken(tokFb2.document);
+			ok(!tokens130.some(t => t.id === tokFb1.id) && tokens130.some(t => t.id === tokFb2.id), "Official P3 #16：部署新铁磁钉壁自动消解同一部署者的旧屏障（上限 1 道）");
+			ctx.game.combat = { id: "c130", started: true, round: 4, turn: 0, previous: { combatantId: "cb_other" }, current: { combatantId: "cb_ww" }, combatants: [{ id: "cb_ww", actor: wwMech, token: tokWw.document }] };
+			await L.onUpdateCombatTurnEnd(ctx.game.combat, { round: 4, turn: 0 }, {});
+			ok(tokFb2.document.getFlag("lancer-cn", "barrierPending") === false && L.inferDeployableCoverSpec(tokFb2.document)?.cover === "hard", "Official P3 #16：部署者下回合初铁磁钉壁自动固化为硬性掩护");
+			chats130.length = 0;
+			await L.onOverwatchTokenUpdate(tokTearF.document, { x: 14500, y: 0 }, { _preMoveSnap: { x: 14200, y: 0, elevation: 0 } }, "u1");
+			ok(L.getCombatState(tearFoe).usedFerrospikeRound === true && chats130.some(m => m.content.includes("铁磁钉壁") && m.content.includes("1d6 穿甲动能")), "Official P3 #16：移入固化铁磁钉壁空间每轮首次触发 1d6 穿甲动能伤害卡");
+			const seisInfo = L.analyzeCard(mkActionCard130(calMech, mkItem130("sys_seis", "震荡开膛手", "mech_system", { lid: "ms_seismic_pulse" }), "震荡开膛手", "区域内角色必须通过机体豁免，否则伏卧；所有物件和地形自动受到10穿甲能量伤害。爆炸波及角色必须通过敏捷豁免，否则受到2d6爆炸伤害；成功则伤害减半。"));
+			ok(seisInfo.saves.length === 2 && seisInfo.weaponRiders?.some(r => r.kind === "objectDamage:10:Energy:ap"), "Official P3 #17：震荡开膛手解析双豁免（机体伏卧 + 敏捷 2d6 爆炸减半）并挂载 10 AP 物件能量按钮");
+
+			// 恢复全部全局测试上下文
+			ctx.CONFIG.Actor.documentClass = prevLancerActorCls130;
+			ctx.game.combat = prevCombat130;
+			ctx.canvas = prevCanvas130;
+			ctx.game.users = prevUsers130;
+			ctx.ChatMessage = prevChat130;
+			ctx.game.messages = prevMsgs130;
+			ctx.fromUuidSync = prevFromUuid130;
+			ctx.game.lancer.flows = prevFlows130;
+			ctx.game.lancer.flowSteps = prevFlowSteps130;
+			ctx.Roll = prevRoll130;
+			ctx.game.user.targets = prevTargets130;
+			ctx.game.user.isGM = prevIsGM130;
+		}
+
+		// ---- v1.31.0 第三方扩展与专业牌照 126 项全量自动化与共享解析器回归测试（312/312 零遗漏收口）
+		{
+			const L = ctx.LancerCN;
+			const prevCombat131 = ctx.game.combat;
+			const prevCanvas131 = ctx.canvas;
+			const prevUsers131 = ctx.game.users;
+			const prevChat131 = ctx.ChatMessage;
+			const prevMsgs131 = ctx.game.messages;
+			const prevFromUuid131 = ctx.fromUuidSync;
+			const prevFlows131 = ctx.game.lancer.flows;
+			const prevFlowSteps131 = ctx.game.lancer.flowSteps;
+			const prevRoll131 = ctx.Roll;
+			const prevTargets131 = ctx.game.user.targets;
+			const prevIsGM131 = ctx.game.user.isGM;
+			const prevActorCls131 = ctx.CONFIG.Actor.documentClass;
+
+			const posted131 = [];
+			const actorMap131 = new Map();
+			const tokenList131 = [];
+			ctx.ChatMessage = {
+				getSpeaker: ({ actor } = {}) => ({ actor: actor?.id ?? null, alias: actor?.name ?? "" }),
+				create: async data => {
+					const m = {
+						id: `m131_${posted131.length + 1}`,
+						...data,
+						flags: data.flags ?? {},
+						getFlag: (mod, k) => m.flags?.[mod]?.[k],
+						setFlag: async (mod, k, v) => { m.flags[mod] = { ...(m.flags[mod] ?? {}), [k]: v }; return m; },
+						update: async patch => { Object.assign(m, patch); return m; },
+					};
+					posted131.push(m);
+					return m;
+				},
+			};
+			ctx.game.messages = { contents: posted131, get: id => posted131.find(m => m.id === id) };
+			ctx.game.users = { activeGM: { isSelf: true, id: "gm131" } };
+			ctx.game.user.isGM = false;
+			ctx.game.user.targets = new Set();
+			ctx.fromUuidSync = u => actorMap131.get(u) ?? null;
+			ctx.canvas = {
+				grid: {
+					size: 100,
+					type: 1,
+					getOffset: pt => ({ i: Math.round((pt?.y ?? 0) / 100), j: Math.round((pt?.x ?? 0) / 100) }),
+					getCenterPoint: off => ({ x: (off?.j ?? 0) * 100 + 50, y: (off?.i ?? 0) * 100 + 50 }),
+					measurePath: pts => {
+						const a = pts[0], b = pts[pts.length - 1];
+						const dist = Math.max(Math.abs(Math.round(((b?.x ?? 0) - (a?.x ?? 0)) / 100)), Math.abs(Math.round(((b?.y ?? 0) - (a?.y ?? 0)) / 100)));
+						return { distance: dist, spaces: dist };
+					},
+				},
+				scene: {
+					grid: { size: 100 },
+					dimensions: { size: 100 },
+					tokens: tokenList131,
+					createEmbeddedDocuments: async (_type, docs) => docs.map((d, i) => ({ id: `spawn131_${i}`, ...d })),
+					deleteEmbeddedDocuments: async () => [],
+				},
+				tokens: { placeables: tokenList131, get: id => tokenList131.find(t => t.id === id) },
+			};
+			let rollQueue131 = [];
+			ctx.Roll = class FakeRoll131 {
+				constructor(formula) { this.formula = String(formula); this.total = 0; this.terms = []; }
+				async evaluate() {
+					if (rollQueue131.length) {
+						this.total = rollQueue131.shift();
+					} else if (/^\d+$/.test(this.formula.trim())) {
+						this.total = Number(this.formula.trim());
+					} else if (/1d20\s*\+\s*(\d+)/.test(this.formula)) {
+						this.total = 12 + Number(this.formula.match(/1d20\s*\+\s*(\d+)/)[1]);
+					} else {
+						this.total = 4;
+					}
+					return this;
+				}
+				async getTooltip() { return ""; }
+			};
+
+			const mkActor131 = (id, name, { type = "mech", x = 0, y = 0, disp = 1, size = 1, hp = 12, maxHp = 12, heat = 0, maxHeat = 8, burn = 0, os = 0, grit = 2, repairs = 4, structure = 4, maxStruct = 4, sensor = 10, save = 12, items = [], flags = {}, statuses = [], ownerId = null } = {}) => {
+				const stSet = new Set(statuses);
+				const flagStore = { "lancer-cn": { combatState: { ...(flags.combatState ?? {}) }, ...flags } };
+				const actor = {
+					id, uuid: `Actor.${id}`, name, type, isOwner: true,
+					is_mech: () => type === "mech",
+					is_npc: () => type === "npc",
+					is_deployable: () => type === "deployable",
+					statuses: stSet,
+					items,
+					system: {
+						size, grit, save, sensor_range: sensor, armor: 1, evasion: 10, edef: 10, speed: 4, hull: 2, agi: 2, sys: 2, eng: 2,
+						hp: { value: hp, max: maxHp },
+						heat: { value: heat, max: maxHeat },
+						burn,
+						overshield: { value: os },
+						repairs: { value: repairs, max: 4 },
+						structure: { value: structure, max: maxStruct },
+						statuses: {},
+						resistances: {},
+						deployer: ownerId ? { value: `Actor.${ownerId}` } : null,
+					},
+					getFlag: (mod, k) => flagStore[mod]?.[k],
+					setFlag: async (mod, k, v) => { flagStore[mod] = { ...(flagStore[mod] ?? {}), [k]: v }; return actor; },
+					unsetFlag: async (mod, k) => { if (flagStore[mod]) delete flagStore[mod][k]; return actor; },
+					toggleStatusEffect: async (st, { active } = {}) => { if (active) stSet.add(st); else stSet.delete(st); return active; },
+					update: async patch => {
+						for (const [k, v] of Object.entries(patch)) {
+							const segs = k.split(".");
+							let cur = actor;
+							for (let i = 0; i < segs.length - 1; i++) { cur[segs[i]] = cur[segs[i]] ?? {}; cur = cur[segs[i]]; }
+							cur[segs[segs.length - 1]] = v;
+						}
+						return actor;
+					},
+				};
+				const tokDoc = {
+					id: `tok_${id}`, uuid: `Scene.s1.Token.tok_${id}`, name, x: x * 100, y: y * 100, width: size, height: size, elevation: 0, disposition: disp, actor,
+					flags: { "lancer-cn": {} },
+					getFlag: (mod, k) => tokDoc.flags[mod]?.[k],
+					setFlag: async (mod, k, v) => { tokDoc.flags[mod] = { ...(tokDoc.flags[mod] ?? {}), [k]: v }; return tokDoc; },
+					update: async patch => { Object.assign(tokDoc, patch); return tokDoc; },
+				};
+				const tok = { id: tokDoc.id, uuid: tokDoc.uuid, name, x: tokDoc.x, y: tokDoc.y, center: { x: tokDoc.x + 50, y: tokDoc.y + 50 }, document: tokDoc, actor };
+				actor.token = tokDoc;
+				actorMap131.set(actor.uuid, actor);
+				actorMap131.set(tokDoc.uuid, tokDoc);
+				tokenList131.push(tok);
+				return { actor, tok, tokDoc };
+			};
+			const mkSys131 = (lid, name, { uses = 2, maxUses = 2, tags = [], actions = [] } = {}) => ({
+				id: `it_${lid}`, uuid: `Item.${lid}`, name, type: "mech_system",
+				system: { lid, destroyed: false, uses: { value: uses, max: maxUses }, tags, actions },
+				update: async patch => {
+					if (patch["system.uses.value"] !== undefined) { /* handled below */ }
+					for (const [k, v] of Object.entries(patch)) {
+						const segs = k.split(".");
+						let cur = itObj;
+						for (let i = 0; i < segs.length - 1; i++) { cur[segs[i]] = cur[segs[i]] ?? {}; cur = cur[segs[i]]; }
+						cur[segs[segs.length - 1]] = v;
+					}
+					return itObj;
+				},
+			});
+			const mkSysItem = (lid, name, opts = {}) => {
+				const it = {
+					id: `it_${lid}`, uuid: `Item.${lid}`, name, type: "mech_system",
+					system: { lid, destroyed: false, uses: { value: opts.uses ?? 2, max: opts.maxUses ?? 2 }, tags: opts.tags ?? [], actions: opts.actions ?? [] },
+					update: async patch => {
+						for (const [k, v] of Object.entries(patch)) {
+							const segs = k.split(".");
+							let cur = it;
+							for (let i = 0; i < segs.length - 1; i++) { cur[segs[i]] = cur[segs[i]] ?? {}; cur = cur[segs[i]]; }
+							cur[segs[segs.length - 1]] = v;
+						}
+						return it;
+					},
+				};
+				return it;
+			};
+
+			// 1. 共享解析器升级验证（文本自热 / 误报过滤 / 分离伤害 / 自状态 / 豁免拆分 / 动态掩护半径）
+			ok(L.extractTextSelfHeat("（3 <b>热度</b>（自身））测试") === "3", "v1.31 解析器：extractTextSelfHeat 识别括号内自热 3");
+			ok(L.extractTextSelfHeat("承受 5 热度（自身），建立辉光城") === "5", "v1.31 解析器：extractTextSelfHeat 识别「承受 X 热度（自身）」");
+			const sz2Dummy = { system: { size: 2 } };
+			ok(L.extractTextSelfHeat("激活时受到等同你的大小 +1 的热度", sz2Dummy) === "3", "v1.31 解析器：extractTextSelfHeat 按体型计算「矿道」掘进 大小+1=3 热度");
+			ok(L.parseNonAttackDamage("承受 3 热度（自身），在射程 5 创造空间回声") === null, "v1.31 解析器：伊贝吉协定自热不再误报为敌方伤害按钮");
+			ok(L.parseNonAttackDamage("自己受到 1 热度，给予盟友；或者自己受到 3 热度，任选两项") === null, "v1.31 解析器：密特拉协定自热不再误报为敌方伤害按钮");
+			const eraDmg = L.parseNonAttackDamage("当你受到近战攻击命中时，攻击者受到 2 爆炸伤害。在擒拿时，以完整动作造成 6 爆炸伤害同时自身离散。", null, { system: { lid: "ms_ch_reactive_armor" } });
+			ok(eraDmg?.damage?.length === 1 && eraDmg.damage[0].val === "6" && eraDmg.damage[0].type === "Explosive", "v1.31 解析器：爆破/反应装甲 ERA 完整动作仅提取 6 爆炸（不再误合并 2+6）");
+			const shearDmg = L.parseNonAttackDamage("沿方向引爆线形 5：必须通过工程豁免否则受到 2d6 动能伤害（成功减半）。每回合首次穿越它的角色受到 2 穿甲动能伤害。");
+			ok(shearDmg?.damage?.length === 1 && shearDmg.damage[0].val === "2d6" && shearDmg.ap === false, "v1.31 解析器：剪切地雷主伤保持 2d6 非穿甲（不被次句 2 AP 污染）");
+			const razorDmg = L.parseNonAttackDamage("剃刀地雷：任何非飞行角色穿过该区域每移动 1 空间受到 1 穿甲动能伤害；在该区域伏卧受到 1d6 穿甲动能伤害。");
+			ok(razorDmg?.damage?.length === 1 && razorDmg.damage[0].val === "1d6" && razorDmg.ap === true, "v1.31 解析器：剃刀地雷不再合并 1 AP 与 1d6 AP");
+			const thornSaves = L.parseSavesInText("自己晕眩至下一回合结束；攻击者受到 4d6 AP 能量伤害，工程豁免失败晕眩，成功受损和缓慢至其下一回合结束。");
+			ok(thornSaves.length === 1 && thornSaves[0].failStatuses.includes("stunned") && !thornSaves[0].failStatuses.includes("impaired") && thornSaves[0].passStatuses.includes("impaired") && thornSaves[0].passStatuses.includes("slow"), "v1.31 解析器：尖竹钉「成功受损和缓慢」精确分拆失败晕眩 vs 成功受损+缓慢");
+			const usSaves = L.parseSavesInText("迫使他们进行系统豁免；失败则受损直到对方下一回合结束。");
+			ok(usSaves.length === 1 && usSaves[0].failStatuses.includes("impaired"), "v1.31 解析器：拒签投降书「；失败则受损」跨分号正确提取受损");
+			const ogunSelf = L.selfStatusesIn("你将获得全部伤害的抗性（包括触发的攻击或豁免），并且在你下一回合结束前机体或敏捷豁免或检定不会失败。");
+			ok(ogunSelf.auto.length === 5 && ogunSelf.manual.length === 0, "v1.31 解析器：奥贡级 NHP 五种抗性自动归入 auto（不再被「机体或敏捷」降为 manual）");
+			const cbnSelf = L.selfStatusesIn("以一个协定，你可完全密封机甲，你会受损但获得燃烧抗性直到你下一回合开始。");
+			ok(cbnSelf.auto.includes("impaired") && cbnSelf.auto.includes("resistance_burn"), "v1.31 解析器：CBNRN 密封技术同时提取自受损与燃烧抗性");
+			const ventSelf = L.selfStatusesIn("激活该系统时你会缓慢。");
+			ok(ventSelf.auto.includes("slow"), "v1.31 解析器：局部灭菌气口提取自缓慢");
+			const overgSelf = L.selfStatusesIn("受影响区域内的盟友角色清除锁定，并获得隐形与匿迹直到其下一回合结束。");
+			ok(overgSelf.manual.includes("invisible") && overgSelf.manual.includes("hidden"), "v1.31 解析器：蔓生手雷同时识别隐形与匿迹");
+			ok(L.isPersistentAoEText("受影响区域内目标的所有攻击 +1 准度，且敌对角色无法匿迹，持续到你下一回合结束。"), "v1.31 解析器：脉冲手雷识别为持久 AoE");
+			const smokeDep = mkActor131("sm131", "烟雾发生器", { type: "deployable", x: 1, y: 1 });
+			smokeDep.actor.system.lid = "dep_烟雾发生器";
+			ok(L.inferDeployableCoverSpec(smokeDep.tokDoc)?.radius === 1, "v1.31 掩护：烟雾发生器初始爆发 1 软掩护");
+			await smokeDep.tokDoc.setFlag("lancer-cn", "smokeGenRadius", 3);
+			ok(L.inferDeployableCoverSpec(smokeDep.tokDoc)?.radius === 3, "v1.31 掩护：烟雾发生器动态扩张至爆发 3 软掩护");
+			const wallDep = mkActor131("cw131", "陶粒墙体", { type: "deployable", x: 2, y: 1 });
+			wallDep.actor.system.lid = "dep_陶粒墙体";
+			ok(L.inferDeployableCoverSpec(wallDep.tokDoc)?.cover === "hard", "v1.31 掩护：纳米陶粒墙体自动提供硬性掩护");
+
+			// 2. EXT P1/P2/P3 核心机制验证
+			const extMech = mkActor131("ext131", "扩展测试机", {
+				x: 0, y: 0, disp: 1, heat: 5, maxHeat: 8, burn: 2, grit: 2,
+				items: [
+					mkSysItem("ms_ext_unsigned_surrender", "拒签投降书"),
+					mkSysItem("ms_ext_cbnrn_sealing", "CBNRN 密封技术"),
+					mkSysItem("ms_ext_evaporative_cooling_plating", "蒸发冷却镀层"),
+					mkSysItem("ms_ext_comet_ew_ecm", "EW/ECM 阵列"),
+					mkSysItem("ms_ext_ifrit_entangler", "纠缠约束器"),
+					mkSysItem("ms_ext_wodeng_giant_bag", "巨质包"),
+					mkSysItem("ms_ext_agrippa_optimizer", "系统优化程序"),
+					mkSysItem("ms_ext_agrippa_parvati", "帕尔瓦蒂级 NHP"),
+				],
+			});
+			const enemy131 = mkActor131("en131", "敌方测试机", { x: 2, y: 0, disp: -1, hp: 10, maxHp: 10, statuses: ["lockon"] });
+			const ally131 = mkActor131("al131", "友方测试机", { x: 1, y: 0, disp: 1, hp: 10, maxHp: 10 });
+			ok(L.isDangerousTerrainIgnoredFor(extMech.actor) === true, "EXT P1：CBNRN 密封技术被动忽略危险地形");
+			await extMech.actor.setFlag("lancer-cn", "combatState", { unsignedSurrenderActive: true });
+			ok(L.isCoreSustainedImmobilized(extMech.actor) === true && L.isStatusImmune(extMech.actor, "prone") === true && L.isImmuneToForcedMove(extMech.actor) === true, "EXT P1：拒签投降书受保护固定且免疫伏卧与强制移动");
+			const evapPrev = L.previewDamageCalc(extMech.actor, [{ type: "Heat", amount: 3 }], { dmgCtx: { attackerUuid: enemy131.actor.uuid } });
+			ok(evapPrev.heatGain === 2, `EXT P1：蒸发冷却镀层被动减少 1 点外部热度（3→${evapPrev.heatGain}）`);
+			const evapMin = L.previewDamageCalc(extMech.actor, [{ type: "Heat", amount: 1 }], { dmgCtx: { attackerUuid: enemy131.actor.uuid } });
+			ok(evapMin.heatGain === 1, "EXT P1：蒸发冷却镀层外部热度最低保留 1 点");
+			ok(L.findEwEcmReactor(enemy131.actor, [{ uuid: ally131.tokDoc.uuid }])?.id === "ext131", "EXT P1：EW/ECM 阵列识别锁定敌对攻击盟友并触发预示警报");
+			await extMech.actor.setFlag("lancer-cn", "combatState", { mobiusAnchorTargetUuid: enemy131.actor.uuid });
+			await enemy131.actor.setFlag("lancer-cn", "combatState", { mobiusAnchorByUuid: extMech.actor.uuid, mobiusAnchorDc: 12 });
+			enemy131.actor.statuses.add("immobilized");
+			await L.breakMobiusAnchorByCaster(extMech.actor, "测试移动");
+			ok(!enemy131.actor.getFlag("lancer-cn", "combatState")?.mobiusAnchorByUuid && !enemy131.actor.statuses.has("immobilized"), "EXT P1：莫比乌斯锚定在施放者移动/攻击时自动解除目标固定");
+
+			// 3. CH P1/P2 核心机制验证
+			const chMech = mkActor131("ch131", "战车测试机", {
+				x: 5, y: 0, disp: 1, grit: 2,
+				items: [
+					mkSysItem("ms_ch_fold_carbine", "可部署侦察卡宾枪"),
+					mkSysItem("ms_ch_geometry", "可变几何机体"),
+					mkSysItem("ms_ch_reactive_armor", "爆破/反应装甲（ERA）分层"),
+					mkSysItem("ms_ch_ogun", "奥贡级 NHP"),
+					mkSysItem("ms_ch_ecm", "ECM 发射器"),
+					mkSysItem("ms_ch_adaptive_coating", "视合适应性涂装"),
+					mkSysItem("ms_ch_swallow", "浸吞模块"),
+				],
+			});
+			const vCarb = L.buildVirtualFoldCarbineItem(chMech.actor);
+			ok(vCarb.type === "mech_weapon" && vCarb.system.size === "Main" && vCarb.currentProfile().type === "CQB" && vCarb.currentProfile().range[0].val === 8 && vCarb.currentProfile().damage[0].val === "1d6+1", "CH P1：可部署侦察卡宾枪生成虚拟主型 CQB 武器（射程 8 · 1d6+1 动能）");
+			await chMech.actor.setFlag("lancer-cn", "combatState", { chOgunTurnsLeft: 2, chEcmTurnsLeft: 2, chGeometryMode: "braced" });
+			const ogunPrev = L.previewDamageCalc(chMech.actor, [{ type: "Kinetic", amount: 10 }, { type: "Heat", amount: 4 }], { ap: true });
+			ok(ogunPrev.hpLoss === 5 && ogunPrev.heatGain === 2, `CH P1：奥贡级 NHP 钢铁之主赋予全伤害（含热度）抗性（HP ${ogunPrev.hpLoss} / 热 ${ogunPrev.heatGain}）`);
+			ok(L.isCoreSustainedSlow(chMech.actor) === true, "CH P1：可变几何机体稳固形态维持受保护缓慢");
+			ok(L.isInsideChEcmBurst(chMech.actor, chMech.tok) === true, "CH P1：ECM 发射器爆发 1 区域激活判定生效");
+			await enemy131.actor.setFlag("lancer-cn", "combatState", { chFlytrapByUuid: chMech.actor.uuid, chFlytrapDc: 12 });
+			ok(L.isStatusImmune(enemy131.actor, "invisible") === true && L.isStatusImmune(enemy131.actor, "hidden") === true, "CH P1：捕蝇夹示踪感染阻止目标进入隐形与匿迹");
+
+			// 4. K/KCA P1/P2 核心机制验证
+			const kkMech = mkActor131("kk131", "骑士测试机", {
+				x: 1, y: 1, disp: 1, grit: 2,
+				items: [
+					mkSysItem("ms_kkca_transdomain_plating", "跨域镀层"),
+					mkSysItem("ms_kkca_rps_fools_guard", "RPS：愚人卫士"),
+					mkSysItem("ms_kkca_emergency_laminate", "紧急层板"),
+				],
+			});
+			await kkMech.actor.setFlag("lancer-cn", "combatState", { kkcaTransdomainActive: true, kkcaEmergencyLaminateActive: true });
+			kkMech.actor.system.overshield.value = 4;
+			ok(L.isStatusImmune(kkMech.actor, "impaired") === true, "KKCA P1：紧急层板持盾期间免疫受损");
+			ok(L.findTransdomainGuard([{ uuid: ally131.tokDoc.uuid }], enemy131.actor)?.guard?.id === "kk131", "KKCA P1：跨域镀层识别邻接盟友受击并触发 4+ 转火护卫");
+			const engEn = mkActor131("enfg131", "交战敌机", { x: 1, y: 2, disp: -1 });
+			ok(L.isEnemyLockedByFoolsGuard(engEn.actor, ally131.actor) === true, "KKCA P1：RPS 愚人卫士压制交战敌方使其无法对其他盟友发动守望");
+			await engEn.actor.setFlag("lancer-cn", "combatState", { kkcaSuppressionNoReactTurnsLeft: 2 });
+			ok(Boolean(L.hasReactionSuppressionFromThirdParty(engEn.actor)), "KKCA P2：抑制榴弹压制目标反应与协定");
+
+			// 5. PI-OF P1/P2/P3 核心机制验证
+			const piofMech = mkActor131("pi131", "开拓测试机", {
+				x: 10, y: 0, disp: 1, grit: 2,
+				items: [
+					mkSysItem("ms_piof_tt7_snowblind", "TT.7 雪盲"),
+					mkSysItem("ms_piof_all_terrain_muscle", "全地形合成肌"),
+					mkSysItem("ms_piof_damping_pump_alloy", "阻尼泵合金"),
+				],
+			});
+			const piNear = mkActor131("pin131", "雪盲区内机甲", { x: 11, y: 0, disp: 1 });
+			await piofMech.actor.setFlag("lancer-cn", "combatState", { snowblindActive: true, piofCeramicShieldActive: true });
+			piofMech.actor.system.overshield.value = 6;
+			ok(L.isInsideSnowblindField(piNear.actor, piNear.tok) === true && Boolean(L.techActionBlockReason(piNear.actor)) && Boolean(L.techTargetImmuneReason(piNear.actor)), "PI-OF P1：TT.7 雪盲爆发 2 阻止科技动作并赋予科技目标免疫");
+			ok(L.isStatusImmune(piofMech.actor, "prone") === true && L.isImmuneToForcedMove(piofMech.actor) === true, "PI-OF P1：陶制外层涂料持盾期间免疫伏卧与强制移动");
+			const atPrev = L.previewDamageCalc(piofMech.actor, [{ type: "Kinetic", amount: 5 }], { ap: true, dmgCtx: { isDangerousTerrain: true } });
+			ok(atPrev.overshieldUsed === 3 && atPrev.hpLoss === 0, `PI-OF P2：全地形合成肌赋予危险地形伤害抗性（5→3 护盾承伤，实际 os=${atPrev.overshieldUsed} hp=${atPrev.hpLoss}）`);
+			const dampPrev = L.previewDamageCalc(piofMech.actor, [{ type: "Kinetic", amount: 8 }], { dmgCtx: { dampingNegate: true } });
+			ok(dampPrev.hpLoss === 0 && dampPrev.overshieldUsed === 0, "PI-OF P1：阻尼泵合金泥浆盾构完全抵消伤害");
+			await piNear.actor.setFlag("lancer-cn", "combatState", { piofLeechByUuid: piofMech.actor.uuid, piofLeechDc: 12 });
+			const leechGranted = await L.applyOvershieldCompat(piNear.actor, 5);
+			ok(leechGranted === false && piNear.actor.system.overshield.value === 0, "PI-OF P1：水蛭地雷附着阻止目标获得任何护盾");
+			// 斯卡蒂深度冻结破盾自动解固定与受扰
+			await piNear.actor.setFlag("lancer-cn", "combatState", { piofSkadiFreezeByUuid: piofMech.actor.uuid, piofSkadiFreezeDc: 12 });
+			piNear.actor.statuses.add("immobilized");
+			piNear.actor.statuses.add("jammed");
+			await L.handleOvershieldDepletion(piNear.actor, 10, 0);
+			ok(!piNear.actor.statuses.has("immobilized") && !piNear.actor.statuses.has("jammed") && !piNear.actor.getFlag("lancer-cn", "combatState")?.piofSkadiFreezeByUuid, "PI-OF P1：斯卡蒂级 NHP 深度冻结在 10 护盾归零时自动破冰解除固定与受扰");
+			// 弹簧锁播种机爆发 2 抑制危险地形
+			const seederDep = mkActor131("sd131", "弹簧锁播种机", { type: "deployable", x: 11, y: 1, disp: 1 });
+			seederDep.actor.system.lid = "dep_弹簧锁播种机";
+			ok(L.isDangerousTerrainIgnoredFor(piNear.actor, piNear.tok) === true, "PI-OF P3：弹簧锁播种机爆发 2 抑制危险地形效果");
+
+			// 6. 专业牌照 PL P1/P2/P3 核心机制验证
+			const plMech = mkActor131("pl131", "专业牌照测试机", {
+				x: 20, y: 0, disp: 1, heat: 3, maxHeat: 8, grit: 2,
+				items: [
+					mkSysItem("ms_pl_fcs_relay", "FCS 战术网络中继"),
+					mkSysItem("ms_pl_coolwind", "“凉风”温控器"),
+					mkSysItem("ms_pl_kkca_guard", "「代誓」守护铠"),
+					mkSysItem("ms_pl_gravity_vane", "重力风向标"),
+				],
+			});
+			const plAlly = mkActor131("pla131", "专业牌照盟友", { x: 21, y: 0, disp: 1, heat: 4, maxHeat: 8 });
+			const adsDep = mkActor131("ads131", "主动防御系统", { type: "deployable", x: 20, y: 1, disp: 1 });
+			adsDep.actor.system.lid = "dep_主动防御系统";
+			const wtDep = mkActor131("wt131", "天候塔", { type: "deployable", x: 21, y: 1, disp: 1 });
+			wtDep.actor.system.lid = "dep_天候塔";
+			await wtDep.tokDoc.setFlag("lancer-cn", "weatherMode", "condense");
+			const banDep = mkActor131("bn131", "家徽纹章旗", { type: "deployable", x: 20, y: 2, disp: 1 });
+			banDep.actor.system.lid = "dep_家徽纹章旗";
+			ok(L.isAllyInActiveDefenseField(plAlly.actor, plAlly.tok) === true, "PL P1：主动防御系统爆发 2 覆盖盟友拦截场");
+			ok(L.findWeatherTowerAffecting(plAlly.tok)[0]?.mode === "condense", "PL P1：天候塔爆发 3 读取当前天候模式（冷凝）");
+			ok(Boolean(L.isAllyInKkcaBannerBurst(plAlly.actor, plAlly.tok)), "PL P1：家徽纹章旗爆发 2 覆盖盟友抗控光环");
+			ok(L.findPlGuardInterceptor(plAlly.actor)?.id === "pl131", "PL P1：「代誓」守护铠识别射程 5 内受击盟友可拦截");
+			await L.triggerPlFcsRelayOnLockonConsumed(plMech.actor);
+			ok((Number(plAlly.actor.getFlag("lancer-cn", "combatState")?.plFcsNextAccTurnsLeft) || 0) === 2, "PL P1：FCS 战术网络中继在消耗锁定时 1/轮向感应内盟友赋予 +1 准度");
+			await plMech.actor.setFlag("lancer-cn", "combatState", { plGravityVaneActive: true });
+			ok(Boolean(L.techActionBlockReason(plMech.actor)), "PL P2：重力风向标激活期间阻止科技动作");
+			// 静态零遗漏校验：确认 126 个第三方扩展与专业牌照机甲系统 LID 全部显式覆盖于 lancer-cn.mjs
+			const mjsSrc131 = fs.readFileSync(path.join(ROOT, "source/fvtt/module/scripts/lancer-cn.mjs"), "utf8");
+			const expectedTp126 = [
+				"ms_ext_informant_vald","ms_ext_curtain_aem","ms_ext_anti_surveillance","ms_ext_needle_and_thread","ms_ext_fallen_mask",
+				"ms_ext_unsigned_surrender","ms_ext_cbnrn_sealing","ms_ext_gas_grenade_dispenser","ms_ext_local_sterilization_vent","ms_ext_bloodhound_sniffer",
+				"ms_ext_thresher_drone","ms_ext_jump_drive","ms_ext_boarding_rail","ms_ext_lens_codex","ms_ext_sonic_explosives","ms_ext_insight_proto_mind",
+				"ms_ext_judas_exploit","ms_ext_radiant_plume","ms_ext_iridescent_holoscales","ms_ext_flame_retardant_unit","ms_ext_ionizing_explosives",
+				"ms_ext_em_induction_welder","ms_ext_evaporative_cooling_plating","ms_ext_offering_arrow","ms_ext_wodeng_turret_mount","ms_ext_wodeng_giant_bag",
+				"ms_ext_wodeng_counterfire","ms_ext_comet_sabr","ms_ext_comet_white_star","ms_ext_comet_ew_ecm","ms_ext_ifrit_threader","ms_ext_ifrit_entangler",
+				"ms_ext_ifrit_superflow","ms_ext_ifrit_ivan","ms_ext_agrippa_tower","ms_ext_agrippa_crane","ms_ext_agrippa_optimizer","ms_ext_agrippa_parvati",
+				"ms_ext_demolitions_toolkit","ms_ch_skates","ms_ch_fold_carbine","ms_ch_geometry","ms_ch_reactive_armor","ms_ch_repair_pipeline","ms_ch_ogun",
+				"ms_ch_saboteur","ms_ch_ecm","ms_ch_flytrap","ms_ch_thorn","ms_ch_cascade_collapse","ms_ch_falling_star","ms_ch_serpent_fang","ms_ch_swallow",
+				"ms_ch_shatter_palm","ms_ch_shield_array","ms_ch_evasive_array","ms_ch_arcturus","ms_ch_holo_bombs","ms_ch_adaptive_coating","ms_ch_nightjar",
+				"ms_ch_echo_mirage","ms_kkca_cricket_art_2","ms_kkca_trickster_kit","ms_kkca_archer_companion","ms_kkca_emergency_laminate",
+				"ms_kkca_transdomain_plating","ms_kkca_suppression_explosives","ms_kkca_pankration_gambit","ms_kkca_bulwark_engine","ms_kkca_babieca_mount",
+				"ms_kkca_rps_fools_guard","ms_kkca_rps_chariot_guard","ms_kkca_rps_world_guard","ms_kkca_valkyrie_weave","ms_kkca_emergency_shunt",
+				"ms_kkca_aurora_aegis","ms_piof_overgrowth_explosives","ms_piof_tt7_snowblind","ms_piof_greenbath_kit","ms_piof_carbon_steel_autosaw",
+				"ms_piof_ghillie_cloak","ms_piof_overgrowth_charges","ms_piof_smoke_generator","ms_piof_trap_explosives","ms_piof_tt6_strongman",
+				"ms_piof_viper_drone","ms_piof_parvati_nhp","ms_piof_cherenkov_manifold","ms_piof_cicada_chatter","ms_piof_shock_explosives",
+				"ms_piof_grease_explosives","ms_piof_mercury_nhp","ms_piof_all_terrain_muscle","ms_piof_spike_driver","ms_piof_seismic_explosives",
+				"ms_piof_frost_explosives","ms_piof_springlock_seeder","ms_piof_avalanche_charge","ms_piof_skadi_nhp","ms_piof_damping_pump_alloy",
+				"ms_piof_amphora_drone","ms_piof_resupply_explosives","ms_piof_ceramic_coating","ms_piof_nano_ceramsite","ms_pl_sentry_drone",
+				"ms_pl_active_defense","ms_pl_fcs_relay","ms_pl_mitra","ms_pl_atg_bombs","ms_pl_coolwind","ms_pl_hsc","ms_pl_tazo_worm","ms_pl_disgust_reflex",
+				"ms_pl_scan_bombs","ms_pl_self_bridge","ms_pl_ontological_pulse","ms_pl_gravity_vane","ms_pl_tactical_belt","ms_pl_weapon_pod",
+				"ms_pl_piof_workbench","ms_pl_piof_tunnel","ms_pl_piof_weather","ms_pl_kkca_banner","ms_pl_kkca_challenge","ms_pl_kkca_guard","ms_pl_kkca_triumph",
+			];
+			const missingTp = expectedTp126.filter(id => !mjsSrc131.includes(id));
+			ok(expectedTp126.length === 126 && missingTp.length === 0, `v1.31.0 全量零遗漏：全部 126 项第三方与专业牌照机甲系统均已显式覆盖（缺失：${missingTp.join(", ") || "无"}）`);
+
+			ctx.CONFIG.Actor.documentClass = prevActorCls131;
+			ctx.game.combat = prevCombat131;
+			ctx.canvas = prevCanvas131;
+			ctx.game.users = prevUsers131;
+			ctx.ChatMessage = prevChat131;
+			ctx.game.messages = prevMsgs131;
+			ctx.fromUuidSync = prevFromUuid131;
+			ctx.game.lancer.flows = prevFlows131;
+			ctx.game.lancer.flowSteps = prevFlowSteps131;
+			ctx.Roll = prevRoll131;
+			ctx.game.user.targets = prevTargets131;
+			ctx.game.user.isGM = prevIsGM131;
+		}
+
+		// ---- v1.32.0 武器自动化阶段 1 全量回归测试（底座 B1-B11 + 17/17 武器改装 + 8/8 步战武器 + 核心规则书 85/85 武器）
+		{
+			const L = ctx.LancerCN;
+			const prevCombat132 = ctx.game.combat;
+			const prevCanvas132 = ctx.canvas;
+			const prevUsers132 = ctx.game.users;
+			const prevChat132 = ctx.ChatMessage;
+			const prevMsgs132 = ctx.game.messages;
+			const prevFromUuid132 = ctx.fromUuidSync;
+			const prevFlows132 = ctx.game.lancer.flows;
+			const prevFlowSteps132 = ctx.game.lancer.flowSteps;
+			const prevRoll132 = ctx.Roll;
+			const prevTargets132 = ctx.game.user.targets;
+			const prevIsGM132 = ctx.game.user.isGM;
+
+			const posted132 = [];
+			const actorMap132 = new Map();
+			const tokenList132 = [];
+			const regions132 = [];
+			ctx.ChatMessage = {
+				getSpeaker: ({ actor } = {}) => ({ actor: actor?.id ?? null, alias: actor?.name ?? "" }),
+				create: async data => {
+					const m = {
+						id: `m132_${posted132.length + 1}`,
+						...data,
+						flags: data.flags ?? {},
+						getFlag: (mod, k) => m.flags?.[mod]?.[k],
+						setFlag: async (mod, k, v) => { m.flags[mod] = { ...(m.flags[mod] ?? {}), [k]: v }; return m; },
+						update: async patch => { Object.assign(m, patch); return m; },
+					};
+					posted132.push(m);
+					return m;
+				},
+			};
+			ctx.game.messages = { contents: posted132, get: id => posted132.find(m => m.id === id) };
+			ctx.game.users = { activeGM: { isSelf: true, id: "gm132" } };
+			ctx.game.user.isGM = false;
+			ctx.game.user.targets = new Set();
+			ctx.fromUuidSync = u => actorMap132.get(u) ?? null;
+			ctx.canvas = {
+				grid: {
+					size: 100,
+					type: 1,
+					getOffset: pt => ({ i: Math.round((pt?.y ?? 0) / 100), j: Math.round((pt?.x ?? 0) / 100) }),
+					getCenterPoint: off => ({ x: (off?.j ?? 0) * 100 + 50, y: (off?.i ?? 0) * 100 + 50 }),
+					measurePath: pts => {
+						const a = pts[0], b = pts[pts.length - 1];
+						const dist = Math.max(Math.abs(Math.round(((b?.x ?? 0) - (a?.x ?? 0)) / 100)), Math.abs(Math.round(((b?.y ?? 0) - (a?.y ?? 0)) / 100)));
+						return { distance: dist, spaces: dist };
+					},
+				},
+				scene: {
+					grid: { size: 100 },
+					dimensions: { size: 100 },
+					tokens: tokenList132,
+					regions: regions132,
+					createEmbeddedDocuments: async (type, docs) => {
+						const created = docs.map((d, i) => ({ id: `${type}132_${regions132.length + i + 1}`, ...d, setFlag: async (mod, k, v) => { d.flags = d.flags ?? {}; d.flags[mod] = { ...(d.flags[mod] ?? {}), [k]: v }; } }));
+						if (type === "Region") regions132.push(...created);
+						return created;
+					},
+					deleteEmbeddedDocuments: async (type, ids) => {
+						if (type === "Region") {
+							for (let i = regions132.length - 1; i >= 0; i--) {
+								if (ids.includes(regions132[i].id)) regions132.splice(i, 1);
+							}
+						}
+						return ids;
+					},
+				},
+				tokens: { placeables: tokenList132, get: id => tokenList132.find(t => t.id === id), controlled: [] },
+			};
+			let rollQueue132 = [];
+			ctx.Roll = class FakeRoll132 {
+				constructor(formula) { this.formula = String(formula); this.total = 0; this.terms = [{ faces: 6, results: [{ result: 4, active: true }] }]; }
+				async evaluate() {
+					if (rollQueue132.length) {
+						this.total = rollQueue132.shift();
+					} else if (/^\d+$/.test(this.formula.trim())) {
+						this.total = Number(this.formula.trim());
+					} else if (/1d3\s*\+\s*1/i.test(this.formula)) {
+						this.total = 3;
+					} else if (/1d20/i.test(this.formula)) {
+						this.total = 12;
+					} else {
+						this.total = 4;
+					}
+					return this;
+				}
+				async getTooltip() { return ""; }
+			};
+
+			const mkWeapon132 = (id, lid, name, {
+				type = "mech_weapon",
+				size = "Main",
+				weaponType = "Rifle",
+				damage = [{ type: "Kinetic", val: "1d6" }],
+				range = [{ type: "Range", val: 10 }],
+				tags = [],
+				all_tags = null,
+				profiles = null,
+				selected_profile_index = 0,
+				loaded = true,
+				uses = null,
+				mod = null,
+				effect = "",
+				on_hit = "",
+				on_attack = "",
+				on_crit = "",
+				actions = [],
+				skirmishable = true,
+				no_attack = false,
+				destroyed = false,
+				actor = null,
+			} = {}) => {
+				const w = {
+					id,
+					uuid: `Item.${id}`,
+					name,
+					type,
+					actor,
+					parent: actor,
+					is_mech_weapon: () => type === "mech_weapon",
+					is_pilot_weapon: () => type === "pilot_weapon",
+					isLimited: () => Boolean(uses !== null || tags.some(t => t?.lid === "tg_limited" || t?.is_limited)),
+					getTags: () => (profiles ? (profiles[w.system.selected_profile_index]?.tags ?? []) : tags),
+					system: {
+						lid,
+						size,
+						type: weaponType,
+						damage,
+						range,
+						tags,
+						...(all_tags ? { all_tags } : {}),
+						...(profiles ? { profiles, selected_profile_index } : {}),
+						active_profile: profiles ? profiles[selected_profile_index] : { type: weaponType, damage, range, tags, effect, on_hit, on_attack, on_crit, actions, skirmishable, no_attack },
+						loaded,
+						...(uses !== null ? { uses } : {}),
+						...(mod ? { mod } : {}),
+						effect,
+						on_hit,
+						on_attack,
+						on_crit,
+						actions,
+						skirmishable,
+						no_attack,
+						destroyed,
+					},
+					update: async patch => {
+						for (const [k, v] of Object.entries(patch)) {
+							const clean = k.replace(/^system\./, "");
+							if (clean === "uses.value") {
+								if (typeof w.system.uses === "object" && w.system.uses) w.system.uses.value = v;
+								else w.system.uses = v;
+							} else {
+								w.system[clean] = v;
+							}
+						}
+						if (profiles && w.system.profiles[w.system.selected_profile_index]) {
+							w.system.active_profile = w.system.profiles[w.system.selected_profile_index];
+						}
+						return w;
+					},
+				};
+				if (mod && typeof mod === "object") mod.parent = w;
+				actorMap132.set(w.uuid, w);
+				return w;
+			};
+
+			const mkActor132 = (id, name, {
+				type = "mech",
+				frameLid = "mf_standard_pattern_i_everest",
+				x = 0,
+				y = 0,
+				disp = 1,
+				hp = 12,
+				maxHp = 12,
+				heat = 0,
+				maxHeat = 6,
+				burn = 0,
+				repairs = 4,
+				evasion = 10,
+				edef = 10,
+				save = 12,
+				grit = 2,
+				items = [],
+				statuses = [],
+				flags = {},
+				pilot = null,
+				activeMech = null,
+				owner = null,
+			} = {}) => {
+				const stSet = new Set(statuses);
+				const flagStore = { "lancer-cn": { combatState: { ...(flags.combatState ?? {}) }, ...flags } };
+				const heatWriteLog = [];
+				const actor = {
+					id,
+					uuid: `Actor.${id}`,
+					name,
+					type,
+					isOwner: true,
+					is_mech: () => type === "mech",
+					is_pilot: () => type === "pilot",
+					is_npc: () => type === "npc",
+					is_deployable: () => type === "deployable",
+					statuses: stSet,
+					items: [],
+					heatWriteLog,
+					system: {
+						hp: { value: hp, max: maxHp },
+						heat: { value: heat, max: maxHeat },
+						burn,
+						repairs: { value: repairs, max: 4 },
+						evasion,
+						edef,
+						save,
+						grit,
+						hull: 0,
+						agi: 0,
+						sys: 0,
+						eng: 0,
+						armor: 0,
+						sensor_range: 10,
+						resistances: { kinetic: false, energy: false, explosive: false, heat: false, burn: false },
+						statuses: { impaired: stSet.has("impaired"), jammed: stSet.has("jammed"), stunned: stSet.has("stunned"), exposed: stSet.has("exposed"), dangerzone: stSet.has("dangerzone"), slow: stSet.has("slow") },
+						action_tracker: { reaction: true },
+						loadout: { frame: { value: { system: { lid: frameLid } } }, weapon_mounts: [] },
+						...(pilot ? { pilot: { value: pilot } } : {}),
+						...(activeMech ? { active_mech: { value: activeMech } } : {}),
+						...(owner ? { owner } : {}),
+					},
+					getFlag: (mod, k) => flagStore[mod]?.[k],
+					setFlag: async (mod, k, v) => { flagStore[mod] = { ...(flagStore[mod] ?? {}), [k]: v }; return actor; },
+					unsetFlag: async (mod, k) => { if (flagStore[mod]) delete flagStore[mod][k]; return actor; },
+					toggleStatusEffect: async (st, { active } = {}) => {
+						const want = active !== undefined ? Boolean(active) : !stSet.has(st);
+						if (want) stSet.add(st); else stSet.delete(st);
+						if (st in actor.system.statuses) actor.system.statuses[st] = want;
+						return want;
+					},
+					update: async patch => {
+						for (const [k, v] of Object.entries(patch)) {
+							if (k === "system.heat.value") {
+								heatWriteLog.push(v);
+								actor.system.heat.value = v;
+							} else if (k === "system.hp.value") actor.system.hp.value = v;
+							else if (k === "system.repairs.value") actor.system.repairs.value = v;
+							else if (k === "system.burn") actor.system.burn = v;
+							else if (k === "system.overshield.value") actor.system.overshield = { value: v };
+						}
+						return actor;
+					},
+					getActiveTokens: () => [tok],
+				};
+				for (const it of items) {
+					it.actor = actor;
+					it.parent = actor;
+					actor.items.push(it);
+				}
+				actor.items.get = iid => actor.items.find(i => i.id === iid);
+				const tok = {
+					id: `tok_${id}`,
+					name,
+					actor,
+					x: x * 100,
+					y: y * 100,
+					center: { x: x * 100 + 50, y: y * 100 + 50 },
+					visible: true,
+					document: {
+						id: `tok_${id}`,
+						uuid: `Scene.s1.Token.tok_${id}`,
+						name,
+						actor,
+						x: x * 100,
+						y: y * 100,
+						disposition: disp,
+						hidden: false,
+						actorId: id,
+						getOccupiedGridSpaceOffsets: () => [{ i: y, j: x }],
+					},
+				};
+				actor.token = tok.document;
+				tok.document.object = tok;
+				actorMap132.set(actor.uuid, actor);
+				actorMap132.set(tok.document.uuid, tok.document);
+				tokenList132.push(tok);
+				return { actor, tok };
+			};
+
+			const mkMsg132 = ({ actor, item = null, targets = [], flags = {}, content = "", isAttack = true } = {}) => {
+				const mFlags = {
+					lancer: isAttack
+						? { attackData: { attackerUuid: actor?.uuid, attackerItemUuid: item?.uuid, targets } }
+						: { actionData: { actorUuid: actor?.uuid, itemUuid: item?.uuid } },
+					"lancer-cn": { ...flags },
+				};
+				const m = {
+					id: `msg132_${posted132.length + 1}`,
+					isAuthor: true,
+					content,
+					speaker: { actor: actor?.id },
+					flags: mFlags,
+					getFlag: (mod, k) => mFlags[mod]?.[k],
+					setFlag: async (mod, k, v) => { mFlags[mod] = { ...(mFlags[mod] ?? {}), [k]: v }; return m; },
+				};
+				posted132.push(m);
+				return m;
+			};
+
+			ctx.game.combat = { id: "c132", started: true, round: 1, turn: 0, combatants: [] };
+			const steps132 = new Map([
+				["checkWeaponLoaded", async state => {
+					if (state?.item?.system?.loaded === false) return false;
+					return true;
+				}],
+				["checkItemLimited", async state => {
+					const u = state?.item?.system?.uses;
+					const cur = typeof u === "object" && u ? Number(u.value) : Number(u);
+					if (Number.isFinite(cur) && cur <= 0) return false;
+					return true;
+				}],
+				["applySelfHeat", async state => {
+					const sh = Number(state?.data?.self_heat ?? 2);
+					if (state?.actor?.update) await state.actor.update({ "system.heat.value": (Number(state.actor.system?.heat?.value) || 0) + sh });
+					return true;
+				}],
+				["initAttackData", async () => true],
+				["rollAttacks", async () => true],
+				["setDamageTags", async () => true],
+				["showDamageHUD", async () => true],
+				["rollReliable", async () => true],
+				["rollNormalDamage", async () => true],
+				["rollCritDamage", async () => true],
+				["printAttackCard", async () => true],
+				["printDamageCard", async () => true],
+				["updateItemAfterAction", async () => true],
+			]);
+			ctx.game.lancer.flowSteps = steps132;
+			ctx.game.lancer.flows = new Map([
+				["DamageRollFlow", class FakeDmg132 {
+					constructor(uuid, data) { this.actor = ctx.fromUuidSync(uuid); this.state = { actor: this.actor, data: { ...data } }; }
+					async begin() { return true; }
+				}],
+			]);
+			L.patchLancerFlows();
+
+			// 1. B1: runWithPreResistedHeat 在写入 system.heat.value 前抢先热度抗性减半（不写超限裸热度、不触发假过热）
+			{
+				const { actor: resMech } = mkActor132("m132_b1", "抗热机", { heat: 5, maxHeat: 6, statuses: ["resistance_heat"] });
+				await L.runWithPreResistedHeat(resMech, async () => {
+					await resMech.update({ "system.heat.value": 7 });
+				});
+				ok(resMech.system.heat.value === 6, `B1 热度抗性抢先减半：5 + ceil(2/2) 应直接写入 6（实际 ${resMech.system.heat.value}）`);
+				ok(!resMech.heatWriteLog.includes(7), `B1 写入日志绝不出现超限裸值 7（日志：${resMech.heatWriteLog.join(",")}）`);
+			}
+
+			// 2. B2: 多档案武器 weaponAllTagsOf 不再从 system.all_tags 串入未选档案的标签（攻城炮直射模式不漏装填/重火器）
+			{
+				const siegeW = mkWeapon132("w132_siege", "mw_siege_cannon", "攻城炮", {
+					size: "Superheavy",
+					weaponType: "Cannon",
+					profiles: [
+						{ name: "直射模式", type: "Cannon", damage: [{ type: "Explosive", val: "2d6" }], range: [{ type: "Range", val: 20 }, { type: "Blast", val: 1 }], tags: [{ lid: "tg_knockback", val: 1 }] },
+						{ name: "攻城模式", type: "Cannon", damage: [{ type: "Explosive", val: "3d6" }], range: [{ type: "Range", val: 30 }, { type: "Blast", val: 2 }], tags: [{ lid: "tg_loading" }, { lid: "tg_ordnance" }, { lid: "tg_arcing" }] },
+					],
+					selected_profile_index: 0,
+					all_tags: [{ lid: "tg_knockback", val: 1 }, { lid: "tg_loading" }, { lid: "tg_ordnance" }, { lid: "tg_arcing" }],
+				});
+				const dfTags = L.weaponAllTagsOf(siegeW).map(t => t.lid);
+				ok(!dfTags.includes("tg_loading") && !dfTags.includes("tg_ordnance"), `B2 多档案隔离：攻城炮直射模式不应串入攻城模式的 loading/ordnance（实际 ${dfTags.join(",")}）`);
+				siegeW.system.selected_profile_index = 1;
+				siegeW.system.active_profile = siegeW.system.profiles[1];
+				const smTags = L.weaponAllTagsOf(siegeW).map(t => t.lid);
+				ok(smTags.includes("tg_loading") && smTags.includes("tg_ordnance"), `B2 切换攻城模式后应正确读取 loading/ordnance（实际 ${smTags.join(",")}）`);
+			}
+
+			// 3. B4: 4 把可选充能受限武器 0 充能可常规攻击与守望
+			{
+				ok(L.OPTIONAL_LIMITED_ATTACK_WEAPON_LIDS.size === 4, "B4 可选充能受限武器白名单应为 4 项");
+				const legRifle = mkWeapon132("w132_leg", "mw_legionnaire_battle_rifle", "军团战士战斗步枪", {
+					size: "Main",
+					range: [{ type: "Range", val: 10 }, { type: "Threat", val: 2 }],
+					tags: [{ lid: "tg_limited", val: 3 }],
+					uses: { value: 0, max: 3 },
+				});
+				const { actor: gil } = mkActor132("m132_b4", "吉尔测试机", { items: [legRifle] });
+				const chkLim = await steps132.get("checkItemLimited")({ actor: gil, item: legRifle, data: { cost: 1 } });
+				ok(chkLim === true, "B4 可选充能武器 0 充能时 checkItemLimited 应放行");
+				const owList = L.eligibleOverwatchWeapons(gil, 1);
+				ok(owList.some(w => w.id === legRifle.id), "B4 可选充能武器 0 充能时仍应保留在守望候选列表");
+			}
+
+			// 4. B5: 免消耗重掷放行未装填武器并免除受限与自热
+			{
+				const loadW = mkWeapon132("w132_load", "mw_anti_materiel_rifle", "反器材步枪", {
+					size: "Heavy",
+					tags: [{ lid: "tg_loading" }, { lid: "tg_heat_self", val: 2 }],
+					loaded: false,
+				});
+				const { actor: rMech } = mkActor132("m132_b5", "重掷测试机", { items: [loadW], heat: 1, maxHeat: 8 });
+				let capturedFree = false;
+				ctx.game.lancer.flows.set("WeaponAttackFlow", class FakeFreeFlow {
+					constructor(_ref, opts) { this.state = { actor: rMech, item: loadW, data: { title: opts?.title ?? "" } }; }
+					async begin() {
+						const okLoad = await steps132.get("checkWeaponLoaded")(this.state);
+						const okLim = await steps132.get("checkItemLimited")(this.state);
+						const okHeat = await steps132.get("applySelfHeat")(this.state);
+						capturedFree = Boolean(okLoad && okLim && okHeat && this.state.data._lancerCnFreeReroll);
+						return true;
+					}
+				});
+				await L.launchFreeRerollWeaponAttack(loadW, { title: "免耗重掷" });
+				ok(capturedFree && rMech.system.heat.value === 1, "B5 免消耗重掷应放行未装填装填武器且不扣额外自热");
+			}
+
+			// 5. B6: 卡片解析器（排除触发语、句级 critOnly、被命中/拉向/拉近/未通过豁免、武器卡不扫 s.actions）
+			{
+				const trigSaves = L.parseSavesInText("当你迫使一名目标进行敏捷豁免时，目标受 2 能量。");
+				ok(trigSaves.length === 0, `B6 触发从句「迫使…豁免时」不应生成豁免按钮（实际 ${trigSaves.length}）`);
+				const critOnlySaves = L.parseSavesInText("命中造成 1d6 动能。会心一击时目标须通过系统豁免，否则受扰。");
+				ok(critOnlySaves.length === 1 && critOnlySaves[0].critOnly === true, "B6 仅会心句应标记 critOnly: true");
+				const pullSaves = L.parseSavesInText("受影响区域内的所有角色必须通过机体豁免，否则被向你拉近1d3+1格。");
+				ok(pullSaves.length === 1 && pullSaves[0].isKnockbackOrProneSave === true, "B6「拉近」应识别为强移/伏卧豁免");
+				const gravSaves = L.parseSavesInText("范围内角色必须通过机体豁免，否则拉向中心。");
+				ok(gravSaves.length === 1 && gravSaves[0].isKnockbackOrProneSave === true, "B6「拉向」应识别为强移/伏卧豁免");
+				const barW = mkWeapon132("w132_bar_parse", "mw_barbarossa_integrated", "末日导轨", {
+					profiles: [
+						{ name: "4", damage: [], range: [], tags: [], effect: "" },
+						{ name: "3", damage: [{ type: "Explosive", val: "1d6" }], range: [{ type: "Range", val: 30 }], tags: [], effect: "" },
+						{ name: "2", damage: [{ type: "Explosive", val: "2d6" }], range: [{ type: "Range", val: 30 }], tags: [], effect: "被命中的角色离散直到你的下一回合结束。" },
+						{ name: "1", damage: [{ type: "Explosive", val: "3d6" }], range: [{ type: "Range", val: 30 }], tags: [], effect: "被命中的角色受损并离散，且须通过机体豁免否则晕眩。" },
+					],
+					selected_profile_index: 2,
+				});
+				const { actor: barAct } = mkActor132("m132_bar_p", "巴巴测试机", { frameLid: "mf_barbarossa", items: [barW] });
+				const barCard = L.classifyAttackCard(barW, null, 12, barAct);
+				ok((barCard?.autoHitStatuses ?? []).includes("shredded"), `B6/末日导轨：「被命中」应识别为 autoHitStatuses 离散（实际 ${JSON.stringify(barCard?.autoHitStatuses)}）`);
+				const legNexW = mkWeapon132("w132_legnex_p", "mw_legion_nexus", "军团巢房", {
+					actions: [{ name: "无人机压制", detail: "目标须通过敏捷豁免或机体豁免否则伏卧。" }],
+				});
+				const { actor: lnAct } = mkActor132("m132_ln_p", "吉尔巢房机", { items: [legNexW] });
+				const lnCard = L.classifyAttackCard(legNexW, null, 12, lnAct);
+				ok((lnCard?.saves ?? []).length === 0, `B6 武器攻击卡不应把 system.actions 里的协定豁免混入普通攻击卡（实际 ${lnCard?.saves?.length}）`);
+			}
+
+			// 6. B7: 步战驾驶员武器全员隔离（不泄漏机甲天赋/核心奖励、近战不吃掩护、古董对机甲 0 伤、招牌伤型与副武器标记）
+			{
+				const { actor: activeMech132 } = mkActor132("m132_b7_mech", "伴随重机甲", {
+					items: [{ id: "tal_duel", type: "talent", system: { lid: "t_duelist", curr_rank: 3 } }],
+				});
+				const archaicMelee = mkWeapon132("pw132_arch", "pg_archaic_melee", "古董近战武器", {
+					type: "pilot_weapon",
+					weaponType: "Melee",
+					damage: [{ type: "Kinetic", val: "1" }],
+					range: [{ type: "Threat", val: 1 }],
+					tags: [{ lid: "tg_archaic" }],
+				});
+				const lightSig = mkWeapon132("pw132_sig", "pg_light_signature", "轻型招牌武器", {
+					type: "pilot_weapon",
+					weaponType: "Rifle",
+					damage: [{ type: "Variable", val: "1" }],
+					range: [{ type: "Range", val: 5 }],
+					tags: [{ lid: "tg_sidearm" }, { lid: "tg_set_damage_type" }],
+				});
+				const { actor: pilot132 } = mkActor132("p132_b7", "步战驾驶员", {
+					type: "pilot",
+					activeMech: activeMech132,
+					items: [archaicMelee, lightSig],
+				});
+				ok(L.isPilotWeaponItem(archaicMelee) === true, "B7 isPilotWeaponItem 应识别 pilot_weapon");
+				ok(L.itemBenefitsFromTalents(archaicMelee) === false && L.itemBenefitsFromCoreBonuses(archaicMelee) === false, "B7 步战武器绝不应受益于机甲天赋或核心奖励");
+				const pState = { actor: pilot132, item: archaicMelee, data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: { melee: false }, targets: [] } } };
+				await steps132.get("initAttackData")(pState);
+				ok(pState.data.acc_diff.weapon.melee === true, "B7 近战步战武器应自动设置 acc_diff.weapon.melee = true 避免误吃掩护");
+				const archVsMech = L.previewDamageCalc(activeMech132, [{ type: "Kinetic", amount: 4 }], { dmgCtx: { isArchaic: true } });
+				ok(archVsMech.hpLoss === 0, `B7 古董武器对机甲应归零（实际 ${archVsMech.hpLoss}）`);
+				const archVsPilot = L.previewDamageCalc(pilot132, [{ type: "Kinetic", amount: 2 }], { dmgCtx: { isArchaic: true } });
+				ok(archVsPilot.hpLoss === 2, `B7 古董武器对驾驶员仍应正常造成 2 伤（实际 ${archVsPilot.hpLoss}）`);
+				const pilotActHtml = L.renderItemActionsHTML(pilot132);
+				ok(pilotActHtml.includes("副武器·快速") && pilotActHtml.includes("招牌伤型"), "B7 步战动作页应渲染副武器·快速徽标与招牌武器伤型选择器");
+			}
+
+			// 7. B9 & B11: 守望/危域/重火器门禁 + 可变伤型选择 + 击退/抛射标签徽章
+			{
+				const dzW = mkWeapon132("w132_dz", "mw_tokugawa_alt_enkidu_integrated", "等离子爪", {
+					size: "Main",
+					weaponType: "Melee",
+					range: [{ type: "Threat", val: 3 }],
+					tags: [{ lid: "tg_danger_zone" }],
+				});
+				const levW = mkWeapon132("w132_lev", "mw_leviathan_heavy_assault_cannon", "利维坦重型突击加农炮", {
+					size: "Superheavy",
+					weaponType: "Cannon",
+					profiles: [
+						{ name: "标准", type: "Cannon", range: [{ type: "Range", val: 8 }, { type: "Threat", val: 1 }], damage: [{ type: "Kinetic", val: "2d6+2" }], tags: [] },
+						{ name: "旋转", type: "Cannon", range: [{ type: "Range", val: 8 }, { type: "Threat", val: 1 }], damage: [{ type: "Kinetic", val: "4d6+4" }], tags: [{ lid: "tg_inaccurate" }] },
+					],
+					selected_profile_index: 0,
+				});
+				const ordW = mkWeapon132("w132_ord", "mw_anti_materiel_rifle", "重火器步枪", {
+					size: "Heavy",
+					weaponType: "Rifle",
+					range: [{ type: "Range", val: 20 }],
+					tags: [{ lid: "tg_ordnance" }, { lid: "tg_knockback", val: 2 }, { lid: "tg_arcing" }],
+				});
+				const { actor: gateMech } = mkActor132("m132_b9", "门禁机甲", { heat: 1, maxHeat: 8, items: [dzW, levW, ordW] });
+				const owBeforeDz = L.eligibleOverwatchWeapons(gateMech, 1).map(w => w.id);
+				ok(!owBeforeDz.includes(dzW.id), "B9 非危域时 tg_danger_zone 武器不得进入守望列表");
+				ok(owBeforeDz.includes(levW.id), "B9 利维坦标准形态（profile 0）应允许进入守望列表");
+				const dzBlocked = await steps132.get("initAttackData")({ actor: gateMech, item: dzW, data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } });
+				ok(dzBlocked === false, "B9 非危域时 tg_danger_zone 武器 initAttackData 应拦截");
+				await L.ensureCombatTurnState(gateMech);
+				await L.setCombatState(gateMech, { movedThisTurn: true });
+				const ordBlocked = await steps132.get("initAttackData")({ actor: gateMech, item: ordW, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } });
+				ok(ordBlocked === false, "B9 本回合已移动时 tg_ordnance 重火器 initAttackData 应拦截");
+				const ghoulW = mkWeapon132("w132_ghoul", "mw_ghoul_nexus", "食尸鬼巢房", {
+					weaponType: "Nexus",
+					damage: [{ type: "Variable", val: "1d3+2" }],
+					tags: [{ lid: "tg_set_damage_type" }],
+				});
+				gateMech.items.push(ghoulW);
+				ghoulW.actor = gateMech;
+				await L.executeTalentSheetAction(gateMech, "select", { field: `varDmgType:${L.weaponTrackKey(ghoulW)}`, val: "Energy" });
+				const ghoulDmg = L.transformWeaponBaseDamage(ghoulW.system.damage, { actor: gateMech, item: ghoulW, data: {} });
+				ok(ghoulDmg[0]?.type === "Energy", `B11/食尸鬼巢房：可变伤型应替换为所选 Energy（实际 ${ghoulDmg[0]?.type}）`);
+				const ordMsg = mkMsg132({ actor: gateMech, item: ordW, targets: [{ uuid: "t1", hit: true }] });
+				const badgeHtml = L.buildCardAutomationHTML(ordMsg, L.analyzeCard(ordMsg));
+				ok(badgeHtml.includes("击退 2") && badgeHtml.includes("抛射"), "B11 攻击卡自动化栏应渲染击退 2 与抛射标签提示");
+			}
+
+			// 8. 全部 17 件武器改装关键行为回归
+			{
+				const underslungMod = { id: "mod_us", name: "下挂式冲击器", system: { lid: "wm_pl_underslung" } };
+				const hostW = mkWeapon132("w132_us", "mw_assault_rifle", "带下挂步枪", { mod: underslungMod });
+				const tcMod = { id: "mod_tc", name: "高热炸药", system: { lid: "wm_thermal_charge", uses: { value: 3, max: 3 } }, update: async p => { tcMod.system.uses.value = p["system.uses.value"] ?? tcMod.system.uses.value; } };
+				const tcW = mkWeapon132("w132_tc", "mw_charged_blade", "充能剑", {
+					weaponType: "Melee",
+					damage: [{ type: "Energy", val: "1d3+3" }, { type: "Explosive", val: "1d6" }],
+					range: [{ type: "Threat", val: 1 }],
+					mod: tcMod,
+				});
+				const hardMod = { id: "mod_wh", name: "武器硬化", system: { lid: "wm_ch_weapon_hardening" } };
+				const hardW = mkWeapon132("w132_wh", "mw_assault_rifle", "硬化步枪", { mod: hardMod });
+				const adpMod = { id: "mod_adp", name: "自适应重量", system: { lid: "wm_ch_adaptive_weight" } };
+				const adpW = mkWeapon132("w132_adp", "mw_tactical_melee_weapon", "战术近战", { weaponType: "Melee", range: [{ type: "Threat", val: 1 }], tags: [{ lid: "tg_thrown", val: 3 }], mod: adpMod });
+				const superMod = { id: "mod_sm", name: "超巨质量模块", system: { lid: "wm_supermassive_mod" } };
+				const superW = mkWeapon132("w132_sm", "mw_assault_rifle", "超巨步枪", { mod: superMod });
+				const { actor: modMech } = mkActor132("m132_mods", "改装测试机", { statuses: ["jammed"], items: [hostW, tcW, hardW, adpW, superW] });
+
+				const underslungSubW = mkWeapon132("w132_us_sub", "mw_pl_underslung_data", "下挂式冲击器（武器）", { weaponType: "CQB", damage: [{ type: "Explosive", val: "1d6" }] });
+				modMech.items.push(underslungSubW);
+				underslungSubW.actor = modMech;
+				ok(L.itemBenefitsFromTalents(hostW) === true && L.itemBenefitsFromCoreBonuses(hostW) === true, "改装 wm_pl_underslung：主武器本身必须保留天赋与核心奖励收益");
+				ok(L.itemBenefitsFromTalents(underslungSubW) === false && L.itemBenefitsFromCoreBonuses(underslungSubW) === false, "改装 mw_pl_underslung_data：下挂副武器本身不受益于天赋与核心奖励");
+				const usRiders = L.collectWeaponAttackRiders(null, { targets: [{ uuid: "t1", hit: true }] }, underslungSubW, modMech, 12);
+				ok(usRiders.some(r => r.kind === "underslungObjectBreach"), "改装 mw_pl_underslung_data：应提供 20 AP 破墙物件伤按钮");
+				const tcStripped = L.transformWeaponBaseDamage(tcW.system.damage, { actor: modMech, item: tcW, data: {} });
+				ok(tcStripped.length === 1 && tcStripped[0].type === "Energy", `改装 wm_thermal_charge：未激活时应剥离上游硬塞的 1d6 Explosive（实际 ${JSON.stringify(tcStripped)}）`);
+				const hardState = { actor: modMech, item: hardW, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } };
+				const hardOk = await steps132.get("initAttackData")(hardState);
+				ok(hardOk !== false && hardState.data.acc_diff.base.difficulty >= 1, "改装 wm_ch_weapon_hardening：受扰时应允许 +1 难度开火");
+				await L.setTalentConfig(modMech, { adaptiveWeightMode: "threat" });
+				const adpReach = L.attackReach({ state: { actor: modMech, item: adpW } });
+				ok(adpReach.label.includes("威胁 2"), `改装 wm_ch_adaptive_weight：威胁 +1 应提升威胁至 2（实际 ${adpReach.label}）`);
+				await L.setTalentConfig(modMech, { adaptiveWeightMode: "thrown" });
+				ok(L.weaponThrownVal(adpW, modMech) === 6, `改装 wm_ch_adaptive_weight：投掷 +3 应由 3 升至 6（实际 ${L.weaponThrownVal(adpW, modMech)}）`);
+				await L.setTalentConfig(modMech, { supermassiveOverclock: true });
+				ok(L.weaponHasOrdnanceTag(superW) === true, "改装 wm_supermassive_mod：开启限位器调节后远程武器应获重火器标签");
+			}
+
+			// 9. 核心规则书 P1/P2/P3 关键武器回归（迅子/重力枪/末日导轨/刺鬃冠/突击&利维坦/湮灭巢房/拟态枪/自动炮/雷神之锤/冲击长枪/毗那喀/自动荚舱/斩首炮/电弧/湮灭者/碰锁/谢尔曼/原型/磁能/切割/摘菊/面纱/翘曲/纳米鞭/妖鬼/等离子喷射/舍罗伽）
+			{
+				const { actor: coreEnemy, tok: coreEnemyTok } = mkActor132("e132_1", "敌方测试机", { x: 4, y: 0, disp: -1, evasion: 14, hp: 10, maxHp: 10 });
+				const { actor: coreAlly, tok: coreAllyTok } = mkActor132("a132_1", "友方测试机", { x: 2, y: 0, disp: 1, evasion: 15, hp: 4, maxHp: 12, repairs: 2 });
+
+				// 拟态枪 attackReach 不再 NaN
+				const mimicW = mkWeapon132("w132_mimic", "mw_mimic_gun", "拟态枪", { range: [{ type: "Range", val: "???" }] });
+				const impLance = mkWeapon132("w132_imp", "mw_impact_lance", "冲击长枪", { weaponType: "Melee", range: [{ type: "Threat", val: 3 }], damage: [{ type: "Energy", val: "1d6" }] });
+				const autogunW = mkWeapon132("w132_ag", "mw_autogun", "自动炮", { weaponType: "Cannon", range: [{ type: "Range", val: 15 }], damage: [{ type: "Kinetic", val: "3" }] });
+				const pinakaW = mkWeapon132("w132_pin", "mw_pinaka_missiles", "毗那喀导弹", { size: "Superheavy", weaponType: "Launcher", range: [{ type: "Range", val: 20 }, { type: "Blast", val: 1 }], damage: [{ type: "Explosive", val: "2d6" }], tags: [{ lid: "tg_arcing" }, { lid: "tg_heat_self", val: 2 }] });
+				const latchW = mkWeapon132("w132_lat", "mw_lancaster_integrated", "碰锁无人机", { weaponType: "Launcher", range: [{ type: "Range", val: 8 }], damage: [] });
+				const veilW = mkWeapon132("w132_veil", "mw_veil_rifle", "面纱步枪", { weaponType: "Rifle", range: [{ type: "Line", val: 10 }], damage: [{ type: "Energy", val: "1d3+1" }] });
+				const protoW = mkWeapon132("w132_proto", "mw_prototype_2", "原型武器 II", { weaponType: "Special", range: [{ type: "Threat", val: 1 }, { type: "Range", val: 10 }], damage: [{ type: "Variable", val: "1d6+2" }], tags: [{ lid: "tg_set_damage_type" }] });
+				const ghastW = mkWeapon132("w132_ghast", "mw_ghast_nexus", "妖鬼巢房", { weaponType: "Nexus", range: [{ type: "Range", val: 10 }], damage: [{ type: "Explosive", val: "1d6+3" }] });
+				const sharW = mkWeapon132("w132_shar", "mw_sharanga_missiles", "舍罗伽导弹", { weaponType: "Launcher", range: [{ type: "Range", val: 15 }], damage: [{ type: "Explosive", val: "3" }] });
+				const engTal = { id: "tal_eng", type: "talent", system: { lid: "t_engineer", curr_rank: 3 } };
+				const { actor: coreMech, tok: coreMechTok } = mkActor132("m132_core", "核心全武器测试机", {
+					x: 0, y: 0, disp: 1, heat: 0, maxHeat: 10, repairs: 3,
+					items: [mimicW, impLance, autogunW, pinakaW, latchW, veilW, protoW, ghastW, sharW, engTal],
+				});
+
+				await L.setCombatState(coreMech, { mimicValues: [14, 7, 19], mimicRolledRound: 1 });
+				const mimicReach = L.attackReach({ state: { actor: coreMech, item: mimicW } });
+				ok(mimicReach.reach === 14, `核心#9 拟态枪 attackReach 应解析 mimicValues[0] = 14（实际 ${mimicReach.reach}）`);
+
+				const impReach = L.attackReach({ state: { actor: coreMech, item: impLance } });
+				ok(impReach.aoe.some(a => a.type === "Line" && a.val === 3), "核心#12 冲击长枪 attackReach 应生成等长线形 3 模板");
+				await L.onCreateChatMessage(mkMsg132({ actor: coreMech, item: impLance, targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }, { uuid: coreAllyTok.document.uuid, hit: true }] }));
+				ok(coreMech.system.heat.value === 1, `核心#12 冲击长枪攻击 2 名目标应额外承受 1 点自热（实际 ${coreMech.system.heat.value}）`);
+
+				const agBlocked = await steps132.get("initAttackData")({ actor: coreMech, item: autogunW, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } });
+				ok(agBlocked === false, "核心#10 自动炮应拦截常规攻击");
+
+				// 毗那喀延迟着弹声明 + 3d6 覆写
+				await L.executeTalentSheetAction(coreMech, "pinakaDeclareDelay");
+				ok(Boolean(L.getCombatState(coreMech).pinakaDelayed) && coreMech.statuses.has("slow"), "核心#13 毗那喀延迟声明应挂缓慢并记录延迟着弹");
+				const pinDmg3d6 = L.transformWeaponBaseDamage(pinakaW.system.damage, { actor: coreMech, item: pinakaW, data: { _lancerCnPinakaDelayed3d6: true } });
+				ok(pinDmg3d6[0]?.val === "3d6", `核心#13 毗那喀延迟着弹应将基础伤害升级为 3d6（实际 ${pinDmg3d6[0]?.val}）`);
+
+				// 碰锁无人机：回避 8 命中判定 + 耗 1 维修回半血
+				const latchRollState = {
+					actor: coreMech,
+					item: latchW,
+					data: {
+						attack_type: "Ranged",
+						hit_results: [{ target: coreAllyTok, total: "09", hit: false, crit: false }],
+						attack_results: [{ roll: { total: 9, formula: "1d20" } }],
+						acc_diff: { targets: [] },
+					},
+				};
+				await steps132.get("rollAttacks")(latchRollState);
+				ok(latchRollState.data.hit_results[0].hit === true, "核心#18 碰锁无人机掷出 9 对回避 15 的友军应按固定回避 8 判为命中");
+				const latchMsg = mkMsg132({ actor: coreMech, item: latchW, targets: [{ uuid: coreAllyTok.document.uuid, hit: true }] });
+				await L.executeCardRider(latchMsg, L.analyzeCard(latchMsg), "latchDroneHeal");
+				ok(coreAlly.system.hp.value === 10 && coreMech.system.repairs.value === 2, `核心#18 碰锁无人机耗 1 维修应回复一半 HP（4+6=10，实际 HP=${coreAlly.system.hp.value}, rep=${coreMech.system.repairs.value}）`);
+
+				// 迅子长枪（危域快照控制后焰按钮）、重力枪（1d6 能量按钮）、电弧投射器（防重复命中）、湮灭者（不递归）、翘曲匕首/纳米机械鞭会心按钮、切割者/摘菊/等离子喷射器按钮
+				const tachW = mkWeapon132("w132_tach", "mw_tachyon_lance", "迅子长枪", { effect: "危域时产生后焰。" });
+				const gravW = mkWeapon132("w132_grav", "mw_gravity_gun", "重力枪", { damage: [] });
+				const arcW = mkWeapon132("w132_arc", "mw_arc_projector", "电弧投射器", { tags: [{ lid: "tg_heat_self", val: 1 }] });
+				const annW = mkWeapon132("w132_ann", "mw_annihilator", "湮灭者", { tags: [{ lid: "tg_ap" }, { lid: "tg_heat_self", val: 2 }] });
+				const foldW = mkWeapon132("w132_fold", "mw_fold_knife", "翘曲匕首", { weaponType: "Melee" });
+				const whipW = mkWeapon132("w132_whip", "mw_nanobot_whip", "纳米机械鞭", { weaponType: "Melee" });
+				const cutW = mkWeapon132("w132_cut", "mw_cutter_mkii_plasma_torch", "切割者 Mk2", { weaponType: "Melee" });
+				const daisyW = mkWeapon132("w132_daisy", "mw_daisy_cutter", "摘菊使者", { weaponType: "CQB" });
+				const plasmaW = mkWeapon132("w132_plasma", "mw_plasma_thrower", "等离子体喷射器", { weaponType: "CQB" });
+				coreMech.items.push(tachW, gravW, arcW, annW, foldW, whipW, cutW, daisyW, plasmaW);
+				for (const w of [tachW, gravW, arcW, annW, foldW, whipW, cutW, daisyW, plasmaW]) w.actor = coreMech;
+				const tachMsgNoDz = mkMsg132({ actor: coreMech, item: tachW, targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }], flags: { tachyonBackblastDz: false } });
+				const tachMsgDz = mkMsg132({ actor: coreMech, item: tachW, targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }], flags: { tachyonBackblastDz: true } });
+				ok(!L.collectWeaponAttackRiders(tachMsgNoDz, { targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }] }, tachW, coreMech, 12).some(r => r.kind === "tachyonBackblast"), "核心#1 迅子长枪非危域快照不应显示后焰按钮");
+				ok(L.collectWeaponAttackRiders(tachMsgDz, { targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }] }, tachW, coreMech, 12).some(r => r.kind === "tachyonBackblastCover"), "核心#1 迅子长枪危域快照应显示后焰软掩护生成按钮");
+				ok(L.collectWeaponAttackRiders(null, { targets: [{ uuid: coreEnemyTok.document.uuid, hit: false }] }, gravW, coreMech, 12).some(r => r.kind === "gravityGunDamage"), "核心#2 重力枪应提供 1d6 能量伤害按钮");
+				await L.onCreateChatMessage(mkMsg132({ actor: coreMech, item: arcW, targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }] }));
+				const arcDupBlocked = await steps132.get("initAttackData")({ actor: coreMech, item: arcW, data: { attack_type: "Ranged", _lancerCnArcChainOriginUuid: coreEnemyTok.document.uuid, acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: coreEnemyTok, uuid: coreEnemyTok.document.uuid }] } } });
+				ok(arcDupBlocked === false, "核心#16 电弧投射器连锁应拦截同一发射内重复命中同一目标");
+				ok(L.collectWeaponAttackRiders(mkMsg132({ actor: coreMech, item: annW, flags: {} }), { targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }] }, annW, coreMech, 12).some(r => r.kind === "annihilatorBurst1"), "核心#17 湮灭者主攻击命中应显示爆发 1 追加攻击按钮");
+				ok(!L.collectWeaponAttackRiders(mkMsg132({ actor: coreMech, item: annW, flags: { annihilatorFollowup: true } }), { targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }] }, annW, coreMech, 12).some(r => r.kind === "annihilatorBurst1"), "核心#17 湮灭者追加攻击不应递归再出追加攻击按钮");
+				ok(L.collectWeaponAttackRiders(null, { targets: [{ uuid: coreEnemyTok.document.uuid, hit: true, crit: true }] }, foldW, coreMech, 12).some(r => r.kind === "foldKnifeTeleport"), "核心#27 翘曲匕首会心应提供传送 2 格按钮");
+				ok(L.collectWeaponAttackRiders(null, { targets: [{ uuid: coreEnemyTok.document.uuid, hit: true, crit: true }] }, whipW, coreMech, 12).some(r => r.kind === "nanobotWhipPull"), "核心#28 纳米机械鞭会心应提供拉近至邻接按钮");
+				ok(L.collectWeaponAttackRiders(null, { targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }] }, cutW, coreMech, 12).some(r => r.kind === "cutterObjectDamage"), "核心#24 切割者 Mk2 应提供 10 AP 物件伤按钮");
+				ok(L.collectWeaponAttackRiders(null, { targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }] }, daisyW, coreMech, 12).some(r => r.kind === "daisyCutterSmoke"), "核心#25 摘菊使者应提供锥形 7 碎屑软掩护区生成按钮");
+				ok(L.collectWeaponAttackRiders(null, { targets: [{ uuid: coreEnemyTok.document.uuid, hit: true }] }, plasmaW, coreMech, 12).some(r => r.kind === "plasmaThrowerHazard"), "核心#31 等离子体喷射器应提供燃烧危险区 1d6 能量按钮");
+
+				// 磁能加农炮：豁免失败自动掷 1d3+1 拉近格数
+				const magW = mkWeapon132("w132_mag", "mw_magnetic_cannon", "磁能加农炮", { weaponType: "Cannon", on_hit: "受影响区域内的所有角色必须通过机体豁免，否则被向你拉近1d3+1格。" });
+				coreMech.items.push(magW);
+				magW.actor = coreMech;
+				const magMsg = mkMsg132({ actor: coreMech, item: magW, targets: [{ uuid: coreEnemyTok.document.uuid, hit: false }] });
+				const magInfo = L.analyzeCard(magMsg);
+				rollQueue132 = [5, 3]; // 豁免 5 (< 12 失败) + 拉近 1d3+1 = 3
+				const magSaveRes = await L.executeCardSave(magMsg, magInfo.saves[0]);
+				ok(magSaveRes.length === 1 && magSaveRes[0].passed === false && posted132.some(m => String(m.content || "").includes("拉近 3 格")), "核心#23 磁能加农炮机体豁免失败应自动掷 1d3+1 并播报拉近格数");
+
+				// 跨角色反应：自动荚舱「自主突击」与斩首炮「咔嚓咔嚓」
+				const autopodW = mkWeapon132("w132_ap", "mw_autopod", "自动荚舱", { weaponType: "Launcher", range: [{ type: "Range", val: 15 }] });
+				const vorpalW = mkWeapon132("w132_vp", "mw_vorpal_gun", "斩首炮", { weaponType: "Cannon", range: [{ type: "Range", val: 5 }] });
+				coreAlly.items.push(autopodW, vorpalW);
+				autopodW.actor = coreAlly;
+				vorpalW.actor = coreAlly;
+				const lockAtkRiders = L.collectWeaponAttackRiders(null, { targets: [{ uuid: coreEnemyTok.document.uuid, hit: true, setConditions: { lockon: false } }] }, veilW, coreMech, 12);
+				ok(lockAtkRiders.some(r => r.kind === "autopodStrike"), "核心#14 自动荚舱：射程 15 内盟友消锁攻击应触发「自主突击」跨角色反应按钮");
+				const enemyAtkRiders = L.collectWeaponAttackRiders(null, { targets: [{ uuid: coreMechTok.document.uuid, hit: true }] }, veilW, coreEnemy, 12);
+				ok(enemyAtkRiders.some(r => r.kind === "vorpalSnickerSnack"), "核心#15 斩首炮：射程 5 内敌方攻击盟友应触发「咔嚓咔嚓」跨角色反应按钮");
+
+				// 谢尔曼全面维修重置 ZF4 = 1
+				const zf4W = mkWeapon132("w132_zf4", "mw_sherman_integrated", "ZF4 固态堆芯", {
+					profiles: [{ name: "1" }, { name: "2" }, { name: "3" }, { name: "4" }],
+					selected_profile_index: 3,
+				});
+				const { actor: sherMech } = mkActor132("m132_sher", "谢尔曼", { frameLid: "mf_sherman", items: [zf4W] });
+				await L.onFullRepair({ state: { actor: sherMech } }, true);
+				ok(zf4W.system.selected_profile_index === 0, `核心#19 全面维修应将谢尔曼 ZF4 重置回 1 档（实际 index=${zf4W.system.selected_profile_index}）`);
+
+				// 原型武器 II 配置（近战/远程类型、光学+1准、移除屏蔽 AoE 模板）
+				await L.executeTalentSheetAction(coreMech, "configurePrototype", { weaponType: "Cannon", damageType: "Explosive", optOptics: true, optComputer: false, optRemoveShield: true });
+				await L.setTalentConfig(coreMech, { engineerRemoveShield: true });
+				const protoReachR = L.attackReach({ state: { actor: coreMech, item: protoW } });
+				ok(L.weaponTypesOf(protoW)[0] === "Cannon" && protoReachR.aoe.some(a => a.type === "Cone" && a.val === 3) && protoReachR.aoe.some(a => a.type === "Line" && a.val === 5) && protoReachR.aoe.some(a => a.type === "Blast" && a.val === 1), "核心#20-22 原型武器配置为火炮并开启移除屏蔽应注入锥 3/线 5/溅 1");
+				const protoAtkSt = { actor: coreMech, item: protoW, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } };
+				await steps132.get("initAttackData")(protoAtkSt);
+				ok(protoAtkSt.data.acc_diff.base.accuracy >= 1, "核心#20-22 原型武器开启「调整光学」应 +1 准度");
+
+				// 面纱步枪自动排除友军目标
+				const veilSt = {
+					actor: coreMech,
+					item: veilW,
+					data: {
+						attack_type: "Ranged",
+						acc_diff: {
+							base: { accuracy: 0, difficulty: 0 },
+							weapon: {},
+							targets: [
+								{ target: coreAllyTok, uuid: coreAllyTok.document.uuid },
+								{ target: coreEnemyTok, uuid: coreEnemyTok.document.uuid },
+							],
+						},
+					},
+				};
+				await steps132.get("initAttackData")(veilSt);
+				ok(veilSt.data.acc_diff.targets.length === 1 && veilSt.data.acc_diff.targets[0].target === coreEnemyTok, "核心#26 面纱步枪应自动排除线形内的友方目标");
+
+				// 妖鬼巢房：从已部署妖鬼无人机测距 + 无人机被毁禁攻
+				const { actor: ghastDrone, tok: ghastDroneTok } = mkActor132("d132_ghast", "妖鬼无人机", {
+					type: "deployable",
+					x: 3,
+					y: 0,
+					disp: 1,
+					hp: 10,
+					maxHp: 10,
+					owner: { id: coreMech.id },
+				});
+				ghastDrone.system.lid = "dep_ghast_drone";
+				const candsGhast = L.targetCandidates({ flow: { state: { actor: coreMech, item: ghastW } }, actor: coreMech, token: coreMechTok, reach: 10 });
+				const enemyRowGhast = candsGhast.find(r => r.id === coreEnemyTok.id);
+				ok(enemyRowGhast && enemyRowGhast.distance === 1, `核心#30 妖鬼巢房应改为从妖鬼无人机(x=3)到敌方(x=4)测距 1 格（实际 ${enemyRowGhast?.distance}）`);
+				ghastDrone.system.hp.value = 0;
+				const ghastBlocked = await steps132.get("initAttackData")({ actor: coreMech, item: ghastW, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } });
+				ok(ghastBlocked === false, "核心#30 妖鬼无人机被毁后应拦截妖鬼巢房攻击");
+
+				// 舍罗伽导弹目标面板最多 2 目标提示
+				const sharHtml = L.targetPanelHTML({ title: "舍罗伽导弹", flow: { state: { actor: coreMech, item: sharW } }, aoe: [], collapsed: false }, [
+					{ id: "t1", name: "E1", img: "", side: "enemy", distance: 5, inRange: true, targeted: true },
+					{ id: "t2", name: "E2", img: "", side: "enemy", distance: 6, inRange: true, targeted: true },
+					{ id: "t3", name: "E3", img: "", side: "enemy", distance: 7, inRange: true, targeted: true },
+				]);
+				ok(sharHtml.includes("舍罗伽导弹") && sharHtml.includes("3/2") && sharHtml.includes("超出上限"), "核心#32 舍罗伽导弹选超 2 目标时应在目标面板高亮提示");
+
+				// 阶段 1 覆盖清单核对：13 件待处理改装 + 32 把核心规则书待处理机甲武器全部显式覆盖
+				const mjsSrc132 = file("scripts/lancer-cn.mjs");
+				const expectedPhase1Lids = [
+					// 13 件待处理武器改装
+					"wm_pl_underslung", "wm_thermal_charge", "wm_ext_seek_devour_canister", "wm_pl_optimized",
+					"wm_ch_weapon_hardening", "wm_ch_interference", "wm_uncle_class_comp_con", "wm_throughbolt_rounds",
+					"wm_shock_wreath", "wm_molten_wreathe", "wm_piof_fragmentation_rounds", "wm_ch_adaptive_weight", "wm_supermassive_mod",
+					// 核心规则书 P1（18 项）
+					"mw_tachyon_lance", "mw_gravity_gun", "mw_barbarossa_integrated", "mw_bristlecrown_flechette_launcher",
+					"mw_assault_cannon", "mw_leviathan_heavy_assault_cannon", "mw_combat_drill", "mw_annihilation_nexus",
+					"mw_mimic_gun", "mw_autogun", "mw_raleigh_integrated", "mw_impact_lance", "mw_pinaka_missiles",
+					"mw_autopod", "mw_vorpal_gun", "mw_arc_projector", "mw_annihilator", "mw_lancaster_integrated",
+					// 核心规则书 P2/P3（14 项）
+					"mw_sherman_integrated", "mw_prototype_", "mw_magnetic_cannon", "mw_cutter_mkii_plasma_torch",
+					"mw_daisy_cutter", "mw_veil_rifle", "mw_fold_knife", "mw_nanobot_whip", "mw_ghast_nexus",
+					"mw_plasma_thrower", "mw_sharanga_missiles",
+				];
+				const missingPhase1 = expectedPhase1Lids.filter(id => !mjsSrc132.includes(id));
+				ok(missingPhase1.length === 0, `v1.32.0 阶段 1 清单校验：全部待处理改装与核心武器均已显式覆盖（缺失：${missingPhase1.join(", ") || "无"}）`);
+			}
+
+			ctx.game.combat = prevCombat132;
+			ctx.canvas = prevCanvas132;
+			ctx.game.users = prevUsers132;
+			ctx.ChatMessage = prevChat132;
+			ctx.game.messages = prevMsgs132;
+			ctx.fromUuidSync = prevFromUuid132;
+			ctx.game.lancer.flows = prevFlows132;
+			ctx.game.lancer.flowSteps = prevFlowSteps132;
+			ctx.Roll = prevRoll132;
+			ctx.game.user.targets = prevTargets132;
+			ctx.game.user.isGM = prevIsGM132;
+		}
+
+		// ---- v1.33.0 武器自动化阶段 2 全量回归测试（官方补充书全部 20 项待处理武器 + 猎虎格斗臂套 → 核心+官方 109/109 100% 覆盖）
+		{
+			const L = ctx.LancerCN;
+			const prevCombat133 = ctx.game.combat;
+			const prevCanvas133 = ctx.canvas;
+			const prevUsers133 = ctx.game.users;
+			const prevChat133 = ctx.ChatMessage;
+			const prevMsgs133 = ctx.game.messages;
+			const prevFromUuid133 = ctx.fromUuidSync;
+			const prevFlows133 = ctx.game.lancer.flows;
+			const prevFlowSteps133 = ctx.game.lancer.flowSteps;
+			const prevRoll133 = ctx.Roll;
+			const prevTargets133 = ctx.game.user.targets;
+			const prevIsGM133 = ctx.game.user.isGM;
+			const prevActorCls133 = ctx.CONFIG.Actor.documentClass;
+
+			const posted133 = [];
+			const actorMap133 = new Map();
+			const tokenList133 = [];
+			const regions133 = [];
+			ctx.ChatMessage = {
+				getSpeaker: ({ actor } = {}) => ({ actor: actor?.id ?? null, alias: actor?.name ?? "" }),
+				create: async data => {
+					const m = {
+						id: `m133_${posted133.length + 1}`,
+						isAuthor: true,
+						...data,
+						flags: data.flags ?? {},
+						getFlag: (mod, k) => m.flags?.[mod]?.[k],
+						setFlag: async (mod, k, v) => { m.flags[mod] = { ...(m.flags[mod] ?? {}), [k]: v }; return m; },
+						update: async patch => { Object.assign(m, patch); return m; },
+					};
+					posted133.push(m);
+					return m;
+				},
+			};
+			ctx.game.messages = { contents: posted133, get: id => posted133.find(m => m.id === id) };
+			ctx.game.users = { activeGM: { isSelf: true, id: "gm133" } };
+			ctx.game.user.isGM = false;
+			ctx.game.user.targets = new Set();
+			ctx.fromUuidSync = u => actorMap133.get(u) ?? null;
+			ctx.canvas = {
+				grid: {
+					size: 100,
+					type: 1,
+					getOffset: pt => ({ i: Math.round((pt?.y ?? 0) / 100), j: Math.round((pt?.x ?? 0) / 100) }),
+					getCenterPoint: off => ({ x: (off?.j ?? 0) * 100 + 50, y: (off?.i ?? 0) * 100 + 50 }),
+					measurePath: pts => {
+						const a = pts[0], b = pts[pts.length - 1];
+						const dist = Math.max(Math.abs(Math.round(((b?.x ?? 0) - (a?.x ?? 0)) / 100)), Math.abs(Math.round(((b?.y ?? 0) - (a?.y ?? 0)) / 100)));
+						return { distance: dist, spaces: dist };
+					},
+				},
+				scene: {
+					grid: { size: 100 },
+					dimensions: { size: 100 },
+					tokens: tokenList133,
+					regions: regions133,
+					createEmbeddedDocuments: async (type, docs) => {
+						const created = docs.map((d, i) => ({ id: `${type}133_${regions133.length + i + 1}`, ...d, setFlag: async (mod, k, v) => { d.flags = d.flags ?? {}; d.flags[mod] = { ...(d.flags[mod] ?? {}), [k]: v }; } }));
+						if (type === "Region") regions133.push(...created);
+						return created;
+					},
+					deleteEmbeddedDocuments: async () => [],
+				},
+				tokens: { placeables: tokenList133, get: id => tokenList133.find(t => t.id === id), controlled: [] },
+			};
+			let rollQueue133 = [];
+			ctx.Roll = class FakeRoll133 {
+				constructor(formula) { this.formula = String(formula); this.total = 0; this.terms = []; }
+				async evaluate() {
+					if (rollQueue133.length) this.total = rollQueue133.shift();
+					else if (/^\d+$/.test(this.formula.trim())) this.total = Number(this.formula.trim());
+					else this.total = 5;
+					return this;
+				}
+				async getTooltip() { return ""; }
+			};
+
+			const mkWpn133 = (id, lid, name, {
+				size = "Main", weaponType = "Rifle", damage = [{ type: "Kinetic", val: "1d6" }],
+				range = [{ type: "Range", val: 10 }], tags = [], profiles = null, selected_profile_index = 0,
+				loaded = true, uses = null, effect = "", on_hit = "", on_attack = "", actions = [], destroyed = false,
+			} = {}) => {
+				const w = {
+					id, uuid: `Item.${id}`, name, type: "mech_weapon", actor: null, parent: null,
+					is_mech_weapon: () => true, is_pilot_weapon: () => false,
+					isLimited: () => Boolean(uses !== null || tags.some(t => t?.lid === "tg_limited")),
+					getTags: () => (profiles ? (profiles[w.system.selected_profile_index]?.tags ?? []) : tags),
+					system: {
+						lid, size, type: weaponType, damage, range, tags,
+						...(profiles ? { profiles, selected_profile_index } : {}),
+						active_profile: profiles ? profiles[selected_profile_index] : { type: weaponType, damage, range, tags, effect, on_hit, on_attack, actions },
+						loaded, ...(uses !== null ? { uses } : {}), effect, on_hit, on_attack, actions, destroyed,
+					},
+					update: async patch => {
+						for (const [k, v] of Object.entries(patch)) {
+							const clean = k.replace(/^system\./, "");
+							if (clean === "uses.value") {
+								if (typeof w.system.uses === "object" && w.system.uses) w.system.uses.value = v;
+								else w.system.uses = v;
+							} else w.system[clean] = v;
+						}
+						if (profiles && w.system.profiles[w.system.selected_profile_index]) {
+							w.system.active_profile = w.system.profiles[w.system.selected_profile_index];
+						}
+						return w;
+					},
+				};
+				actorMap133.set(w.uuid, w);
+				return w;
+			};
+
+			const FakeActorCls133 = class {
+				async damageCalc(dmgObj, opts = {}) {
+					const entries = Array.isArray(dmgObj) ? dmgObj : Object.entries(dmgObj ?? {}).map(([type, amount]) => ({ type, amount }));
+					const pv = L.previewDamageCalc(this, entries, opts);
+					if (!pv) return;
+					this.system.overshield.value = Math.max(0, (Number(this.system.overshield.value) || 0) - (Number(pv.overshieldUsed) || 0));
+					this.system.hp.value = Math.max(0, (Number(this.system.hp.value) || 0) - (Number(pv.hpLoss) || 0));
+					return pv;
+				}
+			};
+			ctx.CONFIG.Actor.documentClass = FakeActorCls133;
+			L.patchTrueblackDamageCalc();
+
+			const mkAct133 = (id, name, {
+				type = "mech", frameLid = "mf_standard_pattern_i_everest", x = 0, y = 0, disp = 1,
+				hp = 12, maxHp = 12, heat = 0, maxHeat = 8, os = 0, structure = 4, armor = 0,
+				save = 12, items = [], statuses = [], flags = {}, owner = null,
+			} = {}) => {
+				const stSet = new Set(statuses);
+				const flagStore = { "lancer-cn": { combatState: { ...(flags.combatState ?? {}) }, ...flags } };
+				const actor = Object.assign(new FakeActorCls133(), {
+					id, uuid: `Actor.${id}`, name, type, isOwner: true,
+					is_mech: () => type === "mech", is_pilot: () => type === "pilot",
+					is_npc: () => type === "npc", is_deployable: () => type === "deployable",
+					statuses: stSet, items: [], effects: [],
+					system: {
+						hp: { value: hp, max: maxHp }, heat: { value: heat, max: maxHeat },
+						burn: 0, overshield: { value: os }, structure: { value: structure, max: 4 },
+						repairs: { value: 4, max: 4 }, armor, evasion: 10, edef: 10, save, grit: 2,
+						hull: 0, agi: 0, sys: 0, eng: 0, sensor_range: 10, core_energy: 1, core_active: false,
+						resistances: { kinetic: false, energy: false, explosive: false, heat: false, burn: false },
+						statuses: { impaired: stSet.has("impaired"), jammed: stSet.has("jammed"), stunned: stSet.has("stunned"), exposed: stSet.has("exposed"), dangerzone: stSet.has("dangerzone"), slow: stSet.has("slow") },
+						action_tracker: { reaction: true },
+						loadout: { frame: { value: { system: { lid: frameLid } } }, weapon_mounts: [] },
+						...(owner ? { owner } : {}),
+					},
+					getFlag: (mod, k) => flagStore[mod]?.[k],
+					setFlag: async (mod, k, v) => { flagStore[mod] = { ...(flagStore[mod] ?? {}), [k]: v }; return actor; },
+					unsetFlag: async (mod, k) => { if (flagStore[mod]) delete flagStore[mod][k]; return actor; },
+					toggleStatusEffect: async (st, { active } = {}) => {
+						const want = active !== undefined ? Boolean(active) : !stSet.has(st);
+						if (want) stSet.add(st); else stSet.delete(st);
+						if (st in actor.system.statuses) actor.system.statuses[st] = want;
+						return want;
+					},
+					update: async patch => {
+						for (const [k, v] of Object.entries(patch)) {
+							if (k === "system.heat.value") actor.system.heat.value = v;
+							else if (k === "system.hp.value") actor.system.hp.value = v;
+							else if (k === "system.overshield.value") actor.system.overshield.value = v;
+							else if (k === "system.core_active") actor.system.core_active = v;
+							else if (k === "system.core_energy") actor.system.core_energy = v;
+						}
+						return actor;
+					},
+					createEmbeddedDocuments: async () => [],
+					deleteEmbeddedDocuments: async () => [],
+					getActiveTokens: () => [tok],
+				});
+				for (const it of items) { it.actor = actor; it.parent = actor; actor.items.push(it); }
+				actor.items.get = iid => actor.items.find(i => i.id === iid);
+				const tok = {
+					id: `tok_${id}`, name, actor, x: x * 100, y: y * 100,
+					center: { x: x * 100 + 50, y: y * 100 + 50 }, visible: true,
+					document: {
+						id: `tok_${id}`, uuid: `Scene.s1.Token.tok_${id}`, name, actor,
+						x: x * 100, y: y * 100, disposition: disp, hidden: false, actorId: id,
+						getOccupiedGridSpaceOffsets: () => [{ i: y, j: x }],
+					},
+				};
+				actor.token = tok.document;
+				tok.document.object = tok;
+				actorMap133.set(actor.uuid, actor);
+				actorMap133.set(tok.document.uuid, tok.document);
+				tokenList133.push(tok);
+				return { actor, tok };
+			};
+
+			const mkMsg133 = ({ actor, item = null, targets = [], flags = {}, content = "", isAttack = true, actionName = "" } = {}) => {
+				const mFlags = {
+					lancer: isAttack
+						? { attackData: { attackerUuid: actor?.uuid, attackerItemUuid: item?.uuid, targets } }
+						: { actionData: { actorUuid: actor?.uuid, system: item?.id, action: { name: actionName } } },
+					"lancer-cn": { ...flags },
+				};
+				const m = {
+					id: `msg133_${posted133.length + 1}`, isAuthor: true, content,
+					speaker: { actor: actor?.id }, flags: mFlags,
+					getFlag: (mod, k) => mFlags[mod]?.[k],
+					setFlag: async (mod, k, v) => { mFlags[mod] = { ...(mFlags[mod] ?? {}), [k]: v }; return m; },
+				};
+				posted133.push(m);
+				return m;
+			};
+
+			const steps133 = new Map([
+				["checkWeaponLoaded", async state => state?.item?.system?.loaded !== false],
+				["checkItemLimited", async () => true],
+				["applySelfHeat", async () => true],
+				["initAttackData", async () => true],
+				["rollAttacks", async () => true],
+				["setDamageTags", async () => true],
+				["showDamageHUD", async () => true],
+				["rollReliable", async () => true],
+				["rollNormalDamage", async () => true],
+				["rollCritDamage", async () => true],
+				["printAttackCard", async () => true],
+				["printDamageCard", async () => true],
+				["updateItemAfterAction", async state => {
+					if (state?.item && L.weaponAllTagsOf(state.item).some(t => t?.lid === "tg_loading")) {
+						await state.item.update({ "system.loaded": false });
+					}
+					return true;
+				}],
+			]);
+			ctx.game.lancer.flowSteps = steps133;
+			ctx.game.lancer.flows = new Map([
+				["DamageRollFlow", class FakeDmg133 {
+					constructor(uuid, data) { this.actor = ctx.fromUuidSync(uuid); this.state = { actor: this.actor, data: { ...data } }; }
+					async begin() { return true; }
+				}],
+			]);
+			L.patchLancerFlows();
+			ctx.game.combat = { id: "c133", started: true, round: 1, turn: 0, combatants: [] };
+
+			const { actor: foe1, tok: foe1Tok } = mkAct133("e133_1", "敌方A", { x: 4, y: 0, disp: -1, hp: 10, maxHp: 10 });
+			const { actor: foe2, tok: foe2Tok } = mkAct133("e133_2", "敌方B", { x: 9, y: 0, disp: -1, hp: 10, maxHp: 10 });
+			const { actor: ally1, tok: ally1Tok } = mkAct133("a133_1", "友方甲", { x: 2, y: 0, disp: 1, os: 0 });
+			const { actor: ally2, tok: ally2Tok } = mkAct133("a133_2", "友方乙", { x: 3, y: 0, disp: 1, os: 3 });
+
+			// #1-#4: 恩奇都 + 吉尔伽美什三件套（军团战士战斗步枪 / 超热能剑 / 军团巢房）
+			{
+				const legR = mkWpn133("w133_lr", "mw_legionnaire_battle_rifle", "军团战士战斗步枪", { size: "Heavy", tags: [{ lid: "tg_limited", val: 3 }], uses: { value: 3, max: 3 } });
+				const stBlade = mkWpn133("w133_stb", "mw_superthermal_blade", "超热能剑", { weaponType: "Melee", range: [{ type: "Threat", val: 1 }], tags: [{ lid: "tg_limited", val: 2 }, { lid: "tg_heat_self", val: 1 }], uses: { value: 2, max: 2 } });
+				const legNex = mkWpn133("w133_ln", "mw_legion_nexus", "军团巢房", { size: "Superheavy", weaponType: "Nexus", damage: [{ type: "Kinetic", val: "3d6" }], tags: [{ lid: "tg_limited", val: 3 }], uses: { value: 3, max: 3 } });
+				const { actor: gil } = mkAct133("m133_gil", "吉尔伽美什", { frameLid: "mf_gilgamesh", heat: 0, maxHeat: 8, items: [legR, stBlade, legNex] });
+				await L.setTalentDie(gil, "gilgamesh", 6);
+				await L.setTalentConfig(gil, { legionnaireRelCharges: 2, legionnairePushCharges: 1 });
+				const lrSt = { actor: gil, item: legR, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } };
+				await steps133.get("initAttackData")(lrSt);
+				ok(legR.system.uses.value === 0 && L.getTalentDie(gil, "gilgamesh") === 3 && lrSt.data._lancerCnExtraFlags?.legionnaireRel === 4 && lrSt.data._lancerCnExtraFlags?.legionnairePush === 1, "官方#2 军团战士步枪耗 2 可靠 + 1 推动充能应扣 3 次、降军备骰 6→3 并注可靠 4 与推动 1");
+
+				// 超热能剑非危域 1/轮 -1 充能 + 3 自热
+				const stbMsg = mkMsg133({ actor: gil, item: stBlade, targets: [{ uuid: foe1Tok.document.uuid, hit: true }] });
+				await L.executeCardRider(stbMsg, L.analyzeCard(stbMsg), "superthermalHeat");
+				ok(stBlade.system.uses.value === 1 && gil.system.heat.value === 3 && L.getCombatState(gil).usedSuperthermalRound === true, `官方#3 超热能剑非危域触发应扣 1 充能、自承 3 热并记 1/轮（uses=${stBlade.system.uses.value}, heat=${gil.system.heat.value}）`);
+
+				// 军团巢房：部署 2 台军团无人机 → +4 额外伤害，压制协议赋予 +1 准度
+				const { actor: ld1 } = mkAct133("d133_ld1", "军团无人机1", { type: "deployable", x: 1, y: 0, disp: 1, hp: 5, maxHp: 5, owner: { id: gil.id } });
+				ld1.system.lid = "dep_legion_drone";
+				const { actor: ld2 } = mkAct133("d133_ld2", "军团无人机2", { type: "deployable", x: 1, y: 1, disp: 1, hp: 5, maxHp: 5, owner: { id: gil.id } });
+				ld2.system.lid = "dep_legion_drone";
+				ok(L.findDeployedLegionDrones(gil).length === 2, "官方#4 findDeployedLegionDrones 应统计 2 台在场军团无人机");
+				const lnDmgSt = { actor: gil, item: legNex, data: { damage: [{ type: "Kinetic", val: "3d6" }], bonus_damage: [], hit_results: [{ target: foe1Tok, hit: true }] } };
+				await steps133.get("rollReliable")(lnDmgSt);
+				ok(lnDmgSt.data.bonus_damage.some(b => String(b.val) === "4"), `官方#4 军团巢房 2 台在场无人机应注入 +4 额外伤害（实际 ${JSON.stringify(lnDmgSt.data.bonus_damage)}）`);
+				ctx.game.user.targets = new Set([foe1Tok]);
+				await L.executeTalentSheetAction(gil, "legionSuppress");
+				const lnRollSt = { actor: gil, item: legNex, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: foe1Tok, uuid: foe1Tok.document.uuid, accuracy: 0, difficulty: 0 }] }, hit_results: [] } };
+				await steps133.get("rollAttacks")(lnRollSt);
+				ok(lnRollSt.data.acc_diff.targets[0].accuracy >= 1, "官方#4 军团压制协议应为军团巢房对该目标提供 +1 准度");
+				ctx.game.user.targets = new Set();
+			}
+
+			// #5 & #6: 食人族 2 发弹仓与退壳爆发 + 融核步枪 "1-6" 不再崩成 -5
+			{
+				const cannW = mkWpn133("w133_can", "mw_hhs_155_cannibal", "HHS-155「食人族」", {
+					size: "Heavy", weaponType: "CQB", tags: [{ lid: "tg_loading" }],
+					profiles: [
+						{ name: "单管", type: "CQB", damage: [{ type: "Kinetic", val: "2d6+4" }], range: [{ type: "Range", val: 3 }], tags: [{ lid: "tg_loading" }] },
+						{ name: "双管", type: "CQB", damage: [{ type: "Kinetic", val: "3d6+4" }], range: [{ type: "Range", val: 3 }], tags: [{ lid: "tg_loading" }] },
+					],
+					selected_profile_index: 0, loaded: true,
+				});
+				const fusW = mkWpn133("w133_fus", "mw_fusion_rifle", "融核步枪", { weaponType: "Rifle", damage: [{ type: "Energy", val: "1-6" }], range: [{ type: "Range", val: 6 }] });
+				const { actor: calMech } = mkAct133("m133_cal", "卡利班测试机", { x: 0, y: 0, items: [cannW, fusW] });
+				await steps133.get("updateItemAfterAction")({ actor: calMech, item: cannW, data: {} });
+				ok(cannW.system.loaded === true && L.cannibalShellsOf(calMech, cannW) === 1, `官方#5 食人族单管第 1 发后应保持已装填且剩 1 发（loaded=${cannW.system.loaded}, shells=${L.cannibalShellsOf(calMech, cannW)}）`);
+				cannW.system.selected_profile_index = 1;
+				cannW.system.active_profile = cannW.system.profiles[1];
+				const dbBlocked = await steps133.get("initAttackData")({ actor: calMech, item: cannW, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } });
+				ok(dbBlocked === false, "官方#5 食人族仅剩 1 发时双管齐射应拦截");
+				cannW.system.selected_profile_index = 0;
+				cannW.system.active_profile = cannW.system.profiles[0];
+				await steps133.get("updateItemAfterAction")({ actor: calMech, item: cannW, data: {} });
+				ok(cannW.system.loaded === false && L.cannibalShellsOf(calMech, cannW) === 0, "官方#5 食人族单管第 2 发后应卸弹归零");
+				const beforeCntC = posted133.length;
+				cannW.system.loaded = true;
+				await L.armRolandChamberIfEquipped(calMech, { reloadedItem: cannW });
+				ok(L.cannibalShellsOf(calMech, cannW) === 2 && posted133.slice(beforeCntC).some(m => Boolean(m.getFlag("lancer-cn", "cannibalReloadBlastPrompt"))), "官方#5 食人族装填应恢复 2 发并弹出 5 动能退壳爆发提示卡");
+
+				const fusDist4 = L.transformWeaponBaseDamage(fusW.system.damage, { actor: calMech, item: fusW, data: { hit_results: [{ target: foe1Tok, hit: true }] } });
+				const fusDist9 = L.transformWeaponBaseDamage(fusW.system.damage, { actor: calMech, item: fusW, data: { hit_results: [{ target: foe2Tok, hit: true }] } });
+				ok(fusDist4[0]?.val === "4" && fusDist9[0]?.val === "6", `官方#6 融核步枪按距夹取 1–6 能量（4格→${fusDist4[0]?.val}，9格→${fusDist9[0]?.val}，不再崩成 -5）`);
+			}
+
+			// #7-#11: D/D 288 + 因帕卡伊巨像爪 + 狼人电震利爪 + 黑券 + 铁磁流长枪
+			{
+				const ddW = mkWpn133("w133_dd", "mw_d_d_288", "D/D 288", {
+					size: "Superheavy", weaponType: "Melee",
+					profiles: [
+						{ name: "未充能", type: "Melee", range: [{ type: "Threat", val: 1 }], damage: [{ type: "Kinetic", val: "1d6" }], tags: [] },
+						{ name: "充能", type: "Melee", range: [{ type: "Threat", val: 3 }], damage: [{ type: "Explosive", val: "4d6+8" }], tags: [] },
+					],
+					selected_profile_index: 0,
+				});
+				const empW = mkWpn133("w133_emp", "mw_empakaai_alt_blackbeard_integrated", "“巨像”超温爪", { size: "Superheavy", weaponType: "Melee", range: [{ type: "Threat", val: 4 }], effect: "在掷骰前强迫目标机体豁免否则拉至邻接并擒拿。" });
+				const bsW = mkWpn133("w133_bs", "mw_blackspot_targeting_laser", "“黑券”目标性辐射枪", { weaponType: "Rifle", range: [{ type: "Range", val: 15 }] });
+				const ffW = mkWpn133("w133_ff", "mw_ferrofluid_lance", "铁磁流长枪", { weaponType: "Melee", range: [{ type: "Threat", val: 2 }], tags: [{ lid: "tg_round", val: 1 }], on_hit: "目标须通过机体豁免，否则固定。" });
+				const { actor: zheng } = mkAct133("m133_zh", "郑和测试机", { items: [ddW, empW, bsW, ffW] });
+
+				await L.onCreateChatMessage(mkMsg133({ actor: zheng, item: ddW, isAttack: false, actionName: "为D/D 288充能" }));
+				ok(L.getCombatState(zheng).dd288Charging === true && zheng.statuses.has("slow") && zheng.statuses.has("cover_soft") && L.isCoreSustainedSlow(zheng), "官方#7 D/D 288 充能动作应挂缓慢+软掩护并入持续缓慢");
+				await L.dischargeDd288(zheng, "自由动作释放");
+				ok(!L.getCombatState(zheng).dd288Charging && !zheng.statuses.has("slow"), "官方#7 D/D 288 释放充能应切回未充能并解除缓慢");
+
+				ok(L.canWeaponFireWhileJammed(empW) === true, "官方#8 巨像超温爪应在受扰白名单中");
+				const empCard = mkMsg133({ actor: zheng, item: empW, targets: [{ uuid: foe1Tok.document.uuid, hit: true }] });
+				const empInfo = L.analyzeCard(empCard);
+				rollQueue133 = [3];
+				await L.executeCardSave(empCard, empInfo.saves[0]);
+				ok(zheng.statuses.has("grappled") && foe1.statuses.has("grappled") && foe1.statuses.has("immobilized"), "官方#8 巨像超温爪机体豁免失败应自动建立双方擒拿与目标固定");
+
+				// 狼人电震利爪：非核心禁攻 + 友军结构伤升档 + 重/超重互斥
+				const clawW = mkWpn133("w133_claw", "mw_integrated_shock_claws", "电震利爪", {
+					size: "Superheavy", weaponType: "Melee",
+					profiles: [{ name: "默认" }, { name: "受损" }, { name: "毁坏" }],
+					selected_profile_index: 0,
+				});
+				const heavyOther = mkWpn133("w133_hv", "mw_heavy_machine_gun", "重机枪", { size: "Heavy", weaponType: "Cannon" });
+				const { actor: lycan } = mkAct133("m133_lyc", "狼人", { frameLid: "mf_lycan", x: 1, y: 0, disp: 1, items: [clawW, heavyOther] });
+				const clawNoCore = await steps133.get("initAttackData")({ actor: lycan, item: clawW, data: { attack_type: "Melee", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } });
+				ok(clawNoCore === false, "官方#9 电震利爪在狼嚎核心未激活时应拦截攻击");
+				await L.onCreateChatMessage(mkMsg133({ actor: ally1, isAttack: false, flags: { tableStatuses: { actorUuid: ally1.uuid, kind: "structure", statuses: [] } } }));
+				await L.activateCorePower(lycan);
+				ok(clawW.system.selected_profile_index === 1, `官方#9 友军感应内受 1 次结构伤后启动狼嚎应自动切为受损档(1)（实际 ${clawW.system.selected_profile_index}）`);
+				await L.onCreateChatMessage(mkMsg133({ actor: lycan, item: clawW, targets: [{ uuid: foe1Tok.document.uuid, hit: true }] }));
+				const heavyBlocked = await steps133.get("initAttackData")({ actor: lycan, item: heavyOther, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } });
+				ok(heavyBlocked === false, "官方#9 同回合使用电震利爪后应拦截其他重型/超重型武器");
+
+				// 黑券：命中后导引/巢房对其 +1 准度
+				await L.onCreateChatMessage(mkMsg133({ actor: zheng, item: bsW, targets: [{ uuid: foe1Tok.document.uuid, hit: true }] }));
+				const seekW = mkWpn133("w133_sk", "mw_ghoul_nexus", "测试巢房", { weaponType: "Nexus", tags: [{ lid: "tg_seeking" }] });
+				const bsRollSt = { actor: zheng, item: seekW, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: { seeking: true }, targets: [{ target: foe1Tok, uuid: foe1Tok.document.uuid, accuracy: 0, difficulty: 0 }] }, hit_results: [] } };
+				await steps133.get("rollAttacks")(bsRollSt);
+				ok(bsRollSt.data.acc_diff.targets[0].accuracy >= 1, "官方#10 黑券命中后导引/巢房武器对目标应 +1 准度");
+
+				// 铁磁流长枪：豁免失败双方不可常规清除固定 + 抛掷解除
+				const ffMsg = mkMsg133({ actor: zheng, item: ffW, targets: [{ uuid: foe2Tok.document.uuid, hit: true }] });
+				const ffInfo = L.analyzeCard(ffMsg);
+				rollQueue133 = [2];
+				await L.executeCardSave(ffMsg, ffInfo.saves[0]);
+				ok(zheng.statuses.has("immobilized") && foe2.statuses.has("immobilized") && L.isCoreSustainedImmobilized(zheng) && L.isCoreSustainedImmobilized(foe2), "官方#11 铁磁流长枪豁免失败应令双方陷入不可常规清除的固定");
+				await L.executeTalentSheetAction(zheng, "ferrofluidToss");
+				ok(!zheng.statuses.has("immobilized") && !foe2.statuses.has("immobilized"), "官方#11 铁磁流长枪抛掷应同时解除双方固定");
+			}
+
+			// #12-#16: 寺岛之刃 + 剥皮者 + 骏逆回环 + 马拉松弧弓 + 解脱者
+			{
+				const teraW = mkWpn133("w133_tera", "mw_terashima_blade", "寺岛之刃", {
+					weaponType: "Melee", range: [{ type: "Threat", val: 1 }],
+					profiles: [{ name: "无架势" }, { name: "挑衅架势" }, { name: "暴风架势" }, { name: "尊主架势" }, { name: "气流架势" }],
+					selected_profile_index: 3,
+				});
+				const rifleTmp = mkWpn133("w133_rf", "mw_assault_rifle", "突击步枪", { weaponType: "Rifle" });
+				const calW = mkWpn133("w133_calw", "mw_caliban_integrated", "剥皮者", { weaponType: "CQB" });
+				const retW = mkWpn133("w133_ret", "mw_retort_loop", "骏逆回环", {
+					size: "Heavy", weaponType: "Cannon",
+					profiles: [
+						{ name: "0", damage: [{ type: "Kinetic", val: "3" }], tags: [] },
+						{ name: "1", damage: [{ type: "Kinetic", val: "1d6+3" }], tags: [] },
+						{ name: "2", damage: [{ type: "Kinetic", val: "2d6+3" }], tags: [] },
+						{ name: "3", damage: [{ type: "Kinetic", val: "3d6+3" }], tags: [] },
+					],
+					selected_profile_index: 0,
+				});
+				const empBow = mkWpn133("w133_ebow", "mw_emperor_integrated", "马拉松弧弓", { weaponType: "Launcher", range: [{ type: "Line", val: 15 }] });
+				const { actor: samurai, tok: samuraiTok } = mkAct133("m133_sam", "阿特拉斯测试机", { items: [teraW, rifleTmp, calW, retW, empBow] });
+
+				const lordBlocked = await steps133.get("initAttackData")({ actor: samurai, item: rifleTmp, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [] } } });
+				ok(lordBlocked === false, "官方#12 寺岛之刃「尊主架势」应拦截远程攻击");
+				const missLordRiders = L.collectWeaponAttackRiders(null, { targets: [{ uuid: samuraiTok.document.uuid, hit: false, crit: false }] }, rifleTmp, foe1, 12);
+				ok(missLordRiders.some(r => r.kind === "terashimaLordDeflect"), "官方#12 远程未命中尊主架势持有者应触发弹反按钮");
+				await L.setActorStatus(samuraiTok.document.uuid, "stunned", true);
+				ok(teraW.system.selected_profile_index === 0, "官方#12 陷入晕眩时寺岛之刃应自动退回无架势(0)");
+
+				ok(L.collectWeaponAttackRiders(null, { targets: [{ uuid: foe1Tok.document.uuid, hit: false }] }, calW, samurai, 12).some(r => r.kind === "calibanButtstock"), "官方#13 剥皮者霰弹枪应提供枪托砸击 1 动能 + 击退 1 按钮");
+
+				// 骏逆回环：受敌方伤害充能 0→1→2，开火快照 2d6+3 后清零归 0
+				await samurai.damageCalc({ Kinetic: 3 }, { dmgCtx: { attackerUuid: foe1.uuid } });
+				await samurai.damageCalc({ Kinetic: 3 }, { dmgCtx: { attackerUuid: foe1.uuid } });
+				ok(retW.system.selected_profile_index === 2, `官方#14 骏逆回环受敌伤 2 次应升至 2 充能（实际 ${retW.system.selected_profile_index}）`);
+				const retMsg = mkMsg133({ actor: samurai, item: retW, targets: [{ uuid: foe1Tok.document.uuid, hit: true }], flags: { attackProfileIndex: 2 } });
+				await L.onCreateChatMessage(retMsg);
+				ok(retW.system.selected_profile_index === 0 && retMsg.getFlag("lancer-cn", "cpDamageMod")?.retortCharges === 2, "官方#14 骏逆回环开火应快照 2 充能并立即清零归 0");
+				const retDmg = L.transformWeaponBaseDamage(retW.system.profiles[0].damage, { actor: samurai, item: retW, data: { lancerCnDamageMod: { retortCharges: 2 } } });
+				ok(retDmg[0]?.val === "2d6+3", `官方#14 骏逆回环伤害流应按快照充能掷 2d6+3（实际 ${retDmg[0]?.val}）`);
+
+				// 马拉松弧弓：排除友军 + 无盾 2 / 有盾超充 +4
+				const bowSt = { actor: samurai, item: empBow, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: ally1Tok, uuid: ally1Tok.document.uuid }, { target: ally2Tok, uuid: ally2Tok.document.uuid }, { target: foe1Tok, uuid: foe1Tok.document.uuid }] } } };
+				await steps133.get("initAttackData")(bowSt);
+				ok(bowSt.data.acc_diff.targets.length === 1 && bowSt.data.acc_diff.targets[0].target === foe1Tok, "官方#15 马拉松弧弓应排除线形内友军不予攻击");
+				const bowMsg = mkMsg133({ actor: samurai, item: empBow, targets: [{ uuid: foe1Tok.document.uuid, hit: true }], flags: { emperorBowAllyUuids: [ally1Tok.document.uuid, ally2Tok.document.uuid] } });
+				await L.executeCardRider(bowMsg, L.analyzeCard(bowMsg), "emperorBowShield");
+				ok(ally1.system.overshield.value === 2 && ally2.system.overshield.value === 7 && L.getCombatState(ally2).emperorSuperchargeTurnsLeft === 2, `官方#15 马拉松弧弓应给无盾友军 2 护盾、有盾友军 3→7 超充（实际 ally1=${ally1.system.overshield.value}, ally2=${ally2.system.overshield.value}）`);
+
+				// 解脱者：不足以破构/摧毁降为可靠 2 能量，足以破构保留全伤
+				const unrLow = L.previewDamageCalc(foe1, [{ type: "Energy", amount: 6 }], { dmgCtx: { isUnraveler: true } });
+				const unrBreak = L.previewDamageCalc(foe1, [{ type: "Energy", amount: 10 }], { dmgCtx: { isUnraveler: true } });
+				ok(unrLow.hpLoss === 2 && unrLow.unravelerDowngraded === true && unrBreak.hpLoss === 10, `官方#16 解脱者 6 伤对 10 HP 应降为可靠 2（实际 ${unrLow.hpLoss}），10 伤破构保留全额（实际 ${unrBreak.hpLoss}）`);
+			}
+
+			// #17-#21: 克拉尔步枪 + 扭曲步枪 + 电箭巢房 + 熔渣炮 + 猎虎格斗臂套
+			{
+				const kraulW = mkWpn133("w133_kr", "mw_kraul_rifle", "克拉尔步枪", { weaponType: "CQB" });
+				const warpW = mkWpn133("w133_wp", "mw_warp_rifle", "扭曲步枪", { weaponType: "Rifle", on_hit: "目标必须通过工程豁免，否则瞬间移动。" });
+				const boltW = mkWpn133("w133_bn", "mw_bolt_nexus", "电箭巢房", { weaponType: "Nexus", profiles: [{ name: "默认" }, { name: "目标捕获" }], selected_profile_index: 0 });
+				const slagW = mkWpn133("w133_sl", "mw_slag_cannon", "熔渣炮", { weaponType: "Cannon" });
+				const xiaoW = mkWpn133("w133_xl", "mw_xiaoli_combat_sheathe", "“猎虎”格斗臂套", { weaponType: "Melee", range: [{ type: "Threat", val: 1 }] });
+				const { actor: p2Mech } = mkAct133("m133_p2", "补充书 P2 机", { items: [kraulW, warpW, boltW, slagW, xiaoW] });
+
+				await L.onCreateChatMessage(mkMsg133({ actor: p2Mech, item: kraulW, targets: [{ uuid: foe1Tok.document.uuid, hit: true }] }));
+				ok(Boolean(L.getCombatState(foe1).kraulHarpoonedByUuid), "官方#17 克拉尔步枪命中应标记目标被鱼叉刺穿");
+				await L.onOverwatchTokenUpdate(foe1Tok.document, { x: 500, y: 0 }, { movementAction: "teleport", _preMoveSnap: { x: 400, y: 0, elevation: 0 } });
+				ok(!L.getCombatState(foe1).kraulHarpoonedByUuid, "官方#17 克拉尔目标瞬间移动应自动断开鱼叉缆绳");
+
+				await foe1.damageCalc({ Energy: 5 }, { dmgCtx: { isWarpRifle: true } });
+				const warpMsg = mkMsg133({ actor: p2Mech, item: warpW, targets: [{ uuid: foe1Tok.document.uuid, hit: true }] });
+				const warpInfo = L.analyzeCard(warpMsg);
+				rollQueue133 = [3];
+				await L.executeCardSave(warpMsg, warpInfo.saves[0]);
+				ok(posted133.some(m => String(m.content || "").includes("瞬间移动 5 格")), "官方#18 扭曲步枪工程豁免失败应联动实际伤害播报瞬间移动 5 格");
+
+				await L.onCreateChatMessage(mkMsg133({ actor: p2Mech, item: boltW, targets: [{ uuid: foe1Tok.document.uuid, hit: true }] }));
+				ok(boltW.system.selected_profile_index === 1, "官方#19 电箭巢房命中后应自动切换至「目标捕获」(1)");
+				await steps133.get("initAttackData")({ actor: p2Mech, item: boltW, data: { attack_type: "Ranged", acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: foe2Tok, uuid: foe2Tok.document.uuid }] } } });
+				ok(boltW.system.selected_profile_index === 0, "官方#19 电箭巢房攻击新目标应自动退回「默认」(0)");
+
+				ok(L.collectWeaponAttackRiders(null, { targets: [{ uuid: foe1Tok.document.uuid, hit: true }] }, slagW, p2Mech, 12).some(r => r.kind === "slagCannonDeploy"), "官方#20 熔渣炮应提供一键部署熔渣堆按钮");
+				const xlHtml = L.targetPanelHTML({ title: "猎虎格斗臂套", flow: { state: { actor: p2Mech, item: xiaoW } }, aoe: [], collapsed: false }, [
+					{ id: "a", name: "E1", img: "", side: "enemy", distance: 1, inRange: true, targeted: true },
+					{ id: "b", name: "E2", img: "", side: "enemy", distance: 1, inRange: true, targeted: true },
+					{ id: "c", name: "E3", img: "", side: "enemy", distance: 1, inRange: true, targeted: true },
+				]);
+				ok(L.canWeaponFireWhileJammed(xiaoW) && xlHtml.includes("猎虎格斗臂套") && xlHtml.includes("3/2"), "官方#21 猎虎格斗臂套应入受扰白名单并在目标面板提示 2 目标上限");
+
+				// 阶段 2 覆盖清单核对：全部 20 项待处理官方补充书武器 + 猎虎格斗臂套（109/109 核心+官方 100% 覆盖）
+				const mjsSrc133 = file("scripts/lancer-cn.mjs");
+				const expectedPhase2Lids = [
+					"mw_legionnaire_battle_rifle", "mw_superthermal_blade", "mw_legion_nexus", "mw_hhs_155_cannibal",
+					"mw_fusion_rifle", "mw_d_d_288", "mw_empakaai_alt_blackbeard_integrated", "mw_integrated_shock_claws",
+					"mw_blackspot_targeting_laser", "mw_ferrofluid_lance", "mw_terashima_blade", "mw_caliban_integrated",
+					"mw_retort_loop", "mw_emperor_integrated", "mw_unraveler",
+					"mw_kraul_rifle", "mw_warp_rifle", "mw_bolt_nexus", "mw_slag_cannon", "mw_xiaoli_combat_sheathe",
+				];
+				const missingPhase2 = expectedPhase2Lids.filter(id => !mjsSrc133.includes(id));
+				ok(missingPhase2.length === 0, `v1.33.0 阶段 2 清单校验：全部官方补充书武器均已显式覆盖（缺失：${missingPhase2.join(", ") || "无"}）`);
+			}
+
+			ctx.CONFIG.Actor.documentClass = prevActorCls133;
+			ctx.game.combat = prevCombat133;
+			ctx.canvas = prevCanvas133;
+			ctx.game.users = prevUsers133;
+			ctx.ChatMessage = prevChat133;
+			ctx.game.messages = prevMsgs133;
+			ctx.fromUuidSync = prevFromUuid133;
+			ctx.game.lancer.flows = prevFlows133;
+			ctx.game.lancer.flowSteps = prevFlowSteps133;
+			ctx.Roll = prevRoll133;
+			ctx.game.user.targets = prevTargets133;
+			ctx.game.user.isGM = prevIsGM133;
+		}
+
+		// ---- v1.34.0 武器自动化阶段 3 全量回归测试（第三方扩展 & 专业牌照全部 83 项待处理武器 → 全库 203/203 机甲武器 + 17 改装 + 8 步战武器 100% 覆盖）
+		{
+			const L = ctx.LancerCN;
+			const prevCombat134 = ctx.game.combat;
+			const prevCanvas134 = ctx.canvas;
+			const prevUsers134 = ctx.game.users;
+			const prevChat134 = ctx.ChatMessage;
+			const prevMsgs134 = ctx.game.messages;
+			const prevFromUuid134 = ctx.fromUuidSync;
+			const prevFlows134 = ctx.game.lancer.flows;
+			const prevFlowSteps134 = ctx.game.lancer.flowSteps;
+			const prevRoll134 = ctx.Roll;
+			const prevTargets134 = ctx.game.user.targets;
+			const prevIsGM134 = ctx.game.user.isGM;
+			const prevActorCls134 = ctx.CONFIG.Actor.documentClass;
+
+			const posted134 = [];
+			const actorMap134 = new Map();
+			const tokenList134 = [];
+			const regions134 = [];
+			ctx.ChatMessage = {
+				getSpeaker: ({ actor } = {}) => ({ actor: actor?.id ?? null, alias: actor?.name ?? "" }),
+				create: async data => {
+					const m = {
+						id: `m134_${posted134.length + 1}`,
+						isAuthor: true,
+						...data,
+						flags: data.flags ?? {},
+						getFlag: (mod, k) => m.flags?.[mod]?.[k],
+						setFlag: async (mod, k, v) => { m.flags[mod] = { ...(m.flags[mod] ?? {}), [k]: v }; return m; },
+						update: async patch => { Object.assign(m, patch); return m; },
+					};
+					posted134.push(m);
+					return m;
+				},
+			};
+			ctx.game.messages = { contents: posted134, get: id => posted134.find(m => m.id === id) };
+			ctx.game.users = { activeGM: { isSelf: true, id: "gm134" } };
+			ctx.game.user.isGM = false;
+			ctx.game.user.targets = new Set();
+			ctx.fromUuidSync = u => actorMap134.get(u) ?? null;
+			ctx.canvas = {
+				grid: {
+					size: 100,
+					type: 1,
+					getOffset: pt => ({ i: Math.round((pt?.y ?? 0) / 100), j: Math.round((pt?.x ?? 0) / 100) }),
+					getCenterPoint: off => ({ x: (off?.j ?? 0) * 100 + 50, y: (off?.i ?? 0) * 100 + 50 }),
+					measurePath: pts => {
+						const a = pts[0], b = pts[pts.length - 1];
+						const dist = Math.max(Math.abs(Math.round(((b?.x ?? 0) - (a?.x ?? 0)) / 100)), Math.abs(Math.round(((b?.y ?? 0) - (a?.y ?? 0)) / 100)));
+						return { distance: dist, spaces: dist };
+					},
+				},
+				scene: {
+					grid: { size: 100 },
+					dimensions: { size: 100 },
+					tokens: tokenList134,
+					regions: regions134,
+					createEmbeddedDocuments: async (type, docs) => {
+						const created = docs.map((d, i) => ({
+							id: `${type}134_${regions134.length + i + 1}`,
+							...d,
+							setFlag: async (mod, k, v) => { d.flags = d.flags ?? {}; d.flags[mod] = { ...(d.flags[mod] ?? {}), [k]: v }; },
+						}));
+						if (type === "Region") regions134.push(...created);
+						return created;
+					},
+					deleteEmbeddedDocuments: async (type, ids) => {
+						if (type === "Region") {
+							for (const id of ids) {
+								const idx = regions134.findIndex(r => r.id === id);
+								if (idx >= 0) regions134.splice(idx, 1);
+							}
+						}
+						return ids;
+					},
+				},
+				tokens: { placeables: tokenList134, get: id => tokenList134.find(t => t.id === id), controlled: [] },
+			};
+			let rollQueue134 = [];
+			ctx.Roll = class FakeRoll134 {
+				constructor(formula) { this.formula = String(formula); this.total = 0; this.terms = []; }
+				async evaluate() {
+					if (rollQueue134.length) this.total = rollQueue134.shift();
+					else if (/^\d+$/.test(this.formula.trim())) this.total = Number(this.formula.trim());
+					else this.total = 5;
+					return this;
+				}
+				async getTooltip() { return ""; }
+			};
+
+			const mkActor134 = (id, name, { type = "mech", hp = 12, maxHp = 12, struct = 4, heat = 0, maxHeat = 8, burn = 0, armor = 1, os = 0, size = 1, grit = 2, repairs = 4, disp = 1, x = 0, y = 0, items = [], flags = {}, statuses = [] } = {}) => {
+				const st = new Set(statuses);
+				const aFlags = { "lancer-cn": { ...(flags["lancer-cn"] ?? {}) } };
+				const effects = [];
+				const actor = {
+					id, uuid: `Actor.${id}`, type, name, isOwner: true, statuses: st, effects,
+					items: [...items],
+					system: {
+						hp: { value: hp, max: maxHp },
+						structure: { value: struct, max: struct },
+						heat: { value: heat, max: maxHeat },
+						burn, armor, size, grit, save: 12, sensor_range: 10, speed: 4,
+						repairs: { value: repairs, max: repairs },
+						overshield: { value: os, max: 10 },
+						hull: 0, agi: 0, sys: 0, eng: 0,
+						loadout: { frame: { value: { system: { lid: "mf_everest", core_system: { integrated: [] } } } }, weapon_mounts: [] },
+					},
+					flags: aFlags,
+					getFlag: (mod, k) => aFlags[mod]?.[k],
+					setFlag: async (mod, k, v) => { aFlags[mod] = { ...(aFlags[mod] ?? {}), [k]: v }; return actor; },
+					unsetFlag: async (mod, k) => { if (aFlags[mod]) delete aFlags[mod][k]; return actor; },
+					toggleStatusEffect: async (sid, { active } = {}) => { if (active) st.add(sid); else st.delete(sid); return true; },
+					update: async patch => {
+						for (const [k, v] of Object.entries(patch)) {
+							if (k === "system.hp.value") actor.system.hp.value = v;
+							else if (k === "system.heat.value") actor.system.heat.value = v;
+							else if (k === "system.burn") actor.system.burn = v;
+							else if (k === "system.overshield.value") actor.system.overshield.value = v;
+							else if (k === "system.repairs.value") actor.system.repairs.value = v;
+						}
+						return actor;
+					},
+					createEmbeddedDocuments: async (kind, docs) => {
+						if (kind === "ActiveEffect") {
+							const created = docs.map((d, i) => ({
+								id: `ef134_${effects.length + i + 1}`,
+								...d,
+								getFlag: (mod, k) => d.flags?.[mod]?.[k],
+								update: async p => { Object.assign(d, p); },
+							}));
+							effects.push(...created);
+							return created;
+						}
+						return [];
+					},
+					deleteEmbeddedDocuments: async (kind, ids) => {
+						if (kind === "ActiveEffect") {
+							for (const eid of ids) {
+								const ix = effects.findIndex(e => e.id === eid);
+								if (ix >= 0) effects.splice(ix, 1);
+							}
+						}
+						return ids;
+					},
+					is_mech: () => type === "mech",
+					is_npc: () => type === "npc",
+					is_deployable: () => type === "deployable",
+				};
+				for (const it of actor.items) { it.parent = actor; it.actor = actor; }
+				const tokDoc = {
+					id: `tok_${id}`, uuid: `Scene.s134.Token.tok_${id}`, name, x, y, elevation: 0, disposition: disp, hidden: false, actor,
+					flags: {},
+					getFlag: (mod, k) => tokDoc.flags?.[mod]?.[k],
+					setFlag: async (mod, k, v) => { tokDoc.flags[mod] = { ...(tokDoc.flags[mod] ?? {}), [k]: v }; },
+					update: async patch => { Object.assign(tokDoc, patch); tok.x = tokDoc.x; tok.y = tokDoc.y; },
+				};
+				const tok = { id: tokDoc.id, uuid: tokDoc.uuid, name, x, y, center: { x: x + 50, y: y + 50 }, visible: true, actor, document: tokDoc };
+				actor.token = tokDoc;
+				actor.getActiveTokens = () => [tok];
+				actorMap134.set(actor.uuid, actor);
+				actorMap134.set(tokDoc.uuid, tokDoc);
+				tokenList134.push(tok);
+				return { actor, tok, tokDoc };
+			};
+
+			const mkWpn134 = (id, lid, name, { size = "Main", type = "Rifle", range = [{ type: "Range", val: 10 }], damage = [{ type: "Kinetic", val: "1d6" }], tags = [], profiles = null, uses = undefined, loaded = true, effect = "", on_attack = "", on_hit = "", on_crit = "", no_mods = false, no_bonus_damage = false, mod = null } = {}) => {
+				const profList = profiles ?? [{ name, type, range, damage, tags, effect, on_attack, on_hit, on_crit }];
+				const w = {
+					id, uuid: `Item.${id}`, type: "mech_weapon", name,
+					system: {
+						lid, size, loaded, destroyed: false, selected_profile_index: 0, profiles: profList,
+						active_profile: profList[0],
+						effect, on_attack, on_hit, on_crit,
+						...(no_mods ? { no_mods: true } : {}),
+						...(no_bonus_damage ? { no_bonus_damage: true } : {}),
+						...(mod ? { mod: { value: mod } } : {}),
+						...(uses !== undefined ? { uses: { value: uses, max: uses } } : {}),
+					},
+					is_mech_weapon: () => true,
+					isLoading: () => (w.system.profiles[w.system.selected_profile_index]?.tags ?? []).some(t => t.lid === "tg_loading"),
+					isLimited: () => (w.system.profiles[w.system.selected_profile_index]?.tags ?? []).some(t => t.lid === "tg_limited"),
+					update: async patch => {
+						if ("system.loaded" in patch) w.system.loaded = patch["system.loaded"];
+						if ("system.destroyed" in patch) w.system.destroyed = patch["system.destroyed"];
+						if ("system.selected_profile_index" in patch) {
+							w.system.selected_profile_index = patch["system.selected_profile_index"];
+							w.system.active_profile = w.system.profiles[w.system.selected_profile_index] ?? w.system.profiles[0];
+						}
+						if ("system.uses.value" in patch) w.system.uses.value = patch["system.uses.value"];
+						return w;
+					},
+				};
+				actorMap134.set(w.uuid, w);
+				return w;
+			};
+
+			// 注册精简 flowSteps 验证阶段 3 武器全链路
+			const steps134 = new Map([
+				["initAttackData", async state => {
+					state.data.acc_diff = state.data.acc_diff ?? { base: { accuracy: 0, difficulty: 0 }, weapon: { accurate: false, inaccurate: false, engaged: false, thrown: false, seeking: false }, targets: [] };
+					return true;
+				}],
+				["checkWeaponLoaded", async state => state.item?.system?.loaded !== false],
+				["checkItemLimited", async () => true],
+				["applySelfHeat", async state => {
+					const h = Number(state.data?.self_heat) || 0;
+					if (h > 0 && state.actor) state.actor.system.heat.value = (Number(state.actor.system.heat.value) || 0) + h;
+					return true;
+				}],
+				["updateItemAfterAction", async state => {
+					if (state.item?.isLoading?.()) state.item.system.loaded = false;
+					return true;
+				}],
+				["rollAttacks", async () => true],
+				["printAttackCard", async state => {
+					const targets = state.cardTargets ?? [{ uuid: "Scene.s134.Token.tok_en134", name: "敌机", hit: true, crit: false }];
+					const msg = await ctx.ChatMessage.create({
+						speaker: { actor: state.actor?.id },
+						content: `<div class="lancer-header">${state.item?.name ?? "攻击"}</div>`,
+						flags: { lancer: { attackData: { targets, attackerUuid: state.actor?.uuid, attackerItemUuid: state.item?.uuid } } },
+					});
+					state._card = msg;
+					await L.onCreateChatMessage(msg);
+					return true;
+				}],
+				["setDamageTags", async () => true],
+				["rollNormalDamage", async state => {
+					state.data.damage_results = state.data.damage_results ?? [];
+					return true;
+				}],
+				["rollCritDamage", async state => {
+					state.data.crit_damage_results = state.data.crit_damage_results ?? [];
+					return true;
+				}],
+				["applyOverkillHeat", async () => true],
+				["printDamageCard", async () => true],
+				["applyStabilizeUpdates", async state => {
+					if (state.actor) state.actor.system.heat.value = 0;
+					return true;
+				}],
+			]);
+			ctx.game.lancer.flowSteps = steps134;
+			const launched134 = [];
+			ctx.game.lancer.flows = new Map([
+				["WeaponAttackFlow", class FakeWaf134 {
+					constructor(itemOrUuid, opts = {}) { this.item = itemOrUuid; this.opts = opts; this.state = { data: {} }; }
+					async begin() { launched134.push({ item: this.item, opts: this.opts }); return true; }
+				}],
+				["DamageRollFlow", class FakeDrf134 {
+					constructor(uuid, opts = {}) { this.uuid = uuid; this.opts = opts; this.state = { data: { ...opts } }; }
+					async begin() { launched134.push({ damageRoll: true, uuid: this.uuid, opts: this.opts }); return true; }
+				}],
+				["StatRollFlow", class FakeSrf134 {
+					constructor(uuid, opts = {}) { this.uuid = uuid; this.opts = opts; this.state = { data: { ...opts, result: { total: rollQueue134.length ? rollQueue134.shift() : 5 } } }; }
+					async begin() { return true; }
+				}],
+			]);
+			ctx.game.combat = { round: 1, turn: 0, started: true, combatant: null, combatants: [] };
+			L.patchLancerFlows();
+			ctx.CONFIG.Actor.documentClass = class FakeActor134 {
+				async damageCalc(d, o) {
+					const tot = (d?.Kinetic || 0) + (d?.Energy || 0) + (d?.Explosive || 0);
+					this.system.hp.value = Math.max(0, (Number(this.system.hp.value) || 0) - tot);
+					return true;
+				}
+			};
+			L.patchTrueblackDamageCalc();
+
+			const { actor: p3Mech, tok: p3Tok } = mkActor134("p3m", "三方测试机", { x: 0, y: 0, disp: 1, armor: 1, grit: 2, repairs: 4 });
+			const { actor: p3Enemy, tok: p3EnTok } = mkActor134("en134", "三方敌机", { type: "npc", x: 300, y: 0, disp: -1, hp: 10, maxHp: 10, struct: 0 });
+			const { actor: p3Enemy2, tok: p3EnTok2 } = mkActor134("en134b", "三方敌机B", { type: "npc", x: 400, y: 0, disp: -1, hp: 10, maxHp: 10, struct: 0 });
+			const { actor: p3Ally, tok: p3AllyTok } = mkActor134("al134", "三方友机", { x: 100, y: 0, disp: 1, hp: 6, maxHp: 12, repairs: 3 });
+
+			// === 批次 1：10 项已有 P1 第三方武器修复验证 ===
+			{
+				// #1 mw_ext_wodeng_mk12：协定切换稳定器 + 持续固定 + 免疫强制移动 + 伏卧自动关闭
+				const mk12W = mkWpn134("w_mk12", "mw_ext_wodeng_mk12", "Mk 12 底盘支援武器", {
+					size: "Superheavy", type: "Cannon",
+					profiles: [
+						{ name: "标准", type: "Cannon", range: [{ type: "Range", val: 15 }], damage: [{ type: "Kinetic", val: "3d6" }], tags: [{ lid: "tg_inaccurate" }] },
+						{ name: "稳定器激活", type: "Cannon", range: [{ type: "Range", val: 15 }], damage: [{ type: "Kinetic", val: "4d6" }], tags: [{ lid: "tg_loading" }] },
+					],
+				});
+				p3Mech.items.push(mk12W);
+				await L.setWodengMk12Stabilizer(p3Mech, true);
+				ok(mk12W.system.selected_profile_index === 1 && L.isCoreSustainedImmobilized(p3Mech) && L.isImmuneToForcedMove(p3Mech), "三方P1#1 Mk 12 激活稳定器应切档 1、受持续固定保护并免疫强制移动");
+				await L.setActorStatus(p3Tok.uuid, "prone", true);
+				ok(!L.getCombatState(p3Mech).wodengMk12Stabilized && mk12W.system.selected_profile_index === 0, "三方P1#1 Mk 12 陷入伏卧应自动关闭稳定器并退回标准档");
+				await L.setActorStatus(p3Tok.uuid, "prone", false);
+
+				// #3 mw_ext_ifrit_slip：屏蔽武器改装 + 系统豁免 onAttack
+				const slipW = mkWpn134("w_slip", "mw_ext_ifrit_slip", "滑移枪", {
+					type: "CQB", range: [{ type: "Cone", val: 3 }], damage: [], no_mods: true,
+					mod: { name: "高热炸药", system: { lid: "wm_thermal_charge" } },
+					effect: "攻击时：受影响区域内角色必须通过系统豁免，否则受到 1d6 能量伤害，并被瞬间移动到你选择的方向 2 空间。",
+				});
+				const slipCls = L.classifyAttackCard(slipW, null, 12, p3Mech);
+				ok(L.weaponModLidOf(slipW) === "" && slipCls.saves.some(s => s.key === "sys" && s.onAttack), "三方P1#3 滑移枪应屏蔽武器改装并令系统豁免按 onAttack 覆盖全区域");
+
+				// #4 mw_ext_affinity_edge：禁常攻 + 1/回合非反应未命中反击
+				const affW = mkWpn134("w_aff", "mw_ext_affinity_edge", "亲和之锋", { type: "Melee", range: [{ type: "Threat", val: 1 }], damage: [{ type: "Energy", val: "1d6" }] });
+				p3Mech.items.push(affW);
+				const affNorm = await steps134.get("initAttackData")({ actor: p3Mech, item: affW, data: {} });
+				const affDef = L.findDefenderReactionActor([{ uuid: p3Tok.uuid, hit: false, crit: false }], "affinityEdgeCounter", { attacker: p3Enemy });
+				ok(affNorm === false && Boolean(affDef?.reactor === p3Mech), "三方P1#4 亲和之锋应拦截常规攻击并在未命中时查找 1/回合非反应反击者");
+
+				// #5 mw_piof_grim_harvest_scythe：已部署镰刀无人机测距与被毁禁攻
+				const scytheW = mkWpn134("w_scy", "mw_piof_grim_harvest_scythe", "残酷收割", { size: "Superheavy", type: "Melee", range: [{ type: "Threat", val: 1 }], damage: [{ type: "Energy", val: "2d6" }] });
+				const { actor: scyDep } = mkActor134("dep_scy", "镰刀无人机", { type: "deployable", hp: 0, maxHp: 10, x: 200, y: 0, disp: 1 });
+				scyDep.system.lid = "dep_scythe_drone";
+				scyDep.system.owner = { id: p3Mech.id };
+				const scyBlocked = await steps134.get("initAttackData")({ actor: p3Mech, item: scytheW, data: {} });
+				scyDep.system.hp.value = 10;
+				const scyLive = L.findDeployedScytheDrone(p3Mech);
+				ok(scyBlocked === false && Boolean(scyLive && !scyLive.destroyed), "三方P1#5 残酷收割镰刀无人机被毁时禁攻，存活时可识别用于测距");
+
+				// #6 mw_kkca_chakram_chain：投掷后记录待下回合返航，且不被猎人 II 同回合吞掉
+				const chakW = mkWpn134("w_chak", "mw_kkca_chakram_chain", "轮刃锁鞭", { size: "Auxiliary", type: "Melee", range: [{ type: "Threat", val: 1 }], tags: [{ lid: "tg_thrown", val: 5 }] });
+				await L.markWeaponThrown(p3Mech, chakW, p3EnTok.uuid);
+				ok(Boolean(L.getCombatState(p3Mech).chakramReturnPending), "三方P1#6 轮刃锁鞭投掷后应记录待下回合末自动返航状态");
+				await L.retrieveThrownWeapon(p3Mech, "all", { notify: false });
+				ok(!L.getCombatState(p3Mech).chakramReturnPending, "三方P1#6 手动拾回轮刃锁鞭后应清除待返航状态");
+
+				// #7 mw_ch_demons_fang：受扰可用白名单
+				const dfW = mkWpn134("w_df", "mw_ch_demons_fang", "恶魔之牙", { type: "Melee", range: [{ type: "Threat", val: 1 }], damage: [{ type: "Kinetic", val: "1d6+3" }] });
+				ok(L.canWeaponFireWhileJammed(dfW), "三方P1#7 恶魔之牙应加入受扰可用白名单");
+
+				// #8 mw_ch_shock_whip：会心系统豁免 critOnly=true 且成功受损
+				const swW = mkWpn134("w_sw", "mw_ch_shock_whip", "休克鞭", { type: "Melee", effect: "<b>会心一击：</b>目标必须通过<b>系统</b>豁免否则<b>受扰</b>直至他们下一回合结束，成功则<b>受损</b>直到他们下一回合结束。" });
+				const swCls = L.classifyAttackCard(swW, null, 12, p3Mech);
+				ok(swCls.saves.length === 1 && swCls.saves[0].key === "sys" && swCls.saves[0].critOnly === true && swCls.saves[0].failStatuses.includes("jammed") && swCls.saves[0].passStatuses.includes("impaired"), "三方P1#8 休克鞭应解析为仅会心触发的系统豁免（败受扰/胜受损）");
+
+				// #9 mw_ch_blackjack：张弓射程 15 + 2d6+3 动能 + 动作卡无假伤害按钮
+				const bjW = mkWpn134("w_bj", "mw_ch_blackjack", "黑荚克战斗弓", { type: "Launcher", range: [{ type: "Range", val: 10 }], damage: [{ type: "Kinetic", val: "1d6+3" }] });
+				p3Mech.items.push(bjW);
+				const bjCard = L.analyzeCard({
+					speaker: { actor: p3Mech.id },
+					content: `<div class="lancer-header">张弓</div><div class="effect-text">射程增加到 15，并在下一次攻击时造成 2d6+3 动能伤害。</div>`,
+					flags: { lancer: { actionData: { system: bjW.id, action: { name: "张弓", detail: "下一次攻击时造成 2d6+3 动能伤害" } } } },
+					getFlag: (m, k) => (m === "lancer" && k === "actionData" ? { system: bjW.id, action: { name: "张弓" } } : undefined),
+				});
+				await L.setCombatState(p3Mech, { blackjackDrawn: true });
+				const bjReach = L.attackReach({ state: { actor: p3Mech, item: bjW } });
+				const bjDmg = L.transformWeaponBaseDamage([{ type: "Kinetic", val: "1d6+3" }], { actor: p3Mech, item: bjW, data: { lancerCnDamageMod: { blackjackDrawn: true } } });
+				ok(!bjCard?.nonAttackDamage && bjReach.reach === 15 && bjDmg[0]?.val === "2d6+3", "三方P1#9 黑荚克「张弓」动作卡不出假伤害，激活后射程升至 15 且基础伤转为 2d6+3");
+				await L.setCombatState(p3Mech, { blackjackDrawn: false });
+
+				// #10 mw_pl_buckler：收起弹道板不经通用 selfAutoStatuses 误挂缓慢
+				const bkW = mkWpn134("w_bk", "mw_pl_buckler", "弹道臂盾", { type: "Melee" });
+				p3Mech.items.push(bkW);
+				const bkAnalyze = L.analyzeCard({
+					speaker: { actor: p3Mech.id },
+					content: `<div class="lancer-header">伸缩弹道板</div><div class="effect-text">伸出期间自身缓慢，对反应攻击获得抗性。</div>`,
+					flags: { lancer: { actionData: { system: bkW.id, action: { name: "伸缩弹道板" } } } },
+					getFlag: (m, k) => (m === "lancer" && k === "actionData" ? { system: bkW.id, action: { name: "伸缩弹道板" } } : undefined),
+				});
+				ok(!(bkAnalyze?.selfAutoStatuses ?? []).includes("slow"), "三方P1#10 弹道臂盾伸缩动作卡应屏蔽通用 selfAutoStatuses 的 slow，避免收起时误挂");
+			}
+
+			// === 批次 2：15 项通用第三方扩展 P1 武器验证 ===
+			{
+				// 快循环导弹支架：可变伤型
+				const fcW = mkWpn134("w_fc", "mw_ext_fast_cycle_missile_rack", "快循环导弹支架", { type: "Nexus", damage: [{ type: "Variable", val: "1d6+3" }] });
+				await L.setTalentConfig(p3Mech, { varDmgTypes: { [L.weaponTrackKey(fcW)]: "Explosive" } });
+				const fcDmg = L.transformWeaponBaseDamage([{ type: "Variable", val: "1d6+3" }], { actor: p3Mech, item: fcW, data: {} });
+				ok(L.itemHasVariableDamage(fcW) && fcDmg[0]?.type === "Explosive", "通用P1#1 快循环导弹支架应支持 3 系可变伤型选择");
+
+				// 绝唱归零长矛：保护盟友后 AP 且去不准
+				const ssW = mkWpn134("w_ss", "mw_ext_swan_song_lance", "绝唱归零长矛", { size: "Heavy", type: "Rifle", tags: [{ lid: "tg_inaccurate" }] });
+				await L.setCombatState(p3Mech, { swanSongArmed: true });
+				const ssSt = { actor: p3Mech, item: ssW, data: { acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: { inaccurate: true }, targets: [] } } };
+				await steps134.get("initAttackData")(ssSt);
+				ok(ssSt.data.acc_diff.weapon.inaccurate === false, "通用P1#2 绝唱归零长矛在保护盟友充能后应失去不准并赋予 AP");
+				await L.setCombatState(p3Mech, { swanSongArmed: false });
+
+				// 仙境神经化学加农炮：失手减益 d20 <= 5 自动否决攻击
+				await L.setCombatState(p3Mech, { wonderlandMisfireTurnsLeft: 2 });
+				rollQueue134 = [3];
+				const wlBlocked = await steps134.get("initAttackData")({ actor: p3Mech, item: ssW, data: {} });
+				rollQueue134 = [12];
+				const wlPass = await steps134.get("initAttackData")({ actor: p3Mech, item: ssW, data: {} });
+				ok(wlBlocked === false && wlPass === true, "通用P1#4 仙境加农炮失手减益下 d20<=5 应自动否决攻击，>5 照常攻击");
+				await L.setCombatState(p3Mech, { wonderlandMisfireTurnsLeft: 0 });
+
+				// 激流捕鲸叉：撞墙持续固定保护
+				await L.setCombatState(p3Enemy, { torrentPinned: true });
+				ok(L.isCoreSustainedImmobilized(p3Enemy), "通用P1#5 激流捕鲸叉钉住状态应受持续固定保护");
+				await L.setCombatState(p3Enemy, { torrentPinned: false });
+
+				// 尖啸步枪：对离散目标最大化伤害
+				const scrW = mkWpn134("w_scr", "mw_ext_screaming_rifle", "尖啸步枪", { type: "Rifle", damage: [{ type: "Explosive", val: "1d3+2" }] });
+				p3Enemy.statuses.add("shredded");
+				const scrDmg = L.transformWeaponBaseDamage([{ type: "Explosive", val: "1d3+2" }], { actor: p3Mech, item: scrW, data: { hit_results: [{ target: p3EnTok, hit: true }] } });
+				ok(scrDmg[0]?.val === "5", "通用P1#7 尖啸步枪对离散目标应自动最大化为 5 爆炸伤害无需掷骰");
+				p3Enemy.statuses.delete("shredded");
+
+				// 日冕倾泻：距离 3（间隔 2 格）衰减 9 - 6 = 3 能量
+				ok(L.coronaOutpouringDamage(p3Mech, p3EnTok) === 3 && L.coronaOutpouringDamage(p3Mech, p3AllyTok) === 9, "通用P1#9 日冕倾泻应按间隔格数准确衰减（邻接 9 / 距 3 格为 3）");
+
+				// PT3 耀斑弓："1d3/充能" 展开不崩 + 热量/稳住每 5 充能 +1 + 跨场保留
+				const fbW = mkWpn134("w_fb", "mw_ext_pt3_flare_bow", "PT3 耀斑弓", { type: "Rifle", damage: [{ type: "Energy", val: "1d3/充能" }], tags: [{ lid: "tg_overkill" }] });
+				p3Mech.items.push(fbW);
+				await L.setCombatState(p3Mech, { flareBowCharges: 1, flareBowHeatAcc: 0 });
+				await L.advanceFlareBowHeat(p3Mech, 10);
+				const fbCh = L.getCombatState(p3Mech).flareBowCharges;
+				const fbDmg = L.transformWeaponBaseDamage([{ type: "Energy", val: "1d3/充能" }], { actor: p3Mech, item: fbW, data: { lancerCnDamageMod: { flareBowSpentCharges: fbCh } } });
+				await L.resetSceneTalentState(p3Mech);
+				ok(fbCh === 3 && fbDmg[0]?.val === "3d3" && L.getCombatState(p3Mech).flareBowCharges === 3, "通用P1#11 PT3 耀斑弓每 5 热 +1 充能、动态展开 3d3 且跨场景保留充能");
+
+				// 台风型离子通道：双燃烧自热 5 → 1
+				const ticW = mkWpn134("w_tic", "mw_ext_typhoon_ion_channel", "台风型离子通道", { type: "Cannon", tags: [{ lid: "tg_heat_self", val: 5 }] });
+				p3Mech.system.heat.value = 0;
+				p3Mech.system.burn = 2;
+				p3Enemy.system.burn = 2;
+				await steps134.get("applySelfHeat")({ actor: p3Mech, item: ticW, data: { self_heat: 5, hit_results: [{ target: p3EnTok }] } });
+				ok(p3Mech.system.heat.value === 1, `通用P1#12 台风离子通道攻守双方均燃烧时自热应由 5 减至 1（实际 ${p3Mech.system.heat.value}）`);
+				p3Mech.system.burn = 0; p3Enemy.system.burn = 0; p3Mech.system.heat.value = 0;
+
+				// 曲刀：威胁 1d3+1 不可更改
+				const scimW = mkWpn134("w_scim", "mw_ext_ifrit_scimitar", "曲刀", { type: "Melee", range: [{ type: "Threat", val: "1d3+1" }] });
+				p3Mech.items.push(scimW);
+				await L.setCombatState(p3Mech, { ifritScimitarThreat: 4 });
+				ok(L.attackReach({ state: { actor: p3Mech, item: scimW } }).reach === 4 && L.overwatchThreatVal(scimW, p3Mech) === 4, "通用P1#15 曲刀应使用回合初 1d3+1 固定威胁且不再产生 NaN");
+			}
+
+			// === 批次 3：13 项 K/KCA + PI-OF P1 武器验证 ===
+			{
+				// 萨姆耶利反曲弓：0 箭禁攻，有箭开火后归零
+				const samW = mkWpn134("w_sam", "mw_kkca_samyeli_bow", "萨姆耶利反曲弓", { type: "Launcher", range: [{ type: "Range", val: 8 }], damage: [{ type: "Kinetic", val: 3 }] });
+				await L.setCombatState(p3Mech, { samyeliArrows: 0 });
+				const samZero = await steps134.get("initAttackData")({ actor: p3Mech, item: samW, data: {} });
+				await L.setCombatState(p3Mech, { samyeliArrows: 3 });
+				const samOk = await steps134.get("initAttackData")({ actor: p3Mech, item: samW, data: {} });
+				ok(samZero === false && samOk === true && L.getCombatState(p3Mech).samyeliArrows === 0, "K/KCA#1 萨姆耶利反曲弓 0 箭禁攻，有箭发射后重置为 0");
+
+				// 脉冲盾：进入威胁 2 即可守望
+				const psW = mkWpn134("w_ps", "mw_kkca_pulse_shield", "脉冲盾", { size: "Heavy", type: "Melee", range: [{ type: "Threat", val: 2 }] });
+				p3Mech.items.push(psW);
+				const psOw = L.eligibleOverwatchWeapons(p3Mech, { distStart: 4, distEnd: 2, distMinPath: 2, requireMatch: true });
+				ok(psOw.some(w => w.id === "w_ps"), "K/KCA#2 脉冲盾应在敌方移入威胁 2 时即可触发守望");
+
+				// 巴伦西亚 C 型长枪：3 矛头独立装填，装填恢复全部 3 个
+				const valW = mkWpn134("w_val", "mw_kkca_valencia_lance", "巴伦西亚长枪", {
+					type: "Melee", loaded: true,
+					profiles: [
+						{ name: "屠夫", type: "Melee", range: [{ type: "Threat", val: 3 }], tags: [{ lid: "tg_loading" }] },
+						{ name: "电荷", type: "Melee", range: [{ type: "Threat", val: 3 }], tags: [{ lid: "tg_loading" }] },
+						{ name: "爆轰", type: "Melee", range: [{ type: "Threat", val: 3 }], tags: [{ lid: "tg_loading" }] },
+					],
+				});
+				p3Mech.items.push(valW);
+				await L.setCombatState(p3Mech, { valenciaHeadsLoaded: [true, true, true] });
+				await steps134.get("updateItemAfterAction")({ actor: p3Mech, item: valW, data: {} });
+				const headsAfter0 = L.valenciaHeadsOf(p3Mech);
+				const blockedHead0 = await steps134.get("initAttackData")({ actor: p3Mech, item: valW, data: {} });
+				await L.armRolandChamberIfEquipped(p3Mech, { reloadedItem: valW });
+				ok(valW.system.loaded === true && headsAfter0[0] === false && headsAfter0[1] === true && blockedHead0 === false && L.valenciaHeadsOf(p3Mech).every(Boolean), "K/KCA#3 巴伦西亚长枪 3 矛头应独立耗弹与拦截，重新装填一次恢复全部 3 矛头");
+
+				// 动能滑膛枪：同轮大炮/刺刀互斥 + 刺刀命中自动装填
+				const kmW = mkWpn134("w_km", "mw_kkca_kinetic_musket", "动能滑膛枪", {
+					type: "Cannon", loaded: false,
+					profiles: [
+						{ name: "滑膛枪", type: "Cannon", range: [{ type: "Range", val: 8 }], tags: [{ lid: "tg_loading" }] },
+						{ name: "刺刀", type: "Melee", range: [{ type: "Threat", val: 1 }], tags: [] },
+					],
+				});
+				kmW.system.selected_profile_index = 1;
+				kmW.system.active_profile = kmW.system.profiles[1];
+				await L.setCombatState(p3Mech, { kineticMusketUsedModeRound: null });
+				const kmBayoOk = await steps134.get("initAttackData")({ actor: p3Mech, item: kmW, data: {} });
+				await steps134.get("printAttackCard")({ actor: p3Mech, item: kmW, cardTargets: [{ uuid: p3EnTok.uuid, hit: true, crit: false }] });
+				kmW.system.selected_profile_index = 0;
+				kmW.system.active_profile = kmW.system.profiles[0];
+				const kmSameRoundBlocked = await steps134.get("initAttackData")({ actor: p3Mech, item: kmW, data: {} });
+				ok(kmBayoOk === true && kmW.system.loaded === true && kmSameRoundBlocked === false, "K/KCA#4 动能滑膛枪刺刀命中应自动装填主炮，且同轮内禁再切滑膛枪开火");
+
+				// 链轮：可靠 6+ 威胁 +1，可靠 10+ 注入机体豁免离散
+				const cwW = mkWpn134("w_cw", "mw_kkca_chain_wheel", "链轮", { size: "Heavy", type: "Melee", range: [{ type: "Threat", val: 1 }], tags: [{ lid: "tg_overkill" }, { lid: "tg_reliable", val: 1 }] });
+				await L.setCombatState(p3Mech, { chainWheelRelBonus: 9 });
+				const cwCls = L.classifyAttackCard(cwW, null, 12, p3Mech);
+				ok(L.overwatchThreatVal(cwW, p3Mech) === 2 && cwCls.saves.some(s => s.key === "hull" && s.failStatuses.includes("shredded")), "K/KCA#5 链轮可靠达 10+ 时应自动 +1 威胁并生成机体豁免离散");
+
+				// 散射弓：常态不挂伏卧；耗 1 维修切溅射 2 并挂伏卧
+				const scbW = mkWpn134("w_scb", "mw_piof_scatter_bow", "散射弓", { type: "Launcher", on_attack: "你可以消耗 1 维修来使溅射 2 区域代替原本的攻击，并在命中时伏卧目标。" });
+				const scbNormCls = L.classifyAttackCard(scbW, null, 12, p3Mech);
+				await L.setTalentConfig(p3Mech, { scatterBowRepair: true });
+				const scbReach = L.attackReach({ state: { actor: p3Mech, item: scbW } });
+				ok(!scbNormCls.autoHitStatuses.includes("prone") && scbReach.aoe.some(a => a.type === "Blast" && a.val === 2), "PI-OF#1 散射弓常态不误挂伏卧，勾选耗 1 维修后注入溅射 2 模板");
+				await L.setTalentConfig(p3Mech, { scatterBowRepair: false });
+
+				// 等离子投射器："X" 燃烧按距离动态展开 min(3, dist) 不崩
+				const pcW = mkWpn134("w_pc", "mw_piof_plasma_caster", "等离子投射器", { type: "Cannon", range: [{ type: "Range", val: 3 }], damage: [{ type: "Energy", val: 2 }, { type: "Burn", val: "X" }] });
+				const pcDmg = L.transformWeaponBaseDamage([{ type: "Energy", val: 2 }, { type: "Burn", val: "X" }], { actor: p3Mech, item: pcW, data: { hit_results: [{ target: p3EnTok, hit: true }] } });
+				ok(pcDmg.find(d => d.type === "Burn")?.val === "3", "PI-OF#6 等离子投射器 \"X\" 燃烧应按目标距离动态算为 3 且不崩公式");
+
+				// 火炉之锤：上泵态持续缓慢 + 1d6 爆炸 + 3 燃烧 + 会心伏卧
+				const fhW = mkWpn134("w_fh", "mw_piof_furnace_hammer", "火炉之锤", { type: "Melee", damage: [{ type: "Kinetic", val: "1d6" }] });
+				await L.setCombatState(p3Mech, { furnaceHammerPumped: true });
+				const fhDmg = L.transformWeaponBaseDamage([{ type: "Kinetic", val: "1d6" }], { actor: p3Mech, item: fhW, data: { lancerCnDamageMod: { furnaceHammerPumped: true } } });
+				const fhCls = L.classifyAttackCard(fhW, null, 12, p3Mech);
+				ok(L.isCoreSustainedSlow(p3Mech) && fhDmg.some(d => d.type === "Explosive" && d.val === "1d6") && fhDmg.some(d => d.type === "Burn" && d.val === "3") && fhCls.autoCritStatuses.includes("prone"), "PI-OF#7 火炉之锤上泵态应受持续缓慢保护、转为 1d6 爆炸+3 燃烧且会心伏卧");
+				await L.setCombatState(p3Mech, { furnaceHammerPumped: false });
+
+				// TT.32 冰湖喷管：超温危域禁攻 + 移速减值 ActiveEffect 叠加
+				const ilW = mkWpn134("w_il", "mw_piof_tt32_ice_lake_nozzle", "冰湖冷却剂喷管", { size: "Heavy", type: "CQB" });
+				p3Mech.system.heat.value = 5; // danger zone (maxHeat=8)
+				const ilDzBlocked = await steps134.get("initAttackData")({ actor: p3Mech, item: ilW, data: {} });
+				await L.syncIceLakeSpeedEffect(p3Enemy, 4);
+				ok(ilDzBlocked === false && p3Enemy.effects.some(e => e.changes?.[0]?.value === "-4"), "PI-OF#8 冰湖喷管超温危域应禁攻，且速度 -2 叠加应同步至 ActiveEffect");
+				p3Mech.system.heat.value = 0;
+				await L.syncIceLakeSpeedEffect(p3Enemy, 0);
+			}
+
+			// === 批次 4：9 项 C&H P1 武器验证 ===
+			{
+				// 马克胡特链锯剑：满伤（天然 20）连环追加 +3d6
+				const mkcW = mkWpn134("w_mkc", "mw_ch_markov_chain", "马克胡特链锯剑", { size: "Heavy", type: "Melee", damage: [{ type: "Kinetic", val: "1d6+4" }] });
+				const mkcSt = { actor: p3Mech, item: mkcW, data: { _lancerCnPureNat20Brutal: true, damage: [{ type: "Kinetic", val: "1d6+4" }], damage_results: [], targets: [{ target: p3EnTok, crit: false, damage: [{ type: "Kinetic", amount: 10 }] }] } };
+				await L.rollMarkovChainBonus(mkcSt, "damage_results", false);
+				ok(mkcSt.data.targets[0].damage[0].amount === 28, `C&H#2 马克胡特链锯剑伤害最大化时应连环追加 +3d6 满伤（+18 → 28，实际 ${mkcSt.data.targets[0].damage[0].amount}）`);
+
+				// 传动化狼牙棒：3 个 6 追加 +10 并挂离散
+				const wfW = mkWpn134("w_wf", "mw_ch_wolf_fang", "传动化狼牙棒", { size: "Superheavy", type: "Melee", damage: [{ type: "Kinetic", val: "3d6" }] });
+				const wfSt = {
+					actor: p3Mech, item: wfW,
+					data: {
+						damage: [{ type: "Kinetic", val: "3d6" }],
+						damage_results: [{ roll: { terms: [{ faces: 6, results: [{ result: 6 }, { result: 6 }, { result: 6 }] }] } }],
+						targets: [{ target: p3EnTok, crit: false, damage: [{ type: "Kinetic", amount: 18 }] }],
+					},
+				};
+				await L.applyWolfFangSixesBonus(wfSt, "damage_results", false);
+				ok(wfSt.data.targets[0].damage[0].amount === 28 && p3Enemy.statuses.has("shredded"), "C&H#3 传动化狼牙棒掷出 3 个 6 应追加 +10 伤害并自动挂离散");
+				p3Enemy.statuses.delete("shredded");
+
+				// 96 型盾炮：突击盾受身装甲保底 4
+				await L.setCombatState(p3Mech, { model96ArmorFloorTurnsLeft: 2 });
+				const m96Prev = L.previewDamageCalc(p3Mech, [{ type: "Kinetic", amount: 6 }]);
+				ok(m96Prev.hpLoss === 2 && m96Prev.notes.some(n => n.includes("96型")), `C&H#5 96 型突击盾受身期间装甲保底应为 4（6 动能应仅扣 2 HP，实际 ${m96Prev.hpLoss}）`);
+				await L.setCombatState(p3Mech, { model96ArmorFloorTurnsLeft: 0 });
+
+				// 病毒匕首：不生第 2 个假系统豁免 + 感染后做科技触发 3 AP 能量
+				const vdW = mkWpn134("w_vd", "mw_ch_virus_dagger", "病毒匕首", { size: "Auxiliary", type: "Melee", effect: "<b>命中：</b>目标必须通过<b>机体</b>豁免否则将被注入病毒有效载荷。他们下次进行科技动作或强迫角色进行<b>系统</b>豁免时将受到 <b>3 AP 能量伤害</b>，直到他们下一回合结束。" });
+				const vdCls = L.classifyAttackCard(vdW, null, 12, p3Mech);
+				await L.setCombatState(p3Enemy, { virusPayloadTurnsLeft: 2 });
+				const vdTrig = await L.triggerVirusDaggerIfInfected(p3Enemy, "科技动作");
+				ok(vdCls.saves.length === 1 && vdCls.saves[0].key === "hull" && vdTrig === true && L.getCombatState(p3Enemy).virusPayloadTurnsLeft === 0, "C&H#6 病毒匕首应仅解析机体豁免（无假系统豁免），感染后执行科技自动引爆 3 AP 能量");
+
+				// 公牛反辐射导弹：记录科技来源后失去不准并获导引
+				const bmW = mkWpn134("w_bm", "mw_ch_bull_missile", "公牛反辐射导弹", { type: "Launcher", tags: [{ lid: "tg_inaccurate" }] });
+				p3Mech.items.push(bmW);
+				await L.recordBullMissileTrigger(p3Mech, p3Enemy);
+				const bmSt = { actor: p3Mech, item: bmW, data: { acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: { inaccurate: true, seeking: false }, targets: [{ target: p3EnTok }] } } };
+				await steps134.get("initAttackData")(bmSt);
+				ok(bmSt.data.acc_diff.weapon.inaccurate === false && bmSt.data.acc_diff.weapon.seeking === true, "C&H#7 公牛反辐射导弹记录敌方科技来源后应失去不准并获得导引");
+
+				// 纠结加农炮：0 伤屏蔽额外伤害 + 常态豁免不误挂固定
+				const tcW = mkWpn134("w_tc", "mw_ch_tangle_cannon", "纠结加农炮", {
+					type: "Cannon", damage: [], no_bonus_damage: true,
+					effect: "被命中的目标必须通过机体豁免。若他们失败则缓慢，并在所有机体和敏捷豁免和检定中 +2 难度。若撞墙则固定。",
+				});
+				const tcCls = L.classifyAttackCard(tcW, null, 12, p3Mech);
+				const tcDmg = L.transformWeaponBaseDamage([{ type: "Kinetic", val: "1d6" }], { actor: p3Mech, item: tcW, data: {} });
+				ok(tcDmg.length === 0 && !tcCls.saves.some(s => s.failStatuses.includes("immobilized")), "C&H#8 纠结加农炮应锁死 0 伤且常态机体豁免不误挂固定");
+
+				// 爆炸锁链：常规攻击不卸弹，维持擒拿期间禁攻
+				const ecW = mkWpn134("w_ec", "mw_ch_explosive_chain", "爆炸锁链", { size: "Heavy", type: "Melee", loaded: true, tags: [{ lid: "tg_loading" }] });
+				await steps134.get("updateItemAfterAction")({ actor: p3Mech, item: ecW, data: {} });
+				const ecStayedLoaded = ecW.system.loaded === true;
+				p3Enemy.statuses.add("grappled");
+				await L.setCombatState(p3Mech, { explosiveChainGrappleTargetUuid: p3EnTok.uuid });
+				const ecBlocked = await steps134.get("initAttackData")({ actor: p3Mech, item: ecW, data: {} });
+				ok(ecStayedLoaded && ecBlocked === false, "C&H#9 爆炸锁链常规攻击应保持已装填，维持锁链擒拿期间禁再攻击");
+				p3Enemy.statuses.delete("grappled");
+				await L.setCombatState(p3Mech, { explosiveChainGrappleTargetUuid: null });
+			}
+
+			// === 批次 5：10 项专业牌照 P1 武器验证 ===
+			{
+				// 哥瓦尔丹微型导弹：2 目标伤害 4 → 2 爆炸
+				const gmW = mkWpn134("w_gm", "mw_pl_gorgon_micro", "哥瓦尔丹微型导弹", { size: "Auxiliary", type: "Launcher", damage: [{ type: "Explosive", val: 4 }] });
+				const gm2 = L.transformWeaponBaseDamage([{ type: "Explosive", val: 4 }], { actor: p3Mech, item: gmW, data: { lancerCnDamageMod: { gorgonTwoTargets: true } } });
+				ok(gm2[0]?.val === "2", "专牌P1#1 哥瓦尔丹微型导弹攻 2 目标时应改为 2 爆炸伤害");
+
+				// 缇娜玻安导弹：过滤友军 + Profile 1 无锁定拦截、有锁定消耗且 +1 难度抵消锁定准度
+				const garW = mkWpn134("w_gar", "mw_pl_garuda", "缇娜玻安导弹", {
+					size: "Heavy", type: "Launcher",
+					profiles: [{ name: "标准发射", type: "Launcher" }, { name: "锁定强化发射", type: "Launcher" }],
+				});
+				garW.system.selected_profile_index = 1;
+				const garNoLock = await steps134.get("initAttackData")({ actor: p3Mech, item: garW, data: { acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: p3AllyTok }, { target: p3EnTok }] } } });
+				p3Enemy.statuses.add("lockon");
+				const garSt = { actor: p3Mech, item: garW, data: { acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: p3AllyTok }, { target: p3EnTok }] } } };
+				const garOk = await steps134.get("initAttackData")(garSt);
+				ok(garNoLock === false && garOk === true && garSt.data.acc_diff.targets.length === 1 && garSt.data.acc_diff.targets[0].usingLockOn === true && garSt.data.acc_diff.targets[0].difficulty === 1, "专牌P1#2 缇娜玻安导弹应过滤友军，强化态无锁定拦截、有锁定强制消锁且放弃 +1 准度");
+				p3Enemy.statuses.delete("lockon");
+
+				// 寻索弹射器：双类型 Rifle + Nexus
+				const slW = mkWpn134("w_sl", "mw_pl_seeking_launcher", "寻索弹射器", { size: "Heavy", type: "Nexus" });
+				const slTypes = L.weaponTypesOf(slW);
+				ok(slTypes.includes("Rifle") && slTypes.includes("Nexus"), "专牌P1#3 寻索弹射器应同时视为步枪（Rifle）与巢房（Nexus）");
+
+				// 北极星超频 + 热风锥形 5：未装填时拦截
+				const polW = mkWpn134("w_pol", "mw_pl_polaris", "北极星镭射枪", { type: "Rifle", loaded: false });
+				const hwW = mkWpn134("w_hw", "mw_pl_hotwind", "热风冲锋手枪", { size: "Auxiliary", type: "CQB", loaded: false });
+				const polBlk = await steps134.get("initAttackData")({ actor: p3Mech, item: polW, data: {} });
+				const hwBlk = await steps134.get("initAttackData")({ actor: p3Mech, item: hwW, data: {} });
+				await L.setTalentConfig(p3Mech, { hotwindCone5: true });
+				const hwCone = L.attackReach({ state: { actor: p3Mech, item: hwW } });
+				ok(polBlk === false && hwBlk === false && hwCone.aoe.some(a => a.type === "Cone" && a.val === 5), "专牌P1#4/#6 北极星超频与热风锥形 5 射后未装填应禁再攻，热风锥形 5 应注入模板");
+				await L.setTalentConfig(p3Mech, { hotwindCone5: false });
+
+				// 等离子电浆盾：充能格挡抗性生效
+				await L.setCombatState(p3Mech, { plasmaShieldResistActive: true });
+				const psRes = L.previewDamageCalc(p3Mech, [{ type: "Energy", amount: 8 }]);
+				ok(psRes.hpLoss === 4, `专牌P1#8 等离子电浆盾「充能格挡」激活时 8 能量（护甲 1 → 7 → 抗性减半 4）应仅受 4 点伤害（实际 ${psRes.hpLoss}）`);
+				await L.setCombatState(p3Mech, { plasmaShieldResistActive: false });
+
+				// 誓约决斗短剑：同挂载槽近战武器查找到招架反击武器
+				const oathW = mkWpn134("w_oath", "mw_pl_kkca_oath", "誓约决斗短剑", { size: "Auxiliary", type: "Melee" });
+				const partnerM = mkWpn134("w_part", "mw_tactical_melee_weapon", "战术近战武器", { size: "Main", type: "Melee" });
+				p3Mech.items.push(oathW, partnerM);
+				p3Mech.system.loadout.weapon_mounts = [{ slots: [{ weapon: { value: oathW } }, { weapon: { value: partnerM } }] }];
+				ok(L.findOathPartnerMeleeWeapon(p3Mech) === partnerM, "专牌P1#9 誓约决斗短剑应准确查找同挂载槽的另一件近战武器用于招架反击");
+				p3Mech.system.loadout.weapon_mounts = [];
+
+				// 比武重骑枪：常态不挂伏卧；碎裂后全面维修前禁攻
+				const jstW = mkWpn134("w_jst", "mw_pl_kkca_joust", "比武重骑枪", { size: "Heavy", type: "Melee", effect: "骑枪冲刺：命中时造成 +1d6 额外伤害，并使目标伏卧。" });
+				const jstNormCls = L.classifyAttackCard(jstW, null, 12, p3Mech);
+				await L.setCombatState(p3Mech, { joustShatteredUntilFullRepair: true });
+				const jstBlk = await steps134.get("initAttackData")({ actor: p3Mech, item: jstW, data: {} });
+				await L.resetSceneTalentState(p3Mech);
+				const jstStillShattered = Boolean(L.getCombatState(p3Mech).joustShatteredUntilFullRepair);
+				ok(!jstNormCls.autoHitStatuses.includes("prone") && jstBlk === false && jstStillShattered, "专牌P1#10 比武重骑枪常态不误挂伏卧，碎裂后跨场景保持禁攻直至全面维修");
+				await L.resetFullRepairTalentState(p3Mech);
+			}
+
+			// === 批次 6：26 项 P2 & P3 第三方武器验证 ===
+			{
+				// 台风空爆投射器：仅 Profile 1（近防）无视交战惩罚，Profile 0（空爆）保留交战
+				const typhW = mkWpn134("w_typh", "mw_ch_typhoon", "台风空爆投射器", {
+					type: "Launcher",
+					profiles: [{ name: "空爆", type: "Launcher" }, { name: "近防", type: "Launcher" }],
+				});
+				const tSt0 = { actor: p3Mech, item: typhW, data: { acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: { engaged: true }, targets: [] } } };
+				await steps134.get("initAttackData")(tSt0);
+				typhW.system.selected_profile_index = 1;
+				const tSt1 = { actor: p3Mech, item: typhW, data: { acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: { engaged: true }, targets: [] } } };
+				await steps134.get("initAttackData")(tSt1);
+				ok(tSt0.data.acc_diff.weapon.engaged === true && tSt1.data.acc_diff.weapon.engaged === false, "P2#3 台风空爆投射器仅近防模式（profile 1）忽略交战，空爆模式保留交战惩罚");
+
+				// 运动驱动器折叠场："立即被迫降落" 解析为 stripFlyingOnFail
+				const kdW = mkWpn134("w_kd", "mw_pl_kinetic_driver", "运动驱动器", {
+					size: "Superheavy", type: "Cannon",
+					on_hit: "所有被命中的目标必须通过机体豁免否则伏卧。飞行角色未通过豁免则立即被迫降落（视同坠落但不受到伤害），然后伏卧。",
+				});
+				const kdCls = L.classifyAttackCard(kdW, null, 12, p3Mech);
+				ok(kdCls.saves.some(s => s.key === "hull" && s.stripFlyingOnFail === true), "P2#7 运动驱动器折叠场应识别「立即被迫降落」并置位 stripFlyingOnFail");
+
+				// 疣猪 GPMG 双目标校验（互距 <= 3）
+				const gpW = mkWpn134("w_gp", "mw_ext_wodeng_gpmg", "疣猪 GPMG", {
+					size: "Heavy", type: "Cannon",
+					profiles: [{ name: "单目标", type: "Cannon" }, { name: "双目标", type: "Cannon" }],
+				});
+				gpW.system.selected_profile_index = 1;
+				const { tok: farEnTok } = mkActor134("far134", "远敌", { type: "npc", x: 900, y: 0, disp: -1 });
+				const gpTooFar = await steps134.get("initAttackData")({ actor: p3Mech, item: gpW, data: { acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: p3EnTok }, { target: farEnTok }] } } });
+				const gpNearOk = await steps134.get("initAttackData")({ actor: p3Mech, item: gpW, data: { acc_diff: { base: { accuracy: 0, difficulty: 0 }, weapon: {}, targets: [{ target: p3EnTok }, { target: p3EnTok2 }] } } });
+				ok(gpTooFar === false && gpNearOk === true, "P2#12 疣猪 GPMG 双目标应拦截互距 >3 格并放行互距 <=3 格");
+
+				// 沙罗曼蛇狄火霰弹枪：同轮集中/扩散互斥
+				const shW = mkWpn134("w_sh", "mw_ch_sharovski", "沙罗曼蛇狄火霰弹枪", {
+					type: "CQB",
+					profiles: [{ name: "集中", type: "CQB" }, { name: "扩散", type: "CQB" }],
+				});
+				await L.setCombatState(p3Mech, { sharovskiUsedProfileRound: null });
+				const sh0Ok = await steps134.get("initAttackData")({ actor: p3Mech, item: shW, data: {} });
+				shW.system.selected_profile_index = 1;
+				const sh1Blk = await steps134.get("initAttackData")({ actor: p3Mech, item: shW, data: {} });
+				ok(sh0Ok === true && sh1Blk === false, "P2#17 沙罗曼蛇狄火霰弹枪同轮内集中/扩散档案应互斥");
+
+				// 赫塔卡重型战斗盾：交战体型 +1 级（1 → 2）
+				const hsW = mkWpn134("w_hs", "mw_pl_heavy_shield", "赫塔卡重型战斗盾", { size: "Heavy", type: "Melee" });
+				p3Mech.items.push(hsW);
+				ok(L.effectiveGrappleSize(p3Mech) === 2, `P2#19 赫塔卡重型战斗盾应将 Size 1 机甲交战体型视为大一级（2，实际 ${L.effectiveGrappleSize(p3Mech)}）`);
+
+				// 液压铆钉枪：钉住持续固定保护
+				await L.setCombatState(p3Enemy, { rivetPinned: true });
+				ok(L.isCoreSustainedImmobilized(p3Enemy), "P2#20 液压铆钉枪钉住应受持续固定保护");
+				await L.setCombatState(p3Enemy, { rivetPinned: false });
+
+				// 船工无人机武器 ×3 排除本体守望
+				ok(L.NON_OVERWATCH_WEAPON_LIDS.has("mw_ext_crew_sword") && L.NON_OVERWATCH_WEAPON_LIDS.has("mw_ext_crew_rifle") && L.NON_OVERWATCH_WEAPON_LIDS.has("mw_ext_crew_cannon"), "P3 船工无人机 3 件武器均应排除出布莱本体守望列表");
+
+				// 阶段 3 全部 83 项第三方 & 专业牌照武器覆盖清单一键核对（其中 mw_ext_fast_cycle_missile_rack / mw_ch_shock_whip 由通用引擎全覆盖，其余 81 项均有显式 LID 规则逻辑）
+				const mjsSrc134 = file("scripts/lancer-cn.mjs");
+				const expectedPhase3ExplicitLids = [
+					// 10 existing P1 (9 explicit + shock_whip via generic sentenceCritOnly)
+					"mw_ext_wodeng_mk12", "mw_ext_comet_swarm", "mw_ext_ifrit_slip", "mw_ext_affinity_edge",
+					"mw_piof_grim_harvest_scythe", "mw_kkca_chakram_chain", "mw_ch_demons_fang", "mw_ch_blackjack", "mw_pl_buckler",
+					// 15 ext P1 (14 explicit + fast_cycle_missile_rack via generic Variable damage)
+					"mw_ext_swan_song_lance", "mw_ext_ea17_mortar", "mw_ext_wonderland_cannon", "mw_ext_torrent_harpoon",
+					"mw_ext_bulkhead_auger", "mw_ext_screaming_rifle", "mw_ext_half_life_sun_lens", "mw_ext_corona_outpouring",
+					"mw_ext_maelstrom_drill_extended", "mw_ext_pt3_flare_bow", "mw_ext_typhoon_ion_channel",
+					"mw_ext_wodeng_sticky_launcher", "mw_ext_comet_archer", "mw_ext_ifrit_scimitar",
+					// 13 K/KCA & PI-OF P1
+					"mw_kkca_samyeli_bow", "mw_kkca_pulse_shield", "mw_kkca_valencia_lance", "mw_kkca_kinetic_musket", "mw_kkca_chain_wheel",
+					"mw_piof_scatter_bow", "mw_piof_wildfire_missiles", "mw_piof_dazzle", "mw_piof_current_swarm",
+					"mw_piof_grinder_uzi", "mw_piof_plasma_caster", "mw_piof_furnace_hammer", "mw_piof_tt32_ice_lake_nozzle",
+					// 9 C&H P1
+					"mw_ch_tether", "mw_ch_markov_chain", "mw_ch_wolf_fang", "mw_ch_clearing_nexus", "mw_ch_model96",
+					"mw_ch_virus_dagger", "mw_ch_bull_missile", "mw_ch_tangle_cannon", "mw_ch_explosive_chain",
+					// 10 PL P1
+					"mw_pl_gorgon_micro", "mw_pl_garuda", "mw_pl_seeking_launcher", "mw_pl_polaris", "mw_pl_orion",
+					"mw_pl_hotwind", "mw_pl_heavy_blaster", "mw_pl_plasma_shield", "mw_pl_kkca_oath", "mw_pl_kkca_joust",
+					// 26 P2 + P3
+					"mw_ext_chimera_claw", "mw_ext_maelstrom_drill_retracted", "mw_ch_typhoon", "mw_ch_wandering_blade",
+					"mw_pl_valkyrie", "mw_pl_modular_rifle", "mw_pl_kinetic_driver", "mw_pl_underslung_data",
+					"mw_ext_incendiary_grenade_launcher", "mw_ext_cluster_bomb_dispenser", "mw_ext_chain_spear",
+					"mw_ext_wodeng_gpmg", "mw_ext_comet_hound", "mw_kkca_garrison_lance", "mw_piof_geomorph_wrecking_ball",
+					"mw_piof_tt8_alpine_carbine", "mw_ch_sharovski", "mw_ch_cover_missile", "mw_pl_heavy_shield",
+					"mw_pl_piof_rivet", "mw_pl_piof_drill", "mw_piof_apothecary_rifle",
+					"mw_ext_crew_sword", "mw_ext_crew_rifle", "mw_ext_crew_cannon", "mw_piof_flintlock_pistol",
+				];
+				const missingPhase3 = expectedPhase3ExplicitLids.filter(id => !mjsSrc134.includes(id));
+				ok(expectedPhase3ExplicitLids.length === 81 && missingPhase3.length === 0, `v1.34.0 阶段 3 清单校验：全部 83 项第三方与专业牌照武器（81 显式 + 2 通用引擎）均已覆盖（缺失：${missingPhase3.join(", ") || "无"}）`);
+			}
+
+			ctx.CONFIG.Actor.documentClass = prevActorCls134;
+			ctx.game.combat = prevCombat134;
+			ctx.canvas = prevCanvas134;
+			ctx.game.users = prevUsers134;
+			ctx.ChatMessage = prevChat134;
+			ctx.game.messages = prevMsgs134;
+			ctx.fromUuidSync = prevFromUuid134;
+			ctx.game.lancer.flows = prevFlows134;
+			ctx.game.lancer.flowSteps = prevFlowSteps134;
+			ctx.Roll = prevRoll134;
+			ctx.game.user.targets = prevTargets134;
+			ctx.game.user.isGM = prevIsGM134;
 		}
 	}
 

@@ -21,9 +21,10 @@ function foundryPilotData(p) {
 		return Number.isFinite(n) ? n : 0;
 	};
 	const itemName = (kind, x) => (x ? plain(kind, x) : "");
+	const isThirdPartyExotic = it => !!(it && it.exotic && !it.official);
 	const weaponState = (w, mod, m) => ({
 		id: foundryLid(w.id), loaded: true, destroyed: false, cascading: false, uses: limitedOf(w.tags, m, w),
-		mod: mod ? { id: foundryLid(mod.id), destroyed: false, cascading: false, uses: limitedOf(mod.tags, m, mod) } : null,
+		mod: mod && !isThirdPartyExotic(mod) ? { id: foundryLid(mod.id), destroyed: false, cascading: false, uses: limitedOf(mod.tags, m, mod) } : null,
 	});
 
 	// 技能触发：车卡器记加值（+2 / +4 / +6），COMP/CON 记等级（1–3）
@@ -40,7 +41,25 @@ function foundryPilotData(p) {
 	}
 	if (p.extraLicenseRanks) pilotNotes.push(`额外牌照等级 ${p.extraLicenseRanks}`);
 
-	const gearIds = ids => (ids || []).filter(id => id && GEAR[id]).map(id => ({ id: foundryLid(id), destroyed: false, uses: limitedOf(GEAR[id].tags) }));
+	const gearIds = ids => (ids || []).filter(id => {
+		if (!id || !GEAR[id]) return false;
+		if (isThirdPartyExotic(GEAR[id])) {
+			pilotNotes.push(`第三方战役驾驶员装备「${itemName("gear", GEAR[id])}」（${GEAR[id].pack_name || ""}）在 Foundry 中没有对应条目`);
+			return false;
+		}
+		return true;
+	}).map(id => ({ id: foundryLid(id), destroyed: false, uses: limitedOf(GEAR[id].tags) }));
+	const exoRewardMap = typeof EXOTIC_REWARDS === "object" && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
+	const exportedCoreBonuses = p.coreBonuses.filter(id => CBS[id]).map(foundryLid);
+	for (const rwId of p.exoticRewards || []) {
+		const rw = exoRewardMap[rwId];
+		if (!rw) continue;
+		if (rw.official && rw.subtype === "core_bonus") {
+			exportedCoreBonuses.push(foundryLid(rw.id));
+		} else {
+			pilotNotes.push(`战役奖励「${itemName("item", rw)}」（${rw.pack_name || ""}）：${stripHtml(rw.effect || "")}`);
+		}
+	}
 	const bg = BGS[p.background];
 
 	const mechs = p.mechs.map((m, i) => {
@@ -58,6 +77,11 @@ function foundryPilotData(p) {
 				const w = s && s.w && WEAPONS[s.w];
 				if (!w || !slotAccepts(mt, idx, state.slots).includes(w.mount)) return { size, weapon: null };
 				const mods = slotMods(s);
+				if (isThirdPartyExotic(w)) {
+					notes.push(`第三方异域武器（${T.mount[mt.type] || mt.type}挂载点）：${itemName("item", w)}（${w.pack_name || ""}）${mods.length ? `；模块：${mods.map(x => itemName("item", x)).join("、")}` : ""}`);
+					return { size, weapon: null };
+				}
+				if (mods[0] && isThirdPartyExotic(mods[0])) notes.push(`${itemName("item", w)} 的第三方异域改装：${itemName("item", mods[0])}（${mods[0].pack_name || ""}）`);
 				if (mods.length > 1) notes.push(`${itemName("item", w)} 的第二改装：${mods.slice(1).map(x => itemName("item", x)).join("、")}`);
 				const cw = configuredWeapon(w, m, s);
 				if (cw.selected_profile) notes.push(`${itemName("item", w)} 选用数据组：${cw.selected_profile}`);
@@ -69,7 +93,15 @@ function foundryPilotData(p) {
 		const integrated = integratedOf(f, p, m);
 		const integratedMounts = integrated.filter(x => x.mount).map(w => ({ weapon: weaponState(w, null, m) }));
 		const integratedSystems = integrated.filter(x => !x.mount).map(s => ({ id: foundryLid(s.id), destroyed: false, cascading: false, uses: limitedOf(s.tags, m, s) }));
-		const systems = m.systems.filter(id => SYSTEMS[id]).map(id => ({ id: foundryLid(id), destroyed: false, cascading: false, uses: limitedOf(SYSTEMS[id].tags, m, SYSTEMS[id]) }));
+		const systems = m.systems.filter(id => {
+			const sys = SYSTEMS[id];
+			if (!sys) return false;
+			if (isThirdPartyExotic(sys)) {
+				notes.push(`第三方异域系统：${itemName("item", sys)}（${sys.sp || 0} SP · ${sys.pack_name || ""}）`);
+				return false;
+			}
+			return true;
+		}).map(id => ({ id: foundryLid(id), destroyed: false, cascading: false, uses: limitedOf(SYSTEMS[id].tags, m, SYSTEMS[id]) }));
 
 		// 车卡器专用的配置
 		if (hasCB(p, "cb_kkca_signature_move") && m.signature && SYSTEMS[m.signature]) notes.push(`招牌动作（核心奖励）指定系统：${itemName("item", SYSTEMS[m.signature])}，SP −2`);
@@ -121,7 +153,7 @@ function foundryPilotData(p) {
 		cloudID: "", cloud_portrait: "", portrait: "",
 		current_hp: pilotStats(p).hp,
 		mechSkills: [p.hase.hull, p.hase.agi, p.hase.sys, p.hase.eng],
-		skills, talents, licenses, core_bonuses: p.coreBonuses.filter(id => CBS[id]).map(foundryLid), reserves: [],
+		skills, talents, licenses, core_bonuses: exportedCoreBonuses, reserves: [],
 		loadout: { id: `${p.id}-loadout`, name: "车卡器配装", armor: gearIds([p.gear.armor]), weapons: gearIds(p.gear.weapons), gear: gearIds(p.gear.items), extendedWeapons: [], extendedGear: [] },
 		mechs,
 		state: { active_mech_id: active ? active.id : (mechs[0] ? mechs[0].id : ""), mounted: true },

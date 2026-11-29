@@ -11,8 +11,16 @@ const _statTile = (k, v, n, bd, hl) => (typeof statTileHtml === "function" ? sta
 const _uxCall = (fn, fallback, ...args) => (typeof fn === "function" ? fn(...args) : fallback);
 const by = (arr, key = "id") => Object.fromEntries(arr.map(x => [x[key], x]));
 
-const FRAMES = by(D.frames), WEAPONS = by(D.weapons), SYSTEMS = by(D.systems), MODS = by(D.mods);
-const CBS = by(D.core_bonuses), TALENTS = by(D.talents), GEAR = by(D.pilot_gear), SKILLS = by(D.skills);
+const EXO_DATA = (typeof window !== "undefined" && window.LANCER_EXOTICS) || { packs: [], weapons: [], systems: [], mods: [], pilot_gear: [], rewards: [] };
+const allWeapons = () => [...D.weapons, ...EXO_DATA.weapons];
+const allSystems = () => [...D.systems, ...EXO_DATA.systems];
+const allMods = () => [...D.mods, ...EXO_DATA.mods];
+const allPilotGear = () => [...D.pilot_gear, ...EXO_DATA.pilot_gear];
+const allExoticRewards = () => EXO_DATA.rewards;
+
+const FRAMES = by(D.frames), WEAPONS = by(allWeapons()), SYSTEMS = by(allSystems()), MODS = by(allMods());
+const CBS = by(D.core_bonuses), TALENTS = by(D.talents), GEAR = by(allPilotGear()), SKILLS = by(D.skills);
+const EXOTIC_REWARDS = by(allExoticRewards());
 const BGS = by(D.backgrounds), TAGS = by(D.tags);
 const FRAME_BY_NAME = Object.fromEntries(D.frames.map(f => [nk(f.name).toLowerCase(), f]));
 const MAKERS = D.manufacturers.map(m => m.id);
@@ -55,7 +63,7 @@ function zhOf(kind, x) {
 		case "frame": return Z.frames[nk(x.name)];
 		case "talent": return Z.talents[x.name] && Z.talents[x.name].name;
 		case "cb": return Z.cb[nk(x.name)] && Z.cb[nk(x.name)].name;
-		case "gear": return Z.gear[x.name] && Z.gear[x.name].name;
+		case "gear": return x.zh_name || (Z.gear[x.name] && Z.gear[x.name].name);
 		case "skill": return Z.skills[x.name.toLowerCase()] && Z.skills[x.name.toLowerCase()].name;
 		case "bg": return Z.bg[x.name.toLowerCase()] && Z.bg[x.name.toLowerCase()].name;
 		case "item": return x.zh_name || (Z.gms[x.name] && Z.gms[x.name].name);
@@ -70,14 +78,14 @@ const plain = (kind, x) => label(kind, x, false);
 const makerName = m => (Z.makers[m] ? `${m} ${Z.makers[m]}` : m);
 
 function tagText(t) {
-  const def = TAGS[t.id];
+  const def = TAGS[t.id] || (t.name ? t : null);
   if (!def) return t.id;
   const basic = ['tg_accurate','tg_inaccurate','tg_overkill'].includes(t.id);
   return def.name.replace(/\{VAL\}/g, String(t.val ?? (basic ? '' : 'X'))).trim();
 }
 // 这些标签只是给 COMP/CON 用的内部标记，不显示
 const HIDDEN_TAGS = ["tg_pilot_weapon", "tg_gear", "tg_personal_armor", "tg_set_damage_type", "tg_set_max_uses", "tg_set_damage_value", "tg_no_cascade", "tg_irreducible"];
-const tagsHtml = tags => (tags || []).filter(t => !HIDDEN_TAGS.includes(t.id)).map(t => `<span class="tag" title="${esc(TAGS[t.id] ? TAGS[t.id].description.replace(/\{VAL\}/g, t.val ?? (['tg_accurate','tg_inaccurate','tg_overkill'].includes(t.id) ? 1 : "X")) : "")}">${esc(tagText(t))}</span>`).join("");
+const tagsHtml = tags => (tags || []).filter(t => !HIDDEN_TAGS.includes(t.id)).map(t => { const def = TAGS[t.id] || (t.name ? t : null); return `<span class="tag" title="${esc(def && def.description ? def.description.replace(/\{VAL\}/g, t.val ?? (['tg_accurate','tg_inaccurate','tg_overkill'].includes(t.id) ? 1 : "X")) : "")}">${esc(tagText(t))}</span>`; }).join("");
 const tagsPlain = tags => (tags || []).filter(t => !HIDDEN_TAGS.includes(t.id)).map(tagText).join("、");
 const dmgText = d => (d || []).filter(x => x.val !== "N/A").map(x => { const k = x.type ? x.type[0].toUpperCase() + x.type.slice(1) : ""; return `${x.val}${T.dmg[k] || x.type || ""}`; }).join("+");
 const rngText = r => (r || []).map(x => `${T.range[x.type] || x.type}${x.val === "N/A" ? "：无" : x.val}`).join(" ");
@@ -113,6 +121,7 @@ function blankPilot() {
 		triggers: [{ id: "", custom: "", val: 2 }, { id: "", custom: "", val: 2 }, { id: "", custom: "", val: 2 }, { id: "", custom: "", val: 2 }],
 		hase: { hull: 0, agi: 0, sys: 0, eng: 0 },
 		talents: {}, licenses: {}, professionalLicenses: [], extraLicenseRanks: 0, coreBonuses: [],
+		exoticUnlocked: [], exoticRewards: [],
 		gear: { armor: "", weapons: ["", ""], items: ["", "", ""] },
 		mechs: [blankMech()], activeMech: 0,
 		wizard: null, // 引导式车卡当前步骤 id；null 表示用自定义编辑器
@@ -154,6 +163,7 @@ const licenseRank = (p, licName) => {
 	return f ? (p.licenses[f.id] || 0) : 0;
 };
 function itemAvailable(p, it) {
+	if (it.exotic) return !!db.ignoreLimits || (p.exoticUnlocked || []).includes(it.id);
 	if (db.ignoreLimits && it.source) return true;
 	if (it.talent_item) return talentEquipment(p, 'special_equipment').some(x => x.id === it.id);
 	if (!it.source) return false;
@@ -174,6 +184,7 @@ const extRulesNote = f => {
 	return hit.length ? det("extRules" + f.id, "扩展规则说明", hit.map(r => `<h5>${esc(r.title)}</h5>${r.html}`).join("")) : "";
 };
 const extBadge = x => (x && x.ext ? ` <span class="tag ext" title="来自扩展：${esc(x.pack || "")}">扩展</span>` : "");
+const exoticBadge = x => (x && x.exotic ? ` <span class="tag ${x.is_nhp ? "exo-nhp" : "exo"}" title="来自${x.official ? "官方模组" : "第三方扩展"}《${esc(x.pack_name || "")}》">${x.is_nhp ? "异域 NHP" : "异域"}</span>` : "");
 const makerLicenseTotal = (p, m) => licenseFrames().filter(f => f.source === m).reduce((s, f) => s + (p.licenses[f.id] || 0), 0) + (p.professionalLicenses || []).filter(x => x.source === m).reduce((n,x) => n + x.rank, 0);
 function cbEligible(p, cb, extra = 0) {
 	if (cb.source === "GMS" || db.ignoreLimits) return true;
@@ -253,7 +264,8 @@ function pilotStats(p) {
 	const a = GEAR[p.gear.armor];
 	(a && a.bonuses || []).forEach(b => {
 		const k = b.id.replace("pilot_", "");
-		if (k in st) st[k] = b.replace ? b.val : st[k] + b.val;
+		const v = typeof evalPilotBonusVal === "function" ? evalPilotBonusVal(b.val, L.grit) : Number(b.val) || 0;
+		if (k in st) st[k] = b.replace ? v : st[k] + v;
 	});
 	return st;
 }
@@ -292,7 +304,12 @@ function checks(p) {
 		if (st.spUsed > st.sp) out.push(["err", `${tag} SP 超出：${st.spUsed}/${st.sp}`]);
 		const eq = equippedWeapons(p, m);
 		const all = [...eq.map(e => e.w), ...eq.flatMap(e => e.mods || (e.mod ? [e.mod] : [])), ...m.systems.map(id => SYSTEMS[id]).filter(Boolean)];
-		all.forEach(it => { if (it.source && !itemAvailable(p, it)) out.push(["err", `${tag}：${plain("item", it)} 未解锁（需要 ${Z.frames[nk(it.license)] || it.license} ${it.license_level}级牌照）`]); });
+		all.forEach(it => {
+			if (it.source && !itemAvailable(p, it)) {
+				const reason = it.exotic ? "尚未在「④ 异域奖励」中授予此角色" : `需要 ${Z.frames[nk(it.license)] || it.license} ${it.license_level}级牌照`;
+				out.push(["err", `${tag}：${plain("item", it)} 未解锁（${reason}）`]);
+			}
+		});
 		const seen = {};
 		all.filter(isUnique).forEach(it => { if (seen[it.id]) out.push(["err", `${tag}：${plain("item", it)} 是独特装备，只能装一件`]); seen[it.id] = 1; });
 		mountsOf(p, m).forEach(mt => {
@@ -336,7 +353,8 @@ const opt = (v, text, sel, dis) => `<option value="${esc(v)}" ${sel ? "selected"
 // 防护服的数值写成一行：+3 HP、装甲、回避、电子防御、速度
 const armorText = g => (g.bonuses || []).map(b => {
 	const n = { pilot_hp: "HP", pilot_armor: "装甲", pilot_evasion: "回避", pilot_edef: "电子防御", pilot_speed: "速度" }[b.id];
-	return n ? (b.replace ? `${n} ${b.val}` : `${n} +${b.val}`) : "";
+	const v = String(b.val ?? "").replace(/\{grit\}/g, "毅力");
+	return n ? (b.replace ? `${n} ${v}` : `${n} +${v}`) : "";
 }).filter(Boolean).join("、");
 function pilotParts(p) {
 	const L = LV(p.ll), ps = pilotStats(p);
@@ -344,7 +362,12 @@ function pilotParts(p) {
 	const bgz = bg && Z.bg[bg.name.toLowerCase()];
 	const trigSum = p.triggers.reduce((s, t) => s + (+t.val || 0), 0);
 	const skillOpts = D.skills.slice().sort((a, b) => a.family.localeCompare(b.family));
-	const gearSel = (path, type, val) => `<select data-k="${path}"><option value="">—</option>${D.pilot_gear.filter(g => g.type === type).map(g => opt(g.id, plain("gear", g) + (g.ext ? "（扩展）" : ""), g.id === val)).join("")}</select>`;
+	const gearSel = (path, type, val) => {
+		const stdOpts = D.pilot_gear.filter(g => g.type === type).map(g => opt(g.id, plain("gear", g) + (g.ext ? "（扩展）" : ""), g.id === val)).join("");
+		const exoList = EXO_DATA.pilot_gear.filter(g => g.type === type && (itemAvailable(p, g) || g.id === val));
+		const exoGroup = exoList.length ? `<optgroup label="异域与战役装备">${exoList.map(g => opt(g.id, `${plain("gear", g)}（${g.pack_name}）`, g.id === val)).join("")}</optgroup>` : "";
+		return `<select data-k="${path}"><option value="">—</option>${stdOpts}${exoGroup}</select>`;
+	};
 	const gearInfo = (id, slot) => {
 		const g = GEAR[id];
 		if (!g) return "";
@@ -530,7 +553,9 @@ function itemOptions(p, list, cur, filter, m = M()) {
 	list.filter(filter).forEach(it => {
 		const ok = itemAvailable(p, it) || it.id === cur;
 		if (!ok) return;
-		const g = (it.source ? `${it.source}${it.license && it.license !== "GMS" ? " · " + (Z.frames[nk(it.license)] || it.license) + " " + it.license_level : ""}` : "天赋") + (it.ext ? " · 扩展" : "");
+		const g = it.exotic
+			? `异域 · ${it.pack_name || ""}${it.official ? "" : "（第三方）"}`
+			: (it.source ? `${it.source}${it.license && it.license !== "GMS" ? " · " + (Z.frames[nk(it.license)] || it.license) + " " + it.license_level : ""}` : "天赋") + (it.ext ? " · 扩展" : "");
 		(groups[g] = groups[g] || []).push(it);
 	});
 	return Object.entries(groups).map(([g, items]) => `<optgroup label="${esc(g)}">${items.map(it => {
@@ -617,6 +642,8 @@ function modRestrictionsText(mod) {
 		const parts = [];
 		if (m.allowed_types?.length) parts.push("适用类型：" + m.allowed_types.map(t => T.wtype[t] || t).join("、"));
 		if (m.allowed_sizes?.length) parts.push("适用尺寸：" + m.allowed_sizes.map(s => T.mount[s] || s).join("、"));
+		if (m.allowed_damage_types?.length) parts.push("仅限伤害：" + m.allowed_damage_types.map(d => T.dmg[d] || d).join("、"));
+		if (m.no_aoe) parts.push("不可用于范围武器（溅射/爆发/线形/锥形）");
 		if (m.restricted_types?.length) parts.push("不可用于：" + m.restricted_types.map(t => T.wtype[t] || t).join("、"));
 		if (m.restricted_sizes?.length) parts.push("不可用于：" + m.restricted_sizes.map(s => T.mount[s] || s).join("、"));
 		return parts.length ? (mod.parts ? `${plain("item", m)}（${parts.join("；")}）` : parts.join("；")) : "";
@@ -711,8 +738,8 @@ function mechParts(p) {
 			const first = sst.slots[0] && WEAPONS[sst.slots[0].w];
 			if (!slotAccepts(mt, i, sst.slots).length) return "";
 			const w = WEAPONS[s.w] && configuredWeapon(WEAPONS[s.w],m,s);
-			const mods = w && !mt.noMods && !w.no_mods ? D.mods.filter(md => canModify(w, md, mt, m)) : [];
-			let html = `<div class="slot-bar"><div class="slot-cell"><select data-act="slotW" data-arg="${mt.key}|${i}"><option value="">— 空 —</option>${itemOptions(p, D.weapons, s.w, x => acc.includes(x.mount))}</select><button type="button" class="slot-pick-btn" data-ux-pick="weapon" data-arg="${mt.key}|${i}" title="打开武器选装器（可按类型、标签、SP 筛选并预览完整效果）">选装</button></div>
+			const mods = w && !mt.noMods && !w.no_mods ? allMods().filter(md => canModify(w, md, mt, m)) : [];
+			let html = `<div class="slot-bar"><div class="slot-cell"><select data-act="slotW" data-arg="${mt.key}|${i}"><option value="">— 空 —</option>${itemOptions(p, allWeapons(), s.w, x => acc.includes(x.mount))}</select><button type="button" class="slot-pick-btn" data-ux-pick="weapon" data-arg="${mt.key}|${i}" title="打开武器选装器（可按类型、标签、SP 筛选并预览完整效果）">选装</button></div>
 				${mods.length ? `<div class="slot-cell"><select data-act="slotMod" data-arg="${mt.key}|${i}"><option value="">— 无模块 —</option>${itemOptions(p, mods, s.mod, () => true, m)}</select><button type="button" class="slot-pick-btn" data-ux-pick="mod" data-arg="${mt.key}|${i}" title="打开武器模块选装器">模块</button></div>` : "<span></span>"}</div>`;
 			if(w?.max_mods===2) html += `<div class="row"><span>第二模组（各模组 -1 SP，最低 1 SP）</span><div class="slot-cell" style="flex:1"><select data-act="slotMod2" data-arg="${mt.key}|${i}"><option value="">— 无第二模组 —</option>${itemOptions(p,mods,s.mod2,()=>true,m)}</select><button type="button" class="slot-pick-btn" data-ux-pick="mod2" data-arg="${mt.key}|${i}" title="打开第二模组选装器">模块</button></div></div>`;
             if(w?.select_profile) html += '<label>打印数据 <select data-act="slotProfile" data-arg="'+mt.key+'|'+i+'">'+w.profiles.map((pf,n)=>opt(n,esc(pf.name),n===(s.profile||0))).join('')+'</select></label>';
@@ -736,7 +763,7 @@ function mechParts(p) {
 		if (!s) return "";
 		const z = Z.gms[s.name];
 		const lock = !itemAvailable(p, s);
-		return `<div class="list-item ${lock ? "locked" : ""}"><div class="li-head"><span class="li-title">${label("item", s)} <small>${s.sp || 0} SP</small>${extBadge(s)}</span><button data-act="delSys" data-arg="${i}" class="danger">✕</button></div>
+		return `<div class="list-item ${lock ? "locked" : ""}"><div class="li-head"><span class="li-title">${label("item", s)} <small>${s.sp || 0} SP</small>${extBadge(s)}${exoticBadge(s)}</span><button data-act="delSys" data-arg="${i}" class="danger">✕</button></div>
 			<div class="wstat">${s.type&&s.type!=='Drone'&&!(s.type==='Shield'&&systemTags(s, p, m).some(t=>t.id==='tg_shield')) ? (T.stype[s.type]||s.type)+' ' : ''}${tagsHtml(systemTags(s, p, m))}</div>${professionalSystemSetup(p,m,s)}${det("s" + id + i, "系统效果", (s.effect ? `<p>${s.effect}</p>` : "") + actsHtml(s) || (z && z.html) || "")}${equipmentLoreHtml(s)}</div>`;
 	}).join("");
 	const spPct = Math.min(100, (st.spUsed / st.sp) * 100);
@@ -766,7 +793,7 @@ function mechParts(p) {
 		<h3>系统 <span class="muted">剩余 ${st.sp - st.spUsed} SP</span></h3>
 		${hasCB(p, "cb_kkca_signature_move") ? `<div class="row"><span class="muted">招牌动作（核心奖励）指定系统，SP −2：</span><select data-k="mech.signature"><option value="">—</option>${[...new Set(m.systems)].filter(id => SYSTEMS[id]).map(id => opt(id, `${esc(plain("item", SYSTEMS[id]))} [${SYSTEMS[id].sp || 0}SP]`, m.signature === id)).join("")}</select></div>` : ""}
 		${sysHtml || '<p class="muted">尚未安装系统</p>'}
-		<div class="system-picker"><div class="sys-picker-top"><span class="muted">可视化选装可按动作、类型、SP 筛选并连续安装</span><button type="button" class="primary" data-ux-pick="system">打开系统可视化选装器</button></div><label class="search-field"><span>快速搜索添加系统</span><input type="search" data-ui="systemSearch" value="${esc(uiState.systemQuery)}" placeholder="搜索系统名称、标签或效果"></label><p class="muted" id="systemSearchCount" role="status"></p><div class="row"><select id="sysAdd" aria-label="选择要安装的系统" style="flex:1"><option value="">— 选择系统 —</option>${itemOptions(p, D.systems, "", s => !(isUnique(s) && m.systems.includes(s.id)))}</select><button data-act="addSys" class="primary" disabled>安装</button></div></div>
+		<div class="system-picker"><div class="sys-picker-top"><span class="muted">可视化选装可按动作、类型、SP 筛选并连续安装</span><button type="button" class="primary" data-ux-pick="system">打开系统可视化选装器</button></div><label class="search-field"><span>快速搜索添加系统</span><input type="search" data-ui="systemSearch" value="${esc(uiState.systemQuery)}" placeholder="搜索系统名称、标签或效果"></label><p class="muted" id="systemSearchCount" role="status"></p><div class="row"><select id="sysAdd" aria-label="选择要安装的系统" style="flex:1"><option value="">— 选择系统 —</option>${itemOptions(p, allSystems(), "", s => !(isUnique(s) && m.systems.includes(s.id)))}</select><button data-act="addSys" class="primary" disabled>安装</button></div></div>
 		<h4>备注</h4><textarea data-k="mech.notes">${esc(m.notes)}</textarea>
 	</div>`,
 	};
@@ -790,6 +817,8 @@ function sheetText(p) {
 	lines.push(...(p.professionalLicenses||[]).map(x=>`专业牌照：${x.source} ${x.name} ${x.rank}级（额外奖励 ${x.rewardRanks}级）${x.notes?"；"+x.notes:""}`));
 	lines.push(`牌照：GMS${Object.entries(p.licenses).filter(([, r]) => r).map(([id, r]) => `、${plain("frame", FRAMES[id])} ${["", "I", "II", "III"][r]}`).join("")}`);
 	lines.push(`核心奖励：${p.coreBonuses.map(id => plain("cb", CBS[id])).join("、") || "—"}`);
+	const activeExoRewards = (p.exoticRewards || []).map(id => EXOTIC_REWARDS[id]).filter(Boolean);
+	if (activeExoRewards.length) lines.push(`异域核心奖励与战役特权：${activeExoRewards.map(r => `${plain("item", r)}（${r.pack_name}）`).join("、")}`);
 	const g = p.gear, gearIds = [g.armor, ...g.weapons, ...g.items].filter(id => id && GEAR[id]);
 	lines.push(`驾驶员装备：${gearIds.map(id => { const it = GEAR[id], act = pilotGearActionText(it); return plain("gear", it) + (act ? `（${act}）` : ""); }).join("、") || "—"}`);
 	if (p.bio) lines.push(`经历：${p.bio}`);
@@ -801,6 +830,9 @@ function sheetText(p) {
 	for (const id of p.coreBonuses) {
 		const c=CBS[id];
 		if(c) lines.push(`${plain('cb',c)}：${stripHtml((Z.cb[nk(c.name)]?.html || "").replace(/<p><i>[\s\S]*?<\/i><\/p>/g, "") || c.effect)}`);
+	}
+	for (const r of activeExoRewards) {
+		lines.push(`${plain('item', r)}（${r.pack_name}）：${stripHtml(r.effect || '')} ${stripHtml(actsHtml(r))}`.trim());
 	}
 	for (const id of gearIds) {
 		const it = GEAR[id], z = Z.gear[it.name];
@@ -855,7 +887,7 @@ function renderSheet(p) {
 	<div class="card wide noprint">
 		<h3>规则检查</h3>
 		${cs.length ? `<ul class="warn-list">${cs.map(([lv, t], i) => { const tg = typeof resolveCheckTarget === "function" ? resolveCheckTarget(t, p) : null; return `<li class="${lv}"><span>${esc(t)}</span>${tg ? `<button type="button" class="warn-jump-btn" data-ux-jump="${i}">${esc(tg.label)} →</button>` : ""}</li>`; }).join("")}</ul>` : `<p class="oklist">✓ 已通过 LL${p.ll} 的车卡基础检查</p>`}
-		${cs.length ? '<div class="row correction-links"><span>继续完善：</span><button data-tab="pilot">驾驶员资料 →</button><button data-tab="progress">点数与牌照 →</button><button data-tab="mech">机甲配置 →</button></div>' : ''}
+		${cs.length ? '<div class="row correction-links"><span>继续完善：</span><button data-tab="pilot">驾驶员资料 →</button><button data-tab="progress">点数与牌照 →</button><button data-tab="mech">机甲配置 →</button><button data-tab="exotic">异域奖励 →</button></div>' : ''}
 	</div>
 	<div class="card export-card noprint"><h3>分享与上桌</h3><p class="muted">发给 GM 或队友，或打印一份带到游戏桌。</p><div class="row"><button data-card="all" class="primary">下载全部图片</button><button data-act="copySheet">复制文字角色卡</button><button data-act="print">打印</button></div><details><summary>单独下载一张卡</summary><div class="row"><button data-card="pilot">驾驶员卡 PNG</button><button data-card="mech">当前机甲卡 PNG</button></div></details></div>
 	<div class="card export-card noprint"><h3>备份与继续编辑</h3><p class="muted">JSON 保留完整配置，可在其他浏览器导入后继续编辑。</p><div class="row"><button data-act="exportJson" class="primary">备份当前角色</button><button data-act="exportAll">备份全部角色</button><button data-act="importJson">导入 JSON</button></div></div>
@@ -884,7 +916,7 @@ function render() {
 	document.getElementById("modal").innerHTML = chooser ? renderChooser(chooser) : "";
 	document.getElementById("notice").innerHTML = notice ? `<div class="notice ${notice.kind}"><div>${notice.html}</div><button data-act="dismissNotice" title="关闭">✕</button></div>` : "";
 	document.getElementById("app").innerHTML = inWiz ? renderWizard(p) : (tab === "battle" ? "" : pageIntro(p)) +
-		(tab === "battle" ? BattleMap.render() : tab === "pilot" ? renderPilot(p) : tab === "progress" ? renderProgress(p) : tab === "mech" ? renderMech(p) : renderSheet(p));
+		(tab === "battle" ? BattleMap.render() : tab === "pilot" ? renderPilot(p) : tab === "progress" ? renderProgress(p) : tab === "mech" ? renderMech(p) : tab === "exotic" ? (typeof renderExotics === "function" ? renderExotics(p) : "") : renderSheet(p));
 	window.scrollTo(0, y);
 	if (!inWiz && tab === "sheet" && _uxState().sheetMode !== "play") renderCardPreviews(p);
 	save();
@@ -1086,6 +1118,10 @@ function normalizePilot(raw, warn) {
 	p.professionalLicenses = normalizeProfessionalLicenses(raw.professionalLicenses);
 	p.licenses = ranks(raw.licenses, by(licenseFrames()), "牌照"); // 变体骨架没有自己的牌照
 	p.coreBonuses = (Array.isArray(raw.coreBonuses) ? raw.coreBonuses : []).filter(id => CBS[id] || (drop("核心奖励", id), false));
+	const hasExoBundle = EXO_DATA.packs.length > 0;
+	const validExoUnlock = id => !!(WEAPONS[id]?.exotic || SYSTEMS[id]?.exotic || MODS[id]?.exotic || GEAR[id]?.exotic);
+	p.exoticUnlocked = [...new Set((Array.isArray(raw.exoticUnlocked) ? raw.exoticUnlocked : []).filter(id => typeof id === "string" && id && (!hasExoBundle || validExoUnlock(id) || (drop("异域装备", id), false))))];
+	p.exoticRewards = [...new Set((Array.isArray(raw.exoticRewards) ? raw.exoticRewards : []).filter(id => typeof id === "string" && id && (!hasExoBundle || EXOTIC_REWARDS[id] || (drop("异域战役奖励", id), false))))];
 	if (raw.gear) {
 		const g = (id, type) => (!id ? "" : GEAR[id]?.type === type ? id : (drop("该栏位可用的驾驶员装备", id), ""));
 		p.gear.armor = g(raw.gear.armor, "Armor");
@@ -1302,7 +1338,7 @@ function professionalSystemSetup(p,m,s) {
  }
  if(s.id==='ms_pl_weapon_pod') {
   const mode=m.podMode==='Auxiliary'?'Auxiliary':'Main';
-  const stored=Array.from({length:mode==='Main'?1:2},(_,i)=>{const w=WEAPONS[m['podWeapon'+(i+1)]];return `<label>舱内武器 ${i+1} ${sel('podWeapon'+(i+1),D.weapons.filter(w=>itemAvailable(p,w)&&w.mount===mode).map(w=>[w.id,plain('item',w)]))}</label>${w?.select_profile?'<label>打印数据 '+sel('podProfile'+(i+1),w.profiles.map((pf,n)=>[n,pf.name]))+'</label>':''}`;}).join('');
+  const stored=Array.from({length:mode==='Main'?1:2},(_,i)=>{const w=WEAPONS[m['podWeapon'+(i+1)]];return `<label>舱内武器 ${i+1} ${sel('podWeapon'+(i+1),allWeapons().filter(w=>itemAvailable(p,w)&&w.mount===mode).map(w=>[w.id,plain('item',w)]))}</label>${w?.select_profile?'<label>打印数据 '+sel('podProfile'+(i+1),w.profiles.map((pf,n)=>[n,pf.name]))+'</label>':''}`;}).join('');
   return `<div class="blk"><label>储存规格 <select data-k="mech.podMode">${opt('Main','1 把主武器',mode==='Main')}${opt('Auxiliary','2 把副武器',mode==='Auxiliary')}</select></label>${stored}<p class="muted">舱内武器不能攻击或装填；交换视为快速动作，交换后的配置仍需符合挂载点和 SP 规则。</p>${mountsOf(p,m).filter(mt=>mt.type!=='Integrated').map(mt=>`<button data-act="podSwap" data-arg="${mt.key}">与 ${esc(T.mount[mt.type]||mt.type)} ${esc(mt.key)} 交换</button>`).join(' ')}</div>`;
  }
  return '';

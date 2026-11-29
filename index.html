@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/css/faq.css">
 <link rel="stylesheet" href="assets/css/ux-upgrades.css">
 <link rel="stylesheet" href="assets/css/lore-codex.css">
+<link rel="stylesheet" href="assets/css/exotics.css">
 </head>
 <body>
 <a class="skip-link" href="#app">跳到编辑区域</a>
@@ -65,8 +66,9 @@
 	<button data-tab="pilot" class="on">① 驾驶员</button>
 	<button data-tab="progress">② 等级成长</button>
 	<button data-tab="mech">③ 机甲</button>
-	<button data-tab="sheet" aria-label="④ 角色卡 / 导出">④ <span class="tab-full">角色卡 / 实战</span><span class="tab-short">卡/实战</span></button>
-	<button data-tab="battle">⑤ 战斗地图</button>
+	<button data-tab="exotic" aria-label="④ 异域奖励">④ <span class="tab-full">异域奖励</span><span class="tab-short">异域</span></button>
+	<button data-tab="sheet" aria-label="⑤ 角色卡 / 导出">⑤ <span class="tab-full">角色卡 / 实战</span><span class="tab-short">卡/实战</span></button>
+	<button data-tab="battle">⑥ 战斗地图</button>
 	<div class="badge-wrap"><button id="checkBadge" class="badge" aria-haspopup="true" aria-expanded="false" title="点击查看并定位规则检查项"></button><div id="checkPopover" class="check-popover" hidden role="region" aria-label="规则检查定位清单"></div></div>
 </nav>
 <div id="notice"></div>
@@ -79,12 +81,12 @@
 	<div class="glossary-list"></div>
 </aside>
 <aside id="weaponTable" class="weapon-table" hidden aria-label="武器表">
-	<div class="glossary-top"><h2>武器表</h2><div class="row" style="margin:0"><button type="button" data-ui="openLoreCodex" data-lore-cat="weapon">风味典藏（已去重 GMS 系列）</button><button data-ui="closeWeaponTable" aria-label="关闭武器表">✕</button></div></div>
+	<div class="glossary-top"><h2>武器表</h2><div class="row" style="margin:0"><button type="button" data-ui="openExoticsCat" data-exo-jump="weapon">查看异域武器 →</button><button type="button" data-ui="openLoreCodex" data-lore-cat="weapon">风味典藏（已去重 GMS 系列）</button><button data-ui="closeWeaponTable" aria-label="关闭武器表">✕</button></div></div>
 	<div class="catalog-toolbar wt-toolbar"><label class="search-field"><span>查找武器</span><input type="search" data-wt="q" placeholder="名称、效果、标签或牌照"></label><div class="wt-filters"></div><button data-ui="resetWeaponTable">重置</button><span class="muted wt-count" role="status"></span></div>
 	<div class="wt-scroll"><table class="wt-table"><thead><tr><th>武器</th><th>来源</th><th>尺寸</th><th>类型</th><th>射程</th><th>伤害</th><th>标签</th><th>SP</th><th>效果</th></tr></thead><tbody class="wt-body"></tbody></table></div>
 </aside>
 <aside id="systemLibrary" class="weapon-table system-library" hidden aria-label="系统库">
-	<div class="glossary-top"><h2>系统库</h2><div class="row" style="margin:0"><button type="button" data-ui="openLoreCodex" data-lore-cat="system">风味典藏（沉浸阅读）</button><button data-ui="closeSystemLibrary" aria-label="关闭系统库">✕</button></div></div>
+	<div class="glossary-top"><h2>系统库</h2><div class="row" style="margin:0"><button type="button" data-ui="openExoticsCat" data-exo-jump="system">查看异域系统 / NHP →</button><button type="button" data-ui="openLoreCodex" data-lore-cat="system">风味典藏（沉浸阅读）</button><button data-ui="closeSystemLibrary" aria-label="关闭系统库">✕</button></div></div>
 	<div class="catalog-toolbar wt-toolbar"><label class="search-field"><span>查找系统</span><input type="search" data-sl="q" placeholder="名称、效果、标签、牌照或风味文本"></label><div class="sl-filters"></div><button data-ui="resetSystemLibrary">重置</button><span class="muted sl-count" role="status"></span></div>
 	<p class="muted">显示基础数据；工程、核心奖励等加成后的数值请查看机甲配装。</p>
 	<div class="wt-scroll"><table class="wt-table"><thead><tr><th>系统／改装</th><th>来源</th><th>类型</th><th>基础 SP</th><th>基础标签</th><th>效果与风味文本</th></tr></thead><tbody class="sl-body"></tbody></table></div>
@@ -95,6 +97,7 @@
 </footer>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 <script src="assets/js/data.js"></script>
+<script src="assets/js/exotics-data.js"></script>
 <script src="assets/js/equipment-lore.js"></script>
 <script src="assets/js/wizard.js"></script>
 <script src="assets/js/cardexport.js"></script>
@@ -105,7 +108,7 @@
 <script src="assets/js/faq-data.js"></script>
 <script src="assets/js/faq.js"></script>
 <script src="assets/js/frame-catalog.js"></script><link rel="stylesheet" href="assets/css/frame-catalog.css">
-<script src="assets/js/battlemap.js"></script><script src="assets/js/lore-codex.js"></script><script src="assets/js/ux-upgrades.js"></script><script src="assets/js/app.js"></script><script src="assets/js/foundry-export.js"></script><link rel="stylesheet" href="assets/css/battlemap.css">
+<script src="assets/js/battlemap.js"></script><script src="assets/js/lore-codex.js"></script><script src="assets/js/exotics.js"></script><script src="assets/js/ux-upgrades.js"></script><script src="assets/js/app.js"></script><script src="assets/js/foundry-export.js"></script><link rel="stylesheet" href="assets/css/battlemap.css">
 <link rel="stylesheet" href="assets/css/damage-reference.css">
 <script src="assets/js/damage-reference.js"></script>
 <link rel="stylesheet" href="assets/css/announcements.css">

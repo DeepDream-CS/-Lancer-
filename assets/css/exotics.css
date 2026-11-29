@@ -1,0 +1,408 @@
+/* ④ 异域奖励页签与异域装备徽章样式（紫金配色区分于标准牌照与常规扩展） */
+
+.tag.exo {
+	background: rgba(155, 89, 214, 0.22);
+	color: #e0b8ff;
+	border: 1px solid rgba(181, 126, 220, 0.55);
+	vertical-align: middle;
+}
+.tag.exo-nhp {
+	background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(240, 164, 58, 0.24));
+	color: #f6dcff;
+	border: 1px solid rgba(212, 148, 255, 0.72);
+	font-weight: 700;
+	vertical-align: middle;
+}
+.tag.exo-ai {
+	background: rgba(78, 168, 222, 0.18);
+	color: #93d5ff;
+	border: 1px solid rgba(78, 168, 222, 0.45);
+}
+.tag.exo-free {
+	background: rgba(139, 146, 163, 0.14);
+	color: #b4bccd;
+	border: 1px solid rgba(139, 146, 163, 0.32);
+}
+.tag.exo-granted {
+	background: rgba(76, 195, 138, 0.18);
+	color: #7ee3b4;
+	border: 1px solid rgba(76, 195, 138, 0.45);
+}
+.tag.exo-equipped {
+	background: rgba(240, 164, 58, 0.2);
+	color: #ffd185;
+	border: 1px solid rgba(240, 164, 58, 0.5);
+}
+.tag.exo-gm {
+	background: rgba(224, 72, 62, 0.2);
+	color: #ff9c95;
+	border: 1px solid rgba(224, 72, 62, 0.45);
+}
+.tag.exo-src-off {
+	background: rgba(240, 164, 58, 0.18);
+	color: #f5c97a;
+	border: 1px solid rgba(240, 164, 58, 0.45);
+	font-weight: 700;
+}
+.tag.exo-src-3p {
+	background: rgba(155, 89, 214, 0.2);
+	color: #d7afff;
+	border: 1px solid rgba(181, 126, 220, 0.45);
+	font-weight: 700;
+}
+
+/* 顶部异域状态条 */
+.exo-status-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 18px;
+	padding: 12px 16px;
+	margin-bottom: 12px;
+	background: linear-gradient(135deg, rgba(44, 30, 58, 0.92), rgba(25, 29, 39, 0.96));
+	border: 1px solid rgba(181, 126, 220, 0.42);
+	border-radius: 10px;
+}
+.exo-status-main {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px 20px;
+	flex: 1 1 auto;
+}
+.exo-kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	padding: 4px 12px;
+	border-radius: 8px;
+	background: rgba(0, 0, 0, 0.24);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.exo-kpi-lbl {
+	font-size: 11px;
+	color: var(--muted);
+}
+.exo-kpi strong {
+	font-size: 18px;
+	color: #e8c9ff;
+	line-height: 1.2;
+}
+.exo-kpi strong small {
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--muted);
+}
+.exo-kpi.full strong {
+	color: var(--accent2);
+}
+.exo-kpi.over {
+	border-color: rgba(255, 93, 93, 0.65);
+	background: rgba(255, 93, 93, 0.14);
+}
+.exo-kpi.over strong {
+	color: var(--err);
+}
+.exo-slot-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+.exo-slot-pill {
+	font-size: 12px;
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: rgba(181, 126, 220, 0.18);
+	border: 1px solid rgba(181, 126, 220, 0.42);
+	color: #ebd3ff;
+}
+.exo-slot-pill small {
+	color: var(--accent2);
+	margin-left: 3px;
+}
+.exo-status-right {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+/* 规则折叠说明 */
+.exo-rule-box {
+	margin-bottom: 12px;
+	padding: 8px 14px;
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-left: 3px solid #b57edc;
+	border-radius: 8px;
+}
+.exo-rule-box > summary {
+	margin: 0;
+	font-size: 13px;
+	color: #d7afff;
+}
+.exo-rule-box .desc {
+	margin-top: 6px;
+}
+
+/* 筛选工具栏 */
+.exo-toolbar-card {
+	margin-bottom: 16px;
+}
+.exo-cat-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding-bottom: 10px;
+	margin-bottom: 10px;
+	border-bottom: 1px solid var(--line);
+}
+.exo-cat-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: var(--panel2);
+	border: 1px solid var(--line);
+	font-size: 13px;
+}
+.exo-cat-btn small {
+	font-size: 11px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--muted);
+}
+.exo-cat-btn.on {
+	background: #6c3ba0;
+	border-color: #b57edc;
+	color: #fff;
+}
+.exo-cat-btn.on small {
+	background: rgba(255, 255, 255, 0.22);
+	color: #fff;
+}
+
+.exo-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 12px;
+	align-items: flex-end;
+}
+.exo-group-seg {
+	display: inline-flex;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	overflow: hidden;
+	flex: 0 0 auto;
+}
+.exo-group-seg button {
+	border: 0;
+	border-radius: 0;
+	padding: 6px 11px;
+	font-size: 12.5px;
+	background: var(--panel2);
+	color: var(--muted);
+}
+.exo-group-seg button + button {
+	border-left: 1px solid var(--line);
+}
+.exo-group-seg button.on {
+	background: rgba(181, 126, 220, 0.25);
+	color: #f3e4ff;
+	font-weight: 600;
+}
+.exo-pack-select {
+	flex: 1 1 210px;
+	max-width: 290px;
+}
+.exo-search {
+	flex: 2 1 240px;
+}
+.exo-toggles {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+.exo-count-row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 6px 14px;
+	margin-top: 10px;
+	padding-top: 8px;
+	border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* 模组分组与卡片网格 */
+.exo-pack-section {
+	margin-bottom: 22px;
+}
+.exo-pack-head {
+	padding: 8px 12px;
+	margin-bottom: 10px;
+	border-radius: 8px;
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-left: 4px solid #b57edc;
+}
+.exo-pack-head.is-official {
+	border-left-color: var(--accent2);
+}
+.exo-pack-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.exo-pack-title h3 {
+	margin: 0;
+	font-size: 16px;
+	color: #fff;
+}
+.exo-pack-title h3 small {
+	color: var(--muted);
+	font-weight: 400;
+	font-size: 12px;
+	margin-left: 4px;
+}
+.exo-pack-meta {
+	margin: 3px 0 0;
+}
+
+.exo-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr));
+	gap: 12px;
+	align-items: start;
+}
+.exo-card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px 14px;
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 9px;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+.exo-card:hover {
+	border-color: rgba(181, 126, 220, 0.65);
+}
+.exo-card.is-granted {
+	border-color: rgba(76, 195, 138, 0.55);
+	background: linear-gradient(180deg, rgba(29, 36, 36, 0.96), var(--panel));
+}
+.exo-card.is-equipped {
+	border-color: rgba(240, 164, 58, 0.72);
+	box-shadow: 0 0 0 1px rgba(240, 164, 58, 0.2);
+}
+.exo-card-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+}
+.exo-card-title {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+.exo-card-title b {
+	font-size: 15px;
+	color: #fff;
+	line-height: 1.3;
+}
+.exo-card-title small {
+	font-size: 11.5px;
+	color: var(--muted);
+}
+.exo-badges {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 4px;
+	flex-shrink: 0;
+}
+.exo-page {
+	font-size: 11px;
+	color: var(--muted);
+}
+.exo-meta {
+	margin: 0;
+	padding: 5px 8px;
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.22);
+	color: #d4daf0;
+	line-height: 1.5;
+}
+.exo-body {
+	font-size: 13px;
+	line-height: 1.6;
+}
+.exo-eff {
+	margin: 2px 0;
+}
+.exo-card-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 4px;
+	padding-top: 8px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.exo-card-actions button {
+	font-size: 12.5px;
+	padding: 5px 10px;
+}
+.exo-btn-on {
+	background: rgba(76, 195, 138, 0.16);
+	border-color: rgba(76, 195, 138, 0.55);
+	color: #8ee8be;
+}
+
+/* 机甲吸顶条中的异域槽位指示芯片 */
+.msb-exo {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12px;
+	padding: 3px 8px;
+	border-radius: 6px;
+	background: rgba(155, 89, 214, 0.2);
+	border: 1px solid rgba(181, 126, 220, 0.5);
+	color: #e4c4ff;
+}
+.msb-exo.over {
+	background: rgba(255, 93, 93, 0.2);
+	border-color: var(--err);
+	color: #ff9c95;
+}
+
+/* 移动端 6 页签 3×2 网格布局 */
+@media (max-width: 760px) {
+	.tabs {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	}
+	.exo-status-bar {
+		padding: 10px 12px;
+	}
+	.exo-pack-select {
+		max-width: none;
+		width: 100%;
+	}
+	.exo-group-seg {
+		width: 100%;
+	}
+	.exo-group-seg button {
+		flex: 1;
+		white-space: nowrap;
+		padding: 6px 6px;
+		font-size: 12px;
+	}
+}

@@ -69,7 +69,8 @@ function resolveCheckTarget(text, p) {
 	}
 	if (s.includes("触发")) return { tab: "pilot", anchor: "#card-triggers", label: "驾驶员 · 触发" };
 	if (s.includes("背景")) return { tab: "pilot", anchor: "#card-bg", label: "驾驶员 · 背景" };
-	if (s.includes("驾驶员装备")) return { tab: "pilot", anchor: "#card-pilot-gear", label: "驾驶员 · 装备" };
+	if (s.includes("驾驶员装备") || s.includes("牧歌") || s.includes("反器材招牌武器")) return { tab: "pilot", anchor: "#card-pilot-gear", label: "驾驶员 · 装备" };
+	if (s.includes("异域装备数量超限") || s.includes("④ 异域奖励")) return { tab: "exotic", anchor: "", label: "④ 异域奖励" };
 	if (s.includes("机甲技能")) return { tab: "progress", anchor: "#card-hase", label: "成长 · HASE" };
 	if (s.includes("天赋") && !mechMatch) return { tab: "progress", anchor: "#card-talents", label: "成长 · 天赋" };
 	if (s.includes("专业牌照")) return { tab: "progress", anchor: "#card-professionals", label: "成长 · 专业牌照" };
@@ -132,7 +133,7 @@ function renderCheckPopoverContent(p) {
 			const tg = resolveCheckTarget(t, p);
 			return `<button type="button" class="cp-item ${lv}" data-ux-jump="${idx}"><span class="cp-msg">${esc(t)}</span><span class="cp-jump">${esc(tg.label)} →</span></button>`;
 		}).join("")}</div>
-		<div class="cp-foot"><span class="muted">定位后会自动滚动并高亮边框</span><button type="button" data-tab="sheet">打开 ④ 角色卡</button></div>`;
+		<div class="cp-foot"><span class="muted">定位后会自动滚动并高亮边框</span><button type="button" data-tab="sheet">打开 ⑤ 角色卡</button></div>`;
 }
 function toggleCheckPopover() {
 	if (typeof document === "undefined") return;
@@ -340,6 +341,7 @@ function renderMechStickyBar(p, m, st) {
 	if (!st || !FRAMES[m.frame]) return "";
 	const f = FRAMES[m.frame];
 	const ai = mechAiSummary(p, m);
+	const exo = typeof mechExoticSummary === "function" ? mechExoticSummary(p, m) : { used: 0, cap: 2, entries: [] };
 	const spPct = Math.min(100, st.sp ? (st.spUsed / st.sp) * 100 : 0);
 	const spOver = st.spUsed > st.sp;
 	return `<div class="mech-sticky-bar" aria-label="机甲实时状态摘要">
@@ -356,6 +358,7 @@ function renderMechStickyBar(p, m, st) {
 		</div>
 		<span class="msb-sp ${spOver ? "over" : ""}" title="已用 SP / 总 SP">SP <b>${st.spUsed}/${st.sp}</b><span class="msb-sp-track"><div style="width:${spPct}%"></div></span></span>
 		<span class="msb-ai ${ai.used > ai.cap ? "over" : ""}" title="AI 数量 / 上限">AI <b>${ai.used}/${ai.cap}</b></span>
+		${exo.used ? `<span class="msb-exo ${exo.used > exo.cap ? "over" : ""}" title="异域装备槽位：${esc(exo.entries.map(x => x.name).join("、"))}">异域 <b>${exo.used}/${exo.cap}</b></span>` : ""}
 		<div class="msb-jumps">
 			<button type="button" data-ux-scroll="#card-mech-frame">骨架</button>
 			<button type="button" data-ux-scroll="#card-mech-weapons">武器</button>
@@ -380,13 +383,13 @@ function equipPickerCandidates(pk, p, m) {
 		const acc = slotAccepts(mt, pk.slotIdx, sst.slots);
 		const curId = sst.slots[pk.slotIdx]?.w || "";
 		const curSp = curId && WEAPONS[curId] ? (WEAPONS[curId].sp || 0) : 0;
-		return D.weapons.filter(w => {
+		return allWeapons().filter(w => {
 			if (!w.source && !w.talent_item) return false; // 内建武器不能装入普通挂载点
 			if (!acc.includes(w.mount)) return false;
 			if (pk.size && w.mount !== pk.size) return false;
 			if (pk.type && !mechWeaponTypes(w, m).includes(pk.type)) return false;
 			const o = weaponOrigin(w);
-			if (pk.src === "ext" ? !w.ext : pk.src === "core" ? w.ext : pk.src && o.key !== pk.src) return false;
+			if (pk.src === "ext" ? !w.ext : pk.src === "core" ? (w.ext || w.exotic) : pk.src && o.key !== pk.src) return false;
 			if (pk.avail && !(itemAvailable(p, w) || w.id === curId)) return false;
 			if (pk.fitSp && (w.sp || 0) - curSp > spRem) return false;
 			if (!words.length) return true;
@@ -405,11 +408,11 @@ function equipPickerCandidates(pk, p, m) {
 		const otherId = pk.mode === "mod2" ? (sl.mod || "") : (sl.mod2 || "");
 		const effSp = md => cw.mod_sp_discount ? Math.max(1, (md.sp || 0) - cw.mod_sp_discount) : (md.sp || 0);
 		const curSp = curId && MODS[curId] ? effSp(MODS[curId]) : 0;
-		return D.mods.filter(md => {
+		return allMods().filter(md => {
 			if (!canModify(cw, md, mt, m)) return false;
 			if (otherId && md.id === otherId) return false;
 			const o = systemLibraryOrigin(md);
-			if (pk.src === "ext" ? !md.ext : pk.src === "core" ? md.ext : pk.src && o.key !== pk.src) return false;
+			if (pk.src === "ext" ? !md.ext : pk.src === "core" ? (md.ext || md.exotic) : pk.src && o.key !== pk.src) return false;
 			if (pk.avail && !(itemAvailable(p, md) || md.id === curId)) return false;
 			if (pk.fitSp && effSp(md) - curSp > spRem) return false;
 			if (!words.length) return true;
@@ -419,13 +422,13 @@ function equipPickerCandidates(pk, p, m) {
 	}
 
 	if (pk.mode === "system") {
-		return D.systems.filter(s => {
+		return allSystems().filter(s => {
 			if (!s.source && !s.talent_item) return false; // 骨架内建系统不可手动装入
 			const o = systemLibraryOrigin(s);
 			if (pk.type && !systemLibraryTypes(s).includes(pk.type)) return false;
 			if (pk.activation && !systemLibraryActivations(s).includes(pk.activation)) return false;
 			if (pk.sp !== "" && (pk.sp === "4+" ? (s.sp || 0) < 4 : (s.sp || 0) !== Number(pk.sp))) return false;
-			if (pk.src === "ext" ? !s.ext : pk.src === "core" ? s.ext : pk.src && o.key !== pk.src) return false;
+			if (pk.src === "ext" ? !s.ext : pk.src === "core" ? (s.ext || s.exotic) : pk.src && o.key !== pk.src) return false;
 			if (pk.avail && !itemAvailable(p, s)) return false;
 			if (pk.fitSp && (s.sp || 0) > spRem) return false;
 			if (!words.length) return true;
@@ -545,12 +548,13 @@ function renderEquipPicker() {
 	const pk = uxState.picker;
 	if (!dlg || !pk) return;
 	const p = P(), m = M(), st = mechStats(p, m), ai = mechAiSummary(p, m);
+	const exo = typeof mechExoticSummary === "function" ? mechExoticSummary(p, m) : { used: 0, cap: 2, entries: [] };
 	const titleEl = dlg.querySelector("#epTitle");
 	const subEl = dlg.querySelector("#epSubtitle");
 	const statusEl = dlg.querySelector("#epStatus");
 	const tbEl = dlg.querySelector("#epToolbar");
 	const spOver = st && st.spUsed > st.sp;
-	statusEl.innerHTML = st ? `<span class="msb-sp ${spOver ? "over" : ""}">SP <b>${st.spUsed}/${st.sp}</b>（剩 ${st.sp - st.spUsed}）</span> <span class="msb-ai ${ai.used > ai.cap ? "over" : ""}">AI <b>${ai.used}/${ai.cap}</b></span>` : "";
+	statusEl.innerHTML = st ? `<span class="msb-sp ${spOver ? "over" : ""}">SP <b>${st.spUsed}/${st.sp}</b>（剩 ${st.sp - st.spUsed}）</span> <span class="msb-ai ${ai.used > ai.cap ? "over" : ""}">AI <b>${ai.used}/${ai.cap}</b></span>${exo.used ? ` <span class="msb-exo ${exo.used > exo.cap ? "over" : ""}">异域 <b>${exo.used}/${exo.cap}</b></span>` : ""}` : "";
 
 	const sel = (key, lab, opts) => `<label class="filter-field"><span>${lab}</span><select data-ep="${key}">${opts.map(([v, t]) => `<option value="${esc(v)}" ${pk[key] === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
 
@@ -565,7 +569,7 @@ function renderEquipPicker() {
 		tbEl.innerHTML = `<label class="search-field"><span>搜索武器</span><input type="search" data-ep="q" value="${esc(pk.q)}" placeholder="名称、牌照、标签或效果关键词"></label>` +
 			(acc.length > 1 ? sel("size", "尺寸", [["", "全部允许尺寸"], ...acc.map(x => [x, T.mount[x] || x])]) : "") +
 			sel("type", "武器类型", [["", "全部类型"], ...types.map(t => [t, T.wtype[t] || t])]) +
-			sel("src", "来源", [["", "全部来源"], ["GMS", "GMS"], ...MAKERS.slice(1).map(mk => [mk, makerName(mk)]), ["talent", "天赋"], ["core", "核心规则书"], ["ext", "扩展"]]) +
+			sel("src", "来源", [["", "全部来源"], ["GMS", "GMS"], ...MAKERS.slice(1).map(mk => [mk, makerName(mk)]), ["talent", "天赋"], ["core", "核心规则书"], ["ext", "扩展"], ["exotic_official", "异域（官方模组）"], ["exotic_3p", "异域（第三方）"]]) +
 			`<label class="chk"><input type="checkbox" data-ep="avail" ${pk.avail ? "checked" : ""}>只看已解锁</label>` +
 			`<label class="chk"><input type="checkbox" data-ep="fitSp" ${pk.fitSp ? "checked" : ""}>剩余 SP 足够</label>` +
 			(curId ? `<button type="button" data-ep="clearSlot" class="danger">清空槽位</button>` : "") +
@@ -578,7 +582,7 @@ function renderEquipPicker() {
 		titleEl.textContent = `为「${w ? plain("item", w) : "武器"}」选装${pk.mode === "mod2" ? "第二模组" : "武器模块"}`;
 		subEl.textContent = `已自动过滤所有不适用于该武器类型/尺寸的模块${w?.mod_sp_discount ? "（双模组减免：各模组 -1 SP，最低 1 SP）" : ""}`;
 		tbEl.innerHTML = `<label class="search-field"><span>搜索模块</span><input type="search" data-ep="q" value="${esc(pk.q)}" placeholder="模块名称、标签或效果"></label>` +
-			sel("src", "来源", [["", "全部来源"], ...MAKERS.map(mk => [mk, makerName(mk)]), ["core", "核心规则书"], ["ext", "扩展"]]) +
+			sel("src", "来源", [["", "全部来源"], ...MAKERS.map(mk => [mk, makerName(mk)]), ["core", "核心规则书"], ["ext", "扩展"], ["exotic_official", "异域（官方模组）"], ["exotic_3p", "异域（第三方）"]]) +
 			`<label class="chk"><input type="checkbox" data-ep="avail" ${pk.avail ? "checked" : ""}>只看已解锁</label>` +
 			`<label class="chk"><input type="checkbox" data-ep="fitSp" ${pk.fitSp ? "checked" : ""}>剩余 SP 足够</label>` +
 			(curId ? `<button type="button" data-ep="clearSlot" class="danger">卸下当前模块</button>` : "") +
@@ -590,7 +594,7 @@ function renderEquipPicker() {
 			sel("type", "类别", [["", "全部类别"], ...Object.entries(SYSTEM_LIBRARY_TYPES).filter(([k]) => k !== "Mod")]) +
 			sel("activation", "动作", [["", "全部动作"], ...["Quick", "Full", "Protocol", "Reaction", "Free", "Quick Tech", "Full Tech", "Invade"].map(a => [a, ACT[a]]), ["Passive", "被动/其他"]]) +
 			sel("sp", "SP", [["", "全部 SP"], ["0", "0 SP"], ["1", "1 SP"], ["2", "2 SP"], ["3", "3 SP"], ["4+", "4+ SP"]]) +
-			sel("src", "来源", [["", "全部来源"], ...MAKERS.map(mk => [mk, makerName(mk)]), ["talent", "天赋"], ["core", "核心规则书"], ["ext", "扩展"]]) +
+			sel("src", "来源", [["", "全部来源"], ...MAKERS.map(mk => [mk, makerName(mk)]), ["talent", "天赋"], ["core", "核心规则书"], ["ext", "扩展"], ["exotic_official", "异域（官方模组）"], ["exotic_3p", "异域（第三方）"]]) +
 			`<label class="chk"><input type="checkbox" data-ep="avail" ${pk.avail ? "checked" : ""}>只看已解锁</label>` +
 			`<label class="chk"><input type="checkbox" data-ep="fitSp" ${pk.fitSp ? "checked" : ""}>剩余 SP 足够</label>` +
 			`<button type="button" data-ep="reset">重置</button>`;
@@ -623,7 +627,7 @@ function renderEquipPickerList() {
 				const prof = effectiveProfile(w, w.profiles ? w.profiles[0] : w, null, p, m);
 				return `<article class="ep-card ${isCur ? "is-current" : ""} ${unlocked ? "" : "is-locked"}">
 					<div class="ep-card-head">
-						<div class="ep-card-title"><b>${esc(plain("item", w))}</b>${w.name !== plain("item", w) ? `<small>${esc(w.name)}</small>` : ""}${extBadge(w)}<span class="ep-origin">${esc(o.text)}</span>${spCost ? `<span class="ep-sp ${over ? "over" : ""}">${spCost} SP</span>` : ""}</div>
+						<div class="ep-card-title"><b>${esc(plain("item", w))}</b>${w.name !== plain("item", w) ? `<small>${esc(w.name)}</small>` : ""}${extBadge(w)}${exoticBadge(w)}<span class="ep-origin">${esc(o.text)}</span>${spCost ? `<span class="ep-sp ${over ? "over" : ""}">${spCost} SP</span>` : ""}</div>
 						<div class="ep-actions">${isCur ? `<span class="cnt ok">当前已装</span><button type="button" data-ep="clearSlot" class="danger">卸下</button>` : `<button type="button" class="${unlocked ? "primary" : ""}" data-ep="pick" data-id="${esc(w.id)}" ${unlocked ? "" : "disabled"}>${unlocked ? (over ? "装入（SP将超支）" : "装入此槽位") : "未解锁"}</button>`}</div>
 					</div>
 					<div class="ep-meta"><span>${esc((T.mount[w.mount] || w.mount) + (T.wtype[w.type] || w.type))}</span><span>${esc(summaryRangeText(w, prof) || "—")}</span><span>${esc(summaryDmgText(w, prof) || "—")}</span>${tagsHtml(prof.tags || w.tags)}</div>
@@ -643,7 +647,7 @@ function renderEquipPickerList() {
 				const restr = modRestrictionsText(md);
 				return `<article class="ep-card ${isCur ? "is-current" : ""} ${unlocked ? "" : "is-locked"}">
 					<div class="ep-card-head">
-						<div class="ep-card-title"><b>${esc(plain("item", md))}</b>${md.name !== plain("item", md) ? `<small>${esc(md.name)}</small>` : ""}${extBadge(md)}<span class="ep-origin">${esc(o.text)}</span><span class="ep-sp ${over ? "over" : ""}">${spCost} SP${cw?.mod_sp_discount && spCost !== md.sp ? ` (原${md.sp})` : ""}</span></div>
+						<div class="ep-card-title"><b>${esc(plain("item", md))}</b>${md.name !== plain("item", md) ? `<small>${esc(md.name)}</small>` : ""}${extBadge(md)}${exoticBadge(md)}<span class="ep-origin">${esc(o.text)}</span><span class="ep-sp ${over ? "over" : ""}">${spCost} SP${cw?.mod_sp_discount && spCost !== md.sp ? ` (原${md.sp})` : ""}</span></div>
 						<div class="ep-actions">${isCur ? `<span class="cnt ok">当前已装</span><button type="button" data-ep="clearSlot" class="danger">卸下</button>` : `<button type="button" class="${unlocked ? "primary" : ""}" data-ep="pick" data-id="${esc(md.id)}" ${unlocked ? "" : "disabled"}>${unlocked ? (over ? "装入（SP将超支）" : "装入此槽位") : "未解锁"}</button>`}</div>
 					</div>
 					<div class="ep-meta">${tagsHtml(limitedTags(md.tags, p, m))}${restr ? `<span class="muted">${esc(restr)}</span>` : ""}</div>
@@ -659,7 +663,7 @@ function renderEquipPickerList() {
 				const acts = systemLibraryActivations(s).map(a => ACT[a] || (a === "Passive" ? "被动" : a));
 				return `<article class="ep-card ${count ? "is-current" : ""} ${unlocked ? "" : "is-locked"}">
 					<div class="ep-card-head">
-						<div class="ep-card-title"><b>${esc(plain("item", s))}</b>${s.name !== plain("item", s) ? `<small>${esc(s.name)}</small>` : ""}${extBadge(s)}<span class="ep-origin">${esc(o.text)}</span><span class="ep-sp ${over && !count ? "over" : ""}">${spCost} SP</span></div>
+						<div class="ep-card-title"><b>${esc(plain("item", s))}</b>${s.name !== plain("item", s) ? `<small>${esc(s.name)}</small>` : ""}${extBadge(s)}${exoticBadge(s)}<span class="ep-origin">${esc(o.text)}</span><span class="ep-sp ${over && !count ? "over" : ""}">${spCost} SP</span></div>
 						<div class="ep-actions">
 							${count ? `<span class="cnt ok">已装 ${count}</span><button type="button" data-ep="removeSys" data-id="${esc(s.id)}" class="danger">移除</button>` : ""}
 							${uniqBlocked ? "" : `<button type="button" class="${unlocked ? "primary" : ""}" data-ep="pick" data-id="${esc(s.id)}" ${unlocked ? "" : "disabled"}>${unlocked ? (count ? "＋ 再装一件" : over ? "＋ 安装（SP超支）" : "＋ 安装") : "未解锁"}</button>`}
@@ -728,6 +732,15 @@ function quickLookupSearch(q, cat) {
 			const z = Z.cb[nk(c.name)];
 			if (match(`${plain("cb", c)} ${c.name} ${c.source} ${stripHtml(z ? z.html : c.effect)}`.toLocaleLowerCase())) {
 				push("cb", `${plain("cb", c)} (${c.source})`, stripHtml(z ? z.html : c.effect).slice(0, 90), c.id, "核心奖励");
+			}
+		}
+	}
+	if ((!cat || cat === "exotic") && typeof allExoticEntries === "function") {
+		const kindName = { weapon: "异域武器", system: "异域系统", mod: "异域改装", pilot_gear: "异域驾驶装备", reward: "战役奖励" };
+		for (const { kind, it } of allExoticEntries()) {
+			const hay = `${it.zh_name || ""} ${it.name || ""} ${it.pack_name || ""} ${it.is_nhp ? "nhp ai" : ""} ${tagsPlain(it.tags)} ${stripHtml(it.effect || "")}`.toLocaleLowerCase();
+			if (match(hay)) {
+				push("exotic", it.zh_name || it.name, `${it.official ? "官方" : "第三方"}《${it.pack_name || ""}》 · ${stripHtml(it.effect || it.description || "").slice(0, 75)}`, it.id, it.is_nhp ? "异域 NHP" : (kindName[kind] || "异域"));
 			}
 		}
 	}
@@ -822,17 +835,26 @@ function openQuickLookupResult(kind, id) {
 	}
 	if (kind === "lore" && typeof openLoreCodex === "function") {
 		openLoreCodex({ id });
+		return;
+	}
+	if (kind === "exotic" && typeof exoticUiState === "object") {
+		const hit = allExoticEntries().find(e => e.it.id === id);
+		Object.assign(exoticUiState, { cat: "all", group: "all", pack: "", q: hit ? (hit.it.zh_name || hit.it.name) : "", nhpOnly: false, countsOnly: false, grantedOnly: false, equippedOnly: false });
+		P().wizard = null;
+		tab = "exotic";
+		render();
+		setTimeout(() => flashAndScrollTo(`[data-exo-card="${id}"]`), 30);
 	}
 }
 
 function renderQuickLookup() {
 	const dlg = document.getElementById("quickLookupDialog");
 	if (!dlg) return;
-	const cats = [["", "全部"], ["term", "术语"], ["frame", "骨架"], ["weapon", "武器"], ["system", "系统/改装"], ["talent", "天赋"], ["cb", "核心奖励"], ["lore", "风味典藏"], ["faq", "FAQ"]];
+	const cats = [["", "全部"], ["term", "术语"], ["frame", "骨架"], ["weapon", "武器"], ["system", "系统/改装"], ["exotic", "异域/奖励"], ["talent", "天赋"], ["cb", "核心奖励"], ["lore", "风味典藏"], ["faq", "FAQ"]];
 	dlg.querySelector("#qlCats").innerHTML = cats.map(([k, n]) => `<button type="button" data-ql="cat" data-cat="${k}" class="${uxState.ql.cat === k ? "on" : ""}">${n}</button>`).join("");
 	const res = quickLookupSearch(uxState.ql.q, uxState.ql.cat);
 	dlg.querySelector("#qlResults").innerHTML = res.length ? res.map(r => `<button type="button" class="ql-item" data-ql="open" data-kind="${esc(r.kind)}" data-id="${esc(r.id)}">
-		<span class="ql-item-main"><b>${esc(r.title)}</b>${r.sub ? `<p>${esc(r.sub)}</p>` : ""}</span>
+		<span class="ql-item-main"><b>${esc(r.title)}</b>${r.sub ? `<span class="ql-item-sub">${esc(r.sub)}</span>` : ""}</span>
 		<span class="ql-badge">${esc(r.extra)}</span>
 	</button>`).join("") : '<p class="empty-state">没有匹配的条目，换个关键词试试。</p>';
 }
@@ -1093,6 +1115,25 @@ function collectActionSheet(p, m) {
 			const html = z ? z.html : `<p>${esc(c.effect || "")}</p>`;
 			const bks = inferBucketsFromText(html);
 			push(bks[0], { title: plain("cb", c), source: `核心奖励 · ${c.source}`, meta: "永久改造", body: html });
+		}
+
+		// 6b. 已启用的异域核心奖励与战役特权
+		const exoRwMap = typeof EXOTIC_REWARDS === "object" && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
+		for (const id of p.exoticRewards || []) {
+			const rw = exoRwMap[id];
+			if (!rw) continue;
+			const hadActs = pushActionsOf(rw, `战役奖励 · ${plain("item", rw)}`);
+			const html = rw.effect ? `<p>${rw.effect}</p>` : "";
+			if (html || !hadActs) {
+				const bks = hadActs ? ["passive"] : inferBucketsFromText(html);
+				push(bks[0], {
+					title: plain("item", rw),
+					source: `异域/战役奖励 · ${rw.pack_name || ""}`,
+					meta: rw.subtype === "core_bonus" ? "异域核心奖励" : rw.subtype === "salvage_reserve" ? "回收/储备" : "战役特权",
+					tags: tagsHtml(rw.tags),
+					body: html,
+				});
+			}
 		}
 
 		// 7. 驾驶员装备

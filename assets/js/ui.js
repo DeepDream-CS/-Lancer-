@@ -58,6 +58,7 @@ function pageIntro(p) {
     pilot: ['驾驶员档案','从身份与背景开始，记录你的触发和随身装备。'],
     progress: ['等级与成长','分配能力、牌照和天赋；随时核对剩余点数。'],
     mech: ['机甲整备','选择骨架，配置武器与系统，检查你的出击准备。'],
+    exotic: ['异域装备与战役奖励','浏览官方与第三方模组的异域武器、系统、NHP、驾驶员装备与战役特权，一键授予并装入当前角色。'],
     sheet: ['角色卡与备份','把角色卡带到游戏桌，也为下一次编辑保留备份。']
   }[tab];
   const level=LV(p.ll), spent=Object.values(p.talents).reduce((n,r)=>n+r,0);
@@ -84,7 +85,7 @@ function filterSystems() {
   if(!select?.options) return;
   const current=select.value, q=uiState.systemQuery.trim().toLocaleLowerCase(), p=P(), m=M();
   const available=s=>!(isUnique(s)&&m.systems.includes(s.id)) && (!q || systemSearchText(s).includes(q));
-  select.innerHTML='<option value="">— 选择系统 —</option>'+itemOptions(p,D.systems,'',available);
+  select.innerHTML='<option value="">— 选择系统 —</option>'+itemOptions(p,allSystems(),'',available);
   if([...select.options].some(o=>o.value===current)) select.value=current;
   const count=select.options.length-1;
   const hint=document.getElementById('systemSearchCount');
@@ -197,7 +198,7 @@ function getGlossary() {
   return (glossaryCache = { list, re: new RegExp(patterns.map(p => `(${p.src})`).join('|'), 'g'), byIdx: patterns.map(p => p.i), cats: [...new Set(list.map(g => g.cat))] });
 }
 // 不在这些位置标记术语：表单控件、按钮、标题、名称等
-const TERM_SKIP = 'select,option,textarea,input,button,script,style,summary,h1,h2,h3,h4,h5,a,label,.term,.tag,.stepper,.li-title,.blk-h,.mount-h,.rank-h,.lic-head,.lic-rank-h,.mfr,.gear-label,.pick b,.eyebrow,.glossary,.wt-name,.stat,.mech-sticky-bar,.play-tracker,.play-src,.ep-card-title,.ep-origin,.ux-subnav';
+const TERM_SKIP = 'select,option,textarea,input,button,script,style,summary,h1,h2,h3,h4,h5,a,label,.term,.tag,.stepper,.li-title,.blk-h,.mount-h,.rank-h,.lic-head,.lic-rank-h,.mfr,.gear-label,.pick b,.eyebrow,.glossary,.wt-name,.stat,.mech-sticky-bar,.play-tracker,.play-src,.ep-card-title,.ep-origin,.ux-subnav,.exo-card-title,.exo-badges,.exo-pack-title,.exo-kpi';
 // 动作、可展开物标题里的说明部分（「快速动作」「可展开 · 大小1 · 10 HP」）仍要标记，名称不标
 const termSkipped = el => { const sk = el?.closest(TERM_SKIP); return !!sk && !(sk.matches('.blk-h') && el.closest('.blk-h > .muted') && !sk.parentElement?.closest(TERM_SKIP)); };
 function highlightTerms(root) {
@@ -279,6 +280,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.
 const weaponTableState = { q: '', mount: '', type: '', src: '', avail: false };
 // 武器来源：厂商牌照 / GMS / 天赋 / 骨架内建
 function weaponOrigin(w) {
+  if (w.exotic) return { key: w.official ? 'exotic_official' : 'exotic_3p', text: `异域 · ${w.pack_name || ''}${w.official ? '' : '（第三方）'}` };
   if (w.talent_item) return { key: 'talent', text: `天赋：${plain('talent', TALENTS[w.talent_id]) || ''}` };
   if (!w.source) {
     const f = D.frames.find(f => [...(f.core_system?.integrated || []), ...f.traits.flatMap(t => t.integrated || [])].includes(w.id));

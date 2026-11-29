@@ -302,6 +302,11 @@ function drawMechCard(p, m) {
 		const eff = z ? stripHtml(z.html.replace(/<p><i>[\s\S]*?<\/i><\/p>/g, "")) : c.effect;
 		coreLines.push(`【${zhOf("cb", c) || c.name}】${eff}`);
 	});
+	const exoRwMap = typeof EXOTIC_REWARDS === "object" && EXOTIC_REWARDS ? EXOTIC_REWARDS : {};
+	(p.exoticRewards || []).forEach(id => {
+		const r = exoRwMap[id];
+		if (r) coreLines.push(`【异域奖励·${plain("item", r)}】${stripHtml(r.effect || "")}`);
+	});
 	g.font = font(11);
 	let cy = 408;
 	for (const ln of coreLines) {
