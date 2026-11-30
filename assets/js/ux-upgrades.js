@@ -9,7 +9,7 @@ const PLAY_STORE = "lancer-play-state-v1";
 const uxState = {
 	pilotQuery: "",
 	pilotSort: "order",
-	lic: { q: "", maker: "", selected: false },
+	lic: { q: "", maker: "", book: "", selected: false },
 	cb: { q: "", maker: "", mode: "" },
 	sheetMode: "export", // 'export' | 'play'
 	playBucket: "all",
@@ -71,7 +71,7 @@ function resolveCheckTarget(text, p) {
 	if (s.includes("背景")) return { tab: "pilot", anchor: "#card-bg", label: "驾驶员 · 背景" };
 	if (s.includes("驾驶员装备") || s.includes("牧歌") || s.includes("反器材招牌武器")) return { tab: "pilot", anchor: "#card-pilot-gear", label: "驾驶员 · 装备" };
 	if (s.includes("异域装备数量超限") || s.includes("④ 异域奖励")) return { tab: "exotic", anchor: "", label: "④ 异域奖励" };
-	if (s.includes("机甲技能")) return { tab: "progress", anchor: "#card-hase", label: "成长 · HASE" };
+	if (s.includes("机甲技能") && !mechMatch) return { tab: "progress", anchor: "#card-hase", label: "成长 · HASE" };
 	if (s.includes("天赋") && !mechMatch) return { tab: "progress", anchor: "#card-talents", label: "成长 · 天赋" };
 	if (s.includes("专业牌照")) return { tab: "progress", anchor: "#card-professionals", label: "成长 · 专业牌照" };
 	if (s.includes("牌照等级合计")) return { tab: "progress", anchor: "#card-licenses", label: "成长 · 牌照" };
@@ -81,11 +81,11 @@ function resolveCheckTarget(text, p) {
 		const m = mechIdx >= 0 ? p.mechs[mechIdx] : M();
 		const mtMatch = s.match(/挂载点\s+(m\d+|ia|sh|iw)/);
 		if (mtMatch) return { tab: "mech", mechIdx, anchor: "#mount-" + mtMatch[1], label: `机甲 · 挂载点 ${mtMatch[1]}` };
-		if (s.includes("骨架") || s.includes("康格多")) return { tab: "mech", mechIdx, anchor: "#card-mech-frame", label: "机甲 · 骨架" };
+		if (s.includes("骨架") || s.includes("康格多") || s.includes("自适应方案")) return { tab: "mech", mechIdx, anchor: "#card-mech-frame", label: "机甲 · 骨架" };
 		if (s.includes("SP 超出") || s.includes("AI 数量") || s.includes("招牌动作") || s.includes("战术带") || s.includes("武器舱") || s.includes("哨兵无人机")) {
 			return { tab: "mech", mechIdx, anchor: "#card-mech-systems", label: "机甲 · 系统" };
 		}
-		if (s.includes("超重型") || s.includes("超功率口径") || s.includes("自稳定") || s.includes("挂载点改装") || s.includes("模组") || s.includes("武器") || s.includes("工程师原型")) {
+		if (s.includes("超重型") || s.includes("超功率口径") || s.includes("自稳定") || s.includes("真击稳定器") || s.includes("挂载点改装") || s.includes("模组") || s.includes("武器") || s.includes("工程师原型")) {
 			return { tab: "mech", mechIdx, anchor: "#card-mech-weapons", label: "机甲 · 武器" };
 		}
 		if (s.includes("未解锁") || s.includes("独特装备")) {
@@ -219,9 +219,13 @@ function licenseSearchText(f) {
 	if (licSearchCache.has(f.id)) return licSearchCache.get(f.id);
 	const items = [...D.weapons, ...D.systems, ...D.mods].filter(it => it.source && licenseOf(it) === f);
 	const variants = D.frames.filter(v => v.variant_of === f.id);
+	const bi = typeof frameBookInfo === "function" ? frameBookInfo(f) : null;
 	const text = [
-		frameName(f), f.name, f.source, makerName(f.source),
-		...variants.flatMap(v => [frameName(v), v.name]),
+		frameName(f), f.name, f.source, makerName(f.source), f.pack, bi?.short, bi?.groupLabel,
+		...variants.flatMap(v => {
+			const vbi = typeof frameBookInfo === "function" ? frameBookInfo(v) : null;
+			return [frameName(v), v.name, v.pack, vbi?.short, vbi?.groupLabel];
+		}),
 		...items.flatMap(it => [plain("item", it), it.name, tagsPlain(it.tags), itemHoverText(it)]),
 	].join(" ").toLocaleLowerCase();
 	licSearchCache.set(f.id, text);
@@ -230,17 +234,38 @@ function licenseSearchText(f) {
 function licenseMatches(f, p) {
 	const s = uxState.lic;
 	if (s.maker && f.source !== s.maker) return false;
+	if (s.book) {
+		const hasSelf = f.book_id === s.book;
+		const hasVar = D.frames.some(v => v.variant_of === f.id && v.book_id === s.book);
+		if (!hasSelf && !hasVar) return false;
+	}
 	if (s.selected && !(p.licenses[f.id] || 0)) return false;
 	const q = s.q.trim().toLocaleLowerCase();
 	if (!q) return true;
 	return q.split(/\s+/).every(w => licenseSearchText(f).includes(w));
 }
+function licenseBookOptions(cur) {
+	const books = D.frame_books || [];
+	const groups = D.frame_book_groups || [];
+	if (!books.length) return '<option value="">全部规则书</option>';
+	const licList = licenseFrames();
+	const counts = {};
+	for (const b of books) {
+		counts[b.id] = licList.filter(f => f.book_id === b.id || D.frames.some(v => v.variant_of === f.id && v.book_id === b.id)).length;
+	}
+	return '<option value="">全部规则书</option>' + groups.map(g => {
+		const list = books.filter(b => b.group === g.id && counts[b.id]);
+		if (!list.length) return "";
+		return `<optgroup label="${esc(g.label)}">${list.map(b => `<option value="${esc(b.id)}" ${b.id === cur ? "selected" : ""}>${esc(b.name)}（${counts[b.id]}）</option>`).join("")}</optgroup>`;
+	}).join("");
+}
 function licenseToolbar() {
 	const s = uxState.lic;
-	const active = !!(s.q.trim() || s.maker || s.selected);
+	const active = !!(s.q.trim() || s.maker || s.book || s.selected);
 	return `<div class="catalog-toolbar">
-		<label class="search-field"><span>查找牌照或牌照内装备</span><input type="search" data-ui="licSearch" value="${esc(s.q)}" placeholder="搜骨架名、变体或内部装备名（如：冰遁、无人机）"></label>
+		<label class="search-field"><span>查找牌照或牌照内装备</span><input type="search" data-ui="licSearch" value="${esc(s.q)}" placeholder="搜骨架名、规则书、变体或内部装备名（如：冰遁、长环）"></label>
 		<label class="filter-field"><span>厂商</span><select data-ui="licMaker"><option value="">全部厂商</option>${MAKERS.slice(1).map(mk => `<option value="${esc(mk)}" ${s.maker === mk ? "selected" : ""}>${esc(makerName(mk))}</option>`).join("")}</select></label>
+		<label class="filter-field"><span>规则书</span><select data-ui="licBook">${licenseBookOptions(s.book)}</select></label>
 		<label class="chk"><input type="checkbox" data-ui="licSelected" ${s.selected ? "checked" : ""}>只看已投入</label>
 		<button type="button" data-ui="toggleLicDetails">展开/收起内容</button>
 		<button type="button" data-ui="resetLic" ${active ? "" : "disabled"}>重置</button>
@@ -281,7 +306,7 @@ function filterLicenses() {
 	});
 	document.querySelectorAll("[data-lic-count]").forEach(el => el.textContent = `显示 ${shown} / ${rows.length} 张牌照`);
 	document.querySelectorAll("[data-lic-empty]").forEach(el => el.hidden = shown > 0);
-	const active = !!(uxState.lic.q.trim() || uxState.lic.maker || uxState.lic.selected);
+	const active = !!(uxState.lic.q.trim() || uxState.lic.maker || uxState.lic.book || uxState.lic.selected);
 	document.querySelectorAll('[data-ui="resetLic"]').forEach(el => el.disabled = !active);
 }
 
@@ -698,8 +723,10 @@ function quickLookupSearch(q, cat) {
 	}
 	if (!cat || cat === "frame") {
 		for (const f of D.frames) {
-			if (match(`${frameName(f)} ${f.name} ${f.source} ${f.traits.map(t => t.name).join(" ")} ${f.core_system?.name || ""}`.toLocaleLowerCase())) {
-				push("frame", `${frameName(f)} (${f.source})`, `${frameRoles(f)} · 大小 ${frameSize(f.stats.size)} · HP ${f.stats.hp} · SP ${f.stats.sp}`, f.id, "骨架");
+			const bi = typeof frameBookInfo === "function" ? frameBookInfo(f) : null;
+			const bkTxt = bi ? `${bi.prefix ? bi.prefix + " · " : ""}${bi.short}` : (f.pack || "核心规则书");
+			if (match(`${frameName(f)} ${f.name} ${f.source} ${f.pack || ""} ${bi?.short || ""} ${bi?.groupLabel || ""} ${f.traits.map(t => t.name).join(" ")} ${f.core_system?.name || ""}`.toLocaleLowerCase())) {
+				push("frame", `${frameName(f)} (${f.source})`, `${bkTxt} · ${frameRoles(f)} · 大小 ${frameSize(f.stats.size)} · HP ${f.stats.hp} · SP ${f.stats.sp}`, f.id, "骨架");
 			}
 		}
 	}
@@ -1302,6 +1329,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
 		const el = e.target;
 		if (el.id === "pilotSortSelect") { uxState.pilotSort = el.value; syncPilotSwitcher(P()); return; }
 		if (el.dataset?.ui === "licMaker") { uxState.lic.maker = el.value; filterLicenses(); return; }
+		if (el.dataset?.ui === "licBook") { uxState.lic.book = el.value; filterLicenses(); return; }
 		if (el.dataset?.ui === "licSelected") { uxState.lic.selected = el.checked; filterLicenses(); return; }
 		if (el.dataset?.ui === "cbMaker") { uxState.cb.maker = el.value; filterCoreBonuses(); return; }
 		if (el.dataset?.ui === "cbMode") { uxState.cb.mode = el.value; filterCoreBonuses(); return; }
@@ -1393,7 +1421,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
 			const u = uiBtn.dataset.ui;
 			if (u === "openQuickLookup") { openQuickLookup(); return; }
 			if (u === "closeCheckPopover") { closeCheckPopover(); return; }
-			if (u === "resetLic") { uxState.lic = { q: "", maker: "", selected: false }; render(); document.querySelector('[data-ui="licSearch"]')?.focus(); return; }
+			if (u === "resetLic") { uxState.lic = { q: "", maker: "", book: "", selected: false }; render(); document.querySelector('[data-ui="licSearch"]')?.focus(); return; }
 			if (u === "toggleLicDetails") {
 				const dets = [...document.querySelectorAll('#card-licenses .lic:not([hidden]) details')];
 				const anyClosed = dets.some(d => !d.open);

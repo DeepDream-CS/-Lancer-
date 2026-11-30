@@ -331,8 +331,12 @@ pre.sheet { overflow-wrap:anywhere; }
   .card { box-shadow:none; border:0; padding:0; background:white; }
 }
 
-/* 扩展内容（source/expansions）标记 */
+/* 扩展内容与机甲规则书来源标记 */
 .tag.ext { background: #4a3b1c; color: #f0c674; border: 1px solid #7a6127; vertical-align: middle; }
+.tag.bk-core { background: rgba(125, 144, 170, 0.14); color: #bac8db; border: 1px solid rgba(145, 165, 194, 0.32); vertical-align: middle; }
+.tag.bk-off-ext { background: rgba(212, 162, 76, 0.16); color: #f2cc81; border: 1px solid rgba(212, 162, 76, 0.42); vertical-align: middle; }
+.tag.bk-off-mod { background: rgba(76, 174, 168, 0.15); color: #8be0d9; border: 1px solid rgba(76, 174, 168, 0.4); vertical-align: middle; }
+.tag.bk-3p { background: rgba(160, 122, 216, 0.16); color: #d3b8f7; border: 1px solid rgba(160, 122, 216, 0.42); vertical-align: middle; }
 .mfr.ext-head { border-color: #c9a227; margin-top: 18px; }
 
 /* 驾驶员装备：按装甲 / 武器 / 其他装备分组，选单等宽 */

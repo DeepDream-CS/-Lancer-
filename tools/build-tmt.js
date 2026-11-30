@@ -1,0 +1,194 @@
+#!/usr/bin/env node
+"use strict";
+// 构建脚本：校验 source/expansions/tmt/ 并生成独立运行时数据文件 assets/js/tmt-data.js。
+// 加载时自动并入 window.LANCER_DATA（不改动 assets/js/data.js 原始文件，保持所有既有核心/扩展/FVTT 测试零冲突）。
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const coreV35 = require("./core-v35");
+
+const ROOT = path.join(__dirname, "..");
+const src = require("../source/expansions/tmt");
+
+// 加载现有 data.js + intercorp-data.js + exotics-data.js 以校验 ID 零冲突、所有标准标签合法
+const dataCtx = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/js/data.js"), "utf8"), dataCtx);
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/js/intercorp-data.js"), "utf8"), dataCtx);
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/js/exotics-data.js"), "utf8"), dataCtx);
+const D = dataCtx.window.LANCER_DATA;
+const E = dataCtx.window.LANCER_EXOTICS;
+const coreTagIds = new Set(D.tags.map(t => t.id));
+const existingIds = new Set([
+	...D.manufacturers.map(x => x.id),
+	...D.frames.map(x => x.id),
+	...D.weapons.map(x => x.id),
+	...D.systems.map(x => x.id),
+	...D.mods.map(x => x.id),
+	...D.core_bonuses.map(x => x.id),
+	...D.talents.map(x => x.id),
+	...D.pilot_gear.map(x => x.id),
+	...E.weapons.map(x => x.id),
+	...E.systems.map(x => x.id),
+	...E.mods.map(x => x.id),
+	...E.pilot_gear.map(x => x.id),
+]);
+
+const v35Pairs = [
+	...coreV35.spec.terms.map(t => [t.from, t.to]),
+	["勇气加值", "毅力"],
+	["勇气", "毅力"],
+	["定身", "固定"],
+	["眩晕", "晕眩"],
+	["强韧", "毅力"],
+	["挂载位", "挂载点"],
+	["完全修理", "全面维修"],
+	["机身特质", "骨架特征"],
+];
+const translateText = coreV35.translator(v35Pairs);
+const SKIP_KEYS = new Set([
+	"id", "name", "source", "license", "license_id", "variant_of", "mount", "type", "types",
+	"activation", "recall", "redeploy", "use", "frequency", "color",
+	"allowed_types", "allowed_sizes", "allowed_damage_types",
+	"restricted_types", "restricted_sizes", "restricted_tags", "restricted_range_types",
+	"added_types", "talent_id", "integrated", "special_equipment", "book_id",
+]);
+
+function normalizeStrings(v, key = "") {
+	if (typeof v === "string") return SKIP_KEYS.has(key) ? v : translateText(v);
+	if (Array.isArray(v)) return v.map(x => normalizeStrings(x, key));
+	if (v && typeof v === "object") {
+		const out = {};
+		for (const [k, val] of Object.entries(v)) out[k] = normalizeStrings(val, k);
+		return out;
+	}
+	return v;
+}
+
+const claimId = id => {
+	if (!id) throw new Error("Missing id");
+	if (existingIds.has(id)) throw new Error(`Duplicate id: ${id}`);
+	existingIds.add(id);
+};
+const checkTags = (list, ownerId) => {
+	for (const t of list || []) {
+		if (!coreTagIds.has(t.id)) throw new Error(`Unknown tag "${t.id}" on ${ownerId}`);
+	}
+};
+
+const norm = normalizeStrings(src);
+const PACK = norm.PACK;
+const mark = o => ({ ...o, ext: true, pack: PACK });
+
+const zh = { frames: {} };
+const frames = norm.frames.map(f => {
+	claimId(f.id);
+	const { zh_name, ...rest } = f;
+	if (!zh_name) throw new Error(`Missing zh_name on frame ${f.id}`);
+	zh.frames[f.name] = zh_name;
+	return mark({
+		license_level: 2,
+		license_id: f.variant_of || f.id,
+		...rest,
+	});
+});
+const frameIdSet = new Set(frames.map(f => f.id));
+const frameNameSet = new Set(frames.filter(f => !f.variant_of).map(f => f.name));
+for (const f of frames) {
+	if (f.variant_of && !frameIdSet.has(f.variant_of)) {
+		throw new Error(`Unknown variant_of "${f.variant_of}" on ${f.id}`);
+	}
+}
+
+const weapons = norm.weapons.map(w => {
+	claimId(w.id);
+	if (!w.zh_name) throw new Error(`Missing zh_name on weapon ${w.id}`);
+	if (w.sp != null && typeof w.sp !== "number") throw new Error(`Non-numeric sp on ${w.id}`);
+	checkTags(w.tags, w.id);
+	for (const pf of w.profiles || []) {
+		if (!pf.name) throw new Error(`Missing profile name on ${w.id}`);
+		checkTags(pf.tags, w.id);
+	}
+	if (w.license && !frameNameSet.has(w.license)) throw new Error(`Unknown TMT license "${w.license}" on ${w.id}`);
+	return mark(w);
+});
+
+const systems = norm.systems.map(s => {
+	claimId(s.id);
+	if (!s.zh_name) throw new Error(`Missing zh_name on system ${s.id}`);
+	if (typeof s.sp !== "number") throw new Error(`Non-numeric sp on ${s.id}`);
+	checkTags(s.tags, s.id);
+	for (const a of s.actions || []) checkTags(a.tags, s.id);
+	for (const d of s.deployables || []) checkTags(d.tags, s.id);
+	if (s.license && !frameNameSet.has(s.license)) throw new Error(`Unknown TMT license "${s.license}" on ${s.id}`);
+	return mark(s);
+});
+
+const mods = norm.mods.map(md => {
+	claimId(md.id);
+	if (!md.zh_name) throw new Error(`Missing zh_name on mod ${md.id}`);
+	if (typeof md.sp !== "number") throw new Error(`Non-numeric sp on ${md.id}`);
+	checkTags(md.tags, md.id);
+	checkTags(md.added_tags, md.id);
+	for (const tid of md.restricted_tags || []) {
+		if (!coreTagIds.has(tid)) throw new Error(`Unknown restricted_tag "${tid}" on ${md.id}`);
+	}
+	if (md.license && !frameNameSet.has(md.license)) throw new Error(`Unknown TMT license "${md.license}" on ${md.id}`);
+	return mark(md);
+});
+
+// 校验所有内建装备引用存在，且内建装备不应设置 source/license
+const allItemMap = new Map([...weapons, ...systems, ...mods].map(x => [x.id, x]));
+for (const f of frames) {
+	for (const id of f.core_system?.integrated || []) {
+		const it = allItemMap.get(id);
+		if (!it) throw new Error(`Missing integrated item "${id}" on ${f.id}`);
+		if (it.source || it.license) throw new Error(`Integrated item "${id}" should not have source/license`);
+	}
+}
+
+// 校验所有 v3.5 禁用旧术语零残留
+const bundle = { pack: PACK, book_id: norm.BOOK_ID, frames, weapons, systems, mods, zh };
+const serialized = JSON.stringify(bundle);
+for (const term of coreV35.spec.terms) {
+	if (serialized.includes(term.from)) throw new Error(`Old term "${term.from}" still present in TMT bundle`);
+}
+
+const runtimeSnippet = `// 自动生成，请勿手动编辑：由 tools/build-tmt.js 从 source/expansions/tmt/ 构建。
+(function () {
+	const B = ${serialized};
+	function applyTmt(D) {
+		if (!D || D._tmtApplied) return D;
+		D._tmtApplied = true;
+		for (const f of B.frames) {
+			if (f.variant_of) {
+				let idx = D.frames.findIndex(x => x.id === f.variant_of);
+				if (idx >= 0) {
+					while (D.frames[idx + 1]?.variant_of === f.variant_of) idx++;
+					D.frames.splice(idx + 1, 0, f);
+					continue;
+				}
+			}
+			D.frames.push(f);
+		}
+		D.weapons.push(...B.weapons);
+		D.systems.push(...B.systems);
+		D.mods.push(...B.mods);
+		Object.assign(D.zh.frames, B.zh.frames);
+		return D;
+	}
+	if (typeof window !== "undefined") {
+		window.LANCER_TMT = B;
+		if (window.LANCER_DATA) applyTmt(window.LANCER_DATA);
+	}
+	if (typeof module !== "undefined" && module.exports) module.exports = { bundle: B, applyTmt };
+})();
+`;
+
+const outPath = path.join(ROOT, "assets/js/tmt-data.js");
+fs.writeFileSync(outPath, runtimeSnippet, "utf8");
+console.log(`Built ${outPath} (${(runtimeSnippet.length / 1024).toFixed(1)} KB)`);
+console.log(`  Frames: ${frames.length} (${frames.filter(f => !f.variant_of).length} standard + ${frames.filter(f => f.variant_of).length} variant)`);
+console.log(`  Weapons: ${weapons.length} (${weapons.filter(w => !w.source).length} integrated + ${weapons.filter(w => w.source).length} licensed)`);
+console.log(`  Systems: ${systems.length}`);
+console.log(`  Mods: ${mods.length}`);

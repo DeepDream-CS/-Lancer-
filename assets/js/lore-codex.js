@@ -39,7 +39,7 @@ function rawItemLore(it) {
 	const found = window.LANCER_LORE?.items?.[it.id];
 	if (found?.text) return found;
 	if (it.description && !/^Gained from\b/i.test(it.description)) {
-		return { text: it.description, lang: /[\u4e00-\u9fff]/.test(it.description) ? "zh" : "en", source: it.ext ? "项目已录入资料" : "基础数据", pages: [] };
+		return { text: it.description, lang: /[\u4e00-\u9fff]/.test(it.description) ? "zh" : "en", source: it.pack || (it.ext ? "项目已录入资料" : "基础数据"), pages: [] };
 	}
 	return null;
 }

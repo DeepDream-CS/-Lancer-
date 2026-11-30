@@ -27,6 +27,9 @@ function createRuntime(saved) {
 	});
 	const files = [
 		"assets/js/data.js",
+		"assets/js/intercorp-data.js",
+		"assets/js/tmt-data.js",
+		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",
 		"assets/js/wizard.js",
@@ -240,21 +243,24 @@ test("Save & normalizePilot roundtrip preserves exoticUnlocked and safely ignore
 	`), true);
 });
 
-test("Foundry export emits official exotic IDs natively and moves third-party exotics to notes", () => {
+test("Foundry export emits all official and third-party exotic IDs natively without note fallback", () => {
 	assert.equal(run(`
 		p = fixture(3); m = p.mechs[0];
-		p.exoticUnlocked = ['mw_xc_br_battle_rifle', 'mw_exo_hand_of_gold', 'ms_exo_opportunity', 'ms_exo_leg_marduk_nhp'];
+		p.exoticUnlocked = ['mw_xc_br_battle_rifle', 'mw_exo_hand_of_gold', 'wm_exo_bronco_hook', 'ms_exo_opportunity', 'ms_exo_leg_marduk_nhp', 'pg_exo_rmc_mining_charges'];
 		m.loadout.m0 = { slots: [{ w: 'mw_xc_br_battle_rifle' }], link: '' };
-		m.loadout.m1 = { slots: [{ w: 'mw_exo_hand_of_gold' }], link: '' };
+		m.loadout.m1 = { slots: [{ w: 'mw_exo_hand_of_gold', mod: 'wm_exo_bronco_hook' }], link: '' };
 		m.systems = ['ms_exo_opportunity', 'ms_exo_leg_marduk_nhp'];
+		p.gear.items = ['pg_exo_rmc_mining_charges', '', ''];
 		const exp = foundryPilotData(p);
 		const lo = exp.mechs[0].loadouts[0];
 		const hasOffW = lo.mounts[0].slots[0].weapon?.id === 'mw_xc_br_battle_rifle';
-		const no3pW = lo.mounts[1].slots[0].weapon === null;
+		const has3pW = lo.mounts[1].slots[0].weapon?.id === 'mw_exo_hand_of_gold';
+		const has3pMod = lo.mounts[1].slots[0].weapon?.mod?.id === 'wm_exo_bronco_hook';
 		const hasOffS = lo.systems.some(s => s.id === 'ms_exo_opportunity');
-		const no3pS = !lo.systems.some(s => s.id === 'ms_exo_leg_marduk_nhp');
-		const notesHave3p = exp.mechs[0].notes.includes('黄金之手') && exp.mechs[0].notes.includes('马尔杜克级 NHP');
-		hasOffW && no3pW && hasOffS && no3pS && notesHave3p;
+		const has3pS = lo.systems.some(s => s.id === 'ms_exo_leg_marduk_nhp');
+		const has3pGear = exp.loadout.gear.some(g => g.id === 'pg_exo_rmc_mining_charges');
+		const noFallbackNote = !/没有对应条目|第三方异域/.test(exp.mechs[0].notes + exp.history);
+		hasOffW && has3pW && has3pMod && hasOffS && has3pS && has3pGear && noFallbackNote;
 	`), true);
 });
 

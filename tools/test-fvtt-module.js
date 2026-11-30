@@ -1050,7 +1050,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 	// ---- 战斗自动化（1.10.0）：自动挂异常与撤销、豁免检定与减半联动、非攻击掷伤害与模板、跨权限护甲抗性结算与预览、Flow 补完、回合结束清异常、抗性开关
 	{
 		const L = ctx.LancerCN;
-		ok(manifest.version === "1.34.0", "清单版本应为 1.34.0");
+		ok(manifest.version === "1.34.1", "清单版本应为 1.34.1");
 		for (const k of ["autoApplyStatus", "crossPermDamage", "autoDangerZone", "turnEndPrompt", "overwatchPrompt", "autoDeployableCover"]) {
 			const cfg = log.settings[`lancer-cn.${k}`];
 			ok(cfg && cfg.scope === "world" && cfg.config === true && cfg.default === true, `应注册世界设置 ${k}（默认开启）`);
@@ -4914,7 +4914,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 		// ---- v1.17.0 全项目交叉审计回归测试
 		{
 			const L = ctx.LancerCN;
-			ok(manifest.version === "1.34.0", `模组版本号应为 1.34.0（实际 ${manifest.version}）`);
+			ok(manifest.version === "1.34.1", `模组版本号应为 1.34.1（实际 ${manifest.version}）`);
 
 			// 1) UI/聊天词典与全大写/首字母大写匹配修复
 			ok(L.translate("// 埃弗勒斯 IS STARTING THEIR TURN //") === "// 埃弗勒斯开始回合 //", "全大写回合开始横幅正常汉化");
@@ -14495,6 +14495,37 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 				];
 				const missingPhase3 = expectedPhase3ExplicitLids.filter(id => !mjsSrc134.includes(id));
 				ok(expectedPhase3ExplicitLids.length === 81 && missingPhase3.length === 0, `v1.34.0 阶段 3 清单校验：全部 83 项第三方与专业牌照武器（81 显式 + 2 通用引擎）均已覆盖（缺失：${missingPhase3.join(", ") || "无"}）`);
+
+				// v1.34.1 异域装备接入运行时兼容校验（ACR-4 调换儿按距 Xd6+6、不明战斗对象防崩、悲恸之风 no_bonuses、超冷/冰破模块动能转伤、不可层流 AI 白名单）
+				const { tok: farExoTok } = mkActor134("far134", "远距靶机", { type: "npc", x: 1100, y: 0, disp: -1 });
+				const chgW = mkWpn134("w_chg", "mw_exo_iam_acr4_changeling", "ACR-4“调换儿”", { size: "Superheavy", type: "Rifle", range: [{ type: "Range", val: 20 }], damage: [{ type: "Energy", val: "1d6+6" }] });
+				const chgDmg = L.transformWeaponBaseDamage([{ type: "Energy", val: "1d6+6" }], { actor: p3Mech, item: chgW, data: { hit_results: [{ target: farExoTok, hit: true }] } });
+				ok(chgDmg[0]?.type === "Energy" && chgDmg[0]?.val === "3d6+6", `v1.34.1 ACR-4 调换儿在 11 格距离应动态展开为 3d6+6 能量（实际 ${chgDmg[0]?.val}）`);
+				const ucoW = mkWpn134("w_uco", "mw_exo_unidentified_combat_object", "不明战斗对象", { size: "Heavy", type: "Melee", damage: [{ type: "Kinetic", val: "???" }] });
+				const ucoDmg = L.transformWeaponBaseDamage([{ type: "Kinetic", val: "???" }], { actor: p3Mech, item: ucoW, data: {} });
+				ok(ucoDmg[0]?.type === "Kinetic" && ucoDmg[0]?.val === "1d6+1", "v1.34.1 不明战斗对象 ??? 公式应兜底为 1d6+1 动能防崩");
+				const scModW = mkWpn134("w_scmod", "mw_thermal_rifle", "热能步枪", {
+					type: "Rifle", damage: [{ type: "Energy", val: "1d3+2" }, { type: "Burn", val: "2" }],
+					mod: { name: "超冷模块", system: { lid: "wm_exo_supercool_mod" } },
+				});
+				const scModDmg = L.transformWeaponBaseDamage([{ type: "Energy", val: "1d3+2" }, { type: "Burn", val: "2" }], { actor: p3Mech, item: scModW, data: {} });
+				ok(scModDmg.length === 1 && scModDmg[0].type === "Kinetic", "v1.34.1 超冷模块应将武器基础伤害转为动能并剥离燃烧/热度");
+				const woeW = mkWpn134("w_woe", "mw_exo_woe_wind", "悲恸之风", { type: "Melee", damage: [{ type: "Kinetic", val: "2d6" }] });
+				woeW.system.no_bonuses = true;
+				const woeState = { actor: p3Mech, item: woeW, data: { tags: [], bonus_damage: [{ type: "Kinetic", val: "1d6" }], hit_results: [{ target: p3EnTok, hit: true }] } };
+				await steps134.get("setDamageTags")(woeState);
+				ok(woeState.data.bonus_damage.length === 0, "v1.34.1 悲恸之风（system.no_bonuses = true）应屏蔽额外伤害注入");
+				const cascadeMech = {
+					id: "c_exo", name: "异域层流测试机", type: "mech",
+					items: [
+						{ id: "m_b", type: "weapon_mod", name: "莽汉级", system: { lid: "mw_bounder_class_comp_con", tags: [{ lid: "tg_ai" }] } },
+						{ id: "m_u", type: "weapon_mod", name: "山寨老爹", system: { lid: "wm_exo_tp_bootleg_uncle", tags: [{ lid: "tg_ai" }] } },
+						{ id: "s_m", type: "mech_system", name: "马尔杜克级 NHP", system: { lid: "ms_exo_leg_marduk_nhp", type: "AI", tags: [{ lid: "tg_ai" }, { lid: "tg_exotic" }] } },
+					],
+					system: {},
+				};
+				const exoCasc = L.collectCascadeableSources(cascadeMech);
+				ok(exoCasc.eligible === true && exoCasc.items.length === 1 && exoCasc.items[0].id === "s_m", "v1.34.1 莽汉级与山寨老爹应免疫 AI 层流，而异域 NHP（马尔杜克级）应正常纳入层流检定");
 			}
 
 			ctx.CONFIG.Actor.documentClass = prevActorCls134;

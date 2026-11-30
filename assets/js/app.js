@@ -126,7 +126,7 @@ function blankPilot() {
 	};
 }
 function blankMech(frame = EVEREST) {
-	return { sentryWeapon:"", beltMount:"", beltSystem1:"", beltSystem2:"", podMode:"Main", podWeapon1:"", podWeapon2:"", podProfile1:0, podProfile2:0, name: "新机甲", frame, retrofit: -1, stabilized: "", overpower: "", signature: "", loadout: {}, systems: [], notes: "", legacyFrame:"", legacyTrait:"" };
+	return { sentryWeapon:"", beltMount:"", beltSystem1:"", beltSystem2:"", podMode:"Main", podWeapon1:"", podWeapon2:"", podProfile1:0, podProfile2:0, name: "新机甲", frame, retrofit: -1, stabilized: "", truestrike: "", adaptiveHase: "", overpower: "", signature: "", loadout: {}, systems: [], notes: "", legacyFrame:"", legacyTrait:"" };
 }
 function load() {
 	try {
@@ -181,7 +181,39 @@ const extRulesNote = f => {
 	const hit = D.ext_rules.filter(r => (r.term === "变体" ? f.variant_of : text.includes(r.term)));
 	return hit.length ? det("extRules" + f.id, "扩展规则说明", hit.map(r => `<h5>${esc(r.title)}</h5>${r.html}`).join("")) : "";
 };
-const extBadge = x => (x && x.ext ? ` <span class="tag ext" title="来自扩展：${esc(x.pack || "")}">扩展</span>` : "");
+const extBadge = x => {
+	if (!x || !x.ext) return "";
+	if (x.pack && x.pack !== "所有扩展" && x.pack !== "专业牌照") {
+		const short = x.pack.replace(/\s+[\d.]+$/, "");
+		return ` <span class="tag bk-3p" title="第三方扩展 · ${esc(x.pack)}">第三方 · ${esc(short)}</span>`;
+	}
+	return ` <span class="tag ext" title="来自扩展：${esc(x.pack || "")}">扩展</span>`;
+};
+function frameBookInfo(f) {
+	if (!f) return null;
+	const fb = (typeof window !== "undefined" && window.LANCER_FRAME_BOOKS) || null;
+	const bk = fb?.byId?.[f.book_id] || (D.frame_books || []).find(b => b.id === f.book_id) || null;
+	const grp = fb?.groupById?.[f.book_group] || (D.frame_book_groups || []).find(g => g.id === f.book_group) || null;
+	const group = f.book_group || (f.ext ? "thirdparty" : "core");
+	const name = bk?.name || f.pack || (f.ext ? "扩展" : "核心规则书 v3.5");
+	const short = bk?.short || f.book_short || name;
+	const groupLabel = grp?.label || ({ core: "官方核心规则", official_ext: "官方扩展", official_mod: "官方模组", thirdparty: "第三方扩展与模组" }[group] || "扩展");
+	const prefix = grp ? grp.prefix : ({ core: "", official_ext: "官方", official_mod: "官模", thirdparty: "第三方" }[group] || "");
+	return { id: f.book_id || (f.ext ? "ext" : "core"), name, short, group, groupLabel, prefix, official: f.official ?? !f.ext, file: bk?.file || f.book_file || "", page: f.pdf_page || null };
+}
+function frameBookBadge(f, opts = {}) {
+	if (!f) return "";
+	const bi = frameBookInfo(f);
+	const cls = { core: "bk-core", official_ext: "bk-off-ext", official_mod: "bk-off-mod", thirdparty: "bk-3p" }[bi.group] || "ext";
+	const txtLabel = opts.shortOnly ? bi.short : (bi.prefix ? `${bi.prefix} · ${bi.short}` : bi.short);
+	const tip = `${bi.groupLabel} · ${bi.file || bi.name}${bi.page ? ` · 第 ${bi.page} 页` : ""}`;
+	return ` <span class="tag ${cls}" title="${esc(tip)}">${esc(txtLabel)}</span>`;
+}
+function frameBookSourceLine(f) {
+	if (!f) return "";
+	const bi = frameBookInfo(f);
+	return `${bi.groupLabel} · 《${bi.name}》${bi.page ? `（第 ${bi.page} 页）` : ""}`;
+}
 const exoticBadge = x => (x && x.exotic ? ` <span class="tag ${x.is_nhp ? "exo-nhp" : "exo"}" title="来自${x.official ? "官方模组" : "第三方扩展"}《${esc(x.pack_name || "")}》">${x.is_nhp ? "异域 NHP" : "异域"}</span>` : "");
 const makerLicenseTotal = (p, m) => licenseFrames().filter(f => f.source === m).reduce((s, f) => s + (p.licenses[f.id] || 0), 0) + (p.professionalLicenses || []).filter(x => x.source === m).reduce((n,x) => n + x.rank, 0);
 function cbEligible(p, cb, extra = 0) {
@@ -455,7 +487,7 @@ function licenseContents(p, f) {
 	return [1, 2, 3].map(lv => {
 		const list = items.filter(it => (it.license_level || 0) === lv).map(it =>
 			`<li title="${esc(itemHoverText(it))}">${esc(plain("item", it))} <span class="muted">${esc(kind(it))}${it.sp ? ` · ${it.sp} SP` : ""}</span></li>`);
-		if (lv === 2) list.unshift(`<li><b>${esc(frameName(f))}骨架</b>${variants.length ? ` <span class="muted">（也可改用变体：${variants.map(v => esc(frameName(v))).join("、")}）</span>` : ""}</li>`);
+		if (lv === 2) list.unshift(`<li><b>${esc(frameName(f))}骨架</b>${variants.length ? ` <span class="muted">（也可改用变体：${variants.map(v => `${esc(frameName(v))}${frameBookBadge(v)}`).join("、")}）</span>` : ""}</li>`);
 		return `<div class="lic-rank ${rank >= lv ? "have" : ""}"><div class="lic-rank-h">${["", "I", "II", "III"][lv]} 级${rank >= lv ? " · 已解锁" : ""}</div><ul>${list.join("") || '<li class="muted">—</li>'}</ul></div>`;
 	}).join("");
 }
@@ -510,7 +542,7 @@ function progressParts(p) {
 		<p class="muted">每级 LL 得 1 牌照等级。牌照分一至三级，须依次取得；二级解锁该骨架。GMS（埃弗勒斯及 GMS 装备）永远可用。</p>
 		${typeof licenseToolbar === "function" ? licenseToolbar() : ""}
 		${MAKERS.slice(1).map(mk => `<div class="mfr" data-lic-mfr="${esc(mk)}" style="border-color:${MAKER_COLOR[mk]}">${esc(makerName(mk))} <span class="muted">合计 ${makerLicenseTotal(p, mk)} 级</span></div>
-			<div class="lic-grid" data-lic-grid="${esc(mk)}">${licenseFrames().filter(f => f.source === mk).map(f => `<div class="lic ${p.licenses[f.id] ? "has" : ""}" data-lic-id="${esc(f.id)}"><div class="lic-head"><span>${label("frame", f)}${extBadge(f)}</span>${stepper("lic", f.id, p.licenses[f.id] || 0, 0, 3, v => ["—", "I", "II", "III"][v])}</div>${det("lic-" + f.id, "牌照内容", licenseContents(p, f))}</div>`).join("")}</div>`).join("")}
+			<div class="lic-grid" data-lic-grid="${esc(mk)}">${licenseFrames().filter(f => f.source === mk).map(f => `<div class="lic ${p.licenses[f.id] ? "has" : ""}" data-lic-id="${esc(f.id)}"><div class="lic-head"><span>${label("frame", f)}${frameBookBadge(f)}</span>${stepper("lic", f.id, p.licenses[f.id] || 0, 0, 3, v => ["—", "I", "II", "III"][v])}</div>${det("lic-" + f.id, "牌照内容", licenseContents(p, f))}</div>`).join("")}</div>`).join("")}
 	</div>`,
 	professionals: professionalPanel(p),
 	cbs: `<div class="card wide" id="card-cbs">
@@ -534,7 +566,7 @@ function progressParts(p) {
 			const r = p.talents[t.id] || 0;
 			const z = Z.talents[t.name];
 			const ranks = t.ranks.map((rk, i) => `<div class="rank ${i < r ? "have" : ""}"><div class="rank-h">${["I", "II", "III"][i]}．${esc(z ? z.ranks[i].name : rk.name)}</div>${z ? z.ranks[i].html : rk.description}</div>`).join("");
-			return `${t.ext && !D.talents[i - 1]?.ext ? `<div class="mfr ext-head">扩展天赋 <span class="muted">${esc(t.pack || "")}</span></div>` : ""}<div class="list-item ${r ? "active" : ""} ${t.incomplete ? "locked" : ""}" data-talent-row="${t.id}" data-selected="${!!r}"><div class="li-head"><span class="li-title">${label("talent", t)}${extBadge(t)}</span>${t.ranks.length ? stepper("tal", t.id, r, 0, t.ranks.length, v => ["—", "I", "II", "III"][v]) : '<span class="muted">资料不全，暂不可选</span>'}</div>
+			return `${t.ext && D.talents[i - 1]?.pack !== t.pack ? `<div class="mfr ext-head">扩展天赋 <span class="muted">${esc(t.pack || "")}</span></div>` : ""}<div class="list-item ${r ? "active" : ""} ${t.incomplete ? "locked" : ""}" data-talent-row="${t.id}" data-selected="${!!r}"><div class="li-head"><span class="li-title">${label("talent", t)}${extBadge(t)}</span>${t.ranks.length ? stepper("tal", t.id, r, 0, t.ranks.length, v => ["—", "I", "II", "III"][v]) : '<span class="muted">资料不全，暂不可选</span>'}</div>
 				<div class="muted">${esc(t.terse || "")}</div>${det("t" + t.id, "天赋详情", (z ? z.desc : "") + ranks + officialSupplementHtml(t))}</div>`;
 		}).join("")}
 	</div>`,
@@ -561,7 +593,7 @@ function itemOptions(p, list, cur, filter, m = M()) {
 		return opt(it.id, esc(plain("item", it)) + (it.sp ? ` [${it.sp}SP]` : "") + (limited ? ` [${esc(tagText(limited))}]` : ""), it.id === cur);
 	}).join("")}</optgroup>`).join("");
 }
-const ACT = { "Quick": "快速动作", "Full": "完整动作", "Reaction": "反应", "Protocol": "协定", "Free": "自由动作", "Quick Tech": "快速科技", "Full Tech": "完整科技", "Invade": "入侵", "Deployable": "可展开", "Drone": "无人机", "Mine": "地雷", "cover": "掩体", "Rocket": "火箭", "Object": "物件", "Decoy": "诱饵", "Bomb": "炸弹" };
+const ACT = { "Quick": "快速动作", "Full": "完整动作", "Reaction": "反应", "Protocol": "协定", "Free": "自由动作", "Quick Tech": "快速科技", "Full Tech": "完整科技", "Invade": "入侵", "Deployable": "可展开", "Drone": "无人机", "Mine": "地雷", "cover": "掩体", "Rocket": "火箭", "Object": "物件", "Decoy": "诱饵", "Bomb": "炸弹", "Pylon": "塔桩", "Trap": "陷阱", "Subaltern Squad": "次级体班组", "Ammo Depot": "弹药库" };
 const freqText = f => String(f || "").replace(/(\d+)\s*\/\s*round/i, "每轮$1次").replace(/(\d+)\s*\/\s*turn/i, "每回合$1次").replace(/(\d+)\s*\/\s*scene/i, "每场景$1次").replace(/unlimited/i, "无限");
 const txt = v => (v && typeof v === "object" ? v.detail || "" : v || "");
 // 系统、武器、骨架上的动作（反应、协定等）与可展开物（无人机、地雷等）
@@ -642,6 +674,8 @@ function modRestrictionsText(mod) {
 		if (m.allowed_sizes?.length) parts.push("适用尺寸：" + m.allowed_sizes.map(s => T.mount[s] || s).join("、"));
 		if (m.allowed_damage_types?.length) parts.push("仅限伤害：" + m.allowed_damage_types.map(d => T.dmg[d] || d).join("、"));
 		if (m.no_aoe) parts.push("不可用于范围武器（溅射/爆发/线形/锥形）");
+		if (m.restricted_range_types?.length) parts.push("不可用于模板：" + m.restricted_range_types.map(r => T.range[r] || r).join("、"));
+		if (m.restricted_tags?.length) parts.push("不可用于带有：" + m.restricted_tags.map(tid => tagText({ id: tid })).join("、"));
 		if (m.restricted_types?.length) parts.push("不可用于：" + m.restricted_types.map(t => T.wtype[t] || t).join("、"));
 		if (m.restricted_sizes?.length) parts.push("不可用于：" + m.restricted_sizes.map(s => T.mount[s] || s).join("、"));
 		return parts.length ? (mod.parts ? `${plain("item", m)}（${parts.join("；")}）` : parts.join("；")) : "";
@@ -660,7 +694,7 @@ function officialSupplementHtml(it) {
 }
 function equipmentLoreHtml(it, title='风味文本') {
 	if(it.parts?.length) return it.parts.map(part=>equipmentLoreHtml(part,'改装风味文本：'+plain('item',part))).join('');
-	const lore=window.LANCER_LORE?.items?.[it.id] || (it.description ? {text:it.description,lang:/[\u4e00-\u9fff]/.test(it.description)?'zh':'en'} : null);
+	const lore=window.LANCER_LORE?.items?.[it.id] || (it.description ? {text:it.description,lang:/[\u4e00-\u9fff]/.test(it.description)?'zh':'en',source:it.pack||''} : null);
 	if(!lore?.text) return officialSupplementHtml(it);
 	const text=lore.text.replace(/<br\s*\/?\s*>/gi,'\n').replace(/<[^>]*>/g,'');
 	const gms=typeof gmsSeriesMeta==='function' ? gmsSeriesMeta(it,text) : null;
@@ -697,7 +731,11 @@ function weaponInfo(w, mod, p = P(), m = M()) {
 function frameOptions(p, m, filter = () => true) {
 	return MAKERS.map(mk => {
 		const list = D.frames.filter(x => x.source === mk && (x.id === m.frame || filter(x)));
-		return list.length ? `<optgroup label="${esc(makerName(mk))}">${list.map(x => opt(x.id, (x.variant_of ? "　└ " : "") + esc(plain("frame", x)) + (x.variant_of ? `（${esc(variantNote(x))}）` : x.ext ? "（扩展）" : "") + (frameAvailable(p, x) ? "" : " 🔒"), x.id === m.frame, !frameAvailable(p, x) && x.id !== m.frame)).join("")}</optgroup>` : "";
+		return list.length ? `<optgroup label="${esc(makerName(mk))}">${list.map(x => {
+			const bi = frameBookInfo(x);
+			const meta = x.variant_of ? `${variantNote(x)} · ${bi.short}` : (x.ext ? bi.short : "");
+			return opt(x.id, (x.variant_of ? "　└ " : "") + esc(plain("frame", x)) + (meta ? `（${esc(meta)}）` : "") + (frameAvailable(p, x) ? "" : " 🔒"), x.id === m.frame, !frameAvailable(p, x) && x.id !== m.frame);
+		}).join("")}</optgroup>` : "";
 	}).join("");
 }
 function mechParts(p) {
@@ -731,6 +769,7 @@ function mechParts(p) {
 		if (linkedBy[mt.key]) return `<div class="mount" id="mount-${esc(mt.key)}"><div class="mount-h">${title}</div><div class="muted">被超重型武器占用${hasBelt ? "（与战术带冲突，请调整挂载点）" : ""}</div></div>`;
 		if (hasBelt && !hasWeapon) return `<div class="mount" id="mount-${esc(mt.key)}"><div class="mount-h"><span>${title}</span></div><div class="muted">被战术带占用</div></div>`;
 		const stab = mt.type !== "Integrated" && !hasBelt && hasCB(p, "cb_auto_stabilizing_hardpoints") ? `<label class="chk"><input type="radio" name="stab" data-act="stab" data-arg="${mt.key}" ${m.stabilized === mt.key ? "checked" : ""}> 自动稳定（+1准度）</label>` : "";
+		const tstrike = mt.type !== "Integrated" && !hasBelt && hasCB(p, "cb_ic_truestrike_stabilizers") ? `<label class="chk"><input type="radio" name="truestrike" data-act="truestrike" data-arg="${mt.key}" ${m.truestrike === mt.key ? "checked" : ""}> 真击稳定器（不受准度/难度）</label>` : "";
 		const slots = MOUNT_SLOTS[mt.type].map((acc, i) => {
 			const s = sst.slots[i] || {};
 			const first = sst.slots[0] && WEAPONS[sst.slots[0].w];
@@ -742,17 +781,18 @@ function mechParts(p) {
 			if(w?.max_mods===2) html += `<div class="row"><span>第二模组（各模组 -1 SP，最低 1 SP）</span><div class="slot-cell" style="flex:1"><select data-act="slotMod2" data-arg="${mt.key}|${i}"><option value="">— 无第二模组 —</option>${itemOptions(p,mods,s.mod2,()=>true,m)}</select><button type="button" class="slot-pick-btn" data-ux-pick="mod2" data-arg="${mt.key}|${i}" title="打开第二模组选装器">模块</button></div></div>`;
             if(w?.select_profile) html += '<label>打印数据 <select data-act="slotProfile" data-arg="'+mt.key+'|'+i+'">'+w.profiles.map((pf,n)=>opt(n,esc(pf.name),n===(s.profile||0))).join('')+'</select></label>';
             if(w && fusilierEligible(w, m)) html += '<label class="chk"><input type="checkbox" data-act="slotFusilier" data-arg="'+mt.key+'|'+i+'" '+(w.fusilier?'checked':'')+'> 枪决：改为步枪（获得杀绝）</label>';
-            if (w) html += weaponInfo(w, combinedWeaponMod(w,s), p, m) + `<p class="muted">${esc(buildWeaponNote(p, m, {w, mount:mt, i}))}</p>`;
+            if (w) html += weaponInfo(w, combinedWeaponMod(w,s), p, m) + `<p class="muted">${esc(buildWeaponNote(p, m, {w, mount:mt, i, mod: combinedWeaponMod(w,s), mods: slotMods(s)}))}</p>`;
 			if (w && w.mount === "Superheavy") {
 				const others = superheavyLinkTargets(mounts, mt).filter(o => (!linkedBy[o.key] || linkedBy[o.key] === mt.key) && WEAPONS[m.loadout[o.key]?.slots?.[0]?.w]?.mount !== "Superheavy" && (!(m.systems.includes("ms_pl_tactical_belt") && m.beltMount === o.key) || sst.link === o.key));
 				html += `<div class="row"><span class="muted">超重型武器需同时占用另一个挂载点${mt.type === "Superheavy" && others.some(o => o.type === "Heavy") ? "（超重挂载：必须是重型挂载点）" : ""}：</span><select data-act="link" data-arg="${mt.key}"><option value="">— 选择 —</option>${others.map(o => opt(o.key, `${T.mount[o.type]}挂载点`, sst.link === o.key)).join("")}</select></div>`;
 			}
 			return html;
 		}).join("");
-		return `<div class="mount" id="mount-${esc(mt.key)}"><div class="mount-h"><span>${title}</span>${stab}</div>${slots}</div>`;
+		return `<div class="mount" id="mount-${esc(mt.key)}"><div class="mount-h"><span>${title}</span>${stab}${tstrike}</div>${slots}</div>`;
 	}).join("");
 	const integ = integratedOf(f, p, m).map(w => `<div class="mount"><div class="mount-h">内建：${esc(plain("item", w))}</div>${w.mount ? weaponInfo(w,null,p,m) : integratedSystemInfo(w,p,m)}</div>`).join("");
 	const retro = hasCB(p, "cb_mount_retrofitting") ? `<div class="row"><span class="muted">挂载点改装（核心奖励）：把哪个挂载点换成主/副？</span><select data-act="retro"><option value="-1">—</option>${f.mounts.map((t, i) => opt(i, `${i + 1}. ${T.mount[t]}挂载点`, m.retrofit === i)).join("")}</select></div>` : "";
+	const adaptive = hasCB(p, "cb_ic_adaptive_solutions") ? `<div class="row"><span class="muted">自适应方案™（核心奖励）+2 准度检定/豁免技能：</span><select data-k="mech.adaptiveHase"><option value="">— 选择机甲技能 —</option>${Object.entries(T.hase).map(([k, lbl]) => opt(k, lbl, m.adaptiveHase === k)).join("")}</select></div>` : "";
 	const overpower = hasCB(p, "cb_overpower_caliber") ? `<div class="row"><span class="muted">超功率口径（核心奖励）指定武器：</span><select data-k="mech.overpower"><option value="">—</option>${equippedWeapons(p, m).filter(e => e.mount.type !== "Integrated" && !e.w.no_core_bonus && !e.w.no_bonus_damage).map(e => opt(`${e.mount.key}|${e.i}`, `${T.mount[e.mount.type]} ${e.mount.key}/${e.i + 1} · ${esc(plain("item", e.w))}`, m.overpower === `${e.mount.key}|${e.i}`)).join("")}</select></div>` : "";
 
 	// 系统
@@ -774,9 +814,9 @@ function mechParts(p) {
         <div class="fc-current-heading"><div><p class="fc-kicker">当前骨架</p>${frameIdentity(f)}</div><div class="fc-head-actions"><button type="button" data-ui="toggleFrameRules">${_uxState().compactFrameRules ? "展开详述" : "收起详述"}</button><button data-ui="browseFrames">浏览 / 更换骨架</button></div></div>
         <div class="row"><label>机甲名称</label><input type="text" data-k="mech.name" value="${esc(m.name)}"></div>
         <p class="fc-access">${esc(frameAccess(p,f))}</p>
+        <p class="muted fc-cur-source">规则出处：${esc(frameBookSourceLine(f))}${f.ext ? ` · ${f.required_core_bonus ? "核心奖励提供的备用骨架，不占用独立牌照。" : f.variant_of ? esc(frameVariantDescription(f)) : "授权骨架：牌照 I–III 解锁其骨架与装备。"}${f.maker_note ? esc("（" + f.maker_note + "）") : ""}` : ""}</p>
         <div class="fc-mounts">${f.mounts.map(x=>`<span>${T.mount[x]}挂载点</span>`).join('')}</div>
-        ${f.ext ? `<p class="muted">${extBadge(f)} ${f.required_core_bonus?'核心奖励提供的备用骨架，不占用独立牌照。':f.variant_of ? esc(frameVariantDescription(f)) : "授权骨架：牌照 I–III 解锁其骨架与装备。"}${f.maker_note ? esc("（" + f.maker_note + "）") : ""}</p>` : ""}
-        ${kanggeduoSetup(p,m)}${compactSummary}<div class="desc">${frameRulesHtml(f,'current',m)}</div>
+        ${kanggeduoSetup(p,m)}${adaptive}${compactSummary}<div class="desc">${frameRulesHtml(f,'current',m)}</div>
     </div>`,
 	stats: `<div class="card" id="card-mech-stats">
 		<h3>数值 <span class="muted">悬停或点击格子查看数值构成明细</span></h3>
@@ -975,6 +1015,7 @@ document.addEventListener("change", e => {
 		if (el.value) m.loadout[el.value] = { slots: [], link: "" };
 	} else if (act === "retro") { m.retrofit = +el.value; m.loadout = {}; }
 	else if (act === "stab") m.stabilized = arg;
+	else if (act === "truestrike") m.truestrike = arg;
 	else if (act === "portrait") return loadPortrait(el, p);
 	else return;
 	render();
@@ -1019,6 +1060,8 @@ document.addEventListener("click", e => {
 				p.coreBonuses = p.coreBonuses.filter(x => x !== arg);
 				p.mechs.forEach(mx => {
 					if (arg === "cb_auto_stabilizing_hardpoints") mx.stabilized = "";
+					if (arg === "cb_ic_truestrike_stabilizers") mx.truestrike = "";
+					if (arg === "cb_ic_adaptive_solutions") mx.adaptiveHase = "";
 					if (arg === "cb_overpower_caliber") mx.overpower = "";
 					if (arg === "cb_mount_retrofitting") mx.retrofit = -1;
 					if (arg === "cb_kkca_signature_move") mx.signature = "";
@@ -1130,6 +1173,8 @@ function normalizePilot(raw, warn) {
 		else if (rm.frame) drop("骨架", rm.frame);
 		m.retrofit = int(rm.retrofit, -1, 9, -1);
 		m.stabilized = str(rm.stabilized);
+		m.truestrike = str(rm.truestrike);
+		m.adaptiveHase = ["hull", "agi", "sys", "eng"].includes(rm.adaptiveHase) ? rm.adaptiveHase : "";
 		m.overpower = str(rm.overpower);
 		m.signature = str(rm.signature);
 		for(const k of ["sentryWeapon","beltMount","beltSystem1","beltSystem2","podMode","podWeapon1","podWeapon2"]) m[k]=str(rm[k]);
@@ -1273,6 +1318,7 @@ function combinedWeaponMod(w,sl) {
  if(mods.length===1)return {...mods[0],sp};
  return {id:'combined_mods',name:mods.map(x=>plain('item',x)).join(' ＋ '),zh_name:mods.map(x=>plain('item',x)).join(' ＋ '),sp,parts:mods,
   tags:mods.flatMap(x=>x.tags||[]),added_tags:mods.flatMap(x=>x.added_tags||[]),added_range:mods.flatMap(x=>x.added_range||[]),
+  min_threat:Math.max(0,...mods.map(x=>x.min_threat||0))||undefined,added_types:[...new Set(mods.flatMap(x=>x.added_types||[]))],
   stack_tags:mods.some(x=>x.stack_tags),effect:mods.map(x=>`<b>${esc(plain('item',x))}</b>：${x.effect||''}`).join('<hr>'),actions:mods.flatMap(x=>x.actions||[])};
 }
 function beltEligible(s) { return !!s && s.id!=='ms_pl_tactical_belt' && systemCategories(s).some(t=>['Grenade','Mine','Deployable'].includes(t)); }

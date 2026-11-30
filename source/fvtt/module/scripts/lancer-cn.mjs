@@ -4740,7 +4740,7 @@ function itemBenefitsFromTalents(item) {
 
 function itemBenefitsFromCoreBonuses(item) {
 	if (!item) return true;
-	if (isPilotWeaponItem(item)) return false;
+	if (isPilotWeaponItem(item) || item.system?.no_core_bonuses === true) return false;
 	const lid = weaponLidOf(item);
 	if (lid === "mw_mimic_gun" || lid === "mw_gravity_gun" || lid === "mw_ext_ifrit_slip" || lid === "mw_pl_underslung_data") return false;
 	return true;
@@ -27415,7 +27415,8 @@ function transformWeaponBaseDamage(rawList, state) {
 	const varChosen = chosenVariableDamageType(mech, item);
 	// B10 高热炸药（wm_thermal_charge）：剥离上游无条件混入基础伤害的 1d6 Explosive（改为命中可选消耗充能的额外伤害）
 	let strippedThermalCharge = false;
-	const filteredRaw = modLid === "wm_thermal_charge"
+	const isKineticConvertMod = modLid === "wm_exo_supercool_mod" || modLid === "wm_exo_icebreaker_mod";
+	const filteredRaw = (modLid === "wm_thermal_charge"
 		? rawList.filter(d => {
 			if (!strippedThermalCharge && d?.type === "Explosive" && String(d?.val ?? "").trim() === "1d6" && rawList.length > 1) {
 				strippedThermalCharge = true;
@@ -27423,7 +27424,7 @@ function transformWeaponBaseDamage(rawList, state) {
 			}
 			return true;
 		})
-		: rawList;
+		: rawList).filter(d => !isKineticConvertMod || !/^(heat|burn)$/i.test(String(d?.type ?? "")));
 	if (wLid === "mw_ch_tangle_cannon") return [];
 	if (wLid === "mw_piof_furnace_hammer" && mod.furnaceHammerPumped) {
 		return [
@@ -27491,6 +27492,21 @@ function transformWeaponBaseDamage(rawList, state) {
 		} else if (wLid === "mw_pl_gorgon_micro" && (mod.gorgonTwoTargets || (state?.data?.hit_results?.length ?? 0) >= 2)) {
 			type = "Explosive";
 			val = "2";
+		} else if (wLid === "mw_exo_iam_acr4_changeling") {
+			// ACR-4“调换儿”（mw_exo_iam_acr4_changeling）：X = 与目标间距离 / 5 向上取整 → Xd6+6 能量
+			const firstHitCh = state?.data?.hit_results?.find?.(h => h?.hit || h?.crit) ?? state?.data?.hit_results?.[0] ?? null;
+			const firstTokCh = firstHitCh?.target?.object ?? firstHitCh?.target ?? (firstHitCh?.targetUuid ? resolveTokenPlaceable(firstHitCh.targetUuid) : null) ?? Array.from(globalThis.game?.user?.targets ?? [])[0] ?? null;
+			const attTokCh = attackerToken(mech);
+			const distCh = (attTokCh && firstTokCh) ? tokenDistance(attTokCh, firstTokCh) : 5;
+			const diceCh = Math.max(1, Math.ceil((Number.isFinite(distCh) && distCh > 0 ? distCh : 1) / 5));
+			type = "Energy";
+			val = `${diceCh}d6+6`;
+		} else if (wLid === "mw_exo_unidentified_combat_object" && /\?/.test(val)) {
+			type = "Kinetic";
+			val = "1d6+1";
+		}
+		if (isKineticConvertMod && type !== "Heat" && type !== "Burn") {
+			type = "Kinetic";
 		}
 		if ((nuCavEnergy || tokugawaExposed) && (type === "Kinetic" || type === "Explosive")) {
 			type = "Energy";
@@ -27512,7 +27528,7 @@ async function injectDamageFlowBonuses(state) {
 	const mech = combatMechOf(state.actor) ?? state.actor;
 	if (!mech || mech.type === "npc" || mech.is_npc?.()) return;
 	const mod = state.data.lancerCnDamageMod ?? pendingDamageMod ?? {};
-	if (mod.noBonusDamage || weaponLidOf(state.item) === "mw_ch_tangle_cannon" || state.item?.system?.no_bonus_damage === true) {
+	if (mod.noBonusDamage || weaponLidOf(state.item) === "mw_ch_tangle_cannon" || state.item?.system?.no_bonus_damage === true || state.item?.system?.no_bonuses === true) {
 		state.data.bonus_damage = [];
 		return;
 	}
@@ -32677,6 +32693,8 @@ const CASCADE_EXEMPT_LIDS = new Set([
 	"ms_comp_con_class_assistant_unit",
 	"ms_adjutant_class_compcon",
 	"wm_uncle_class_comp_con",
+	"mw_bounder_class_comp_con",
+	"wm_exo_tp_bootleg_uncle",
 	"ms_entangled_co-consciousness_rig",
 	"ms_ext_insight_proto_mind",
 	"ms_kkca_archer_companion",

@@ -2,28 +2,28 @@
 
 由 `node tools/build-lcp.js` 生成，请勿手改。
 
-内容包：枪骑兵简易车卡器：扩展内容（中文） 1.6.5
+内容包：枪骑兵简易车卡器：扩展内容（中文） 1.7.0
 
 | 类别 | 条目数 |
 |---|---|
 | frames | 74 |
-| weapons | 118 |
-| systems | 188 |
-| mods | 9 |
+| weapons | 158 |
+| systems | 226 |
+| mods | 14 |
 | core_bonuses | 21 |
 | talents | 21 |
-| pilot_gear | 1 |
-| tags | 1 |
+| pilot_gear | 38 |
+| tags | 2 |
 | npc_classes | 52 |
 | npc_templates | 13 |
 | npc_features | 644 |
 
 其中来自车卡器「NPC 构筑」：职业 52、模板 10、特性 612（数据见 `source/npc/`）。
 
-- 覆盖官方条目：110
-- 新增条目：323
-- 写入的车卡器说明：125 条
-- 补译：341 处
+- 覆盖官方条目：166
+- 新增条目：388
+- 写入的车卡器说明：197 条
+- 补译：342 处
 
 官方数据版本：@massif/dustgrave-data 1.4.0，@massif/ktb-data 1.2.4，@massif/long-rim-data 1.2.2，@massif/osr-data 1.2.0，@massif/ows-data 1.0.1，@massif/sotw-data 1.0.2，@massif/ssmr-data 1.7.0，@massif/wallflower-data 2.1.0
 
@@ -31,7 +31,10 @@
 
 覆盖官方条目时改用了车卡器的数值。这里列出与官方不同之处，便于确认是有意调整还是转录差异。
 
-无。
+| 条目 | 字段 | 官方 | 车卡器 |
+|---|---|---|---|
+| 冠军之恩典（ms_champions_favor） | tags | [{"id":"tg_exotic"},{"id":"tg_unique"}] | [{"id":"tg_shield"},{"id":"tg_exotic"},{"id":"tg_unique"}] |
+| 纠缠共感中控（ms_entangled_co-consciousness_rig） | tags | [{"id":"tg_exotic"},{"id":"tg_ai"},{"id":"tg_unique"}] | [{"id":"tg_exotic"},{"id":"tg_ai"},{"id":"tg_no_cascade"},{"id":"tg_unique"}] |
 
 ## 结构不一致
 
@@ -250,6 +253,7 @@
 - ms_pl_disgust_reflex「//没中/_乐了」→ Invade（说明块）
 - ms_pl_scan_bombs「脉冲手雷」→ Quick（ext-actions.json）
 - ms_pl_scan_bombs「回声地雷」→ 部署物 Mine（ext-deployables.json）
+- ms_exo_card_counter_omex「算牌_V7.7.7_最终.OMEX」→ Protocol（动作标签）
 - wm_ext_seek_devour_canister「发射空爆病毒罐」→ Quick（ext-actions.json）
 - cb_ext_enhanced_system_upgrade「增强系统升级」→ Free（ext-actions.json）
 - cb_ext_quality_logistics「高品质后勤」→ Quick（ext-actions.json）
@@ -317,6 +321,20 @@
 | weapons | mw_ext_warp_rifle | mw_warp_rifle | long-rim | 扭曲步枪 | Warp Rifle |
 | weapons | mw_ext_tiger_hunter_gauntlets | mw_xiaoli_combat_sheathe | long-rim | “猎虎”格斗臂套 | Tiger-Hunter Combat Sheathe |
 | weapons | mw_ext_dd288 | mw_d_d_288 | long-rim | D/D288 | D/D 288 |
+| weapons | mw_exo_plasma_maul | mw_exo_plasma_maul | wallflower | 等离子撞槌 | Plasma Maul |
+| weapons | mw_exo_sting_heavy_anti_armor_rifle | mw_exo_sting_heavy_anti_armor_rifle | wallflower | “蛰叮”重型反装甲步枪 | “Sting” Heavy Anti-Armor Rifle |
+| weapons | mw_exo_steelpunch_heavy_needlebeam | mw_exo_steelpunch_heavy_needlebeam | wallflower | “钢拳”重型针束 | “Steelpunch” Heavy Needlebeam |
+| weapons | mw_exo_brood_siblings_molt | mw_exo_brood_siblings_molt | wallflower | 母巢同胞的脱落物 | Brood-Sibling’s Molt |
+| weapons | mw_brutus_wrecker | mw_brutus_wrecker | dustgrave | 布鲁图斯破坏者 | Brutus’s Wrecker |
+| weapons | mw_brutus_shield | mw_brutus_shield | dustgrave | 布鲁图斯之盾 | Brutus’s Shield |
+| weapons | mw_blast_pick | mw_blast_pick | dustgrave | 爆破镐 | Blast Pick |
+| weapons | mw_shock_baton | mw_shock_baton | dustgrave | 电击棍 | Shock Baton |
+| weapons | mw_reaper_assault_cannon | mw_reaper_assault_cannon | dustgrave | “死神”突击加农炮 | Reaper Assault Cannon |
+| weapons | mw_xc_br_battle_rifle | mw_xc_br_battle_rifle | osr | XC-BR 战斗步枪 | XC-BR Battle Rifle |
+| weapons | mw_xc_dpm_predator_nexus | mw_xc_dpm_predator_nexus | osr | XC-DPM 掠食者巢房 | XC-DPM Predator Nexus |
+| weapons | mw_shrapnel_cannon | mw_shrapnel_cannon | ows | 霰弹加农炮 | Shrapnel Cannon |
+| weapons | mw_electrohydraulic_claw | mw_electrohydraulic_claw | ows | 电液爪 | Electrohydraulic Claw |
+| weapons | mw_fusion_torch | mw_fusion_torch | ows | 聚变火炬 | Fusion Torch |
 | systems | ms_spaceborn_1 | ms_spaceborn_1 | long-rim | 太空民 EVA | Spaceborn EVA |
 | systems | ms_ext_unstable_nhp | ms_iconoclast | dustgrave | 不稳定 NHP | Unstable NHP |
 | systems | ms_ext_emergency_repair_module | ms_emergency_repair_module | ows | 紧急维修模块 | Emergency Repair Module |
@@ -361,8 +379,27 @@
 | systems | ms_ext_power_assembly_1 | ms_total_strength_suite_i | long-rim | 力量总成套组 I | Total Strength Suite I |
 | systems | ms_ext_power_assembly_2 | ms_total_strength_suite_ii | long-rim | 力量总成套组 II | Total Strength Suite II |
 | systems | ms_ext_power_assembly_3 | ms_total_strength_suite_iii | long-rim | 力量总成套组 III | Total Strength Suite III |
+| systems | ms_exo_snapdragon_launcher | ms_exo_snapdragon_launcher | wallflower | 骁龙反底盘导弹发射装置 | Snapdragon Anti-Chassis Guided Missile Launcher |
+| systems | ms_exo_cynosure | ms_exo_cynosure | wallflower | 万众瞩目 | Cynosure |
+| systems | ms_exo_opportunity | ms_exo_opportunity | wallflower | 机不可失 | Opportunity |
+| systems | ms_exo_markeys_fusebox | ms_exo_markeys_fusebox | wallflower | 马基的熔断器 | Markey’s Fusebox |
+| systems | ms_exo_carapace_cladding | ms_exo_carapace_cladding | wallflower | 甲壳包层 | Carapace Cladding |
+| systems | ms_exo_fragment_beggar_one | ms_exo_fragment_beggar_one | wallflower | 乞丐一号的碎片 | Fragment of Beggar One |
+| systems | ms_cockpit_integrated_stim_pump | ms_cockpit_integrated_stim_pump | dustgrave | 驾驶舱集成刺激泵 | Cockpit-Integrated Stim Pump |
+| systems | ms_mesmertrance_dampener | ms_mesmertrance_dampener | dustgrave | 梅斯默迷幻阻尼器 | MesmerTrance Dampener |
+| systems | ms_adjutant_class_compcon | ms_adjutant_class_compcon | osr | “助理级”伙伴/礼宾单元 | ADJUTANT-Class Comp/Con |
+| systems | ms_pattern_c_advanced_charges | ms_pattern_c_advanced_charges | osr | C 型智能弹 | Pattern-C Advanced Charges |
+| systems | ms_miniaturized_linac_coherent_beam_cannon | ms_miniaturized_linac_coherent_beam_cannon | osr | 小型直线加速相干束流炮 | Miniaturized LinAc Coherent Beam Cannon |
+| systems | ms_quickfoam_charges | ms_quickfoam_charges | ows | 快凝泡沫炸药 | Quickfoam Charges |
+| systems | ms_champions_favor | ms_champions_favor | sotw | 冠军之恩典 | Champion's Favor |
+| systems | ms_entangled_co-consciousness_rig | ms_entangled_co-consciousness_rig | sotw | 纠缠共感中控 | Entangled Co-Consciousness Rig |
+| systems | ms_exo_kinesthetic_suit_upgrade | ms_exo_kinesthetic_suit_upgrade | ssmr | 动觉套组升级 | Kinesthetic Suit Upgrade |
+| systems | ms_exo_emi_theater | ms_exo_emi_theater | ssmr | 百代战场 | Emi Theater |
+| systems | ms_exo_upgraded_network_array | ms_exo_upgraded_network_array | ssmr | 升级网络阵列 | Upgraded Network Array |
+| systems | ms_exo_mist_feathers | ms_exo_mist_feathers | ssmr | 雾羽 | Mist Feathers |
 | mods | wm_ext_hypermass_mod | wm_supermassive_mod | long-rim | 超巨质量模块 | Supermassive Mod |
 | mods | wm_ext_thermal_shroud | wm_molten_wreathe | long-rim | 热熔缭绕 | Molten Wreathe |
+| mods | mw_bounder_class_comp_con | mw_bounder_class_comp_con | ows | “莽汉”级伙伴/礼宾单元 | BOUNDER-Class Comp/Con |
 | core_bonuses | cb_ext_superheavy_mounting | cb_superheavy_mounting | dustgrave | 超重挂载 | Superheavy Mounting |
 | talents | t_ext_field_analyst | t_field_analyst | dustgrave | 战场分析师 | Field Analyst |
 | talents | t_ext_prospector | t_prospector | dustgrave | 探勘者 | Prospector |
@@ -376,69 +413,36 @@
 | talents | t_ext_blackthumb | t_black_thumb | long-rim | 黑拇指 | Black Thumb |
 | talents | t_ext_void_native | t_spaceborn | long-rim | 太空民 | Spaceborn |
 | pilot_gear | pg_ext_personal_kinetic_barrier | pg_personal_shielding | sotw | 个人动能屏障 | Personal Kinetic Shielding |
+| pilot_gear | ms_exo_anti_armor_signature_weapon | ms_exo_anti_armor_signature_weapon | wallflower | 反器材招牌武器 | Anti-Armor Signature Weapon |
+| pilot_gear | ms_exo_bahadurs_reserve | ms_exo_bahadurs_reserve | wallflower | 巴哈杜尔的矜持（私酿珍藏酒） | Bahadur's Reserve |
+| pilot_gear | ms_exo_hercynian_rations | ms_exo_hercynian_rations | wallflower | 海西尼亚军粮 | Hercynian Rations |
+| pilot_gear | ms_exo_locus | ms_exo_locus | wallflower | 轨迹 | Locus |
+| pilot_gear | ms_exo_light_carapace_armor | ms_exo_light_carapace_armor | wallflower | 轻型甲壳防护服 | Light Carapace Hardsuit |
+| pilot_gear | ms_exo_assault_carapace_armor | ms_exo_assault_carapace_armor | wallflower | 突击甲壳防护服 | Assault Carapace Hardsuit |
+| pilot_gear | ms_exo_heavy_carapace_armor | ms_exo_heavy_carapace_armor | wallflower | 重型甲壳防护服 | Heavy Carapace Hardsuit |
+| pilot_gear | ms_madrigal_boarding_carapace_armor | ms_madrigal_boarding_carapace_armor | dustgrave | “牧歌”登舰外甲 | Madrigal Boarding Carapace |
+| pilot_gear | ms_madrigal_precision_rifle | ms_madrigal_precision_rifle | dustgrave | “牧歌”精准步枪 | Madrigal Precision Rifle |
+| pilot_gear | ms_madrigal_shoulder_launcher | ms_madrigal_shoulder_launcher | dustgrave | “牧歌”肩部发射器 | Madrigal Shoulder Launcher |
+| pilot_gear | ms_madrigal_boarding_shotgun | ms_madrigal_boarding_shotgun | dustgrave | “牧歌”登舰霰弹枪 | Madrigal Boarding Shotgun |
+| pilot_gear | ms_madrigal_power_crusher | ms_madrigal_power_crusher | dustgrave | “牧歌”强力粉碎机 | Madrigal Power Crusher |
+| pilot_gear | ms_madrigal_railgun | ms_madrigal_railgun | dustgrave | “牧歌”磁轨炮 | Madrigal Railgun |
+| pilot_gear | ms_madrigal_disruptor_grenades | ms_madrigal_disruptor_grenades | dustgrave | “牧歌”干扰榴弹 | Madrigal Disruptor Grenade |
+| pilot_gear | ms_madrigal_jump_system | ms_madrigal_jump_system | dustgrave | “牧歌”跳跃系统 | Madrigal Jump System |
+| pilot_gear | ms_madrigal_thermal_visor | ms_madrigal_thermal_visor | dustgrave | “牧歌”热感面甲 | Madrigal Thermal Visor |
+| pilot_gear | ms_madrigal_active_camo | ms_madrigal_active_camo | dustgrave | “牧歌”主动迷彩 | Madrigal Active Camo |
+| pilot_gear | ms_madrigal_personal_shield | ms_madrigal_personal_shield | dustgrave | “牧歌”个人护盾 | Madrigal Personal Shield |
+| pilot_gear | ms_madrigal_shock_field | ms_madrigal_shock_field | dustgrave | “牧歌”震荡场 | Madrigal Shock Field |
+| pilot_gear | pg_monofilament_rapier | pg_monofilament_rapier | sotw | 单丝迅捷剑 | Monofilament Rapier |
+| pilot_gear | pg_hardlight_knives | pg_hardlight_knives | sotw | 狼之刃 | The Wolf's Blades |
+| pilot_gear | pg_blue_blood | pg_blue_blood | sotw | 潘格洛斯蓝血 | The Blue Blood of Pangloss |
+| pilot_gear | pg_Psionic_Piston | pg_Psionic_Piston | ssmr | 灵能阀 | Psionic Piston |
 | tags | tg_efficient | tg_efficient | ktb | 高效 | Efficient |
 
 ## 官方补充书中未覆盖的条目（导入后仍为英文）
 
 | 类别 | 官方 id | 名称 | 来源 |
 |---|---|---|---|
-| weapons | mw_brutus_wrecker | Brutus’s Wrecker | dustgrave |
-| weapons | mw_brutus_shield | Brutus’s Shield | dustgrave |
-| weapons | mw_blast_pick | Blast Pick | dustgrave |
-| weapons | mw_shock_baton | Shock Baton | dustgrave |
-| weapons | mw_reaper_assault_cannon | Reaper Assault Cannon | dustgrave |
-| weapons | mw_xc_br_battle_rifle | XC-BR Battle Rifle | osr |
-| weapons | mw_xc_dpm_predator_nexus | XC-DPM Predator Nexus | osr |
-| weapons | mw_shrapnel_cannon | Shrapnel Cannon | ows |
-| weapons | mw_electrohydraulic_claw | Electrohydraulic Claw | ows |
-| weapons | mw_fusion_torch | Fusion Torch | ows |
-| weapons | mw_exo_plasma_maul | Plasma Maul | wallflower |
-| weapons | mw_exo_sting_heavy_anti_armor_rifle | “Sting” Heavy Anti-Armor Rifle | wallflower |
-| weapons | mw_exo_steelpunch_heavy_needlebeam | “Steelpunch” Heavy Needlebeam | wallflower |
-| weapons | mw_exo_brood_siblings_molt | Brood-Sibling’s Molt | wallflower |
-| systems | ms_cockpit_integrated_stim_pump | Cockpit-Integrated Stim Pump | dustgrave |
-| systems | ms_mesmertrance_dampener | MesmerTrance Dampener | dustgrave |
-| systems | ms_adjutant_class_compcon | ADJUTANT-Class Comp/Con | osr |
-| systems | ms_pattern_c_advanced_charges | Pattern-C Advanced Charges | osr |
-| systems | ms_miniaturized_linac_coherent_beam_cannon | Miniaturized LinAc Coherent Beam Cannon | osr |
-| systems | ms_quickfoam_charges | Quickfoam Charges | ows |
-| systems | ms_champions_favor | Champion's Favor | sotw |
-| systems | ms_entangled_co-consciousness_rig | Entangled Co-Consciousness Rig | sotw |
-| systems | ms_exo_kinesthetic_suit_upgrade | Kinesthetic Suit Upgrade | ssmr |
-| systems | ms_exo_emi_theater | Emi Theater | ssmr |
-| systems | ms_exo_upgraded_network_array | Upgraded Network Array | ssmr |
-| systems | ms_exo_mist_feathers | Mist Feathers | ssmr |
-| systems | ms_exo_snapdragon_launcher | Snapdragon Anti-Chassis Guided Missile Launcher | wallflower |
-| systems | ms_exo_cynosure | Cynosure | wallflower |
-| systems | ms_exo_opportunity | Opportunity | wallflower |
-| systems | ms_exo_markeys_fusebox | Markey’s Fusebox | wallflower |
-| systems | ms_exo_carapace_cladding | Carapace Cladding | wallflower |
-| systems | ms_exo_fragment_beggar_one | Fragment of Beggar One | wallflower |
-| mods | mw_bounder_class_comp_con | BOUNDER-Class Comp/Con | ows |
 | core_bonuses | cb_order_of_leander | Order of Leander | ows |
-| pilot_gear | ms_madrigal_precision_rifle | Madrigal Precision Rifle | dustgrave |
-| pilot_gear | ms_madrigal_shoulder_launcher | Madrigal Shoulder Launcher | dustgrave |
-| pilot_gear | ms_madrigal_boarding_shotgun | Madrigal Boarding Shotgun | dustgrave |
-| pilot_gear | ms_madrigal_power_crusher | Madrigal Power Crusher | dustgrave |
-| pilot_gear | ms_madrigal_railgun | Madrigal Railgun | dustgrave |
-| pilot_gear | ms_madrigal_disruptor_grenades | Madrigal Disruptor Grenade | dustgrave |
-| pilot_gear | ms_madrigal_jump_system | Madrigal Jump System | dustgrave |
-| pilot_gear | ms_madrigal_thermal_visor | Madrigal Thermal Visor | dustgrave |
-| pilot_gear | ms_madrigal_active_camo | Madrigal Active Camo | dustgrave |
-| pilot_gear | ms_madrigal_personal_shield | Madrigal Personal Shield | dustgrave |
-| pilot_gear | ms_madrigal_shock_field | Madrigal Shock Field | dustgrave |
-| pilot_gear | ms_madrigal_boarding_carapace_armor | Madrigal Boarding Carapace | dustgrave |
-| pilot_gear | pg_monofilament_rapier | Monofilament Rapier | sotw |
-| pilot_gear | pg_hardlight_knives | The Wolf's Blades | sotw |
-| pilot_gear | pg_blue_blood | The Blue Blood of Pangloss | sotw |
-| pilot_gear | pg_Psionic_Piston | Psionic Piston | ssmr |
-| pilot_gear | ms_exo_anti_armor_signature_weapon | Anti-Armor Signature Weapon | wallflower |
-| pilot_gear | ms_exo_bahadurs_reserve | Bahadur's Reserve | wallflower |
-| pilot_gear | ms_exo_hercynian_rations | Hercynian Rations | wallflower |
-| pilot_gear | ms_exo_locus | Locus | wallflower |
-| pilot_gear | ms_exo_light_carapace_armor | Light Carapace Hardsuit | wallflower |
-| pilot_gear | ms_exo_assault_carapace_armor | Assault Carapace Hardsuit | wallflower |
-| pilot_gear | ms_exo_heavy_carapace_armor | Heavy Carapace Hardsuit | wallflower |
 
 ## 新增条目
 
@@ -585,6 +589,32 @@
 | weapons | mw_pl_piof_drill | TT.5 冲击掘进钻 |
 | weapons | mw_pl_kkca_oath | 「誓约」决斗短剑 |
 | weapons | mw_pl_kkca_joust | 「比武」重骑枪 |
+| weapons | mw_exo_iam_narrowbeam_cannon | 窄光束加农炮 |
+| weapons | mw_exo_iam_acr4_changeling | ACR-4“调换儿” |
+| weapons | mw_exo_iam_payload_mass_driver | 有效载荷质量驱动器 |
+| weapons | mw_exo_iam_re_x1_canticle_dawn | RE-X1“圣诗晨光” |
+| weapons | mw_exo_grabber | 抓取器 |
+| weapons | mw_exo_hyperkinetic_gauntlet | 超动能手套 |
+| weapons | mw_exo_vampire_hunter_blade | 吸血猎人之刃 |
+| weapons | mw_exo_id390_balistaria | ID-390 “巴利斯塔利亚”射手步枪 |
+| weapons | mw_exo_calamity_beam | 灾厄光束 |
+| weapons | mw_exo_id440_obelisk | ID-440“方尖碑”动能中继器 |
+| weapons | mw_exo_id730_bastion | ID-730“坚堡”自动霰弹枪 |
+| weapons | mw_exo_id820_admonition | ID-820“训诫”紧凑型冲锋枪 |
+| weapons | mw_exo_starquake_quad_shotgun | “星震”四管霰弹枪 |
+| weapons | mw_exo_triple_point | 三相点 |
+| weapons | mw_exo_hand_of_gold | 黄金之手 |
+| weapons | mw_exo_hand_of_crimson | 深红之手 |
+| weapons | mw_exo_big_iron | 大铁炮 |
+| weapons | mw_exo_critter_catcher | 生物捕捉器 |
+| weapons | mw_exo_woe_wind | 悲恸之风 |
+| weapons | mw_exo_old_faithful | 老伙计 |
+| weapons | mw_exo_unidentified_combat_object | 不明战斗对象 |
+| weapons | mw_exo_lichburg_rd70 | 里奇堡 RD-70 重型弹头发射器 |
+| weapons | mw_exo_trickshot_whitehat_missile | “花式射击”白帽导弹 |
+| weapons | mw_exo_django_c66_nexus | “姜戈”C66 松木箱巢房 |
+| weapons | mw_exo_al64_bounty_hunter_nexus | AL-64 “赏金猎人”自动巢房 |
+| weapons | mw_exo_magna_ferrum | 玛格纳·费鲁姆（定制重型实弹手枪） |
 | systems | ms_ext_informant_vald | 告密者 VALD |
 | systems | ms_ext_curtain_aem | 谢幕 AEM |
 | systems | ms_ext_swordfish_lfcm | 矛鱼 LFCM |
@@ -729,6 +759,26 @@
 | systems | ms_pl_kkca_challenge | 「宣战」决斗协议 |
 | systems | ms_pl_kkca_guard | 「代誓」守护铠 |
 | systems | ms_pl_kkca_triumph | 「凯旋」号角 |
+| systems | ms_exo_cp_ordnance_sling | 弹药吊索 |
+| systems | ms_exo_cp_damiens_special | 达米安的提神饮料 |
+| systems | ms_exo_cp_unstable_ordnance | 不稳定炸药 |
+| systems | ms_exo_suldan_alaska_nhp | 阿拉斯卡级 NHP |
+| systems | ms_exo_iam_inertial_guidance_kit | 惯性制导套件 |
+| systems | ms_exo_iam_supply_cache_beacon | 补给储存信标 |
+| systems | ms_exo_iam_bounty_uplink | 赏金系统上行链路 |
+| systems | ms_exo_iam_iphigenia_shard | 伊菲革涅亚碎片 |
+| systems | ms_exo_tp_articulated_stripper | 多关节剥离器 |
+| systems | ms_exo_tp_hecate_nhp | 赫卡忒级 NHP |
+| systems | ms_exo_leg_marduk_nhp | 马尔杜克级 NHP |
+| systems | ms_exo_leg_inanna_nhp | 伊南娜级 NHP |
+| systems | ms_exo_leg_ereshkigal_nhp | 埃列什基伽勒级 NHP |
+| systems | ms_exo_leg_nergal_nhp | 涅伽尔级 NHP |
+| systems | ms_exo_echo_pulse_scanner | 回升脉冲矿物扫描仪 |
+| systems | ms_exo_card_counter_omex | 算牌_V7.7.7_最终.OMEX |
+| systems | ms_exo_puccini_code | “普契尼”紊乱编码 V.1.9.10 |
+| systems | ms_exo_giddyu9_r1d3r | G1DDYU9_R1D3R.特洛伊 |
+| systems | ms_exo_tem_static_charges | T.E.M. 静电炸药 |
+| systems | ms_exo_firebison_leather_paneling | 火野牛皮革嵌板 |
 | mods | wm_ext_seek_devour_canister | 寻索/吞噬密罐弹 |
 | mods | wm_piof_fragmentation_rounds | 分裂弹 |
 | mods | wm_ch_weapon_hardening | 武器硬化 |
@@ -736,6 +786,10 @@
 | mods | wm_ch_adaptive_weight | 自适应重量 |
 | mods | wm_pl_underslung | 下挂式冲击器 |
 | mods | wm_pl_optimized | 最优化工程 |
+| mods | wm_exo_tp_bootleg_uncle | “老爹级”伙伴/礼宾单元（山寨版） |
+| mods | wm_exo_bronco_hook | 烈马钩 |
+| mods | wm_exo_supercool_mod | 超冷模块 |
+| mods | wm_exo_icebreaker_mod | 冰破模块 |
 | core_bonuses | cb_ext_enhanced_system_upgrade | 增强系统升级 |
 | core_bonuses | cb_ext_quality_logistics | 高品质后勤 |
 | core_bonuses | cb_ext_kanggeduo_chassis | 康格多底盘 |
@@ -766,4 +820,19 @@
 | talents | t_ext_razorman | 剃刀人 |
 | talents | t_ext_sapper | 工兵 |
 | talents | t_ext_junker | 垃圾佬 |
+| pilot_gear | pg_exo_leg_casket_mobility_kit | 匣移动套件 |
+| pilot_gear | pg_exo_leg_backup_subaltern | 后备副官 |
+| pilot_gear | pg_exo_leg_subaltern_scuttling_charge | 副官自毁装药 |
+| pilot_gear | pg_exo_leg_legionspace_bridge | 军团空间桥接 |
+| pilot_gear | pg_exo_leg_dual_player_bypass | 双重_玩家_神经旁路 |
+| pilot_gear | pg_exo_leg_omnispectrum_scanner | 万物频谱扫描仪 |
+| pilot_gear | pg_exo_leg_scavenger_generator | 食腐兽发电器 |
+| pilot_gear | pg_exo_ipsn_ahab_grapple | IPS-N“亚哈”抓钩/系绳线 |
+| pilot_gear | pg_exo_scramble_grenade | 乱作一团榴弹 |
+| pilot_gear | pg_exo_portable_power_supply | 便携式电源设备 |
+| pilot_gear | pg_exo_brick_cilantro_soda | 布里克芫荽汽水 |
+| pilot_gear | pg_exo_agrilux_water_extractor | 阿格里奢华“活色生香”™ 水萃取器 |
+| pilot_gear | pg_exo_rmc_mining_charges | RMC 标准配发采矿炸药 |
+| pilot_gear | pg_exo_cloak_peregrine | 斗篷（佩瑞格林反 EM 徽章） |
+| tags | tg_exo_heavy_weight | 重量{VAL} |
 | weapons | mw_pl_underslung_data | 下挂式冲击器（附带武器） |

@@ -21,10 +21,9 @@ function foundryPilotData(p) {
 		return Number.isFinite(n) ? n : 0;
 	};
 	const itemName = (kind, x) => (x ? plain(kind, x) : "");
-	const isThirdPartyExotic = it => !!(it && it.exotic && !it.official);
 	const weaponState = (w, mod, m) => ({
 		id: foundryLid(w.id), loaded: true, destroyed: false, cascading: false, uses: limitedOf(w.tags, m, w),
-		mod: mod && !isThirdPartyExotic(mod) ? { id: foundryLid(mod.id), destroyed: false, cascading: false, uses: limitedOf(mod.tags, m, mod) } : null,
+		mod: mod ? { id: foundryLid(mod.id), destroyed: false, cascading: false, uses: limitedOf(mod.tags, m, mod) } : null,
 	});
 
 	// 技能触发：车卡器记加值（+2 / +4 / +6），COMP/CON 记等级（1–3）
@@ -41,14 +40,7 @@ function foundryPilotData(p) {
 	}
 	if (p.extraLicenseRanks) pilotNotes.push(`额外牌照等级 ${p.extraLicenseRanks}`);
 
-	const gearIds = ids => (ids || []).filter(id => {
-		if (!id || !GEAR[id]) return false;
-		if (isThirdPartyExotic(GEAR[id])) {
-			pilotNotes.push(`第三方战役驾驶员装备「${itemName("gear", GEAR[id])}」（${GEAR[id].pack_name || ""}）在 Foundry 中没有对应条目`);
-			return false;
-		}
-		return true;
-	}).map(id => ({ id: foundryLid(id), destroyed: false, uses: limitedOf(GEAR[id].tags) }));
+	const gearIds = ids => (ids || []).filter(id => id && GEAR[id]).map(id => ({ id: foundryLid(id), destroyed: false, uses: limitedOf(GEAR[id].tags) }));
 	const exportedCoreBonuses = p.coreBonuses.filter(id => CBS[id]).map(foundryLid);
 	const bg = BGS[p.background];
 
@@ -67,11 +59,6 @@ function foundryPilotData(p) {
 				const w = s && s.w && WEAPONS[s.w];
 				if (!w || !slotAccepts(mt, idx, state.slots).includes(w.mount)) return { size, weapon: null };
 				const mods = slotMods(s);
-				if (isThirdPartyExotic(w)) {
-					notes.push(`第三方异域武器（${T.mount[mt.type] || mt.type}挂载点）：${itemName("item", w)}（${w.pack_name || ""}）${mods.length ? `；模块：${mods.map(x => itemName("item", x)).join("、")}` : ""}`);
-					return { size, weapon: null };
-				}
-				if (mods[0] && isThirdPartyExotic(mods[0])) notes.push(`${itemName("item", w)} 的第三方异域改装：${itemName("item", mods[0])}（${mods[0].pack_name || ""}）`);
 				if (mods.length > 1) notes.push(`${itemName("item", w)} 的第二改装：${mods.slice(1).map(x => itemName("item", x)).join("、")}`);
 				const cw = configuredWeapon(w, m, s);
 				if (cw.selected_profile) notes.push(`${itemName("item", w)} 选用数据组：${cw.selected_profile}`);
@@ -83,20 +70,14 @@ function foundryPilotData(p) {
 		const integrated = integratedOf(f, p, m);
 		const integratedMounts = integrated.filter(x => x.mount).map(w => ({ weapon: weaponState(w, null, m) }));
 		const integratedSystems = integrated.filter(x => !x.mount).map(s => ({ id: foundryLid(s.id), destroyed: false, cascading: false, uses: limitedOf(s.tags, m, s) }));
-		const systems = m.systems.filter(id => {
-			const sys = SYSTEMS[id];
-			if (!sys) return false;
-			if (isThirdPartyExotic(sys)) {
-				notes.push(`第三方异域系统：${itemName("item", sys)}（${sys.sp || 0} SP · ${sys.pack_name || ""}）`);
-				return false;
-			}
-			return true;
-		}).map(id => ({ id: foundryLid(id), destroyed: false, cascading: false, uses: limitedOf(SYSTEMS[id].tags, m, SYSTEMS[id]) }));
+		const systems = m.systems.filter(id => SYSTEMS[id]).map(id => ({ id: foundryLid(id), destroyed: false, cascading: false, uses: limitedOf(SYSTEMS[id].tags, m, SYSTEMS[id]) }));
 
 		// 车卡器专用的配置
 		if (hasCB(p, "cb_kkca_signature_move") && m.signature && SYSTEMS[m.signature]) notes.push(`招牌动作（核心奖励）指定系统：${itemName("item", SYSTEMS[m.signature])}，SP −2`);
 		if (hasCB(p, "cb_overpower_caliber") && m.overpower) { const [key, idx] = m.overpower.split("|"); const w = WEAPONS[m.loadout[key]?.slots?.[+idx]?.w]; if (w) notes.push(`超功率口径（核心奖励）指定武器：${itemName("item", w)}`); }
 		if (hasCB(p, "cb_auto_stabilizing_hardpoints") && m.stabilized) notes.push(`自动稳定（核心奖励）挂载点：${m.stabilized}`);
+		if (hasCB(p, "cb_ic_truestrike_stabilizers") && m.truestrike) notes.push(`真击稳定器™（核心奖励）挂载点：${m.truestrike}`);
+		if (hasCB(p, "cb_ic_adaptive_solutions") && m.adaptiveHase && T.hase?.[m.adaptiveHase]) notes.push(`自适应方案™（核心奖励）+2 准度技能：${T.hase[m.adaptiveHase]}`);
 		if (m.systems.includes("ms_pl_sentry_drone") && m.sentryWeapon) {
 			const e = sentryWeapons(p, m).find(x => x.mount.key + "|" + x.i === m.sentryWeapon);
 			if (e) notes.push(`哨兵无人机部署时使用：${itemName("item", e.w)}`);

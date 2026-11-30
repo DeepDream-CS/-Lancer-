@@ -21,7 +21,7 @@ const ctx = vm.createContext({
 	document: { body: el(), addEventListener() {}, getElementById(id) { if (!elements.has(id)) elements.set(id, el()); return elements.get(id); }, querySelectorAll() { return []; }, createElement: () => ({ click() {} }) },
 	window: { scrollTo() {}, addEventListener() {} }, navigator: {}, confirm: () => true,
 });
-for (const file of ["data.js", "wizard.js", "cardexport.js", "rules.js", "glossary.js", "ui.js", "frame-catalog.js", "battlemap.js", "app.js", "foundry-export.js"])
+for (const file of ["data.js", "exotics-data.js", "wizard.js", "cardexport.js", "rules.js", "glossary.js", "ui.js", "frame-catalog.js", "battlemap.js", "app.js", "foundry-export.js"])
 	vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js", file), "utf8"), ctx, { filename: file });
 const run = code => vm.runInContext(code, ctx);
 
@@ -173,6 +173,77 @@ ok(extLo.mounts[0].lock === true && extLo.mounts[1].lock === false, "战术带�
 ok(extLo.integratedSystems.some(s => s.id === "ms_spaceborn_1"), "太空民 I 级导出 ms_spaceborn_1 内建系统");
 ok(extLo.systems.find(s => s.id === "ms_pattern_a_smoke_charges")?.uses === 5, "曲线球核心奖励为榴弹系统导出 +2 受限次数");
 ok(extExp.mechs[0].notes.includes("突击步枪") && !extExp.mechs[0].notes.includes("手枪"), "武器舱主武器模式下不导出残留的第二把副武器");
+
+// ---- 3c. 全部 120 项异域装备（官方 + 第三方：40 武器 / 38 系统 / 5 改装 / 37 驾驶员装备）原生导出并全量存在于 Foundry 内容包
+{
+	const exoCounts = JSON.parse(run("JSON.stringify({ w: window.LANCER_EXOTICS.weapons.length, s: window.LANCER_EXOTICS.systems.length, m: window.LANCER_EXOTICS.mods.length, g: window.LANCER_EXOTICS.pilot_gear.length })"));
+	ok(exoCounts.w + exoCounts.s + exoCounts.m + exoCounts.g === 120, `异域库共 120 项（实际 ${JSON.stringify(exoCounts)}）`);
+	// 导出全部 40 把异域武器（逐件按挂载尺寸装到适配机甲）
+	const exoWeapons = JSON.parse(run("JSON.stringify(window.LANCER_EXOTICS.weapons.map(w => ({ id: w.id, mount: w.mount })))"));
+	for (const w of exoWeapons) {
+		const expW = JSON.parse(run(`(() => {
+			const q = blankPilot(); q.ll = 6; q.exoticUnlocked = [${JSON.stringify(w.id)}];
+			const mm = blankMech(${w.mount === "Superheavy" ? '"mf_barbarossa"' : '"mf_standard_pattern_i_everest"'});
+			const mKey = ${w.mount === "Superheavy" ? '"m2"' : w.mount === "Heavy" ? '"m2"' : '"m0"'};
+			mm.loadout = { [mKey]: { slots: [{ w: ${JSON.stringify(w.id)} }], link: ${w.mount === "Superheavy" ? '"m0"' : '""'} } };
+			q.mechs = [mm];
+			return JSON.stringify(foundryPilotData(q));
+		})()`));
+		checkExport(`异域武器 ${w.id}`, expW);
+		const exportedWIds = expW.mechs[0].loadouts[0].mounts.flatMap(mt => mt.slots.map(s => s.weapon?.id)).filter(Boolean);
+		ok(exportedWIds.includes(w.id), `异域武器 ${w.id} 应原生导出到挂载槽位`);
+		ok(!/没有对应条目|第三方异域武器/.test(expW.mechs[0].notes), `异域武器 ${w.id} 不应退回文本备注`);
+	}
+	// 导出全部 38 项异域系统（打包在同一导出校验）
+	const exoSysIds = JSON.parse(run("JSON.stringify(window.LANCER_EXOTICS.systems.map(s => s.id))"));
+	const expSys = JSON.parse(run(`(() => {
+		const ids = ${JSON.stringify(exoSysIds)};
+		const q = blankPilot(); q.ll = 12; q.exoticUnlocked = ids;
+		const mm = blankMech("mf_standard_pattern_i_everest"); mm.systems = ids;
+		q.mechs = [mm];
+		return JSON.stringify(foundryPilotData(q));
+	})()`));
+	checkExport("全部 38 项异域系统", expSys);
+	const gotSysIds = new Set(expSys.mechs[0].loadouts[0].systems.map(s => s.id));
+	ok(exoSysIds.every(id => gotSysIds.has(id)), `全部 38 项异域系统均应原生导出（实际 ${gotSysIds.size}）`);
+	ok(!/第三方异域系统/.test(expSys.mechs[0].notes), "异域系统不应退回文本备注");
+
+	// 导出全部 5 项异域武器改装（配对各自兼容的武器）
+	const modPairs = [
+		["mw_bounder_class_comp_con", "mw_assault_rifle"],
+		["wm_exo_tp_bootleg_uncle", "mw_assault_rifle"],
+		["wm_exo_bronco_hook", "mw_tactical_knife"],
+		["wm_exo_supercool_mod", "mw_thermal_rifle"],
+		["wm_exo_icebreaker_mod", "mw_mortar"],
+	];
+	for (const [mid, wid] of modPairs) {
+		const expMod = JSON.parse(run(`(() => {
+			const q = blankPilot(); q.ll = 6; q.exoticUnlocked = [${JSON.stringify(mid)}];
+			const mm = blankMech("mf_standard_pattern_i_everest");
+			mm.loadout = { m0: { slots: [{ w: ${JSON.stringify(wid)}, mod: ${JSON.stringify(mid)} }], link: "" } };
+			q.mechs = [mm];
+			return JSON.stringify(foundryPilotData(q));
+		})()`));
+		checkExport(`异域改装 ${mid}`, expMod);
+		ok(expMod.mechs[0].loadouts[0].mounts[0].slots[0].weapon?.mod?.id === mid, `异域武器改装 ${mid} 应原生挂载到武器导出`);
+	}
+
+	// 导出全部 37 项异域驾驶员装备（Armor / Weapon / Gear）
+	const exoGear = JSON.parse(run("JSON.stringify(window.LANCER_EXOTICS.pilot_gear.map(g => ({ id: g.id, type: g.type })))"));
+	for (const g of exoGear) {
+		const expG = JSON.parse(run(`(() => {
+			const q = blankPilot(); q.ll = 6; q.exoticUnlocked = [${JSON.stringify(g.id)}];
+			if (${JSON.stringify(g.type)} === "Armor") q.gear.armor = ${JSON.stringify(g.id)};
+			else if (${JSON.stringify(g.type)} === "Weapon") q.gear.weapons = [${JSON.stringify(g.id)}, ""];
+			else q.gear.items = [${JSON.stringify(g.id)}, "", ""];
+			return JSON.stringify(foundryPilotData(q));
+		})()`));
+		checkExport(`异域驾驶员装备 ${g.id}`, expG);
+		const slotKey = g.type === "Armor" ? "armor" : g.type === "Weapon" ? "weapons" : "gear";
+		ok(expG.loadout[slotKey].some(x => x.id === g.id), `异域驾驶员装备 ${g.id}（${g.type}）应原生导出至 loadout.${slotKey}`);
+		ok(!/没有对应条目/.test(expG.history), `异域驾驶员装备 ${g.id} 不应退回驾驶员经历备注`);
+	}
+}
 
 // ---- 4. 角色卡页面有导出按钮
 const appJs = fs.readFileSync(path.join(ROOT, "assets/js/app.js"), "utf8");

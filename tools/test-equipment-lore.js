@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
 const root=path.join(__dirname,'..');
 const existing=fs.readFileSync(path.join(root,'tools/test-rules.js'),'utf8');
-const harness=existing.slice(0,existing.indexOf('const run=runtime();')).replace("'assets/js/data.js','assets/js/wizard.js'","'assets/js/data.js','assets/js/equipment-lore.js','assets/js/wizard.js'");
+const harness=existing.slice(0,existing.indexOf('const run=runtime();')).replace("'assets/js/data.js',","'assets/js/data.js','assets/js/equipment-lore.js',");
 const mod={exports:{}};new Function('require','__dirname','module',harness+';module.exports=runtime;')(require,__dirname,mod);
 const run=mod.exports();
 run("var lp=blankPilot();lp.ll=6;lp.licenses={mf_barbarossa:3};lp.mechs=[blankMech('mf_barbarossa')];lp.mechs[0].systems=['ms_flak_launcher'];db={pilots:[lp],current:lp.id,ignoreLimits:false}");

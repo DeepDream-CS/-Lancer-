@@ -37,7 +37,7 @@ function talentEquipment(p, field) {
     const active = [...ranks.filter(r => !r.exclusive), ...exclusive.slice(-1)];
     active.forEach(r => ids.push(...(r[field] || [])));
   }
-  return [...new Set(ids)].map(id => WEAPONS[id] || SYSTEMS[id]).filter(Boolean);
+  return [...new Set(ids)].map(id => WEAPONS[id] || SYSTEMS[id] || MODS[id]).filter(Boolean);
 }
 function evalPilotBonusVal(val, grit) {
   if (typeof val === 'number') return val;
@@ -280,6 +280,14 @@ function canModify(w, mod, mount, m) {
     const ranges = [...(w.range || []), ...(w.profiles || []).flatMap(pf => pf.range || [])];
     if (ranges.some(r => aoeTypes.includes(r.type))) return false;
   }
+  if (mod.restricted_range_types?.length) {
+    const ranges = [...(w.range || []), ...(w.profiles || []).flatMap(pf => pf.range || [])];
+    if (ranges.some(r => mod.restricted_range_types.includes(r.type))) return false;
+  }
+  if (mod.restricted_tags?.length) {
+    const tags = [...(w.tags || []), ...(w.profiles || []).flatMap(pf => pf.tags || [])];
+    if (tags.some(t => mod.restricted_tags.includes(t.id))) return false;
+  }
   if (mod.allowed_damage_types?.length) {
     const dmgs = [...(w.damage || []), ...(w.profiles || []).flatMap(pf => pf.damage || [])];
     if (!dmgs.some(d => mod.allowed_damage_types.includes(d.type))) return false;
@@ -334,10 +342,15 @@ function configuredWeapon(w, m, slot) {
 function effectiveProfile(w, profile, mod, p, m) {
   const base = w.select_profile ? w : (profile || w);
   const wtypes = mechWeaponTypes(w, m, base);
+  if (mod?.added_types?.length) for (const t of mod.added_types) if (!wtypes.includes(t)) wtypes.push(t);
   let rawRange = [...(base.range || w.range || [])];
   if (!base.no_bonuses && !w.no_bonus && !w.no_bonuses && mechHasTrait(m, '近威胁目标处理器') && wtypes.includes('Launcher')) {
     if (rawRange.some(r => r.type === 'Threat')) rawRange = rawRange.map(r => r.type === 'Threat' ? { ...r, val: Math.max(3, +r.val || 0) } : r);
     else rawRange.push({ type: 'Threat', val: 3 });
+  }
+  if (mod?.min_threat && !base.no_bonuses && !w.no_bonus && !w.no_bonuses) {
+    if (rawRange.some(r => r.type === 'Threat')) rawRange = rawRange.map(r => r.type === 'Threat' ? { ...r, val: Math.max(mod.min_threat, +r.val || 0) } : r);
+    else rawRange.push({ type: 'Threat', val: mod.min_threat });
   }
   const range = rawRange.map(r => {
     let value = Number(r.val);
@@ -366,15 +379,52 @@ function effectiveProfile(w, profile, mod, p, m) {
     if (t) tags[tags.indexOf(t)] = {...t, val: Math.max(5, +t.val || 0)};
     else tags.push({id:'tg_thrown',val:5});
   }
+  if (!base.no_bonuses && !w.no_bonus && !w.no_bonuses && mechHasTrait(m, '制导刀刃') && wtypes.includes('Melee') && ['Main', 'Auxiliary'].includes(w.mount)) {
+    if (!tags.some(t => t.id === 'tg_smart')) tags.push({ id: 'tg_smart' });
+    if (tags.some(t => t.id === 'tg_thrown') && !tags.some(t => t.id === 'tg_seeking')) tags.push({ id: 'tg_seeking' });
+  }
+  if (!base.no_bonuses && !w.no_bonus && !w.no_bonuses && mechHasTrait(m, '一臂之距') && wtypes.includes('Melee')) {
+    const thr = Number(range.find(r => r.type === 'Threat')?.val) || 1;
+    const kbIdx = tags.findIndex(x => x.id === 'tg_knockback' && Number.isFinite(+x.val));
+    if (kbIdx >= 0) tags[kbIdx] = { ...tags[kbIdx], val: +tags[kbIdx].val + thr };
+    else tags.push({ id: 'tg_knockback', val: thr });
+  }
   return {...base, range, tags: limitedTags(tags, p, m, w)};
+}
+function mk3DiffuserCone(w) {
+  const ranges = [...(w.range || []), ...(w.profiles?.[0]?.range || [])];
+  const line = ranges.find(r => r.type === 'Line');
+  if (line) {
+    const v = Number(line.val) || 0;
+    return v <= 5 ? 3 : v <= 10 ? 5 : 7;
+  }
+  const rng = ranges.find(r => r.type === 'Range');
+  if (rng) {
+    const v = Number(rng.val) || 0;
+    return v <= 10 ? 3 : v <= 20 ? 5 : 7;
+  }
+  return null;
 }
 function buildWeaponNote(p, m, entry) {
   const notes = [], w = entry.w;
+  const mods = entry.mods || (entry.mod ? (entry.mod.parts || [entry.mod]) : []);
   if (w.selected_profile) notes.push('打印数据：' + w.selected_profile);
   if (w.fusilier) notes.push('枪决：类型改为步枪并获得杀绝');
   if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '近威胁目标处理器') && (w.type === '???' || (w.types || [w.type]).includes('Launcher'))) notes.push('近威胁目标处理器：同时视为 CQB 武器（威胁3）');
+  if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '制导刀刃') && mechWeaponTypes(w, m).includes('Melee') && ['Main', 'Auxiliary'].includes(w.mount)) notes.push('制导刀刃：主/副近战武器获得智慧，投掷时额外获得导引');
+  if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '一臂之距') && mechWeaponTypes(w, m).includes('Melee')) notes.push('一臂之距：近战武器获得等同威胁值的击退');
+  if (mods.some(md => md.id === 'bnm_carbine_conversion_kit')) notes.push('卡宾枪改装套件：同时视为 CQB 武器（威胁 3）');
+  if (mods.some(md => md.id === 'bnm_mk3_beam_diffuser')) {
+    const cone = mk3DiffuserCone(w);
+    notes.push(`MK3 光束扩散器：范围模板转为锥形${cone ? ' ' + cone : ''}`);
+  }
+  if (entry.mount && ['Aux/Aux', 'Flex', 'Main/Aux'].includes(entry.mount.type) && w.id !== 'bnw_chain_blades') {
+    const siblings = (m.loadout?.[entry.mount.key]?.slots || []).filter((_, idx) => idx !== entry.i);
+    if (siblings.some(sl => sl?.w === 'bnw_chain_blades')) notes.push('同挂载点「链刃」：获得杀绝标签，触发杀绝时由链刃追加攻击');
+  }
   const noAtkRoll = w.no_attack || w.id === 'mw_gravity_gun' || w.id === 'mw_autopod' || w.id === 'mw_autogun';
   if (hasCB(p, 'cb_auto_stabilizing_hardpoints') && m.stabilized === entry.mount.key && !w.no_core_bonus && !noAtkRoll) notes.push('+1准度');
+  if (hasCB(p, 'cb_ic_truestrike_stabilizers') && m.truestrike === entry.mount.key && !w.no_core_bonus && !noAtkRoll) notes.push('真击稳定器：不受准度/难度影响');
   if (hasCB(p, 'cb_overpower_caliber') && m.overpower === `${entry.mount.key}|${entry.i}` && !w.no_core_bonus && !w.no_bonus_damage) notes.push('超功率口径：每轮一次，命中时+1d6额外伤害');
   const isRanged = mechWeaponTypes(w, m).some(t => t && t !== 'Melee');
   if (m.frame === 'mf_deaths_head' && isRanged && !noAtkRoll) notes.push('远程攻击掷骰+1');
@@ -433,6 +483,8 @@ function loadoutChecks(p, m) {
   const families = all.filter(x=>x.talent_item).map(x=>x.talent_id);
   if (new Set(families).size < families.length) error('同一天赋提供的装备不能重复安装或同时安装多个等级');
   if (hasCB(p,'cb_auto_stabilizing_hardpoints') && !mounts.some(mt=>mt.key===m.stabilized && !links.has(mt.key) && !(m.systems.includes('ms_pl_tactical_belt') && m.beltMount===mt.key) && mt.type!=='Integrated')) error('请为自稳定承力点选择一个可用的普通挂载点');
+  if (hasCB(p,'cb_ic_truestrike_stabilizers') && !mounts.some(mt=>mt.key===m.truestrike && !links.has(mt.key) && !(m.systems.includes('ms_pl_tactical_belt') && m.beltMount===mt.key) && mt.type!=='Integrated')) error('请为真击稳定器选择一个可用的普通挂载点');
+  if (hasCB(p,'cb_ic_adaptive_solutions') && !['hull','agi','sys','eng'].includes(m.adaptiveHase)) error('请为自适应方案指定一项机甲技能（HASE）');
   if (hasCB(p,'cb_mount_retrofitting') && !mounts.some(mt=>mt.retro)) error('请指定挂载点改装的目标');
   if (hasCB(p,'cb_kkca_signature_move') && !(m.systems.includes(m.signature) && SYSTEMS[m.signature])) error('请为招牌动作指定一个已安装的系统');
   if (hasCB(p,'cb_overpower_caliber') && !eq.some(e=>`${e.mount.key}|${e.i}`===m.overpower && e.mount.type!=='Integrated' && !e.w.no_core_bonus && !e.w.no_bonus_damage)) error('请为超功率口径指定一件可用武器');
@@ -452,10 +504,20 @@ function migratePilot(p, warn = []) {
       if (matches.length > 1) warn.push('超功率口径原来指向多个同名武器，请重新指定其中一件。');
     }
     for (const st of Object.values(m.loadout)) for (let i=0;i<st.slots.length;i++) {
-      const w = WEAPONS[st.slots[i]?.w];
+      const sl = st.slots[i];
+      if (!sl) continue;
+      const w = WEAPONS[sl.w];
       if (w?.talent_item && talentEquipment(p,'integrated').some(x=>x.talent_id===w.talent_id)) {
         st.slots[i]={w:'',mod:''};
         warn.push(`${plain('item',w)} 已改为天赋武器一体化，不再占用普通挂载点。`);
+        continue;
+      }
+      for (const mk of ['mod', 'mod2']) {
+        const md = MODS[sl[mk]];
+        if (md?.talent_item) {
+          const next = talentEquipment(p,'special_equipment').find(x=>x.talent_id===md.talent_id);
+          if (next) sl[mk] = next.id;
+        }
       }
     }
     m.systems = m.systems.filter(id => !talentEquipment(p,'integrated').some(x=>x.talent_id && x.talent_id===SYSTEMS[id]?.talent_id));

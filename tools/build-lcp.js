@@ -33,8 +33,8 @@ const PACKS = {
 		lcp: "lancer-cn-expansions.lcp", audit: "FVTT-LCP-AUDIT.md", todo: "zh-overrides.todo.json",
 		overrides: "zh-overrides.json", baseDirs: ["official"], kinds: EXT_KINDS, select: x => x.ext,
 		manifest: {
-			name: "枪骑兵简易车卡器：扩展内容（中文）", author: "DeepDream-CS", version: "1.6.5",
-			description: "简易车卡器收录的扩展骨架、装备、天赋与核心奖励（中文），以及官方模组与第三方书的 NPC 职业、模板与特性。官方补充书条目会覆盖 Foundry 自带的英文版；其余为新增内容。",
+			name: "枪骑兵简易车卡器：扩展内容（中文）", author: "DeepDream-CS", version: "1.7.0",
+			description: "简易车卡器收录的扩展骨架、装备、天赋、核心奖励、异域装备与异域 NHP（中文），以及官方模组与第三方书的 NPC 职业、模板与特性。官方补充书条目会覆盖 Foundry 自带的英文版；其余为新增内容。",
 		},
 	},
 	core: {
@@ -65,7 +65,9 @@ const ENUM = {
 // 车卡器独有字段：不写进 LCP（需要说明的会先转成文字）
 const BUILDER_ONLY = ["ext", "pack", "zh_name", "maker_note", "variant_of", "no_grit_hp", "no_license", "required_core_bonus",
 	"talent_item", "talent_id", "talent_rank", "professional_license", "select_profile", "max_mods", "mod_sp_discount",
-	"stack_tags", "restricted_types", "types", "efficient", "special_equipment", "reference_image"];
+	"stack_tags", "restricted_types", "types", "efficient", "special_equipment", "reference_image",
+	"exotic", "pack_name", "official", "counts_as_exotic", "is_nhp", "exotic_group", "exotic_pair_same_mount",
+	"pdf_page", "no_aoe", "allowed_damage_types", "exclusive_pilot_weapon", "madrigal_sub", "madrigal_suit", "no_bonus_damage"];
 
 // 显示在 Foundry 里的文字字段
 const TEXT_FIELDS = ["description", "effect", "on_hit", "on_crit", "on_attack", "terse", "mounted_effect", "detail", "trigger", "init",
@@ -79,6 +81,15 @@ function loadBuilderData() {
 	vm.createContext(ctx);
 	vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/data.js"), "utf8"), ctx);
 	return ctx.window.LANCER_DATA;
+}
+
+function loadExoticsData() {
+	const f = path.join(ROOT, "assets/js/exotics-data.js");
+	if (!fs.existsSync(f)) return { packs: [], weapons: [], systems: [], mods: [], pilot_gear: [] };
+	const ctx = { window: {} };
+	vm.createContext(ctx);
+	vm.runInContext(fs.readFileSync(f, "utf8"), ctx);
+	return ctx.window.LANCER_EXOTICS || { packs: [], weapons: [], systems: [], mods: [], pilot_gear: [] };
 }
 
 // 官方数据快照：baseDir 下若有 package.json 就是单个数据包（core），否则每个子目录是一个补充书（official）
@@ -168,12 +179,15 @@ function build(packId = "ext") {
 	const isCore = packId === "core";
 	const kinds = P.kinds;
 	const D = loadBuilderData();
+	const EXO = isCore ? { packs: [], weapons: [], systems: [], mods: [], pilot_gear: [] } : loadExoticsData();
 	const { byKind: OFF, packs } = loadOfficial(P.baseDirs[0], kinds);
 	const MAP = isCore ? {} : loadMap();
 	const RAW = isCore ? loadRaw(kinds) : null;
 	const OVERRIDES = loadOverrides(P.overrides);
 	const LORE = loadLore();
 	const Z = D.zh;
+	const coreTagIds = new Set((D.tags || []).map(t => t.id));
+	const customExoticTags = new Map();
 	const nk = s => String(s || "").replace(/’/g, "'");
 	const CJK = /[㐀-鿿]/;
 	const audit = { overlaid: [], added: [], numberDiffs: [], structure: [], english: [], fixes: [], notes: 0, mapErrors: [], overrides: 0, autoActions: [] };
@@ -191,7 +205,7 @@ function build(packId = "ext") {
 			case "frames": return frameZh(x);
 			case "talents": return Z.talents[x.name]?.name || x.name;
 			case "core_bonuses": return Z.cb[nk(x.name)]?.name || x.name;
-			case "pilot_gear": return Z.gear[x.name]?.name || x.name;
+			case "pilot_gear": return x.zh_name || Z.gear[x.name]?.name || x.name;
 			case "skills": return Z.skills[x.name.toLowerCase()]?.name || x.name;
 			case "tags": return x.name;
 			default: return x.zh_name || Z.gms[x.name]?.name || x.name;
@@ -207,14 +221,17 @@ function build(packId = "ext") {
 	const talentById = Object.fromEntries(D.talents.map(t => [t.id, t]));
 	const talentName = id => (talentById[id] ? nameOf("talents", talentById[id]) : id);
 	const itemName = id => {
-		for (const k of KINDS) { const x = D[k].find(y => y.id === id); if (x) return nameOf(k, x); }
+		for (const k of KINDS) {
+			const x = (D[k] || []).find(y => y.id === id) || (EXO[k] || []).find(y => y.id === id);
+			if (x) return nameOf(k, x);
+		}
 		return id;
 	};
 
 	const DMG = { Kinetic: "动能", Energy: "能量", Explosive: "爆炸", Heat: "热度", Burn: "燃烧", Variable: "可变" };
 	const RNG = { Range: "射程", Threat: "威胁", Thrown: "投掷", Line: "线形", Cone: "锥形", Blast: "溅射", Burst: "爆发" };
 	const WTYPE = { Rifle: "步枪", Cannon: "大炮", Launcher: "发射器", CQB: "CQB", Nexus: "巢房", Melee: "近战" };
-	const tagText = t => { const d = D.tags.find(x => x.id === t.id); return d ? d.name.replace("{VAL}", t.val ?? "") : t.id; };
+	const tagText = t => { if (t?.name) return t.name.replace("{VAL}", t.val ?? ""); const d = D.tags.find(x => x.id === t.id); return d ? d.name.replace("{VAL}", t.val ?? "") : t.id; };
 	const profileText = pf => [pf.type && WTYPE[pf.type], (pf.range || []).map(r => `${RNG[r.type] || r.type} ${r.val}`).join("，"),
 		(pf.damage || []).map(d => `${d.val} ${DMG[d.type] || d.type}`).join(" + "), (pf.tags || []).map(tagText).join("、")].filter(Boolean).join("；");
 
@@ -242,12 +259,18 @@ function build(packId = "ext") {
 			if (x.types && x.types.length > 1) n.push(`同时视为${x.types.map(t => WTYPE[t] || t).join("与")}武器。`);
 			if (x.select_profile) n.push("装备时选定一组数据，之后固定使用该组。");
 			if (x.max_mods === 2) n.push(`可安装两个武器改装${x.mod_sp_discount ? `，每个改装 SP -${x.mod_sp_discount}（最低 1）` : ""}。`);
+			if (x.exotic_pair_same_mount) n.push(`与「${itemName(x.exotic_pair_same_mount)}」装在同一挂载点时合占 1 件异域装备上限。`);
+			if (x.id === "mw_exo_iam_acr4_changeling") n.push("实际伤害为 Xd6+6 能量（X = 与目标间距离 ÷ 5 向上取整）；启用 lancer-cn 模组时自动按实时距离展开，未启用时默认以 1d6+6 占位。");
+			if (x.id === "mw_exo_unidentified_combat_object") n.push("场景开始或「敲打法维修」时掷 3d6 决定实际威胁、动能伤害（第 2 骰 +1）与场景效果；Foundry 默认以威胁 1 / 1d6+1 动能占位以免掷骰报错。");
 		}
 		if (kind === "mods") {
 			if (x.stack_tags) n.push("同名数值标签与武器原有标签相加（例如击退 +1），而不是另列一个标签。");
 			if (x.restricted_types) n.push(`不能安装到${x.restricted_types.map(t => WTYPE[t] || t).join("、")}武器。`);
+			if (x.no_aoe) n.push("不能安装到带溅射、爆发、线形或锥形标签的武器。");
+			if (x.allowed_damage_types?.length) n.push(`仅限造成${x.allowed_damage_types.map(t => DMG[t] || t).join("、")}伤害的武器。`);
 			for (const pf of x.profiles || []) n.push(`附加武器数据「${pf.name}」：${profileText(pf)}。`);
 		}
+		if (x.exotic && !x.official) n.push(`第三方异域装备（来源：《${x.pack_name || x.pack}》）。`);
 		if (kind === "core_bonuses" && /^cb_kkca_(private_tutor|signature_move)$/.test(x.id)) n.push("车卡器会自动计算此核心奖励的效果；Foundry 需手动记录。");
 		return n;
 	}
@@ -265,6 +288,13 @@ function build(packId = "ext") {
 		for (const a of list || []) {
 			if (!a.name && fallbackName) a.name = fallbackName;
 			if (a.activation && !ENUM.activation.includes(a.activation)) { audit.fixes.push(`${where}「${a.name}」动作类型 ${a.activation} → Quick`); a.activation = "Quick"; }
+			if (typeof a.frequency === "string" && a.frequency.trim()) {
+				const fm = a.frequency.trim().match(/^(\d+)\s*\/\s*([a-z]+)$/i);
+				if (fm) {
+					const normP = fm[2][0].toUpperCase() + fm[2].slice(1).toLowerCase();
+					if (ENUM.period.includes(normP)) a.frequency = `${fm[1]}/${normP}`;
+				}
+			}
 			if (!freqOk(a.frequency)) {
 				audit.fixes.push(`${where}「${a.name}」频率「${a.frequency}」Foundry 无法解析，改写进说明`);
 				a.detail = `（${a.frequency}）${a.detail || ""}`;
@@ -300,8 +330,36 @@ function build(packId = "ext") {
 	function fixDeployables(list, where) {
 		for (const d of list || []) { fixActions(d.actions, where + " 部署物"); fixDeployableStats(d, where); for (const f of TEXT_FIELDS) if (d[f]) d[f] = html(d[f]); }
 	}
+	function normalizeCustomTags(o) {
+		if (Array.isArray(o)) return o.forEach(normalizeCustomTags);
+		if (!o || typeof o !== "object") return;
+		for (const tf of ["tags", "added_tags"]) {
+			if (!Array.isArray(o[tf])) continue;
+			o[tf] = o[tf].map(t => {
+				if (!t || typeof t !== "object" || !t.id) return t;
+				if (!coreTagIds.has(t.id) && !OFF.tags?.has(t.id) && t.name) {
+					if (!customExoticTags.has(t.id)) {
+						customExoticTags.set(t.id, {
+							id: t.id,
+							name: t.name,
+							description: t.description || t.name,
+						});
+					}
+					const ref = { id: t.id };
+					if (t.val !== undefined) ref.val = t.val;
+					return ref;
+				}
+				return t;
+			});
+		}
+		for (const v of Object.values(o)) if (v && typeof v === "object") normalizeCustomTags(v);
+	}
 	function finalize(item, kind) {
+		if (kind === "weapons" && item.no_bonus_damage) item.no_bonus = true;
+		if (kind === "pilot_gear") delete item.source;
+		else if (item.source === "EXOTIC_3P") item.source = "EXOTIC";
 		for (const k of BUILDER_ONLY) delete item[k];
+		normalizeCustomTags(item);
 		if (item.actions && !Array.isArray(item.actions)) item.actions = [item.actions];
 		const where = item.id;
 		fixActions(item.actions, where, item.name);
@@ -315,7 +373,17 @@ function build(packId = "ext") {
 		}
 		if (kind === "weapons") {
 			if (!ENUM.weaponSize.includes(item.mount)) { audit.fixes.push(`${where} 挂载 ${item.mount} → Main`); item.mount = "Main"; }
+			if (item.id === "mw_exo_iam_acr4_changeling") {
+				for (const d of item.damage || []) if (String(d.val).toLowerCase() === "xd6+6") d.val = "1d6+6";
+			}
+			if (item.id === "mw_exo_unidentified_combat_object") {
+				for (const r of item.range || []) if (!Number.isInteger(Number(r.val))) r.val = 1;
+				for (const d of item.damage || []) if (/\?/.test(String(d.val))) d.val = "1d6+1";
+			}
 			for (const pf of item.profiles || []) { fixActions(pf.actions, where); for (const f of TEXT_FIELDS) if (pf[f]) pf[f] = html(pf[f]); }
+		}
+		if (kind === "systems" && item.id === "ms_exo_tem_static_charges") {
+			for (const d of item.deployables || []) if (d.name === "放电地雷") d.name = "T.E.M. 放电地雷";
 		}
 		if (kind === "systems" && !ENUM.systemType.includes(item.type)) { if (item.type) audit.fixes.push(`${where} 系统类型 ${item.type} → System`); item.type = "System"; }
 		if (kind === "talents") for (const r of item.ranks) { fixActions(r.actions, where); fixDeployables(r.deployables, where); delete r.special_equipment; }
@@ -334,6 +402,7 @@ function build(packId = "ext") {
 
 	function licenseFields(x) {
 		if (x.professional_license) return { license: x.license, license_id: x.professional_license, license_level: x.license_level };
+		if (x.exotic && !x.license) return { license_level: x.license_level ?? 0 };
 		if (x.talent_item || !x.license) return { license: x.license || "", license_level: x.license_level ?? 0 };
 		if (x.license === "GMS") return { license: "GMS", license_level: x.license_level ?? 0 };
 		const fid = licByName[x.license];
@@ -624,7 +693,7 @@ function build(packId = "ext") {
 			if (x.core_system.active_deployables) overlayText(item.core_system, { deployables: x.core_system.active_deployables }, where + " 核心系统");
 		}
 		if (kind === "weapons") {
-			takeValue(item, x, "sp", "SP");
+			takeValue(item, x, "sp", "SP", (a, b) => (a ?? 0) === (b ?? 0));
 			if (x.mount && ENUM.weaponSize.includes(x.mount)) takeValue(item, x, "mount", "挂载");
 			const op = item.profiles || [], bp = x.profiles || [];
 			const topTagIds = new Set((item.tags || []).map(t => t.id));
@@ -647,7 +716,14 @@ function build(packId = "ext") {
 				takeList(item, x, "damage", x.damage, "伤害", o => o.damage); takeList(item, x, "range", x.range, "射程", o => o.range); takeTags(item, x, x.tags, "tags", o => o.tags);
 			}
 		}
-		if (["systems", "mods"].includes(kind)) { takeValue(item, x, "sp", "SP"); takeTags(item, x, x.tags, "tags", o => o.tags); }
+		if (["systems", "mods"].includes(kind)) {
+			takeValue(item, x, "sp", "SP");
+			takeTags(item, x, x.tags, "tags", o => o.tags);
+			if (kind === "systems" && !item.type && x.type && ENUM.systemType.includes(x.type)) item.type = x.type;
+		}
+		if (x.exotic && !(item.actions || []).length && (x.actions || []).length) {
+			item.actions = clone(x.actions);
+		}
 		if (kind === "talents") {
 			const zh = D.zh.talents[x.name];
 			if (zh?.desc) item.description = zh.desc;
@@ -686,8 +762,11 @@ function build(packId = "ext") {
 	// ---- 主流程
 	const out = Object.fromEntries(kinds.map(k => [k, []]));
 	for (const kind of kinds) {
-		for (const x of (D[kind] || []).filter(P.select)) {
-			const target = isCore ? (OFF[kind].has(x.id) ? x.id : null) : MAP[x.id];
+		const srcList = [...(D[kind] || []).filter(P.select), ...(!isCore && Array.isArray(EXO[kind]) ? EXO[kind] : [])];
+		for (const x of srcList) {
+			const target = isCore
+				? (OFF[kind].has(x.id) ? x.id : null)
+				: (MAP[x.id] || (x.exotic && x.official && OFF[kind]?.has(x.id) ? x.id : null));
 			// 车卡器有、Foundry 的 lancer-data 没有的标签照常新增；其他类别缺失说明数据版本对不上
 			if (isCore && !target && kind !== "tags") { audit.mapErrors.push(`核心条目 ${x.id} 不在 Foundry 的 lancer-data 中`); continue; }
 			if (target) {
@@ -699,6 +778,13 @@ function build(packId = "ext") {
 				out[kind].push(convert(kind, x));
 				audit.added.push({ kind, id: x.id, name: nameOf(kind, x) });
 			}
+		}
+	}
+	if (!isCore && kinds.includes("tags") && customExoticTags.size) {
+		for (const [tid, tagDef] of customExoticTags) {
+			if (out.tags.some(t => t.id === tid)) continue;
+			out.tags.push(tagDef);
+			audit.added.push({ kind: "tags", id: tid, name: tagDef.name });
 		}
 	}
 	if (!isCore) {

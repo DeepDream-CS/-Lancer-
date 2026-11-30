@@ -1,6 +1,6 @@
 "use strict";
 // UI-only state stays separate from character exports.
-const uiState = { talentQuery: '', selectedTalents: false, systemQuery: '', frame: { q: '', maker: '', role: '', src: '', unlocked: false } };
+const uiState = { talentQuery: '', selectedTalents: false, systemQuery: '', frame: { q: '', maker: '', role: '', src: '', book: '', groupBy: 'maker', unlocked: false } };
 
 // ---------- 骨架筛选（机甲页选单与引导式「选择骨架」共用） ----------
 function frameMatches(f, p) {
@@ -9,22 +9,42 @@ function frameMatches(f, p) {
   if (s.role && !f.mechtype.includes(s.role)) return false;
   if (s.src === 'core' && f.ext) return false;
   if (s.src === 'ext' && !f.ext) return false;
+  if (s.src === 'official' && f.official === false) return false;
+  if (s.src === 'official_ext' && f.book_group !== 'official_ext') return false;
+  if (s.src === 'official_mod' && f.book_group !== 'official_mod') return false;
+  if (s.src === 'thirdparty' && f.book_group !== 'thirdparty') return false;
   if (s.src === 'variant' && !f.variant_of) return false;
   if (s.src === 'license' && (!f.ext || f.variant_of || f.no_license)) return false;
+  if (s.book && f.book_id !== s.book) return false;
   if (s.unlocked && !frameAvailable(p, f)) return false;
   const q = s.q.trim().toLocaleLowerCase();
   if (!q) return true;
+  const bi = typeof frameBookInfo === 'function' ? frameBookInfo(f) : null;
   const text = [frameName(f), f.name, f.variant_of ? frameName(FRAMES[f.variant_of]) : '', ...f.mechtype.map(r => T.role[r] || r),
-    ...f.traits.map(t => t.name), f.core_system?.name, f.core_system?.active_name, f.pack, f.source].join(' ').toLocaleLowerCase();
+    ...f.traits.map(t => t.name), f.core_system?.name, f.core_system?.active_name, f.pack, bi?.short, bi?.groupLabel, bi?.file, f.source].join(' ').toLocaleLowerCase();
   return text.includes(q);
 }
-const frameFilterActive = () => { const s = uiState.frame; return !!(s.q.trim() || s.maker || s.role || s.src || s.unlocked); };
+const frameFilterActive = () => { const s = uiState.frame; return !!(s.q.trim() || s.maker || s.role || s.src || s.book || s.unlocked); };
+function frameBookSelectOptions(cur) {
+  const books = D.frame_books || [];
+  const groups = D.frame_book_groups || [];
+  if (!books.length) return '<option value="">全部规则书</option>';
+  const counts = {};
+  for (const f of D.frames) counts[f.book_id] = (counts[f.book_id] || 0) + 1;
+  const activeCount = books.filter(b => counts[b.id]).length;
+  return '<option value="">全部规则书（' + activeCount + ' 本）</option>' + groups.map(g => {
+    const list = books.filter(b => b.group === g.id && counts[b.id]);
+    if (!list.length) return '';
+    return `<optgroup label="${esc(g.label)}">${list.map(b => `<option value="${esc(b.id)}" ${b.id === cur ? 'selected' : ''}>${esc(b.name)}（${counts[b.id]}）</option>`).join('')}</optgroup>`;
+  }).join('');
+}
 function frameToolbar() {
   const s = uiState.frame, sel = (ui, cur, opts) => `<select data-ui="${ui}">${opts.map(([v, t]) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
-  return `<div class="catalog-toolbar frame-toolbar"><label class="search-field"><span>查找骨架</span><input type="search" data-ui="frameSearch" value="${esc(s.q)}" placeholder="名称、特征、核心系统或定位"></label>
+  return `<div class="catalog-toolbar frame-toolbar"><label class="search-field"><span>查找骨架</span><input type="search" data-ui="frameSearch" value="${esc(s.q)}" placeholder="名称、规则书、特征、核心系统或定位"></label>
     <label class="filter-field"><span>厂商</span>${sel('frameMaker', s.maker, [['', '全部厂商'], ...MAKERS.map(m => [m, makerName(m)])])}</label>
     <label class="filter-field"><span>定位</span>${sel('frameRole', s.role, [['', '全部定位'], ...Object.entries(T.role)])}</label>
-    <label class="filter-field"><span>来源</span>${sel('frameSrc', s.src, [['', '全部'], ['core', '核心规则书'], ['ext', '扩展（全部）'], ['license', '扩展授权骨架'], ['variant', '变体骨架']])}</label>
+    <label class="filter-field"><span>来源</span>${sel('frameSrc', s.src, [['', '全部来源'], ['official', '官方（全部）'], ['core', '　└ 核心规则书'], ['official_ext', '　└ 官方扩展'], ['official_mod', '　└ 官方模组'], ['thirdparty', '第三方扩展与模组'], ['ext', '全部扩展'], ['license', '扩展授权骨架'], ['variant', '变体骨架']])}</label>
+    <label class="filter-field"><span>规则书</span><select data-ui="frameBook">${frameBookSelectOptions(s.book)}</select></label>
     <label class="chk"><input type="checkbox" data-ui="frameUnlocked" ${s.unlocked ? 'checked' : ''}>只看可用</label>
     <button data-ui="resetFrames" ${frameFilterActive() ? '' : 'disabled'}>重置</button><span class="muted" data-frame-count role="status"></span></div>
     <p class="empty-state" data-frame-empty hidden>没有符合条件的骨架，试试其他条件或重置筛选。</p>`;
@@ -123,16 +143,18 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   if(e.target.dataset.ui==='selectedTalents'){uiState.selectedTalents=e.target.checked;filterTalents();}
-  const fk={frameMaker:'maker',frameRole:'role',frameSrc:'src'}[e.target.dataset.ui];
+  const fk={frameMaker:'maker',frameRole:'role',frameSrc:'src',frameBook:'book'}[e.target.dataset.ui];
   if(fk){uiState.frame[fk]=e.target.value;filterFrames();}
   if(e.target.dataset.ui==='frameUnlocked'){uiState.frame.unlocked=e.target.checked;filterFrames();}
   if(e.target.id==='sysAdd'){const b=document.querySelector('[data-act="addSys"]');if(b)b.disabled=!e.target.value;}
 });
 document.addEventListener('click',e=>{
-  const action=e.target.closest('[data-ui]')?.dataset.ui;
+  const btnEl=e.target.closest('[data-ui]');
+  const action=btnEl?.dataset.ui;
   if(action==='resetTalents') {uiState.talentQuery='';uiState.selectedTalents=false;render();document.querySelector('[data-ui="talentSearch"]')?.focus();}
   if(action==='disableGM'){db.ignoreLimits=false;render();}
-  if(action==='resetFrames'){uiState.frame={q:'',maker:'',role:'',src:'',unlocked:false};const root=document.querySelector('.frame-catalog');if(root){root.querySelectorAll('[data-ui]').forEach(el=>{if(el.tagName==='INPUT'){if(el.type==='checkbox')el.checked=false;else el.value='';}if(el.tagName==='SELECT')el.value='';});filterFrames();}else render();document.querySelector('[data-ui="frameSearch"]')?.focus();}
+  if(action==='frameGroupBy'){uiState.frame.groupBy=btnEl.dataset.group==='book'?'book':'maker';filterFrames();return;}
+  if(action==='resetFrames'){const gb=uiState.frame.groupBy||'maker';uiState.frame={q:'',maker:'',role:'',src:'',book:'',groupBy:gb,unlocked:false};const root=document.querySelector('.frame-catalog');if(root){root.querySelectorAll('[data-ui]').forEach(el=>{if(el.tagName==='INPUT'){if(el.type==='checkbox')el.checked=false;else el.value='';}if(el.tagName==='SELECT')el.value='';});filterFrames();}else render();document.querySelector('[data-ui="frameSearch"]')?.focus();}
   const menu=document.getElementById('characterMenu');
   if(menu && (!e.target.closest('.character-menu') || e.target.closest('button'))) menu.open=false;
 });
@@ -198,7 +220,7 @@ function getGlossary() {
   return (glossaryCache = { list, re: new RegExp(patterns.map(p => `(${p.src})`).join('|'), 'g'), byIdx: patterns.map(p => p.i), cats: [...new Set(list.map(g => g.cat))] });
 }
 // 不在这些位置标记术语：表单控件、按钮、标题、名称等
-const TERM_SKIP = 'select,option,textarea,input,button,script,style,summary,h1,h2,h3,h4,h5,a,label,.term,.tag,.stepper,.li-title,.blk-h,.mount-h,.rank-h,.lic-head,.lic-rank-h,.mfr,.gear-label,.pick b,.eyebrow,.glossary,.wt-name,.stat,.mech-sticky-bar,.play-tracker,.play-src,.ep-card-title,.ep-origin,.ux-subnav,.exo-card-title,.exo-badges,.exo-pack-title,.exo-kpi,.exo-meta,.exo-prof-list,.exo-list-meta';
+const TERM_SKIP = 'select,option,textarea,input,button,script,style,summary,h1,h2,h3,h4,h5,a,label,.term,.tag,.stepper,.li-title,.blk-h,.mount-h,.rank-h,.lic-head,.lic-rank-h,.mfr,.gear-label,.pick b,.eyebrow,.glossary,.wt-name,.stat,.mech-sticky-bar,.play-tracker,.play-src,.ep-card-title,.ep-origin,.ux-subnav,.exo-card-title,.exo-badges,.exo-pack-title,.exo-kpi,.exo-meta,.exo-prof-list,.exo-list-meta,.fc-source,.fc-cur-source';
 // 动作、可展开物标题里的说明部分（「快速动作」「可展开 · 大小1 · 10 HP」）仍要标记，名称不标
 const termSkipped = el => { const sk = el?.closest(TERM_SKIP); return !!sk && !(sk.matches('.blk-h') && el.closest('.blk-h > .muted') && !sk.parentElement?.closest(TERM_SKIP)); };
 function highlightTerms(root) {

@@ -156,7 +156,8 @@ function checkPack(packId) {
 	}
 
 	// 车卡器独有字段与说明块不应留在内容包里
-	const builderOnly = ["ext", "pack", "zh_name", "variant_of", "talent_item", "professional_license", "active_deployables", "special_equipment"];
+	const builderOnly = ["ext", "pack", "zh_name", "variant_of", "talent_item", "professional_license", "active_deployables", "special_equipment",
+		"exotic", "counts_as_exotic", "exotic_pair_same_mount", "no_bonus_damage", "madrigal_suit", "allowed_damage_types"];
 	for (const k of kinds) for (const x of out[k]) {
 		const json = JSON.stringify(x);
 		for (const f of builderOnly) ok(!json.includes(`"${f}":`), `${x.id} 残留车卡器字段 ${f}`);
@@ -271,7 +272,7 @@ function checkPack(packId) {
 	ok(kang && /康格多底盘/.test(kang.description), "康格多应注明需要核心奖励");
 	const plItem = out.weapons.find(w => w.id === "mw_pl_buckler");
 	ok(plItem && plItem.license_id === "pl_ips_vanguard" && /专业牌照/.test(plItem.effect + plItem.description), "专业牌照装备应注明专业牌照");
-	ok(audit.overlaid.length === 110, `扩展包应覆盖 110 个官方条目（含 ms_spaceborn_1 与 tg_efficient），实际 ${audit.overlaid.length}`);
+	ok(audit.overlaid.length === 166, `扩展包应覆盖 166 个官方条目（含 56 项官方异域、ms_spaceborn_1 与 tg_efficient），实际 ${audit.overlaid.length}`);
 	const chomoNote = out.frames.find(f => f.id === "mf_chomolungma")?.description || "";
 	ok(/GMS 变体骨架：牌照等级 0 起即可使用/.test(chomoNote) && !/牌照等级 2 可用/.test(chomoNote), "GMS 变体骨架（珠穆朗玛 / 萨加玛塔）不应误标牌照等级 2");
 	const atlas = out.frames.find(f => f.id === "mf_atlas");
@@ -302,6 +303,48 @@ function checkPack(packId) {
 		cometMoth && cometMoth.core_system?.active_name === "天眼" && /你所处高度高于他们的/.test(cometMoth.core_system?.active_effect || ""),
 		"彗尾蛾（mf_ext_comet_moth）核心主动「天眼」应校准为按相对高度与感应/视线判定的自由动作"
 	);
+	// 全部 120 项异域装备（56 官方覆盖 + 64 第三方新增）与自定义标签 tg_exo_heavy_weight 完整入包校验
+	{
+		const vm = require("vm");
+		const exoCtx = { window: {} };
+		vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/js/exotics-data.js"), "utf8"), exoCtx);
+		const EXO = exoCtx.window.LANCER_EXOTICS;
+		const exoKinds = ["weapons", "systems", "mods", "pilot_gear"];
+		const exoTotal = exoKinds.reduce((n, k) => n + EXO[k].length, 0);
+		ok(exoTotal === 120, `异域数据应含 120 条（实际 ${exoTotal}）`);
+		const overlaidSet = new Set(audit.overlaid.map(o => o.target));
+		const addedSet = new Set(audit.added.map(a => a.id));
+		for (const k of exoKinds) {
+			for (const e of EXO[k]) {
+				const got = out[k].find(x => x.id === e.id);
+				ok(got && CJK.test(got.name), `异域 ${k} ${e.id} 应以中文名导出到扩展 LCP（实际 ${got?.name}）`);
+				if (e.official) ok(overlaidSet.has(e.id), `官方异域 ${e.id} 应计入覆盖官方条目`);
+				else ok(addedSet.has(e.id), `第三方异域 ${e.id} 应计入新增条目`);
+				if (k === "pilot_gear") ok(!got?.source, `异域驾驶员装备 ${e.id} 不应带 source 字段`);
+				else ok(got?.source === "EXOTIC", `异域 ${k} ${e.id} 的 source 应归一为 EXOTIC（实际 ${got?.source}）`);
+			}
+		}
+		ok(audit.english.length === 0, `扩展包导入全部异域装备后不应存在残留英文（实际 ${audit.english.length}）`);
+		const hwTag = (out.tags || []).find(t => t.id === "tg_exo_heavy_weight");
+		ok(hwTag && hwTag.name === "重量{VAL}" && CJK.test(hwTag.description), "扩展包应导出自定义异域标签 tg_exo_heavy_weight（重量{VAL}）");
+		const magna = out.weapons.find(w => w.id === "mw_exo_magna_ferrum");
+		ok(magna && magna.tags.some(t => t.id === "tg_exo_heavy_weight" && t.val === 10 && !t.name), "玛格纳·费鲁姆应以标准标签引用 tg_exo_heavy_weight=10");
+		const woe = out.weapons.find(w => w.id === "mw_exo_woe_wind");
+		ok(woe && woe.no_bonus === true, "悲恸之风（mw_exo_woe_wind）应转换 no_bonus_damage → Foundry no_bonus: true");
+		const changeling = out.weapons.find(w => w.id === "mw_exo_iam_acr4_changeling");
+		ok(changeling && changeling.damage?.[0]?.val === "1d6+6", "ACR-4 调换儿在 LCP 中应使用可掷占位公式 1d6+6 以免未启模组时掷骰崩溃");
+		const uco = out.weapons.find(w => w.id === "mw_exo_unidentified_combat_object");
+		ok(uco && uco.range?.[0]?.val === 1 && uco.damage?.[0]?.val === "1d6+1", "不明战斗对象在 LCP 中应将 ??? 占位修正为合法整数射程 1 与可掷公式 1d6+1");
+		const tem = sysById("ms_exo_tem_static_charges");
+		ok(tem && tem.deployables?.[0]?.name === "T.E.M. 放电地雷", "T.E.M. 静电炸药的部署物应更名为 T.E.M. 放电地雷避免与电离炸药重名覆盖");
+		const champ = sysById("ms_champions_favor");
+		ok(champ && champ.type === "Shield" && champ.tags.some(t => t.id === "tg_shield"), "冠军之恩典覆盖官方后应保留 Shield 类型与 tg_shield 标签");
+		const snap = sysById("ms_exo_snapdragon_launcher");
+		const mesm = sysById("ms_mesmertrance_dampener");
+		ok(snap?.actions?.length === 1 && mesm?.actions?.length === 1, "骁龙发射装置与梅斯默迷幻阻尼器覆盖官方后应补齐可执行动作按钮");
+		const ent = sysById("ms_entangled_co-consciousness_rig");
+		ok(ent && CJK.test(ent.actions?.[0]?.description || ""), "纠缠共感中控动作风味描述应已汉化无残留英文");
+	}
 }
 
 // ---- 核心规则书
