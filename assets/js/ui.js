@@ -117,7 +117,7 @@ function changeFrame(m,id) {
   if(m.frame===id) return true;
   const equipped=Object.values(m.loadout).some(s=>s.slots?.some(slot=>slot.w));
   if(equipped&&!confirm('切换骨架会清空当前机甲的武器挂载与挂载点设置。系统会保留。\n\n建议先通过「角色管理」复制角色或导出备份。确定切换吗？')) return false;
-  m.frame=id; m.loadout={}; m.retrofit=-1; m.stabilized=''; m.overpower=''; m.beltMount=''; m.sentryWeapon='';
+  m.frame=id; m.loadout={}; m.retrofit=-1; m.stabilized=''; m.truestrike=''; m.overpower=''; m.extraModSlot=''; m.narrowband=''; m.integratedMods={}; m.beltMount=''; m.sentryWeapon='';
   return true;
 }
 function enhanceUI() {
@@ -326,12 +326,13 @@ function weaponEffectHtml(w) {
 }
 function weaponTableMatches(w, p) {
   const s = weaponTableState, o = weaponOrigin(w);
+  const wtypes = w.types?.length ? w.types : [w.type];
   if (s.mount && w.mount !== s.mount) return false;
-  if (s.type && w.type !== s.type) return false;
+  if (s.type && !wtypes.includes(s.type)) return false;
   if (s.src === 'ext' ? !w.ext : s.src === 'core' ? w.ext : s.src && o.key !== s.src) return false;
   if (s.avail && !(w.source ? itemAvailable(p, w) : true)) return false;
   const q = s.q.trim().toLocaleLowerCase();
-  return !q || `${plain('item', w)} ${w.name} ${o.text} ${T.wtype[w.type] || ''} ${stripHtml(weaponEffectHtml(w))} ${tagsPlain(w.tags)}`.toLocaleLowerCase().includes(q);
+  return !q || `${plain('item', w)} ${w.name} ${o.text} ${wtypes.map(t => T.wtype[t] || '').join(' ')} ${stripHtml(weaponEffectHtml(w))} ${tagsPlain(w.tags)}`.toLocaleLowerCase().includes(q);
 }
 function renderWeaponTable() {
   const box = document.getElementById('weaponTable');
@@ -356,7 +357,7 @@ function renderWeaponTable() {
   box.querySelector('.wt-body').innerHTML = rows.length ? rows.map(w => {
     const o = weaponOrigin(w), ok = !w.source || itemAvailable(p, w);
     return `<tr class="${ok ? '' : 'locked'}"><td class="wt-name"><b>${esc(plain('item', w))}</b>${extBadge(w)}${plain('item', w) !== w.name ? `<small>${esc(w.name)}</small>` : ''}</td>
-      <td>${esc(o.text)}</td><td>${esc(T.mount[w.mount] || w.mount)}</td><td>${esc(T.wtype[w.type] || (w.type === '???' ? '特殊' : w.type))}</td>
+      <td>${esc(o.text)}</td><td>${esc(T.mount[w.mount] || w.mount)}</td><td>${esc(w.types?.length > 1 ? w.types.map(t => T.wtype[t] || t).join('/') : (T.wtype[w.type] || (w.type === '???' ? '特殊' : w.type)))}</td>
       <td>${esc(summaryRangeText(w)) || '—'}</td><td>${esc(summaryDmgText(w)) || '—'}</td><td>${esc(tagsPlain(w.tags?.length ? w.tags : w.profiles?.[0]?.tags)) || '—'}</td><td>${w.sp || '—'}</td>
       <td class="wt-effect">${weaponEffectHtml(w)}</td></tr>`;
   }).join('') : '<tr><td colspan="9" class="empty-state">没有符合条件的武器。</td></tr>';

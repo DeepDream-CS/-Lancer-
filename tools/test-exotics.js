@@ -29,6 +29,7 @@ function createRuntime(saved) {
 		"assets/js/data.js",
 		"assets/js/intercorp-data.js",
 		"assets/js/tmt-data.js",
+		"assets/js/liminal-space-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",

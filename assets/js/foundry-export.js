@@ -68,13 +68,27 @@ function foundryPilotData(p) {
 			return { mount_type: mt.type, lock: false, slots, extra: [], bonus_effects: [] };
 		});
 		const integrated = integratedOf(f, p, m);
-		const integratedMounts = integrated.filter(x => x.mount).map(w => ({ weapon: weaponState(w, null, m) }));
+		const integratedMounts = integrated.filter(x => x.mount).map(w => {
+			const imods = w.allow_mods && typeof integratedSlotState === "function" ? slotMods(integratedSlotState(m, w.id)) : [];
+			if (imods.length) notes.push(`内建武器「${itemName("item", w)}」安装改装：${imods.map(x => itemName("item", x)).join("、")}`);
+			return { weapon: weaponState(w, imods[0] || null, m) };
+		});
 		const integratedSystems = integrated.filter(x => !x.mount).map(s => ({ id: foundryLid(s.id), destroyed: false, cascading: false, uses: limitedOf(s.tags, m, s) }));
 		const systems = m.systems.filter(id => SYSTEMS[id]).map(id => ({ id: foundryLid(id), destroyed: false, cascading: false, uses: limitedOf(SYSTEMS[id].tags, m, SYSTEMS[id]) }));
 
 		// 车卡器专用的配置
 		if (hasCB(p, "cb_kkca_signature_move") && m.signature && SYSTEMS[m.signature]) notes.push(`招牌动作（核心奖励）指定系统：${itemName("item", SYSTEMS[m.signature])}，SP −2`);
 		if (hasCB(p, "cb_overpower_caliber") && m.overpower) { const [key, idx] = m.overpower.split("|"); const w = WEAPONS[m.loadout[key]?.slots?.[+idx]?.w]; if (w) notes.push(`超功率口径（核心奖励）指定武器：${itemName("item", w)}`); }
+		if (hasCB(p, "cb_ls_additional_device_rails") && m.extraModSlot) {
+			const [key, sub] = m.extraModSlot.split("|");
+			const w = key === "integrated" ? WEAPONS[sub] : WEAPONS[m.loadout[key]?.slots?.[+sub]?.w];
+			if (w) notes.push(`附加设备导轨（核心奖励）双改装武器：${itemName("item", w)}`);
+		}
+		if (hasCB(p, "cb_ls_narrowband_targeting") && m.narrowband) {
+			const [key, idx] = m.narrowband.split("|");
+			const w = WEAPONS[m.loadout[key]?.slots?.[+idx]?.w];
+			if (w) notes.push(`窄带瞄准（核心奖励）指定武器：${itemName("item", w)}`);
+		}
 		if (hasCB(p, "cb_auto_stabilizing_hardpoints") && m.stabilized) notes.push(`自动稳定（核心奖励）挂载点：${m.stabilized}`);
 		if (hasCB(p, "cb_ic_truestrike_stabilizers") && m.truestrike) notes.push(`真击稳定器™（核心奖励）挂载点：${m.truestrike}`);
 		if (hasCB(p, "cb_ic_adaptive_solutions") && m.adaptiveHase && T.hase?.[m.adaptiveHase]) notes.push(`自适应方案™（核心奖励）+2 准度技能：${T.hase[m.adaptiveHase]}`);

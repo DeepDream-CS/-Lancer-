@@ -1,6 +1,6 @@
 "use strict";
-// 全部 132 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
-// 在 assets/js/data.js、intercorp-data.js、tmt-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
+// 全部 165 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
+// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
 // 不改动 assets/js/data.js 原始核心结构。
 (function () {
 	const groups = [
@@ -35,6 +35,7 @@
 		{ id: "lrbt", name: "域指南：LRBT", short: "LRBT", group: "thirdparty", official: false, file: "域指南LRBT.pdf" },
 		{ id: "intercorp", name: "星际公司 3.2", short: "星际公司", group: "thirdparty", official: false, file: "星际公司 3.2（Intercorp 3.2 中文版）.md" },
 		{ id: "tmt", name: "特尔克机甲与科技", short: "特尔克机甲", group: "thirdparty", official: false, file: "枪骑兵：特尔克机甲与科技（Terk Mech & Tech 中文版）.pdf" },
+		{ id: "liminal_space", name: "阈限空间实地指南", short: "阈限空间", group: "thirdparty", official: false, file: "阈限空间实地指南：玩家资料（Field Guide Liminal Space 中文版）.md" },
 	];
 
 	const frameMap = {
@@ -203,6 +204,41 @@
 		bnf_subutai: { book: "tmt", page: 69 },
 		bnf_suleiman: { book: "tmt", page: 73 },
 		bnf_tukhachevsky: { book: "tmt", page: 77 },
+
+		// 第三方制造商扩展：阈限空间实地指南（Field Guide: Liminal Space，33 部：DFG 11 / MOI 11 / MO&S 11）
+		mf_ls_acedia: { book: "liminal_space" },
+		mf_ls_avarice: { book: "liminal_space" },
+		mf_ls_temperance: { book: "liminal_space" },
+		mf_ls_envy: { book: "liminal_space" },
+		mf_ls_gluttony: { book: "liminal_space" },
+		mf_ls_lust: { book: "liminal_space" },
+		mf_ls_charity: { book: "liminal_space" },
+		mf_ls_pride: { book: "liminal_space" },
+		mf_ls_sloth: { book: "liminal_space" },
+		mf_ls_wrath: { book: "liminal_space" },
+		mf_ls_justice: { book: "liminal_space" },
+		mf_ls_houdini: { book: "liminal_space" },
+		mf_ls_mk1_houdini: { book: "liminal_space" },
+		mf_ls_solomon: { book: "liminal_space" },
+		mf_ls_flamel: { book: "liminal_space" },
+		mf_ls_zou_yan: { book: "liminal_space" },
+		mf_ls_amakusa: { book: "liminal_space" },
+		mf_ls_medea: { book: "liminal_space" },
+		mf_ls_nimue: { book: "liminal_space" },
+		mf_ls_ptolemy: { book: "liminal_space" },
+		mf_ls_morgana: { book: "liminal_space" },
+		mf_ls_ozymandias: { book: "liminal_space" },
+		mf_ls_carmilla: { book: "liminal_space" },
+		mf_ls_tepes: { book: "liminal_space" },
+		mf_ls_celeste: { book: "liminal_space" },
+		mf_ls_donner: { book: "liminal_space" },
+		mf_ls_frankenstein: { book: "liminal_space" },
+		mf_ls_jack: { book: "liminal_space" },
+		mf_ls_holiday: { book: "liminal_space" },
+		mf_ls_kelly: { book: "liminal_space" },
+		mf_ls_phoenix: { book: "liminal_space" },
+		mf_ls_rasputin: { book: "liminal_space" },
+		mf_ls_zahhak: { book: "liminal_space" },
 	};
 
 	const byId = Object.fromEntries(books.map(b => [b.id, b]));

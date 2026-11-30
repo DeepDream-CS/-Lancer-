@@ -204,15 +204,15 @@ function weaponRows(p, m) {
 	const f = FRAMES[m.frame];
 	const rows = [];
 	const prevCtx = STAT_CTX, st = mechStats(p, m);
-	STAT_CTX = st ? { ...st, grit: LV(p.ll).grit, drone_hp: staticBonus(p,m,'drone_hp'), deployable_hp: staticBonus(p,m,'deployable_hp') } : {};
+	STAT_CTX = typeof makeStatCtx === "function" ? makeStatCtx(p, m, st) : (st ? { ...st, grit: LV(p.ll).grit, drone_hp: staticBonus(p,m,'drone_hp'), deployable_hp: staticBonus(p,m,'deployable_hp') } : {});
 	try {
-		const add = (w, mountName, mod, note = '') => {
-			const prof = effectiveProfile(w, w.profiles ? w.profiles[0] : w, mod, p, m);
+		const add = (w, mountName, mod, note = '', ctx = null) => {
+			const prof = effectiveProfile(w, w.profiles ? w.profiles[0] : w, mod, p, m, ctx);
 			const profileSummary = !w.select_profile && w.profiles?.length
 				? (() => {
 						const shared = w.profiles.length > 1 && w.profiles.every(pf => pf.effect && pf.effect === w.profiles[0].effect) ? w.profiles[0].effect : "";
 						return (shared ? stripHtml(shared) + " " : "") + w.profiles.map(raw => {
-							const pf = effectiveProfile({...w, select_profile: false}, raw, mod, p, m);
+							const pf = effectiveProfile({...w, select_profile: false}, raw, mod, p, m, ctx);
 							const stats = [rngText(pf.range), dmgText(pf.damage)].filter(Boolean).join("·");
 							const body = pf.effect && pf.effect !== shared ? stripHtml(pf.effect) : "";
 							return `【${pf.name}】${[stats, body, pf.on_attack ? "攻击时：" + stripHtml(txt(pf.on_attack)) : "", stripHtml(actsHtml(pf))].filter(Boolean).join(" ")}`;
@@ -222,16 +222,22 @@ function weaponRows(p, m) {
 			const eff = [mod ? `${weaponModSummary(mod, p, m)}：${stripHtml(mod.effect)}` : "", stripHtml(w.effect), w.on_hit ? "命中：" + stripHtml(txt(w.on_hit)) : "", w.on_crit ? "会心一击：" + stripHtml(txt(w.on_crit)) : "", w.on_attack ? "攻击时：" + stripHtml(txt(w.on_attack)) : "", profileSummary, stripHtml(actsHtml(w))].filter(Boolean).join(" ");
 			const modLimited = mod && limitedTags(mod.tags, p, m).find(t => t.id === "tg_limited");
 			const tagSummary = [modLimited ? `模块${tagText(modLimited)}` : "", tagsPlain(prof.tags || w.tags)].filter(Boolean).join("；");
-			rows.push([plain("item", w), mountName + " / " + (T.mount[w.mount] || w.mount) + (T.wtype[w.type] || w.type || ""), summaryRangeText(w, prof), summaryDmgText(w, prof), tagSummary, [note, eff].filter(Boolean).join(' ') ]);
+			const wtypeLbl = w.types?.length > 1 ? w.types.map(t => T.wtype[t] || t).join("/") : (T.wtype[w.type] || w.type || "");
+			rows.push([plain("item", w), mountName + " / " + (T.mount[w.mount] || w.mount) + wtypeLbl, summaryRangeText(w, prof), summaryDmgText(w, prof), tagSummary, [note, eff].filter(Boolean).join(' ') ]);
 		};
-		integratedOf(f, p, m).filter(w => w.mount).forEach(w => add(w, "内建", null, buildWeaponNote(p,m,{w,mount:{type:'Integrated',key:'integrated'},i:0})));
-		equippedWeapons(p, m).forEach(e => add(e.w, (T.mount[e.mount.type] || e.mount.type), e.mod, buildWeaponNote(p,m,e)));
+		integratedOf(f, p, m).filter(w => w.mount).forEach(w => {
+			const intMt = { type: "Integrated", key: "integrated", noMods: true };
+			const isl = w.allow_mods && typeof integratedSlotState === "function" ? integratedSlotState(m, w.id) : null;
+			const imod = isl ? combinedWeaponMod(w, isl) : null;
+			add(w, "内建", imod, buildWeaponNote(p, m, { w, mount: intMt, i: 0, mod: imod, mods: isl ? slotMods(isl) : [] }), { mount: intMt, i: 0 });
+		});
+		equippedWeapons(p, m).forEach(e => add(e.w, (T.mount[e.mount.type] || e.mount.type), e.mod, buildWeaponNote(p,m,e), { mount: e.mount, i: e.i }));
 	} finally { STAT_CTX = prevCtx; }
 	return rows;
 }
 function systemRows(m, p) {
 	const prevCtx = STAT_CTX, st = mechStats(p, m);
-	STAT_CTX = st ? { ...st, grit: LV(p.ll).grit, drone_hp: staticBonus(p,m,'drone_hp'), deployable_hp: staticBonus(p,m,'deployable_hp') } : {};
+	STAT_CTX = typeof makeStatCtx === "function" ? makeStatCtx(p, m, st) : (st ? { ...st, grit: LV(p.ll).grit, drone_hp: staticBonus(p,m,'drone_hp'), deployable_hp: staticBonus(p,m,'deployable_hp') } : {});
 	try {
 		return [...m.systems.map(id => SYSTEMS[id]).filter(Boolean), ...integratedOf(FRAMES[m.frame],p,m).filter(s=>!s.mount)].map(s => {
 			return [plain("item", s), s.sp || 0, tagsPlain(systemTags(s,p,m)), [stripHtml(s.effect), professionalSystemSummary(s,m,p), stripHtml(actsHtml(s))].filter(Boolean).join(" ")];

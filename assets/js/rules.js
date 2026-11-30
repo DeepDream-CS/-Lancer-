@@ -86,7 +86,8 @@ function staticBonusEntries(p, m, id) {
 }
 function mechAiSummary(p, m) {
   const eq = equippedWeapons(p, m);
-  const all = [...eq.map(e => e.w), ...eq.flatMap(e => e.mods || (e.mod ? [e.mod] : [])), ...m.systems.map(id => SYSTEMS[id]).filter(Boolean)];
+  const intMods = typeof integratedWeaponMods === 'function' ? integratedWeaponMods(p, m) : [];
+  const all = [...eq.map(e => e.w), ...eq.flatMap(e => e.mods || (e.mod ? [e.mod] : [])), ...intMods, ...m.systems.map(id => SYSTEMS[id]).filter(Boolean)];
   const used = all.filter(x => (x.tags || []).some(t => t.id === 'tg_ai')).length;
   const cap = 1 + staticBonus(p, m, 'ai_cap');
   return { used, cap };
@@ -127,6 +128,9 @@ function mechExoticSummary(p, m) {
     for (const id of m.systems || []) {
       const s = SYSTEMS[id];
       if (s?.counts_as_exotic) entries.push({ id: s.id, name: plain('item', s), kind: 'system' });
+    }
+    for (const md of (typeof integratedWeaponMods === 'function' ? integratedWeaponMods(p, m) : [])) {
+      if (md.counts_as_exotic) entries.push({ id: md.id, name: plain('item', md), kind: 'mod' });
     }
   }
   const pg = p?.gear || {};
@@ -215,7 +219,7 @@ function mechStatBreakdown(p, m) {
     evasion: make('回避', st.evasion, s.evasion, evaRows),
     edef: make('电子防御', st.edef, s.edef, edefRows),
     speed: make('速度', st.speed, s.speed, spdRows),
-    size: make('大小', fmtSize(st.size), fmtSize(s.size), sizeRows, st.size !== s.size ? `基础 ${fmtSize(s.size)} → 最终 ${fmtSize(st.size)}（上限 3）` : ''),
+    size: make('大小', fmtSize(st.size), fmtSize(s.size), sizeRows, st.size !== s.size ? `基础 ${fmtSize(s.size)} → 最终 ${fmtSize(st.size)}（范围 ½–3）` : ''),
     heatcap: make('热度上限', st.heatcap, s.heatcap, heatRows),
     repcap: make('维修上限', st.repcap, s.repcap, repRows),
     sensor: make('感应', st.sensor, s.sensor_range, sensorRows),
@@ -270,7 +274,7 @@ function mechWeaponTypes(w, m, base) {
 }
 function canModify(w, mod, mount, m) {
   const wtypes = mechWeaponTypes(w, m);
-  if (mount.noMods || w.no_mods) return false;
+  if ((mount.noMods && !w.allow_mods) || w.no_mods) return false;
   if (mod.allowed_types?.length && !wtypes.some(t => mod.allowed_types.includes(t))) return false;
   if (mod.allowed_sizes?.length && !mod.allowed_sizes.includes(w.mount)) return false;
   if (!wtypes.some(t => !(mod.restricted_types || []).includes(t))) return false;
@@ -339,22 +343,45 @@ function configuredWeapon(w, m, slot) {
   }
   return out;
 }
-function effectiveProfile(w, profile, mod, p, m) {
+function holidaySiblingMainRange(p, m, ctx) {
+  if (!ctx?.mount || !m?.loadout?.[ctx.mount.key]?.slots) return 0;
+  let best = 0;
+  for (const [idx, sl] of m.loadout[ctx.mount.key].slots.entries()) {
+    if (idx === ctx.i || !sl?.w || !WEAPONS[sl.w]) continue;
+    const sw = configuredWeapon(WEAPONS[sl.w], m, sl);
+    if (sw.mount !== 'Main') continue;
+    const spf = effectiveProfile(sw, sw.profiles ? sw.profiles[0] : sw, combinedWeaponMod(sw, sl), p, m);
+    for (const r of spf.range || []) {
+      if (r.type === 'Range' && Number.isFinite(+r.val)) best = Math.max(best, +r.val);
+    }
+  }
+  return best;
+}
+function effectiveProfile(w, profile, mod, p, m, ctx = null) {
   const base = w.select_profile ? w : (profile || w);
   const wtypes = mechWeaponTypes(w, m, base);
   if (mod?.added_types?.length) for (const t of mod.added_types) if (!wtypes.includes(t)) wtypes.push(t);
+  const isRanged = wtypes.some(t => t && t !== 'Melee');
+  const allowTraitBonus = !base.no_bonuses && !w.no_bonus && !w.no_bonuses;
   let rawRange = [...(base.range || w.range || [])];
-  if (!base.no_bonuses && !w.no_bonus && !w.no_bonuses && mechHasTrait(m, '近威胁目标处理器') && wtypes.includes('Launcher')) {
+  if (allowTraitBonus && mechHasTrait(m, '近威胁目标处理器') && wtypes.includes('Launcher')) {
     if (rawRange.some(r => r.type === 'Threat')) rawRange = rawRange.map(r => r.type === 'Threat' ? { ...r, val: Math.max(3, +r.val || 0) } : r);
     else rawRange.push({ type: 'Threat', val: 3 });
   }
-  if (mod?.min_threat && !base.no_bonuses && !w.no_bonus && !w.no_bonuses) {
+  if (allowTraitBonus && mechHasTrait(m, '聚焦瞄准') && isRanged) {
+    if (rawRange.some(r => r.type === 'Threat')) rawRange = rawRange.map(r => r.type === 'Threat' ? { ...r, val: Math.max(3, +r.val || 0) } : r);
+    else rawRange.push({ type: 'Threat', val: 3 });
+  }
+  if (mod?.min_threat && allowTraitBonus) {
     if (rawRange.some(r => r.type === 'Threat')) rawRange = rawRange.map(r => r.type === 'Threat' ? { ...r, val: Math.max(mod.min_threat, +r.val || 0) } : r);
     else rawRange.push({ type: 'Threat', val: mod.min_threat });
   }
+  const hasAcediaSlow = allowTraitBonus && mechHasTrait(m, '缓速瞄准') && ['Main', 'Heavy', 'Superheavy'].includes(w.mount) && isRanged;
+  const rasputinSize = allowTraitBonus && mechHasTrait(m, '层叠外壳') ? (mechStats(p, m)?.size ?? FRAMES[m.frame]?.stats?.size ?? 0) : 0;
+  const hasHoliday = allowTraitBonus && mechHasTrait(m, '神枪补偿器') && wtypes.includes('CQB');
   const range = rawRange.map(r => {
     let value = Number(r.val);
-    if (!Number.isFinite(value) || base.no_bonuses || w.no_bonus || w.no_bonuses) return {...r};
+    if (!Number.isFinite(value) || !allowTraitBonus) return {...r};
     for (const b of buildBonuses(p, m).filter(b => b.id === 'range')) {
       if (w.no_core_bonus && b.coreBonus) continue;
       if (b.weapon_types?.length && !wtypes.some(t=>b.weapon_types.includes(t))) continue;
@@ -364,6 +391,17 @@ function effectiveProfile(w, profile, mod, p, m) {
       value += Number(b.val) || 0;
     }
     value += (mod?.added_range || []).filter(b => b.type === r.type).reduce((n,b) => n + (+b.val || 0), 0);
+    if (r.type === 'Range') {
+      if (hasAcediaSlow) value += 3;
+      if (rasputinSize > 0) value += rasputinSize;
+      if (hasHoliday && value >= 1) {
+        if (w.mount === 'Main') value += 2;
+        else if (w.mount === 'Auxiliary') {
+          const sibMain = holidaySiblingMainRange(p, m, ctx);
+          if (sibMain > value) value = sibMain;
+        }
+      }
+    }
     return {...r, val: value};
   });
   const tags = [...(base.tags || w.tags || [])];
@@ -379,16 +417,18 @@ function effectiveProfile(w, profile, mod, p, m) {
     if (t) tags[tags.indexOf(t)] = {...t, val: Math.max(5, +t.val || 0)};
     else tags.push({id:'tg_thrown',val:5});
   }
-  if (!base.no_bonuses && !w.no_bonus && !w.no_bonuses && mechHasTrait(m, '制导刀刃') && wtypes.includes('Melee') && ['Main', 'Auxiliary'].includes(w.mount)) {
+  if (allowTraitBonus && mechHasTrait(m, '制导刀刃') && wtypes.includes('Melee') && ['Main', 'Auxiliary'].includes(w.mount)) {
     if (!tags.some(t => t.id === 'tg_smart')) tags.push({ id: 'tg_smart' });
     if (tags.some(t => t.id === 'tg_thrown') && !tags.some(t => t.id === 'tg_seeking')) tags.push({ id: 'tg_seeking' });
   }
-  if (!base.no_bonuses && !w.no_bonus && !w.no_bonuses && mechHasTrait(m, '一臂之距') && wtypes.includes('Melee')) {
+  if (allowTraitBonus && mechHasTrait(m, '一臂之距') && wtypes.includes('Melee')) {
     const thr = Number(range.find(r => r.type === 'Threat')?.val) || 1;
     const kbIdx = tags.findIndex(x => x.id === 'tg_knockback' && Number.isFinite(+x.val));
     if (kbIdx >= 0) tags[kbIdx] = { ...tags[kbIdx], val: +tags[kbIdx].val + thr };
     else tags.push({ id: 'tg_knockback', val: thr });
   }
+  if (hasAcediaSlow && !tags.some(t => t.id === 'tg_ordnance')) tags.push({ id: 'tg_ordnance' });
+  if (allowTraitBonus && mechHasTrait(m, '全封闭囊壳') && !tags.some(t => t.id === 'tg_smart')) tags.push({ id: 'tg_smart' });
   return {...base, range, tags: limitedTags(tags, p, m, w)};
 }
 function mk3DiffuserCone(w) {
@@ -426,7 +466,35 @@ function buildWeaponNote(p, m, entry) {
   if (hasCB(p, 'cb_auto_stabilizing_hardpoints') && m.stabilized === entry.mount.key && !w.no_core_bonus && !noAtkRoll) notes.push('+1准度');
   if (hasCB(p, 'cb_ic_truestrike_stabilizers') && m.truestrike === entry.mount.key && !w.no_core_bonus && !noAtkRoll) notes.push('真击稳定器：不受准度/难度影响');
   if (hasCB(p, 'cb_overpower_caliber') && m.overpower === `${entry.mount.key}|${entry.i}` && !w.no_core_bonus && !w.no_bonus_damage) notes.push('超功率口径：每轮一次，命中时+1d6额外伤害');
-  const isRanged = mechWeaponTypes(w, m).some(t => t && t !== 'Melee');
+  const wtypes = mechWeaponTypes(w, m);
+  const isRanged = wtypes.some(t => t && t !== 'Melee');
+  if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '缓速瞄准') && ['Main', 'Heavy', 'Superheavy'].includes(w.mount) && isRanged) notes.push('缓速瞄准：主/重/超重远程武器获得重火器与 +3 射程');
+  if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '全封闭囊壳')) notes.push('全封闭囊壳：获得智慧标签');
+  if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '聚焦瞄准') && isRanged) notes.push('聚焦瞄准：远程武器获得威胁 3');
+  if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '层叠外壳')) {
+    const curSize = mechStats(p, m)?.size ?? FRAMES[m.frame]?.stats?.size ?? 0;
+    const hasRng = [...(w.range || []), ...(w.profiles || []).flatMap(pf => pf.range || [])].some(r => r.type === 'Range' && Number.isFinite(+r.val));
+    if (curSize > 0 && hasRng) notes.push(`层叠外壳：射程 +${curSize}（当前大小）`);
+  }
+  if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '神枪补偿器') && wtypes.includes('CQB')) {
+    const baseRng = [...(w.range || []), ...(w.profiles || []).flatMap(pf => pf.range || [])].find(r => r.type === 'Range' && Number.isFinite(+r.val) && +r.val >= 1);
+    if (baseRng) {
+      if (w.mount === 'Main') notes.push('神枪补偿器：主 CQB 武器射程 +2');
+      else if (w.mount === 'Auxiliary') {
+        const sibMain = holidaySiblingMainRange(p, m, entry);
+        if (sibMain > +baseRng.val) notes.push(`神枪补偿器：副 CQB 射程同步同挂载点主武器（射程 ${sibMain}）`);
+      }
+    }
+  }
+  const slotKey = entry.mount?.type === 'Integrated' ? `integrated|${w.id}` : `${entry.mount?.key}|${entry.i}`;
+  if (hasCB(p, 'cb_ls_additional_device_rails') && m.extraModSlot === slotKey) notes.push('附加设备导轨：可额外安装一个武器改装（正常支付 SP）');
+  if (hasCB(p, 'cb_ls_narrowband_targeting') && m.narrowband) {
+    if (m.narrowband === slotKey) notes.push('窄带瞄准：1/回合命中时，同挂载点已就绪副武器立即自动命中同一目标');
+    else if (entry.mount && w.mount === 'Auxiliary') {
+      const [nbKey, nbIdx] = m.narrowband.split('|');
+      if (nbKey === entry.mount.key && +nbIdx !== entry.i) notes.push('窄带瞄准：无法独立开火，随同挂载点指定武器命中自动齐射');
+    }
+  }
   if (m.frame === 'mf_deaths_head' && isRanged && !noAtkRoll) notes.push('远程攻击掷骰+1');
   if (w.id.startsWith('mw_prototype_') && w.talent_rank >= 2 && m.prototypeOptics === 'yes') notes.push('+1准度（调整光学）');
   return notes.join('；');
@@ -467,19 +535,42 @@ function loadoutChecks(p, m) {
       const w = WEAPONS[sl.w], cw = w && configuredWeapon(w, m, sl);
       if (!w || !slotAccepts(mt,i,st.slots).includes(w.mount)) error(`挂载点 ${mt.key} 的武器尺寸或槽位组合不合法`);
       if (w && !itemAvailable(p,w)) error(`${plain('item',w)} 未解锁或属于内建装备`);
+      if (cw && mechHasTrait(m, '无机械手') && mechWeaponTypes(cw, m).includes('Melee')) error(`${plain('item', w)} 为近战武器，骨架特征「无机械手」禁止挂载近战武器`);
       if (sl.mod && (!MODS[sl.mod] || !cw || !canModify(cw,MODS[sl.mod],mt,m))) error('武器模块不适用于该武器或内建挂载点');
-      if(sl.mod2 && (w?.max_mods!==2 || !MODS[sl.mod2] || !cw || !canModify(cw,MODS[sl.mod2],mt,m))) error('第二模组仅可安装到支持双模组的武器，且必须符合模组限制');
+      const maxMods = typeof slotMaxMods === 'function' ? slotMaxMods(p, m, cw || w, mt, i) : (w?.max_mods === 2 ? 2 : 1);
+      if(sl.mod2 && (maxMods < 2 || !MODS[sl.mod2] || !cw || !canModify(cw,MODS[sl.mod2],mt,m))) error('第二模组仅可安装到支持双模组的武器（或附加设备导轨指定武器），且必须符合模组限制');
       if(sl.mod && sl.mod===sl.mod2) error('同一把武器不能重复安装同一模组');
     }
   }
   for (const [key,st] of Object.entries(m.loadout)) if (!mounts.some(mt=>mt.key===key) && st.slots?.some(s=>s.w)) error(`挂载点 ${key} 已不存在，请移除残留装备或重新选择骨架`);
+  const f = FRAMES[m.frame];
+  const intMt = { type: 'Integrated', key: 'integrated', noMods: true };
+  if (f && m.integratedMods && typeof m.integratedMods === 'object') {
+    const moddableInts = integratedOf(f, p, m).filter(w => w.mount && w.allow_mods);
+    for (const [wid, raw] of Object.entries(m.integratedMods)) {
+      const sl = typeof raw === 'string' ? { mod: raw, mod2: '' } : (raw || {});
+      if (!sl.mod && !sl.mod2) continue;
+      const w = moddableInts.find(x => x.id === wid);
+      if (!w) { error('当前骨架不存在对应可改装内建武器，请清除残留改装'); continue; }
+      if (sl.mod && (!MODS[sl.mod] || !canModify(w, MODS[sl.mod], intMt, m))) error(`内建武器「${plain('item', w)}」的武器模块不适用`);
+      const maxMods = typeof slotMaxMods === 'function' ? slotMaxMods(p, m, w, intMt, 0) : 1;
+      if (sl.mod2 && (maxMods < 2 || !MODS[sl.mod2] || !canModify(w, MODS[sl.mod2], intMt, m))) error(`内建武器「${plain('item', w)}」的第二模组需要附加设备导轨且符合模组限制`);
+      if (sl.mod && sl.mod === sl.mod2) error(`内建武器「${plain('item', w)}」不能重复安装同一模组`);
+    }
+  }
   const eq = equippedWeapons(p,m);
-  const all = [...eq.map(e=>e.w),...eq.flatMap(e=>e.mods || (e.mod?[e.mod]:[])),...m.systems.map(id=>SYSTEMS[id]).filter(Boolean)];
+  const intMods = typeof integratedWeaponMods === 'function' ? integratedWeaponMods(p, m) : [];
+  const all = [...eq.map(e=>e.w),...eq.flatMap(e=>e.mods || (e.mod?[e.mod]:[])),...intMods,...m.systems.map(id=>SYSTEMS[id]).filter(Boolean)];
   const ai = all.filter(x=>(x.tags||[]).some(t=>t.id==='tg_ai')).length;
   if (ai > 1 + staticBonus(p,m,'ai_cap')) error(`AI 数量超限（${ai}/${1 + staticBonus(p,m,'ai_cap')}，含武器模块）`);
   const exo = mechExoticSummary(p, m);
   if (exo.used > exo.cap) error(`异域装备数量超限（${exo.used}/${exo.cap}：${exo.entries.map(x => x.name).join('、')}）`);
-  for (const id of m.systems) if (SYSTEMS[id] && !itemAvailable(p,SYSTEMS[id])) error(`${plain('item',SYSTEMS[id])} 未解锁或已由天赋内建提供`);
+  const stNow = mechStats(p, m);
+  for (const id of m.systems) {
+    const s = SYSTEMS[id];
+    if (s && !itemAvailable(p, s)) error(`${plain('item', s)} 未解锁或已由天赋内建提供`);
+    if (s?.min_size && stNow && stNow.size < s.min_size) error(`${plain('item', s)} 仅可安装于大小 ${s.min_size === 0.5 ? '½' : s.min_size} 或更大的机甲（当前大小 ${stNow.size === 0.5 ? '½' : stNow.size}）`);
+  }
   const families = all.filter(x=>x.talent_item).map(x=>x.talent_id);
   if (new Set(families).size < families.length) error('同一天赋提供的装备不能重复安装或同时安装多个等级');
   if (hasCB(p,'cb_auto_stabilizing_hardpoints') && !mounts.some(mt=>mt.key===m.stabilized && !links.has(mt.key) && !(m.systems.includes('ms_pl_tactical_belt') && m.beltMount===mt.key) && mt.type!=='Integrated')) error('请为自稳定承力点选择一个可用的普通挂载点');
@@ -488,6 +579,12 @@ function loadoutChecks(p, m) {
   if (hasCB(p,'cb_mount_retrofitting') && !mounts.some(mt=>mt.retro)) error('请指定挂载点改装的目标');
   if (hasCB(p,'cb_kkca_signature_move') && !(m.systems.includes(m.signature) && SYSTEMS[m.signature])) error('请为招牌动作指定一个已安装的系统');
   if (hasCB(p,'cb_overpower_caliber') && !eq.some(e=>`${e.mount.key}|${e.i}`===m.overpower && e.mount.type!=='Integrated' && !e.w.no_core_bonus && !e.w.no_bonus_damage)) error('请为超功率口径指定一件可用武器');
+  if (hasCB(p,'cb_ls_additional_device_rails')) {
+    const validExtra = eq.some(e => `${e.mount.key}|${e.i}` === m.extraModSlot && !e.mount.noMods && !e.w.no_mods)
+      || (f && integratedOf(f, p, m).some(w => w.mount && w.allow_mods && `integrated|${w.id}` === m.extraModSlot));
+    if (!validExtra) error('请为附加设备导轨指定一件可改装的武器');
+  }
+  if (hasCB(p,'cb_ls_narrowband_targeting') && !eq.some(e => `${e.mount.key}|${e.i}` === m.narrowband)) error('请为窄带瞄准指定一件已装备的武器');
   if (p.talents.t_engineer >= 2) {
     const count = [m.prototypeOptics,m.prototypeSmart,m.prototypeReactor].filter(x=>x==='yes').length;
     if (count !== 2) error('工程师原型武器须选择两项调整');

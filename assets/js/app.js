@@ -126,7 +126,7 @@ function blankPilot() {
 	};
 }
 function blankMech(frame = EVEREST) {
-	return { sentryWeapon:"", beltMount:"", beltSystem1:"", beltSystem2:"", podMode:"Main", podWeapon1:"", podWeapon2:"", podProfile1:0, podProfile2:0, name: "新机甲", frame, retrofit: -1, stabilized: "", truestrike: "", adaptiveHase: "", overpower: "", signature: "", loadout: {}, systems: [], notes: "", legacyFrame:"", legacyTrait:"" };
+	return { sentryWeapon:"", beltMount:"", beltSystem1:"", beltSystem2:"", podMode:"Main", podWeapon1:"", podWeapon2:"", podProfile1:0, podProfile2:0, name: "新机甲", frame, retrofit: -1, stabilized: "", truestrike: "", adaptiveHase: "", overpower: "", extraModSlot: "", narrowband: "", integratedMods: {}, signature: "", loadout: {}, systems: [], notes: "", legacyFrame:"", legacyTrait:"" };
 }
 function load() {
 	try {
@@ -261,15 +261,46 @@ function equippedWeapons(p, m) {
 	return out;
 }
 
+const SIZE_SCALE = [0.5, 1, 2, 3, 4];
+function adjustedSize(baseSize, delta) {
+	if (!delta) return baseSize;
+	let idx = SIZE_SCALE.indexOf(baseSize);
+	if (idx < 0) idx = SIZE_SCALE.findIndex(v => v >= baseSize);
+	if (idx < 0) idx = SIZE_SCALE.length - 1;
+	const maxIdx = Math.max(idx, SIZE_SCALE.indexOf(3));
+	return SIZE_SCALE[Math.max(0, Math.min(maxIdx, idx + delta))];
+}
+function integratedSlotState(m, wid) {
+	const raw = m?.integratedMods?.[wid];
+	if (!raw) return { mod: "", mod2: "" };
+	if (typeof raw === "string") return { mod: raw, mod2: "" };
+	return { mod: raw.mod || "", mod2: raw.mod2 || "" };
+}
+function integratedWeaponMods(p, m) {
+	const f = FRAMES[m?.frame];
+	if (!f) return [];
+	return integratedOf(f, p, m).filter(w => w.mount && w.allow_mods).flatMap(w => slotMods(integratedSlotState(m, w.id)));
+}
+function hasExtraModSlot(p, m, mountKey, slotKey) {
+	return hasCB(p, "cb_ls_additional_device_rails") && m.extraModSlot === `${mountKey}|${slotKey}`;
+}
+function slotMaxMods(p, m, w, mt, i) {
+	if (!w || (mt.noMods && !w.allow_mods) || w.no_mods) return 0;
+	const base = w.max_mods === 2 ? 2 : 1;
+	const key = mt.type === "Integrated" ? "integrated" : mt.key;
+	const sub = mt.type === "Integrated" ? w.id : i;
+	return hasExtraModSlot(p, m, key, sub) ? Math.max(base, 2) : base;
+}
+
 function mechStats(p, m) {
 	const f = FRAMES[m.frame];
 	if (!f) return null;
 	const s = f.stats, h = p.hase, L = LV(p.ll);
 	const bonus = id => staticBonus(p, m, id);
-	let size = s.size;
-	if (bonus("size")) size = size < 1 ? 1 : Math.min(3, size + 1);
+	const size = adjustedSize(s.size, bonus("size"));
+	const intModSp = integratedOf(f, p, m).filter(w => w.mount && w.allow_mods).reduce((a, w) => a + (combinedWeaponMod(w, integratedSlotState(m, w.id))?.sp || 0), 0);
 	const spUsed = m.systems.reduce((a, id) => a + (SYSTEMS[id] ? SYSTEMS[id].sp || 0 : 0), 0) - signatureDiscount(p, m) - tacticalBeltDiscount(p,m) +
-		equippedWeapons(p, m).reduce((a, e) => a + (e.w.sp || 0) + (e.mod ? e.mod.sp || 0 : 0), 0);
+		equippedWeapons(p, m).reduce((a, e) => a + (e.w.sp || 0) + (e.mod ? e.mod.sp || 0 : 0), 0) + intModSp;
 	return {
 		size, structure: s.structure, stress: s.stress,
 		hp: s.hp + (f.no_grit_hp || (inheritedTrait(m)?.inherited_from==='mf_ext_emperor' && FRAMES[m.legacyFrame].traits[Number(m.legacyTrait)]?.name==='风暴盾') ? 0 : L.grit) + h.hull * 2 + bonus("hp"), // 风暴盾（包括遗产）不以毅力提高 HP
@@ -333,7 +364,7 @@ function checks(p) {
 		const st = mechStats(p, m);
 		if (st.spUsed > st.sp) out.push(["err", `${tag} SP 超出：${st.spUsed}/${st.sp}`]);
 		const eq = equippedWeapons(p, m);
-		const all = [...eq.map(e => e.w), ...eq.flatMap(e => e.mods || (e.mod ? [e.mod] : [])), ...m.systems.map(id => SYSTEMS[id]).filter(Boolean)];
+		const all = [...eq.map(e => e.w), ...eq.flatMap(e => e.mods || (e.mod ? [e.mod] : [])), ...integratedWeaponMods(p, m), ...m.systems.map(id => SYSTEMS[id]).filter(Boolean)];
 		all.forEach(it => {
 			if (it.source && !itemAvailable(p, it)) {
 				const reason = it.exotic ? "尚未在「④ 异域奖励」中授予此角色" : `需要 ${Z.frames[nk(it.license)] || it.license} ${it.license_level}级牌照`;
@@ -598,6 +629,18 @@ const freqText = f => String(f || "").replace(/(\d+)\s*\/\s*round/i, "每轮$1�
 const txt = v => (v && typeof v === "object" ? v.detail || "" : v || "");
 // 系统、武器、骨架上的动作（反应、协定等）与可展开物（无人机、地雷等）
 let STAT_CTX = {}; // 当前机甲数值，用于展开可展开物数值里的 {grit}、{evasion} 等
+function makeStatCtx(p, m, st = mechStats(p, m)) {
+	if (!st) return {};
+	return {
+		...st,
+		grit: LV(p.ll).grit,
+		drone_hp: staticBonus(p, m, "drone_hp"),
+		deployable_hp: staticBonus(p, m, "deployable_hp"),
+		drone_evasion: staticBonus(p, m, "drone_evasion"),
+		drone_edef: staticBonus(p, m, "drone_edef"),
+		deployable_min_armor: staticBonus(p, m, "deployable_min_armor"),
+	};
+}
 const STAT_FALLBACK = { grit: "毅力", evasion: "同机甲", edef: "同机甲", speed: "同机甲" };
 const statVal = v => {
 	const r = String(v).replace(/\{(\w+)\}/g, (m, k) => (STAT_CTX[k] != null ? STAT_CTX[k] : STAT_FALLBACK[k] || m));
@@ -658,7 +701,18 @@ function actsHtml(o) {
 			const rawHp = d.hp != null ? statVal(d.hp) : null;
 			const hpBonus = STAT_CTX[d.type === "Drone" ? "drone_hp" : "deployable_hp"] || 0;
 			const hpStr = rawHp == null ? "" : (typeof rawHp === "number" ? (rawHp + hpBonus) : (hpBonus ? `${rawHp}+${hpBonus}` : rawHp)) + " HP";
-			const st = [depAct, rngText(d.range), sizeStr, hpStr, d.armor ? "装甲" + statVal(d.armor) : "", d.evasion != null ? "回避" + statVal(d.evasion) : "", d.edef != null ? "电子防御" + statVal(d.edef) : ""].filter(Boolean).join(" · ");
+			const rawArmor = d.armor != null ? statVal(d.armor) : 0;
+			const minDepArmor = d.type === "Deployable" ? (STAT_CTX.deployable_min_armor || 0) : 0;
+			const effArmor = minDepArmor && typeof rawArmor === "number" ? Math.max(minDepArmor, rawArmor) : rawArmor;
+			const armorStr = effArmor ? "装甲" + effArmor : "";
+			const rawEva = d.evasion != null ? statVal(d.evasion) : null;
+			const evaBonus = d.type === "Drone" ? (STAT_CTX.drone_evasion || 0) : 0;
+			const evaStr = rawEva == null ? "" : "回避" + (typeof rawEva === "number" ? (rawEva + evaBonus) : (evaBonus ? `${rawEva}+${evaBonus}` : rawEva));
+			const rawEdef = d.edef != null ? statVal(d.edef) : null;
+			const edefBonus = d.type === "Drone" ? (STAT_CTX.drone_edef || 0) : 0;
+			const edefStr = rawEdef == null ? "" : "电子防御" + (typeof rawEdef === "number" ? (rawEdef + edefBonus) : (edefBonus ? `${rawEdef}+${edefBonus}` : rawEdef));
+			const spdStr = d.speed != null ? "速度" + statVal(d.speed) : "";
+			const st = [depAct, rngText(d.range), sizeStr, hpStr, armorStr, evaStr, edefStr, spdStr].filter(Boolean).join(" · ");
 			const body = d.detail && d.detail !== o.effect ? `<p>${d.detail}</p>` : "";
 			h += `<div class="blk"><div class="blk-h">${esc(d.name || "")} <span class="muted">${esc(ACT[d.type] || d.type || "")}${st ? " · " + esc(st) : ""}</span> ${tagsHtml(d.tags)}</div>${body}${actsHtml(d)}</div>`;
 		}
@@ -707,9 +761,10 @@ function equipmentLoreHtml(it, title='风味文本') {
 	const footHtml=(attribution || codexBtn) ? `<div class="lore-inline-foot"><span>${attribution}</span>${codexBtn}</div>` : '';
 	return det('lore-'+it.id, sumTitle,`<div class="desc equipment-lore equipment-lore-box">${preambleHtml}${bodyText.split(/\n+/).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join('')}${footHtml}</div>`) + officialSupplementHtml(it);
 }
-function weaponInfo(w, mod, p = P(), m = M()) {
-	const prof = effectiveProfile(w, w.profiles ? w.profiles[0] : w, mod, p, m);
-	const meta = [`${T.mount[w.mount] || w.mount}${T.wtype[w.type] || w.type}`, summaryRangeText(w, prof), summaryDmgText(w, prof)].filter(Boolean).join(" · ");
+function weaponInfo(w, mod, p = P(), m = M(), ctx = null) {
+	const prof = effectiveProfile(w, w.profiles ? w.profiles[0] : w, mod, p, m, ctx);
+	const wtypeLbl = w.types?.length > 1 ? w.types.map(t => T.wtype[t] || t).join("/") : (T.wtype[w.type] || w.type);
+	const meta = [`${T.mount[w.mount] || w.mount}${wtypeLbl}`, summaryRangeText(w, prof), summaryDmgText(w, prof)].filter(Boolean).join(" · ");
 	const z = Z.gms[w.name];
 	let detail = (z && z.html) || "";
 	if (w.effect) detail += `<p>${w.effect}</p>`;
@@ -719,7 +774,7 @@ function weaponInfo(w, mod, p = P(), m = M()) {
 	if (w.profiles) {
 		const sharedEffect = w.profiles.length > 1 && w.profiles.every(pf => pf.effect && pf.effect === w.profiles[0].effect) ? w.profiles[0].effect : "";
 		if (sharedEffect) detail += `<p>${sharedEffect}</p>`;
-		detail += w.profiles.map(raw => { const pf = effectiveProfile({...w,select_profile:false}, raw, mod, p, m); return `<div class="blk"><div class="blk-h">${esc(pf.name)}</div><div>${rngText(pf.range)} · ${dmgText(pf.damage)} ${tagsHtml(pf.tags)}</div>${pf.effect && pf.effect !== sharedEffect ? `<p>${pf.effect}</p>` : ""}${pf.on_hit ? `<p><b>命中时：</b>${txt(pf.on_hit)}</p>` : ""}${pf.on_crit ? `<p><b>会心一击时：</b>${txt(pf.on_crit)}</p>` : ""}${pf.on_attack ? `<p><b>攻击时：</b>${txt(pf.on_attack)}</p>` : ""}${actsHtml(pf)}</div>`; }).join("");
+		detail += w.profiles.map(raw => { const pf = effectiveProfile({...w,select_profile:false}, raw, mod, p, m, ctx); return `<div class="blk"><div class="blk-h">${esc(pf.name)}</div><div>${rngText(pf.range)} · ${dmgText(pf.damage)} ${tagsHtml(pf.tags)}</div>${pf.effect && pf.effect !== sharedEffect ? `<p>${pf.effect}</p>` : ""}${pf.on_hit ? `<p><b>命中时：</b>${txt(pf.on_hit)}</p>` : ""}${pf.on_crit ? `<p><b>会心一击时：</b>${txt(pf.on_crit)}</p>` : ""}${pf.on_attack ? `<p><b>攻击时：</b>${txt(pf.on_attack)}</p>` : ""}${actsHtml(pf)}</div>`; }).join("");
 	}
 	detail += actsHtml(w);
 	const modRestr = mod ? modRestrictionsText(mod) : "";
@@ -742,7 +797,7 @@ function mechParts(p) {
 	const m = M();
 	const f = FRAMES[m.frame];
 	const st = mechStats(p, m);
-	STAT_CTX = st ? { ...st, grit: LV(p.ll).grit, drone_hp: staticBonus(p,m,"drone_hp"), deployable_hp: staticBonus(p,m,"deployable_hp") } : {};
+	STAT_CTX = makeStatCtx(p, m, st);
 	const mechTabs = `<div class="mech-tabs">${p.mechs.map((x, i) => `<button data-act="pickMech" data-arg="${i}" class="${i === p.activeMech ? "on" : ""}">${esc(x.name || "机甲" + (i + 1))}</button>`).join("")}
 		<button data-act="addMech">+ 新机甲</button><button data-act="dupMech" title="完整克隆当前机甲的骨架、武器、改装与系统，方便对比配装">复制此机甲</button>${p.mechs.length > 1 ? `<button data-act="delMech" class="danger">删除此机甲</button>` : ""}</div>`;
 	const frameSel = `<select data-k="mech.frame">${frameOptions(p, m)}</select>`;
@@ -775,13 +830,14 @@ function mechParts(p) {
 			const first = sst.slots[0] && WEAPONS[sst.slots[0].w];
 			if (!slotAccepts(mt, i, sst.slots).length) return "";
 			const w = WEAPONS[s.w] && configuredWeapon(WEAPONS[s.w],m,s);
-			const mods = w && !mt.noMods && !w.no_mods ? allMods().filter(md => canModify(w, md, mt, m)) : [];
-			let html = `<div class="slot-bar"><div class="slot-cell"><select data-act="slotW" data-arg="${mt.key}|${i}"><option value="">— 空 —</option>${itemOptions(p, allWeapons(), s.w, x => acc.includes(x.mount))}</select><button type="button" class="slot-pick-btn" data-ux-pick="weapon" data-arg="${mt.key}|${i}" title="打开武器选装器（可按类型、标签、SP 筛选并预览完整效果）">选装</button></div>
+			const mods = w && (!mt.noMods || w.allow_mods) && !w.no_mods ? allMods().filter(md => canModify(w, md, mt, m)) : [];
+			const noMelee = mechHasTrait(m, "无机械手");
+			let html = `<div class="slot-bar"><div class="slot-cell"><select data-act="slotW" data-arg="${mt.key}|${i}"><option value="">— 空 —</option>${itemOptions(p, allWeapons(), s.w, x => acc.includes(x.mount) && (!noMelee || x.id === s.w || !mechWeaponTypes(x, m).includes("Melee")))}</select><button type="button" class="slot-pick-btn" data-ux-pick="weapon" data-arg="${mt.key}|${i}" title="打开武器选装器（可按类型、标签、SP 筛选并预览完整效果）">选装</button></div>
 				${mods.length ? `<div class="slot-cell"><select data-act="slotMod" data-arg="${mt.key}|${i}"><option value="">— 无模块 —</option>${itemOptions(p, mods, s.mod, () => true, m)}</select><button type="button" class="slot-pick-btn" data-ux-pick="mod" data-arg="${mt.key}|${i}" title="打开武器模块选装器">模块</button></div>` : "<span></span>"}</div>`;
-			if(w?.max_mods===2) html += `<div class="row"><span>第二模组（各模组 -1 SP，最低 1 SP）</span><div class="slot-cell" style="flex:1"><select data-act="slotMod2" data-arg="${mt.key}|${i}"><option value="">— 无第二模组 —</option>${itemOptions(p,mods,s.mod2,()=>true,m)}</select><button type="button" class="slot-pick-btn" data-ux-pick="mod2" data-arg="${mt.key}|${i}" title="打开第二模组选装器">模块</button></div></div>`;
+			if(w && slotMaxMods(p, m, w, mt, i) >= 2) html += `<div class="row"><span>${w.mod_sp_discount ? "第二模组（各模组 -1 SP，最低 1 SP）" : "第二模组（附加设备导轨：正常支付 SP）"}</span><div class="slot-cell" style="flex:1"><select data-act="slotMod2" data-arg="${mt.key}|${i}"><option value="">— 无第二模组 —</option>${itemOptions(p,mods,s.mod2,()=>true,m)}</select><button type="button" class="slot-pick-btn" data-ux-pick="mod2" data-arg="${mt.key}|${i}" title="打开第二模组选装器">模块</button></div></div>`;
             if(w?.select_profile) html += '<label>打印数据 <select data-act="slotProfile" data-arg="'+mt.key+'|'+i+'">'+w.profiles.map((pf,n)=>opt(n,esc(pf.name),n===(s.profile||0))).join('')+'</select></label>';
             if(w && fusilierEligible(w, m)) html += '<label class="chk"><input type="checkbox" data-act="slotFusilier" data-arg="'+mt.key+'|'+i+'" '+(w.fusilier?'checked':'')+'> 枪决：改为步枪（获得杀绝）</label>';
-            if (w) html += weaponInfo(w, combinedWeaponMod(w,s), p, m) + `<p class="muted">${esc(buildWeaponNote(p, m, {w, mount:mt, i, mod: combinedWeaponMod(w,s), mods: slotMods(s)}))}</p>`;
+            if (w) html += weaponInfo(w, combinedWeaponMod(w,s), p, m, { mount: mt, i }) + `<p class="muted">${esc(buildWeaponNote(p, m, {w, mount:mt, i, mod: combinedWeaponMod(w,s), mods: slotMods(s)}))}</p>`;
 			if (w && w.mount === "Superheavy") {
 				const others = superheavyLinkTargets(mounts, mt).filter(o => (!linkedBy[o.key] || linkedBy[o.key] === mt.key) && WEAPONS[m.loadout[o.key]?.slots?.[0]?.w]?.mount !== "Superheavy" && (!(m.systems.includes("ms_pl_tactical_belt") && m.beltMount === o.key) || sst.link === o.key));
 				html += `<div class="row"><span class="muted">超重型武器需同时占用另一个挂载点${mt.type === "Superheavy" && others.some(o => o.type === "Heavy") ? "（超重挂载：必须是重型挂载点）" : ""}：</span><select data-act="link" data-arg="${mt.key}"><option value="">— 选择 —</option>${others.map(o => opt(o.key, `${T.mount[o.type]}挂载点`, sst.link === o.key)).join("")}</select></div>`;
@@ -790,10 +846,28 @@ function mechParts(p) {
 		}).join("");
 		return `<div class="mount" id="mount-${esc(mt.key)}"><div class="mount-h"><span>${title}</span>${stab}${tstrike}</div>${slots}</div>`;
 	}).join("");
-	const integ = integratedOf(f, p, m).map(w => `<div class="mount"><div class="mount-h">内建：${esc(plain("item", w))}</div>${w.mount ? weaponInfo(w,null,p,m) : integratedSystemInfo(w,p,m)}</div>`).join("");
+	const integ = integratedOf(f, p, m).map(w => {
+		if (!w.mount) return `<div class="mount"><div class="mount-h">内建：${esc(plain("item", w))}</div>${integratedSystemInfo(w, p, m)}</div>`;
+		const intMt = { type: "Integrated", key: "integrated", noMods: true };
+		const isl = w.allow_mods ? integratedSlotState(m, w.id) : { mod: "", mod2: "" };
+		const imod = w.allow_mods ? combinedWeaponMod(w, isl) : null;
+		const imods = w.allow_mods ? allMods().filter(md => canModify(w, md, intMt, m)) : [];
+		const modPick = w.allow_mods && imods.length
+			? `<div class="slot-bar"><div class="slot-cell"><select data-act="intMod" data-arg="${esc(w.id)}"><option value="">— 无模块 —</option>${itemOptions(p, imods, isl.mod, () => true, m)}</select><button type="button" class="slot-pick-btn" data-ux-pick="intMod" data-arg="${esc(w.id)}" title="打开内建武器模块选装器">模块</button></div></div>`
+				+ (slotMaxMods(p, m, w, intMt, 0) >= 2 ? `<div class="row"><span>第二模组（附加设备导轨：正常支付 SP）</span><div class="slot-cell" style="flex:1"><select data-act="intMod2" data-arg="${esc(w.id)}"><option value="">— 无第二模组 —</option>${itemOptions(p, imods, isl.mod2, () => true, m)}</select><button type="button" class="slot-pick-btn" data-ux-pick="intMod2" data-arg="${esc(w.id)}" title="打开第二模组选装器">模块</button></div></div>` : "")
+			: "";
+		const note = buildWeaponNote(p, m, { w, mount: intMt, i: 0, mod: imod, mods: slotMods(isl) });
+		return `<div class="mount"><div class="mount-h">内建：${esc(plain("item", w))}${w.allow_mods ? ' <span class="muted">（可改装）</span>' : ""}</div>${modPick}${weaponInfo(w, imod, p, m, { mount: intMt, i: 0 })}${note ? `<p class="muted">${esc(note)}</p>` : ""}</div>`;
+	}).join("");
 	const retro = hasCB(p, "cb_mount_retrofitting") ? `<div class="row"><span class="muted">挂载点改装（核心奖励）：把哪个挂载点换成主/副？</span><select data-act="retro"><option value="-1">—</option>${f.mounts.map((t, i) => opt(i, `${i + 1}. ${T.mount[t]}挂载点`, m.retrofit === i)).join("")}</select></div>` : "";
 	const adaptive = hasCB(p, "cb_ic_adaptive_solutions") ? `<div class="row"><span class="muted">自适应方案™（核心奖励）+2 准度检定/豁免技能：</span><select data-k="mech.adaptiveHase"><option value="">— 选择机甲技能 —</option>${Object.entries(T.hase).map(([k, lbl]) => opt(k, lbl, m.adaptiveHase === k)).join("")}</select></div>` : "";
 	const overpower = hasCB(p, "cb_overpower_caliber") ? `<div class="row"><span class="muted">超功率口径（核心奖励）指定武器：</span><select data-k="mech.overpower"><option value="">—</option>${equippedWeapons(p, m).filter(e => e.mount.type !== "Integrated" && !e.w.no_core_bonus && !e.w.no_bonus_damage).map(e => opt(`${e.mount.key}|${e.i}`, `${T.mount[e.mount.type]} ${e.mount.key}/${e.i + 1} · ${esc(plain("item", e.w))}`, m.overpower === `${e.mount.key}|${e.i}`)).join("")}</select></div>` : "";
+	const extraModOpts = [
+		...equippedWeapons(p, m).filter(e => !e.mount.noMods && !e.w.no_mods).map(e => [`${e.mount.key}|${e.i}`, `${T.mount[e.mount.type]} ${e.mount.key}/${e.i + 1} · ${plain("item", e.w)}`]),
+		...integratedOf(f, p, m).filter(w => w.mount && w.allow_mods).map(w => [`integrated|${w.id}`, `内建 · ${plain("item", w)}`]),
+	];
+	const extraModPicker = hasCB(p, "cb_ls_additional_device_rails") ? `<div class="row"><span class="muted">附加设备导轨（核心奖励）双改装武器：</span><select data-k="mech.extraModSlot"><option value="">— 选择可改装武器 —</option>${extraModOpts.map(([k, lbl]) => opt(k, esc(lbl), m.extraModSlot === k)).join("")}</select></div>` : "";
+	const narrowbandPicker = hasCB(p, "cb_ls_narrowband_targeting") ? `<div class="row"><span class="muted">窄带瞄准（核心奖励）指定武器：</span><select data-k="mech.narrowband"><option value="">— 选择武器 —</option>${equippedWeapons(p, m).map(e => opt(`${e.mount.key}|${e.i}`, `${T.mount[e.mount.type]} ${e.mount.key}/${e.i + 1} · ${esc(plain("item", e.w))}`, m.narrowband === `${e.mount.key}|${e.i}`)).join("")}</select></div>` : "";
 
 	// 系统
 	const sysHtml = m.systems.map((id, i) => {
@@ -825,7 +899,7 @@ function mechParts(p) {
 		<div class="spbar ${st.spUsed > st.sp ? "over" : ""}"><div style="width:${spPct}%"></div></div>
 	</div>`,
 	weapons: `<div class="card" id="card-mech-weapons">
-		<h3>武器 <span class="muted">可点各槽位「选装 / 模块」预览完整效果</span></h3>${prototypeEditor(p, m)}${retro}${mountHtml}${integ}${overpower}
+		<h3>武器 <span class="muted">可点各槽位「选装 / 模块」预览完整效果</span></h3>${prototypeEditor(p, m)}${retro}${mountHtml}${integ}${overpower}${extraModPicker}${narrowbandPicker}
 	</div>`,
 	systems: `<div class="card" id="card-mech-systems">
 		<h3>系统 <span class="muted">剩余 ${st.sp - st.spUsed} SP</span></h3>
@@ -879,7 +953,7 @@ function sheetText(p) {
 		const f = FRAMES[m.frame];
 		if (!f) return;
 		const st = mechStats(p, m);
-		STAT_CTX = { ...st, grit: L.grit, drone_hp: staticBonus(p,m,'drone_hp'), deployable_hp: staticBonus(p,m,'deployable_hp') };
+		STAT_CTX = makeStatCtx(p, m, st);
 		lines.push("");
 		lines.push(`【机甲】${m.name}　骨架：${f.source} ${plain("frame", f)}`);
 		lines.push(`HP ${st.hp}｜装甲 ${st.armor}｜结构 ${st.structure}｜压力 ${st.stress}｜热度上限 ${st.heatcap}｜维修上限 ${st.repcap}`);
@@ -887,10 +961,17 @@ function sheetText(p) {
 		lines.push(`科技攻击 ${st.tech >= 0 ? "+" : ""}${st.tech}｜攻击加值 +${st.attack}｜SP ${st.spUsed}/${st.sp}`);
 		lines.push(`特征：${mechTraits(m).map(t => t.name).join("、")}｜核心系统：${f.core_system.name}`);
 		lines.push("武器：");
-		integratedOf(f, p, m).forEach(w => { const pr = w.mount ? effectiveProfile(w, w.profiles?.[0] || w, null, p, m) : null; lines.push(`  · [内建] ${plain("item", w)}${pr ? `　${summaryRangeText(w, pr)}　${summaryDmgText(w, pr)}　${tagsPlain(pr.tags)}　${buildWeaponNote(p,m,{w,mount:{type:'Integrated',key:'integrated'},i:0})}` : `　${w.sp||0} SP　${tagsPlain(systemTags(w,p,m))}`}`); });
+		integratedOf(f, p, m).forEach(w => {
+			const intMt = { type: "Integrated", key: "integrated", noMods: true };
+			const isl = w.mount && w.allow_mods ? integratedSlotState(m, w.id) : null;
+			const imod = isl ? combinedWeaponMod(w, isl) : null;
+			const pr = w.mount ? effectiveProfile(w, w.profiles?.[0] || w, imod, p, m, { mount: intMt, i: 0 }) : null;
+			const note = w.mount ? buildWeaponNote(p, m, { w, mount: intMt, i: 0, mod: imod, mods: isl ? slotMods(isl) : [] }) : "";
+			lines.push(`  · [内建] ${plain("item", w)}${pr ? `　${summaryRangeText(w, pr)}　${summaryDmgText(w, pr)}${tagsPlain(pr.tags) ? "　" + tagsPlain(pr.tags) : ""}${imod ? "　" + weaponModSummary(imod, p, m) : ""}${note ? "　" + note : ""}` : `　${w.sp||0} SP　${tagsPlain(systemTags(w,p,m))}`}`);
+		});
 		equippedWeapons(p, m).forEach(e => {
-			const prof = effectiveProfile(e.w, e.w.profiles ? e.w.profiles[0] : e.w, e.mod, p, m);
-			lines.push(`  · [${T.mount[e.mount.type]}] ${plain("item", e.w)}　${T.mount[e.w.mount]}${T.wtype[e.w.type] || ""}　${summaryRangeText(e.w, prof)}　${summaryDmgText(e.w, prof)}${tagsPlain(prof.tags) ? "　" + tagsPlain(prof.tags) : ""}${e.mod ? "　" + weaponModSummary(e.mod, p, m) : ""}${buildWeaponNote(p, m, e) ? "　" + buildWeaponNote(p, m, e) : ""}`);
+			const prof = effectiveProfile(e.w, e.w.profiles ? e.w.profiles[0] : e.w, e.mod, p, m, { mount: e.mount, i: e.i });
+			lines.push(`  · [${T.mount[e.mount.type]}] ${plain("item", e.w)}　${T.mount[e.w.mount]}${e.w.types?.length > 1 ? e.w.types.map(t => T.wtype[t] || t).join("/") : (T.wtype[e.w.type] || "")}　${summaryRangeText(e.w, prof)}　${summaryDmgText(e.w, prof)}${tagsPlain(prof.tags) ? "　" + tagsPlain(prof.tags) : ""}${e.mod ? "　" + weaponModSummary(e.mod, p, m) : ""}${buildWeaponNote(p, m, e) ? "　" + buildWeaponNote(p, m, e) : ""}`);
 		});
 		lines.push(`系统：${m.systems.map(id => SYSTEMS[id] ? `${plain("item", SYSTEMS[id])}(${SYSTEMS[id].sp || 0} SP；${tagsPlain(systemTags(SYSTEMS[id],p,m))})` : "").filter(Boolean).join("、") || "—"}`);
 		if (m.notes) lines.push(`备注：${m.notes}`);
@@ -898,8 +979,11 @@ function sheetText(p) {
 		for (const t of mechTraits(m)) lines.push(`${t.name}：${stripHtml(t.description)} ${stripHtml(actsHtml(t))}`);
 		const core = f.core_system;
 		lines.push(`${core.name}：${stripHtml(core.active_effect)} ${stripHtml(core.passive_effect)} ${stripHtml(actsHtml(core))}`);
-		for (const w of integratedOf(f,p,m)) lines.push(`${plain("item",w)}：${stripHtml(w.mount ? weaponInfo(w,null,p,m) : integratedSystemInfo(w,p,m))}`);
-		for (const e of equippedWeapons(p,m)) lines.push(`${plain("item",e.w)}：${stripHtml(weaponInfo(e.w,e.mod,p,m))} ${buildWeaponNote(p,m,e)}`);
+		for (const w of integratedOf(f,p,m)) {
+			const imod = w.mount && w.allow_mods ? combinedWeaponMod(w, integratedSlotState(m, w.id)) : null;
+			lines.push(`${plain("item",w)}：${stripHtml(w.mount ? weaponInfo(w,imod,p,m,{mount:{type:'Integrated',key:'integrated',noMods:true},i:0}) : integratedSystemInfo(w,p,m))}`);
+		}
+		for (const e of equippedWeapons(p,m)) lines.push(`${plain("item",e.w)}：${stripHtml(weaponInfo(e.w,e.mod,p,m,{mount:e.mount,i:e.i}))} ${buildWeaponNote(p,m,e)}`);
 		for (const id of m.systems) { const s = SYSTEMS[id]; if(s) lines.push(`${plain("item",s)}：${stripHtml(s.effect)} ${stripHtml(actsHtml(s))} ${professionalSystemSummary(s,m,p)}`); }
 	});
 	} finally { STAT_CTX = prevCtx; }
@@ -1009,6 +1093,13 @@ document.addEventListener("change", e => {
 			else if(act==="slotFusilier") { if(el.checked) sl.fusilier=true; else delete sl.fusilier; }
 			else sl.mod2=el.value;
 		}
+	} else if (act === "intMod" || act === "intMod2") {
+		m.integratedMods = m.integratedMods && typeof m.integratedMods === "object" ? m.integratedMods : {};
+		const cur = integratedSlotState(m, arg);
+		if (act === "intMod") cur.mod = el.value;
+		else cur.mod2 = el.value;
+		if (!cur.mod && !cur.mod2) delete m.integratedMods[arg];
+		else m.integratedMods[arg] = cur;
 	} else if (act === "link") {
 		const st = slotState(m, arg);
 		st.link = el.value;
@@ -1063,6 +1154,8 @@ document.addEventListener("click", e => {
 					if (arg === "cb_ic_truestrike_stabilizers") mx.truestrike = "";
 					if (arg === "cb_ic_adaptive_solutions") mx.adaptiveHase = "";
 					if (arg === "cb_overpower_caliber") mx.overpower = "";
+					if (arg === "cb_ls_additional_device_rails") mx.extraModSlot = "";
+					if (arg === "cb_ls_narrowband_targeting") mx.narrowband = "";
 					if (arg === "cb_mount_retrofitting") mx.retrofit = -1;
 					if (arg === "cb_kkca_signature_move") mx.signature = "";
 				});
@@ -1176,6 +1269,18 @@ function normalizePilot(raw, warn) {
 		m.truestrike = str(rm.truestrike);
 		m.adaptiveHase = ["hull", "agi", "sys", "eng"].includes(rm.adaptiveHase) ? rm.adaptiveHase : "";
 		m.overpower = str(rm.overpower);
+		m.extraModSlot = str(rm.extraModSlot);
+		m.narrowband = str(rm.narrowband);
+		m.integratedMods = {};
+		if (rm.integratedMods && typeof rm.integratedMods === "object") {
+			for (const [wid, val] of Object.entries(rm.integratedMods)) {
+				if (!WEAPONS[wid]?.allow_mods) continue;
+				const raw = typeof val === "string" ? { mod: val, mod2: "" } : (val || {});
+				const mod = raw.mod && MODS[raw.mod] ? raw.mod : "";
+				const mod2 = raw.mod2 && MODS[raw.mod2] ? raw.mod2 : "";
+				if (mod || mod2) m.integratedMods[wid] = { mod, mod2 };
+			}
+		}
 		m.signature = str(rm.signature);
 		for(const k of ["sentryWeapon","beltMount","beltSystem1","beltSystem2","podMode","podWeapon1","podWeapon2"]) m[k]=str(rm[k]);
 		for(const k of ["podProfile1","podProfile2"]) m[k]=int(rm[k],0,Math.max(0,(WEAPONS[m["podWeapon"+k.slice(-1)]]?.profiles?.length||1)-1));

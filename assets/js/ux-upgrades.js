@@ -81,11 +81,11 @@ function resolveCheckTarget(text, p) {
 		const m = mechIdx >= 0 ? p.mechs[mechIdx] : M();
 		const mtMatch = s.match(/挂载点\s+(m\d+|ia|sh|iw)/);
 		if (mtMatch) return { tab: "mech", mechIdx, anchor: "#mount-" + mtMatch[1], label: `机甲 · 挂载点 ${mtMatch[1]}` };
-		if (s.includes("骨架") || s.includes("康格多") || s.includes("自适应方案")) return { tab: "mech", mechIdx, anchor: "#card-mech-frame", label: "机甲 · 骨架" };
-		if (s.includes("SP 超出") || s.includes("AI 数量") || s.includes("招牌动作") || s.includes("战术带") || s.includes("武器舱") || s.includes("哨兵无人机")) {
+		if ((s.includes("骨架") && !s.includes("无机械手") && !s.includes("内建武器")) || s.includes("康格多") || s.includes("自适应方案")) return { tab: "mech", mechIdx, anchor: "#card-mech-frame", label: "机甲 · 骨架" };
+		if (s.includes("SP 超出") || s.includes("AI 数量") || s.includes("招牌动作") || s.includes("战术带") || s.includes("武器舱") || s.includes("哨兵无人机") || s.includes("仅可安装于大小")) {
 			return { tab: "mech", mechIdx, anchor: "#card-mech-systems", label: "机甲 · 系统" };
 		}
-		if (s.includes("超重型") || s.includes("超功率口径") || s.includes("自稳定") || s.includes("真击稳定器") || s.includes("挂载点改装") || s.includes("模组") || s.includes("武器") || s.includes("工程师原型")) {
+		if (s.includes("超重型") || s.includes("超功率口径") || s.includes("自稳定") || s.includes("真击稳定器") || s.includes("挂载点改装") || s.includes("附加设备导轨") || s.includes("窄带瞄准") || s.includes("无机械手") || s.includes("内建武器") || s.includes("模组") || s.includes("武器") || s.includes("工程师原型")) {
 			return { tab: "mech", mechIdx, anchor: "#card-mech-weapons", label: "机甲 · 武器" };
 		}
 		if (s.includes("未解锁") || s.includes("独特装备")) {
@@ -408,9 +408,11 @@ function equipPickerCandidates(pk, p, m) {
 		const acc = slotAccepts(mt, pk.slotIdx, sst.slots);
 		const curId = sst.slots[pk.slotIdx]?.w || "";
 		const curSp = curId && WEAPONS[curId] ? (WEAPONS[curId].sp || 0) : 0;
+		const noMelee = mechHasTrait(m, "无机械手");
 		return allWeapons().filter(w => {
 			if (!w.source && !w.talent_item) return false; // 内建武器不能装入普通挂载点
 			if (!acc.includes(w.mount)) return false;
+			if (noMelee && w.id !== curId && mechWeaponTypes(w, m).includes("Melee")) return false;
 			if (pk.size && w.mount !== pk.size) return false;
 			if (pk.type && !mechWeaponTypes(w, m).includes(pk.type)) return false;
 			const o = weaponOrigin(w);
@@ -423,14 +425,16 @@ function equipPickerCandidates(pk, p, m) {
 		});
 	}
 
-	if (pk.mode === "mod" || pk.mode === "mod2") {
-		const mt = mountsOf(p, m).find(x => x.key === pk.mountKey);
-		const sl = mt ? (slotState(m, mt.key).slots[pk.slotIdx] || {}) : {};
-		const baseW = WEAPONS[sl.w];
-		const cw = baseW && configuredWeapon(baseW, m, sl);
+	if (pk.mode === "mod" || pk.mode === "mod2" || pk.mode === "intMod" || pk.mode === "intMod2") {
+		const isInt = pk.mode === "intMod" || pk.mode === "intMod2";
+		const isSecond = pk.mode === "mod2" || pk.mode === "intMod2";
+		const mt = isInt ? { type: "Integrated", key: "integrated", noMods: true } : mountsOf(p, m).find(x => x.key === pk.mountKey);
+		const sl = isInt ? integratedSlotState(m, pk.weaponId) : (mt ? (slotState(m, mt.key).slots[pk.slotIdx] || {}) : {});
+		const baseW = isInt ? WEAPONS[pk.weaponId] : WEAPONS[sl.w];
+		const cw = baseW && configuredWeapon(baseW, m, isInt ? null : sl);
 		if (!mt || !cw) return [];
-		const curId = pk.mode === "mod2" ? (sl.mod2 || "") : (sl.mod || "");
-		const otherId = pk.mode === "mod2" ? (sl.mod || "") : (sl.mod2 || "");
+		const curId = isSecond ? (sl.mod2 || "") : (sl.mod || "");
+		const otherId = isSecond ? (sl.mod || "") : (sl.mod2 || "");
 		const effSp = md => cw.mod_sp_discount ? Math.max(1, (md.sp || 0) - cw.mod_sp_discount) : (md.sp || 0);
 		const curSp = curId && MODS[curId] ? effSp(MODS[curId]) : 0;
 		return allMods().filter(md => {
@@ -483,6 +487,17 @@ function applyEquipPick(pk, itemId) {
 		st.slots[pk.slotIdx] = st.slots[pk.slotIdx] || {};
 		if (pk.mode === "mod2") st.slots[pk.slotIdx].mod2 = itemId || "";
 		else st.slots[pk.slotIdx].mod = itemId || "";
+		render();
+		closeEquipPicker();
+		return true;
+	}
+	if (pk.mode === "intMod" || pk.mode === "intMod2") {
+		m.integratedMods = m.integratedMods && typeof m.integratedMods === "object" ? m.integratedMods : {};
+		const cur = integratedSlotState(m, pk.weaponId);
+		if (pk.mode === "intMod2") cur.mod2 = itemId || "";
+		else cur.mod = itemId || "";
+		if (!cur.mod && !cur.mod2) delete m.integratedMods[pk.weaponId];
+		else m.integratedMods[pk.weaponId] = cur;
 		render();
 		closeEquipPicker();
 		return true;
@@ -599,13 +614,15 @@ function renderEquipPicker() {
 			`<label class="chk"><input type="checkbox" data-ep="fitSp" ${pk.fitSp ? "checked" : ""}>剩余 SP 足够</label>` +
 			(curId ? `<button type="button" data-ep="clearSlot" class="danger">清空槽位</button>` : "") +
 			`<button type="button" data-ep="reset">重置</button>`;
-	} else if (pk.mode === "mod" || pk.mode === "mod2") {
-		const mt = mountsOf(p, m).find(x => x.key === pk.mountKey);
-		const sl = mt ? (slotState(m, mt.key).slots[pk.slotIdx] || {}) : {};
-		const w = WEAPONS[sl.w];
-		const curId = pk.mode === "mod2" ? (sl.mod2 || "") : (sl.mod || "");
-		titleEl.textContent = `为「${w ? plain("item", w) : "武器"}」选装${pk.mode === "mod2" ? "第二模组" : "武器模块"}`;
-		subEl.textContent = `已自动过滤所有不适用于该武器类型/尺寸的模块${w?.mod_sp_discount ? "（双模组减免：各模组 -1 SP，最低 1 SP）" : ""}`;
+	} else if (pk.mode === "mod" || pk.mode === "mod2" || pk.mode === "intMod" || pk.mode === "intMod2") {
+		const isInt = pk.mode === "intMod" || pk.mode === "intMod2";
+		const isSecond = pk.mode === "mod2" || pk.mode === "intMod2";
+		const mt = isInt ? { type: "Integrated", key: "integrated", noMods: true } : mountsOf(p, m).find(x => x.key === pk.mountKey);
+		const sl = isInt ? integratedSlotState(m, pk.weaponId) : (mt ? (slotState(m, mt.key).slots[pk.slotIdx] || {}) : {});
+		const w = isInt ? WEAPONS[pk.weaponId] : WEAPONS[sl.w];
+		const curId = isSecond ? (sl.mod2 || "") : (sl.mod || "");
+		titleEl.textContent = `为「${w ? plain("item", w) : "武器"}」选装${isSecond ? "第二模组" : "武器模块"}`;
+		subEl.textContent = `已自动过滤所有不适用于该武器类型/尺寸的模块${w?.mod_sp_discount ? "（双模组减免：各模组 -1 SP，最低 1 SP）" : isSecond ? "（附加设备导轨：正常支付 SP）" : ""}`;
 		tbEl.innerHTML = `<label class="search-field"><span>搜索模块</span><input type="search" data-ep="q" value="${esc(pk.q)}" placeholder="模块名称、标签或效果"></label>` +
 			sel("src", "来源", [["", "全部来源"], ...MAKERS.map(mk => [mk, makerName(mk)]), ["core", "核心规则书"], ["ext", "扩展"], ["exotic_official", "异域（官方模组）"], ["exotic_3p", "异域（第三方）"]]) +
 			`<label class="chk"><input type="checkbox" data-ep="avail" ${pk.avail ? "checked" : ""}>只看已解锁</label>` +
@@ -635,7 +652,7 @@ function renderEquipPickerList() {
 	const list = equipPickerCandidates(pk, p, m);
 	const bodyEl = dlg.querySelector("#epBody");
 	const prevCtx = STAT_CTX;
-	STAT_CTX = st ? { ...st, grit: LV(p.ll).grit, drone_hp: staticBonus(p, m, "drone_hp"), deployable_hp: staticBonus(p, m, "deployable_hp") } : {};
+	STAT_CTX = typeof makeStatCtx === "function" ? makeStatCtx(p, m, st) : (st ? { ...st, grit: LV(p.ll).grit, drone_hp: staticBonus(p, m, "drone_hp"), deployable_hp: staticBonus(p, m, "deployable_hp") } : {});
 
 	try {
 		if (!list.length) {
@@ -659,11 +676,14 @@ function renderEquipPickerList() {
 					<div class="ep-effect">${weaponEffectHtml(w)}</div>
 				</article>`;
 			}).join("");
-		} else if (pk.mode === "mod" || pk.mode === "mod2") {
-			const mt = mountsOf(p, m).find(x => x.key === pk.mountKey);
-			const sl = mt ? (slotState(m, mt.key).slots[pk.slotIdx] || {}) : {};
-			const cw = WEAPONS[sl.w] && configuredWeapon(WEAPONS[sl.w], m, sl);
-			const curId = pk.mode === "mod2" ? (sl.mod2 || "") : (sl.mod || "");
+		} else if (pk.mode === "mod" || pk.mode === "mod2" || pk.mode === "intMod" || pk.mode === "intMod2") {
+			const isInt = pk.mode === "intMod" || pk.mode === "intMod2";
+			const isSecond = pk.mode === "mod2" || pk.mode === "intMod2";
+			const mt = isInt ? { type: "Integrated", key: "integrated", noMods: true } : mountsOf(p, m).find(x => x.key === pk.mountKey);
+			const sl = isInt ? integratedSlotState(m, pk.weaponId) : (mt ? (slotState(m, mt.key).slots[pk.slotIdx] || {}) : {});
+			const baseW = isInt ? WEAPONS[pk.weaponId] : WEAPONS[sl.w];
+			const cw = baseW && configuredWeapon(baseW, m, isInt ? null : sl);
+			const curId = isSecond ? (sl.mod2 || "") : (sl.mod || "");
 			const effSp = md => cw?.mod_sp_discount ? Math.max(1, (md.sp || 0) - cw.mod_sp_discount) : (md.sp || 0);
 			const curSp = curId && MODS[curId] ? effSp(MODS[curId]) : 0;
 			bodyEl.innerHTML = `<p class="muted" style="margin:0">匹配 ${list.length} 件可用模块</p>` + list.map(md => {
@@ -685,10 +705,11 @@ function renderEquipPickerList() {
 				const count = m.systems.filter(id => id === s.id).length;
 				const uniqBlocked = isUnique(s) && count > 0;
 				const spCost = s.sp || 0, over = spCost > spRem;
+				const sizeBad = !!(s.min_size && st && st.size < s.min_size);
 				const acts = systemLibraryActivations(s).map(a => ACT[a] || (a === "Passive" ? "被动" : a));
 				return `<article class="ep-card ${count ? "is-current" : ""} ${unlocked ? "" : "is-locked"}">
 					<div class="ep-card-head">
-						<div class="ep-card-title"><b>${esc(plain("item", s))}</b>${s.name !== plain("item", s) ? `<small>${esc(s.name)}</small>` : ""}${extBadge(s)}${exoticBadge(s)}<span class="ep-origin">${esc(o.text)}</span><span class="ep-sp ${over && !count ? "over" : ""}">${spCost} SP</span></div>
+						<div class="ep-card-title"><b>${esc(plain("item", s))}</b>${s.name !== plain("item", s) ? `<small>${esc(s.name)}</small>` : ""}${extBadge(s)}${exoticBadge(s)}<span class="ep-origin">${esc(o.text)}</span><span class="ep-sp ${over && !count ? "over" : ""}">${spCost} SP</span>${sizeBad ? `<span class="ep-sp over">需大小 ${s.min_size === 0.5 ? "½" : s.min_size}+</span>` : ""}</div>
 						<div class="ep-actions">
 							${count ? `<span class="cnt ok">已装 ${count}</span><button type="button" data-ep="removeSys" data-id="${esc(s.id)}" class="danger">移除</button>` : ""}
 							${uniqBlocked ? "" : `<button type="button" class="${unlocked ? "primary" : ""}" data-ep="pick" data-id="${esc(s.id)}" ${unlocked ? "" : "disabled"}>${unlocked ? (count ? "＋ 再装一件" : over ? "＋ 安装（SP超支）" : "＋ 安装") : "未解锁"}</button>`}
@@ -956,11 +977,19 @@ function collectLimitedTrackers(p, m) {
 		out.push({ key, name, max, label: tagText(lt) });
 	};
 	integratedOf(f, p, m).forEach(it => {
-		const tags = it.mount ? (effectiveProfile(it, it.profiles?.[0] || it, null, p, m).tags || it.tags) : systemTags(it, p, m);
+		const intMt = { type: "Integrated", key: "integrated", noMods: true };
+		const isl = it.mount && it.allow_mods && typeof integratedSlotState === "function" ? integratedSlotState(m, it.id) : null;
+		const imod = isl ? combinedWeaponMod(it, isl) : null;
+		const tags = it.mount ? (effectiveProfile(it, it.profiles?.[0] || it, imod, p, m, { mount: intMt, i: 0 }).tags || it.tags) : systemTags(it, p, m);
 		addItem(`int_${it.id}`, plain("item", it), tags, it);
+		if (isl) {
+			for (const md of slotMods(isl)) {
+				addItem(`intmod_${it.id}_${md.id}`, `${plain("item", md)}（${plain("item", it)}）`, md.tags, md);
+			}
+		}
 	});
 	equippedWeapons(p, m).forEach((e, idx) => {
-		const prof = effectiveProfile(e.w, e.w.profiles ? e.w.profiles[0] : e.w, e.mod, p, m);
+		const prof = effectiveProfile(e.w, e.w.profiles ? e.w.profiles[0] : e.w, e.mod, p, m, { mount: e.mount, i: e.i });
 		addItem(`w_${e.mount.key}_${e.i}_${idx}`, plain("item", e.w), prof.tags || e.w.tags, e.w);
 		for (const md of (e.mods || (e.mod ? [e.mod] : []))) {
 			addItem(`mod_${e.mount.key}_${e.i}_${md.id}`, `${plain("item", md)}（${plain("item", e.w)}）`, md.tags, md);
@@ -979,7 +1008,7 @@ function collectActionSheet(p, m) {
 	if (!f) return buckets;
 	const st = mechStats(p, m);
 	const prevCtx = STAT_CTX;
-	STAT_CTX = st ? { ...st, grit: LV(p.ll).grit, drone_hp: staticBonus(p, m, "drone_hp"), deployable_hp: staticBonus(p, m, "deployable_hp") } : {};
+	STAT_CTX = typeof makeStatCtx === "function" ? makeStatCtx(p, m, st) : (st ? { ...st, grit: LV(p.ll).grit, drone_hp: staticBonus(p, m, "drone_hp"), deployable_hp: staticBonus(p, m, "deployable_hp") } : {});
 
 	const push = (bucketId, card) => {
 		const target = buckets[bucketId] || buckets.passive;
@@ -1057,11 +1086,12 @@ function collectActionSheet(p, m) {
 		}
 
 		// 3. 武器（内建 + 已装配）
-		const addWeaponCard = (w, mod, mountLabel, note) => {
-			const prof = effectiveProfile(w, w.profiles ? w.profiles[0] : w, mod, p, m);
+		const addWeaponCard = (w, mod, mountLabel, note, ctx = null) => {
+			const prof = effectiveProfile(w, w.profiles ? w.profiles[0] : w, mod, p, m, ctx);
 			const isSuper = w.mount === "Superheavy";
 			const bk = isSuper ? "full" : "quick";
-			const meta = [`${T.mount[w.mount] || w.mount}${T.wtype[w.type] || w.type}`, summaryRangeText(w, prof), summaryDmgText(w, prof)].filter(Boolean).join(" · ");
+			const wtypeLbl = w.types?.length > 1 ? w.types.map(t => T.wtype[t] || t).join("/") : (T.wtype[w.type] || w.type);
+			const meta = [`${T.mount[w.mount] || w.mount}${wtypeLbl}`, summaryRangeText(w, prof), summaryDmgText(w, prof)].filter(Boolean).join(" · ");
 			let body = "";
 			if (note) body += `<p><b>构筑加成：</b>${esc(note)}</p>`;
 			if (w.effect) body += `<p>${w.effect}</p>`;
@@ -1083,8 +1113,12 @@ function collectActionSheet(p, m) {
 			if (mod) pushActionsOf(mod, `武器模块 · ${plain("item", mod)}`);
 		};
 		for (const it of integratedOf(f, p, m)) {
-			if (it.mount) addWeaponCard(it, null, "内建武器", buildWeaponNote(p, m, { w: it, mount: { type: "Integrated", key: "integrated" }, i: 0 }));
-			else {
+			if (it.mount) {
+				const intMt = { type: "Integrated", key: "integrated", noMods: true };
+				const isl = it.allow_mods && typeof integratedSlotState === "function" ? integratedSlotState(m, it.id) : null;
+				const imod = isl ? combinedWeaponMod(it, isl) : null;
+				addWeaponCard(it, imod, "内建武器", buildWeaponNote(p, m, { w: it, mount: intMt, i: 0, mod: imod, mods: isl ? slotMods(isl) : [] }), { mount: intMt, i: 0 });
+			} else {
 				const hadActs = pushActionsOf(it, `内建系统 · ${plain("item", it)}`);
 				const acts = systemLibraryActivations(it);
 				const bk = mapActivationToBucket(acts[0]);
@@ -1092,7 +1126,7 @@ function collectActionSheet(p, m) {
 			}
 		}
 		for (const e of equippedWeapons(p, m)) {
-			addWeaponCard(e.w, e.mod, `${T.mount[e.mount.type] || e.mount.type}挂载点`, buildWeaponNote(p, m, e));
+			addWeaponCard(e.w, e.mod, `${T.mount[e.mount.type] || e.mount.type}挂载点`, buildWeaponNote(p, m, e), { mount: e.mount, i: e.i });
 		}
 
 		// 4. 已安装系统
@@ -1372,6 +1406,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
 		if (pickBtn) {
 			const mode = pickBtn.dataset.uxPick;
 			if (mode === "system") openEquipPicker({ mode: "system" });
+			else if (mode === "intMod" || mode === "intMod2") openEquipPicker({ mode, weaponId: pickBtn.dataset.arg || "" });
 			else {
 				const [mountKey, slotIdx] = (pickBtn.dataset.arg || "").split("|");
 				openEquipPicker({ mode, mountKey, slotIdx: +slotIdx || 0 });
