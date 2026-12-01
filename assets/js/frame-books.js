@@ -1,6 +1,6 @@
 "use strict";
-// 全部 165 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
-// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
+// 全部 170 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
+// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
 // 不改动 assets/js/data.js 原始核心结构。
 (function () {
 	const groups = [
@@ -36,6 +36,8 @@
 		{ id: "intercorp", name: "星际公司 3.2", short: "星际公司", group: "thirdparty", official: false, file: "星际公司 3.2（Intercorp 3.2 中文版）.md" },
 		{ id: "tmt", name: "特尔克机甲与科技", short: "特尔克机甲", group: "thirdparty", official: false, file: "枪骑兵：特尔克机甲与科技（Terk Mech & Tech 中文版）.pdf" },
 		{ id: "liminal_space", name: "阈限空间实地指南", short: "阈限空间", group: "thirdparty", official: false, file: "阈限空间实地指南：玩家资料（Field Guide Liminal Space 中文版）.md" },
+		{ id: "gms_crisis_core", name: "GMS 危机核心扩展目录", short: "GMS 危机核心", group: "thirdparty", official: false, file: "枪骑兵：GMS 危机核心扩展目录（玩家选项中文版）.pdf" },
+		{ id: "mfecane", name: "姆费卡内实地指南", short: "姆费卡内", group: "thirdparty", official: false, file: "枪骑兵：姆费卡内实地指南（玩家选项中文版）.pdf" },
 	];
 
 	const frameMap = {
@@ -239,6 +241,15 @@
 		mf_ls_phoenix: { book: "liminal_space" },
 		mf_ls_rasputin: { book: "liminal_space" },
 		mf_ls_zahhak: { book: "liminal_space" },
+
+		// 第三方扩展：GMS 危机核心扩展目录（1 部）
+		mf_gmscc_denali: { book: "gms_crisis_core", page: 4 },
+
+		// 第三方制造商扩展：姆费卡内实地指南（4 部）
+		mf_mfc_ibutho: { book: "mfecane", page: 10 },
+		mf_mfc_amadlozi: { book: "mfecane", page: 13 },
+		mf_mfc_cetshwayo: { book: "mfecane", page: 16 },
+		mf_mfc_grootslang: { book: "mfecane", page: 19 },
 	};
 
 	const byId = Object.fromEntries(books.map(b => [b.id, b]));

@@ -85,12 +85,18 @@ function staticBonusEntries(p, m, id) {
   return entries;
 }
 function mechAiSummary(p, m) {
+  const f = FRAMES[m.frame];
   const eq = equippedWeapons(p, m);
   const intMods = typeof integratedWeaponMods === 'function' ? integratedWeaponMods(p, m) : [];
   const all = [...eq.map(e => e.w), ...eq.flatMap(e => e.mods || (e.mod ? [e.mod] : [])), ...intMods, ...m.systems.map(id => SYSTEMS[id]).filter(Boolean)];
-  const used = all.filter(x => (x.tags || []).some(t => t.id === 'tg_ai')).length;
-  const cap = 1 + staticBonus(p, m, 'ai_cap');
-  return { used, cap };
+  const aiItems = all.filter(x => (x.tags || []).some(t => t.id === 'tg_ai'));
+  const selfExemptAi = aiItems.filter(x => (x.bonuses || []).some(b => b.id === 'ai_cap' && Number(b.val) >= 1)).length;
+  const nonCoreAi = aiItems.length - selfExemptAi;
+  const coreAi = (f?.core_system?.tags || []).some(t => t.id === 'tg_ai') ? 1 : 0;
+  const noOtherAi = !!(f?.no_other_ai || f?.core_system?.no_other_ai);
+  const used = aiItems.length + coreAi;
+  const cap = noOtherAi ? Math.max(coreAi, 1) + selfExemptAi : 1 + staticBonus(p, m, 'ai_cap');
+  return { used, cap, coreAi, nonCoreAi, noOtherAi };
 }
 function mechExoticSummary(p, m) {
   const entries = [];
@@ -561,8 +567,9 @@ function loadoutChecks(p, m) {
   const eq = equippedWeapons(p,m);
   const intMods = typeof integratedWeaponMods === 'function' ? integratedWeaponMods(p, m) : [];
   const all = [...eq.map(e=>e.w),...eq.flatMap(e=>e.mods || (e.mod?[e.mod]:[])),...intMods,...m.systems.map(id=>SYSTEMS[id]).filter(Boolean)];
-  const ai = all.filter(x=>(x.tags||[]).some(t=>t.id==='tg_ai')).length;
-  if (ai > 1 + staticBonus(p,m,'ai_cap')) error(`AI 数量超限（${ai}/${1 + staticBonus(p,m,'ai_cap')}，含武器模块）`);
+  const aiInfo = mechAiSummary(p, m);
+  if (aiInfo.noOtherAi && aiInfo.nonCoreAi > 0) error('因布托内建「沙卡级 NHP」，无法再安装其他 AI 系统');
+  else if (aiInfo.used > aiInfo.cap) error(`AI 数量超限（${aiInfo.used}/${aiInfo.cap}，含武器模块）`);
   const exo = mechExoticSummary(p, m);
   if (exo.used > exo.cap) error(`异域装备数量超限（${exo.used}/${exo.cap}：${exo.entries.map(x => x.name).join('、')}）`);
   const stNow = mechStats(p, m);

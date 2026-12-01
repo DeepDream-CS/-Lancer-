@@ -60,7 +60,7 @@ module.exports = [
 		spoiler: "含宜保星异域系统与灵能阀驾驶员装备",
 	},
 
-	// ---------- 第三方中文模组与设定（8 部） ----------
+	// ---------- 第三方中文模组与设定（10 部） ----------
 	{
 		id: "golden_flame",
 		name: "浴金焰",
@@ -132,5 +132,23 @@ module.exports = [
 		group: "thirdparty",
 		source_book: "《枪骑兵》第三方模组：天堂末班车",
 		spoiler: "含定制重型手枪「玛格纳·费鲁姆」",
+	},
+	{
+		id: "homesick",
+		name: "思乡病",
+		en: "Homesick-feeling",
+		official: false,
+		group: "thirdparty",
+		source_book: "《枪骑兵》GMS 危机核心配套任务：思乡病",
+		spoiler: "含 2 件玩家异域系统（第七课、最后一课载具弹射摩托）",
+	},
+	{
+		id: "mfecane",
+		name: "姆费卡内实地指南",
+		en: "Field Guide to Mfecane",
+		official: false,
+		group: "thirdparty",
+		source_book: "《枪骑兵》第三方扩展：姆费卡内实地指南",
+		spoiler: "含因德鲁延格工程分团 5 件奇异武器与系统（引燃手雷、伊维萨战锤、萨詹博克电鞭、祖鲁霰弹枪、猴面包树滑索）",
 	},
 ];

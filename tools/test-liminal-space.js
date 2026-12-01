@@ -30,6 +30,8 @@ function createRuntime(saved) {
 		"assets/js/intercorp-data.js",
 		"assets/js/tmt-data.js",
 		"assets/js/liminal-space-data.js",
+		"assets/js/gms-crisis-core-data.js",
+		"assets/js/mfecane-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",
@@ -84,7 +86,7 @@ var p = fixture(), m = p.mechs[0];
 
 test("Liminal Space bundle merges cleanly: 3 makers, 19 CBs, 33 frames (24 std + 9 var), 149 items, 18th rulebook", () => {
 	assert.equal(run("['DFG','MOI','MO&S'].every(id => MAKERS.includes(id) && !!Z.makers[id] && !!MAKER_COLOR[id])"), true);
-	assert.equal(run("D.manufacturers.length"), 12);
+	assert.equal(run("D.manufacturers.length"), 13);
 	assert.equal(run("D.core_bonuses.filter(c => c.pack === '阈限空间实地指南').length"), 19);
 	assert.equal(run("D.core_bonuses.filter(c => c.source === 'DFG').length"), 6);
 	assert.equal(run("D.core_bonuses.filter(c => c.source === 'MOI').length"), 7);
@@ -95,8 +97,8 @@ test("Liminal Space bundle merges cleanly: 3 makers, 19 CBs, 33 frames (24 std +
 	assert.equal(run("D.weapons.filter(w => w.pack === '阈限空间实地指南').length"), 55);
 	assert.equal(run("D.systems.filter(s => s.pack === '阈限空间实地指南').length"), 88);
 	assert.equal(run("D.mods.filter(md => md.pack === '阈限空间实地指南').length"), 6);
-	assert.equal(run("D.frames.length"), 165);
-	assert.equal(run("D.frame_books.length"), 18);
+	assert.equal(run("D.frames.length"), 170);
+	assert.equal(run("D.frame_books.length"), 20);
 	assert.equal(run("D.frames.filter(f => f.pack === '阈限空间实地指南').every(f => f.book_id === 'liminal_space' && f.book_group === 'thirdparty' && f.official === false)"), true);
 	// Morgan (TMT IPS-N) and Morgana (Liminal Space MOI) coexist without frame name collision
 	assert.equal(run("FRAMES.bnf_morgan.name === 'Morgan' && FRAMES.mf_ls_morgana.name === 'Morgana' && frameName(FRAMES.bnf_morgan) === '摩根' && frameName(FRAMES.mf_ls_morgana) === '摩根'"), true);

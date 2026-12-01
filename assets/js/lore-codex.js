@@ -264,7 +264,7 @@ function buildLoreCatalog() {
 			en: "General Massive Systems Standard Catalogue",
 			maker: "GMS",
 			ext: false,
-			sub: `3 部通用骨架 · 3 大去重武器系列 · ${gmsSystems.length} 项通用系统`,
+			sub: `${gmsFrames.length} 部通用骨架 · 3 大去重武器系列 · ${gmsSystems.length} 项通用系统`,
 			sourceText: "核心规则书与官方扩展 · GMS 合集",
 			searchExtra,
 			plainBody,

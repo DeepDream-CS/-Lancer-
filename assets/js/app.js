@@ -424,7 +424,7 @@ function pilotParts(p) {
 	const trigSum = p.triggers.reduce((s, t) => s + (+t.val || 0), 0);
 	const skillOpts = D.skills.slice().sort((a, b) => a.family.localeCompare(b.family));
 	const gearSel = (path, type, val) => {
-		const stdOpts = D.pilot_gear.filter(g => g.type === type).map(g => opt(g.id, plain("gear", g) + (g.ext ? "（扩展）" : ""), g.id === val)).join("");
+		const stdOpts = D.pilot_gear.filter(g => g.type === type).map(g => opt(g.id, plain("gear", g) + (g.ext ? (g.pack && g.pack !== "所有扩展" ? `（${g.pack}）` : "（扩展）") : ""), g.id === val)).join("");
 		const exoList = EXO_DATA.pilot_gear.filter(g => g.type === type && (itemAvailable(p, g) || g.id === val));
 		const exoGroup = exoList.length ? `<optgroup label="异域与战役装备">${exoList.map(g => opt(g.id, `${plain("gear", g)}（${g.pack_name}）`, g.id === val)).join("")}</optgroup>` : "";
 		return `<select data-k="${path}"><option value="">—</option>${stdOpts}${exoGroup}</select>`;
@@ -624,7 +624,7 @@ function itemOptions(p, list, cur, filter, m = M()) {
 		return opt(it.id, esc(plain("item", it)) + (it.sp ? ` [${it.sp}SP]` : "") + (limited ? ` [${esc(tagText(limited))}]` : ""), it.id === cur);
 	}).join("")}</optgroup>`).join("");
 }
-const ACT = { "Quick": "快速动作", "Full": "完整动作", "Reaction": "反应", "Protocol": "协定", "Free": "自由动作", "Quick Tech": "快速科技", "Full Tech": "完整科技", "Invade": "入侵", "Deployable": "可展开", "Drone": "无人机", "Mine": "地雷", "cover": "掩体", "Rocket": "火箭", "Object": "物件", "Decoy": "诱饵", "Bomb": "炸弹", "Pylon": "塔桩", "Trap": "陷阱", "Subaltern Squad": "次级体班组", "Ammo Depot": "弹药库" };
+const ACT = { "Quick": "快速动作", "Full": "完整动作", "Reaction": "反应", "Protocol": "协定", "Free": "自由动作", "Quick Tech": "快速科技", "Full Tech": "完整科技", "Invade": "入侵", "Deployable": "可展开", "Drone": "无人机", "Mine": "地雷", "cover": "掩体", "Rocket": "火箭", "Object": "物件", "Decoy": "诱饵", "Bomb": "炸弹", "Pylon": "塔桩", "Trap": "陷阱", "Subaltern Squad": "次级体班组", "Ammo Depot": "弹药库", "Vehicle": "载具" };
 const freqText = f => String(f || "").replace(/(\d+)\s*\/\s*round/i, "每轮$1次").replace(/(\d+)\s*\/\s*turn/i, "每回合$1次").replace(/(\d+)\s*\/\s*scene/i, "每场景$1次").replace(/unlimited/i, "无限");
 const txt = v => (v && typeof v === "object" ? v.detail || "" : v || "");
 // 系统、武器、骨架上的动作（反应、协定等）与可展开物（无人机、地雷等）

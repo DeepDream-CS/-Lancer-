@@ -82,7 +82,7 @@ function resolveCheckTarget(text, p) {
 		const mtMatch = s.match(/挂载点\s+(m\d+|ia|sh|iw)/);
 		if (mtMatch) return { tab: "mech", mechIdx, anchor: "#mount-" + mtMatch[1], label: `机甲 · 挂载点 ${mtMatch[1]}` };
 		if ((s.includes("骨架") && !s.includes("无机械手") && !s.includes("内建武器")) || s.includes("康格多") || s.includes("自适应方案")) return { tab: "mech", mechIdx, anchor: "#card-mech-frame", label: "机甲 · 骨架" };
-		if (s.includes("SP 超出") || s.includes("AI 数量") || s.includes("招牌动作") || s.includes("战术带") || s.includes("武器舱") || s.includes("哨兵无人机") || s.includes("仅可安装于大小")) {
+		if (s.includes("SP 超出") || s.includes("AI 数量") || s.includes("AI 系统") || s.includes("招牌动作") || s.includes("战术带") || s.includes("武器舱") || s.includes("哨兵无人机") || s.includes("仅可安装于大小")) {
 			return { tab: "mech", mechIdx, anchor: "#card-mech-systems", label: "机甲 · 系统" };
 		}
 		if (s.includes("超重型") || s.includes("超功率口径") || s.includes("自稳定") || s.includes("真击稳定器") || s.includes("挂载点改装") || s.includes("附加设备导轨") || s.includes("窄带瞄准") || s.includes("无机械手") || s.includes("内建武器") || s.includes("模组") || s.includes("武器") || s.includes("工程师原型")) {
@@ -382,7 +382,7 @@ function renderMechStickyBar(p, m, st) {
 			<span class="msb-chip">豁<b>${st.save}</b></span>
 		</div>
 		<span class="msb-sp ${spOver ? "over" : ""}" title="已用 SP / 总 SP">SP <b>${st.spUsed}/${st.sp}</b><span class="msb-sp-track"><div style="width:${spPct}%"></div></span></span>
-		<span class="msb-ai ${ai.used > ai.cap ? "over" : ""}" title="AI 数量 / 上限">AI <b>${ai.used}/${ai.cap}</b></span>
+		<span class="msb-ai ${ai.used > ai.cap ? "over" : ""}" title="${ai.noOtherAi ? "因布托内建沙卡级 NHP，不可再安装其他 AI 系统" : "AI 数量 / 上限"}">AI <b>${ai.used}/${ai.cap}</b></span>
 		${exo.used ? `<span class="msb-exo ${exo.used > exo.cap ? "over" : ""}" title="异域装备槽位：${esc(exo.entries.map(x => x.name).join("、"))}">异域 <b>${exo.used}/${exo.cap}</b></span>` : ""}
 		<div class="msb-jumps">
 			<button type="button" data-ux-scroll="#card-mech-frame">骨架</button>

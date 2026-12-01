@@ -1,7 +1,7 @@
 "use strict";
 
 // 第三方中文模组与扩展设定（B 组）：
-// 浴金焰（In Golden Flame Act 1）、域指南LRBT、天堂末班车
+// 浴金焰（In Golden Flame Act 1）、域指南LRBT、天堂末班车、思乡病（GMS 危机核心配套任务）、姆费卡内实地指南
 // 全部条目均已核对原书 PDF 并按核心规则书 v3.5 术语校准。
 
 module.exports = {
@@ -441,6 +441,40 @@ module.exports = {
 			effect: "<b>爆裂射击（重量 10）：</b>以齐射放弃所有其他武器攻击时，本武器至齐射结束前获得 +1 准度与 +10 射程，并触发爆裂射击效果：本次攻击获得<b>击退 3</b>，伤害无法以任何方式减免，且命中时若尚未会心一击则立即视为<b>会心一击</b>。（原文无异域标签，不占 2 件异域上限。）",
 			description: "“这些枪操作起来并不像普通枪那么轻松，而且还加了不少配重，但我敢打赌：只要你顺着慢慢来，数着呼吸节奏，踢上稳定器，你就能获得巨大打击力。很感谢你们愿意加入我们的队伍。这是你们应得的。”——戴夫·科普兰",
 		},
+
+		// ==================== 姆费卡内实地指南（2 件因德鲁延格异域武器） ====================
+		{
+			id: "mw_exo_mfc_iwisa",
+			name: "Iwisa",
+			zh_name: "伊维萨战锤",
+			pack: "mfecane",
+			official: false,
+			pdf_page: 8,
+			mount: "Main",
+			type: "Melee",
+			sp: 2,
+			range: [{ type: "Threat", val: 1 }],
+			damage: [{ type: "Kinetic", val: "1d6" }],
+			tags: [{ id: "tg_exotic" }, { id: "tg_unique" }, { id: "tg_thrown", val: 5 }],
+			on_hit: "目标必须通过一次<b>机体豁免</b>，否则遭受临时系统创伤，失去一件武器或系统的使用权，持续至其下一回合结束。一名角色每轮只能受此效果影响 <b>1/轮</b>。",
+			description: "沙卡赐予的另一件瑰宝——伊维萨刚猛致命。它的一击回荡至今，并将震撼未来的岁月。",
+		},
+		{
+			id: "mw_exo_mfc_zulu_shotgun",
+			name: "Zulu Shotgun",
+			zh_name: "祖鲁霰弹枪",
+			pack: "mfecane",
+			official: false,
+			pdf_page: 8,
+			mount: "Main",
+			type: "CQB",
+			sp: 0,
+			range: [{ type: "Range", val: 5 }, { type: "Threat", val: 3 }],
+			damage: [{ type: "Energy", val: "1d3" }],
+			tags: [{ id: "tg_exotic" }, { id: "tg_ap" }, { id: "tg_inaccurate" }, { id: "tg_loading" }, { id: "tg_heat_self", val: 1 }],
+			effect: "在使用此武器发动攻击前，你可以选择承受 <b>X 点热度</b>，从而使本次攻击每支付 1 点热度便获得 <b>+1 额外燃烧伤害</b>。",
+			description: "一个民族的怒吼，一段传承的烈焰，一声战嚎的回响。直面我们吧。",
+		},
 	],
 
 	systems: [
@@ -561,6 +595,135 @@ module.exports = {
 			tags: [{ id: "tg_exotic" }],
 			effect: "在你陷入离散之前，你免疫来自环境因素的燃烧和爆炸伤害。若你被来自环境的燃烧或爆炸伤害命中，你会被点燃并在下一回合结束时（对你无害地）爆炸，对爆发 1 内所有角色造成 2 燃烧和 2 热度。",
 			description: "温菲尔德异星生物调查局精心鞣制的耐火皮革嵌板，是抵御布兰奇易燃易爆原生植物群的绝佳屏障——而且着火的你也会让敌人不敢近身缠斗。",
+		},
+
+		// ==================== 思乡病（GMS 危机核心配套任务 · 2 件异域系统） ====================
+		{
+			id: "ms_exo_seventh_lesson",
+			name: "The Seventh Lesson",
+			zh_name: "第七课",
+			pack: "homesick",
+			official: false,
+			pdf_page: 5,
+			type: "Tech",
+			sp: 2,
+			tags: [{ id: "tg_exotic" }, { id: "tg_quick_tech" }, { id: "tg_unique" }, { id: "tg_heat_self", val: 2 }],
+			effect: "获得以下<b>快速科技</b>动作。一名角色每场景只能受每项选项影响 <b>1/场景</b>：",
+			actions: [
+				{
+					name: "囚禁（Imprison）",
+					activation: "Quick Tech",
+					detail: "对一名敌对角色发动一次<b>科技攻击</b>。命中时，目标承受 <b>4 点热度</b>并陷入<b>固定</b>，持续至其下一回合结束。",
+				},
+				{
+					name: "追猎（Persecute）",
+					activation: "Quick Tech",
+					detail: "位于你感应内的一名敌对角色必须通过一次<b>系统豁免</b>。失败时，针对该目标的攻击获得 <b>+1 准度</b>，并无视所有难度与隐形。此效果持续至一次针对该目标的攻击未命中、或其以一个完整动作通过一次系统豁免为止；否则持续至目标被摧毁或场景结束。",
+				},
+			],
+			description: "第一者总是教导我们向他人学习；现在，让狱卒们见识一下我们学到了什么。",
+		},
+		{
+			id: "ms_exo_final_lesson",
+			name: "Final Lesson",
+			zh_name: "最后一课",
+			pack: "homesick",
+			official: false,
+			pdf_page: 5,
+			type: "Deployable",
+			sp: 1,
+			tags: [{ id: "tg_exotic" }, { id: "tg_quick_action" }, { id: "tg_unique" }],
+			effect: "安装此系统时，你无法按常规方式<b>弹射（Eject）</b>；取而代之，“最后一课”摩托会脱离机甲并沿直线飞离底盘 <b>6 格</b>，同时使你的机甲<b>关机（Shut Down）</b>。脱离时，摩托会载走所有驾驶员与副驾驶，但不会携带非驾驶员乘客。<br>骑乘此载具时，若你与你的机甲邻接，你可以作为一个<b>快速动作</b>重新对接回机甲，使机甲立即<b>开机（Boot Up）</b>。这是你在骑乘“最后一课”时重新搭乘（Mount）机甲的唯一方式。<br>骑乘期间，你获得<b>硬性掩护</b>，且可以水平跳跃至多等同于你速度的距离、垂直跳跃至多 1 格。若你的机甲同时安装了<b>第七课（The Seventh Lesson）</b>，你可以在骑乘“最后一课”时使用该系统，此时视为你的感应为 <b>5</b>。",
+			deployables: [
+				{
+					name: "最后一课摩托",
+					type: "Vehicle",
+					activation: "Quick",
+					size: 0.5,
+					hp: "10+{grit}",
+					evasion: "10+{grit}",
+					edef: "10+{grit}",
+					detail: "载具弹射摩托，骑乘期间提供硬性掩护，并获得以下专属动作：",
+					actions: [
+						{
+							name: "动力滑行（Powerslide）",
+							activation: "Quick",
+							detail: "沿直线移动至多等同于你速度的距离，无视交战并可穿过敌对角色。体型为大小 1 或更小的被穿过敌对角色必须通过一次<b>敏捷豁免</b>，否则受到 <b>1 点动能伤害</b>并被击倒<b>伏卧</b>。若至少有 1 名大小 1 的角色豁免失败，则“最后一课”在本次移动结束时也会陷入伏卧。",
+						},
+						{
+							name: "微型火箭（Micro Rocket）",
+							activation: "Full",
+							tags: [{ id: "tg_limited", val: 2 }],
+							detail: "（受限 2，受益于任何提升受限充能的加值）对射程 10 内的一名目标对抗其电子防御发动一次远程攻击。命中时，目标受到 <b>5 点爆炸伤害</b>；若目标处于一半或更低 HP，则改为受到 <b>10 穿甲（AP）爆炸伤害</b>。",
+						},
+						{
+							name: "漂移（Drift）",
+							activation: "Free",
+							frequency: "1/turn",
+							detail: "向任意方向移动 3 格，无视反应与交战。",
+						},
+					],
+				},
+			],
+		},
+
+		// ==================== 姆费卡内实地指南（3 件因德鲁延格异域系统） ====================
+		{
+			id: "ms_exo_mfc_ignition_nades",
+			name: "Ignition Nades",
+			zh_name: "引燃手雷",
+			pack: "mfecane",
+			official: false,
+			pdf_page: 8,
+			type: "System",
+			sp: 3,
+			tags: [{ id: "tg_exotic" }, { id: "tg_grenade" }, { id: "tg_limited", val: 3 }, { id: "tg_quick_action" }],
+			effect: "（榴弹，射程 5，溅射 1）投出后，创造一片<b>溅射 1</b> 的干扰箔燃烧区，持续至你的下一回合结束；任何在该区域内或部分位于该区域内开始其回合的角色受到 <b>1 点热度</b>。这些角色在执行其首个动作前，必须通过一次<b>工程豁免</b>，失败则受到等同于其当前热度的<b>燃烧伤害</b>，成功则伤害减半。",
+			actions: [
+				{
+					name: "投掷引燃手雷",
+					activation: "Quick",
+					range: [{ type: "Range", val: 5 }, { type: "Blast", val: 1 }],
+					detail: "（榴弹，射程 5，溅射 1）创造持续至你下回合结束的燃烧区：在其内开始回合的角色受 1 点热度，且首个动作前须过工程豁免，失败受等同当前热度的燃烧伤害，成功减半。",
+				},
+			],
+			description: "以烈火浸透大地，它将铸就我们因坎达的地面。我们步履轻盈，怒火炽烈。当战舞落幕，你我之间必有一人化为灰烬。",
+		},
+		{
+			id: "ms_exo_mfc_sajambok",
+			name: "Sajambok",
+			zh_name: "萨詹博克电鞭",
+			pack: "mfecane",
+			official: false,
+			pdf_page: 8,
+			type: "System",
+			sp: 2,
+			tags: [{ id: "tg_exotic" }, { id: "tg_heat_self", val: 1 }, { id: "tg_quick_action" }],
+			effect: "选择<b>射程 10</b> 与视线内的一名目标，令其进行一次<b>敏捷豁免</b>；失败则带电卷须缠附于其机甲之上，持续至目标进行下一次攻击掷骰为止。当目标发动攻击时，其受到 <b>3 点热度</b>，并在该次攻击掷骰中承受 <b>-X 减值</b>（X 等于目标承受该热度后的当前热度值）。",
+		},
+		{
+			id: "ms_exo_mfc_baobab_boost_line",
+			name: "Baobab Boost Line",
+			zh_name: "猴面包树滑索",
+			pack: "mfecane",
+			official: false,
+			pdf_page: 8,
+			type: "Deployable",
+			sp: 2,
+			tags: [{ id: "tg_exotic" }, { id: "tg_deployable" }, { id: "tg_limited", val: 2 }, { id: "tg_unique" }, { id: "tg_quick_action" }],
+			effect: "选择视线内且在<b>射程 10</b> 内的一个大小 1 空闲空间，在你身旁一处邻接空闲空间与所选空闲空间各展开一座<b>大小 2 的猴面包树锚桩</b>。一名大小 1 的角色在执行<b>推进（Boost）</b>时，可沿猴面包树滑索直达所选的空闲空间。猴面包树锚桩拥有 <b>HP 5 与 回避 5</b>。一旦展开，锚桩便无法回收，并于场景结束时摧毁。",
+			deployables: [
+				{
+					name: "猴面包树锚桩（成对展开）",
+					type: "Deployable",
+					activation: "Quick",
+					range: [{ type: "Range", val: 10 }],
+					size: 2,
+					hp: 5,
+					evasion: 5,
+					detail: "于邻接空闲空间与射程 10 内所选空间各展开一座；大小 1 角色推进时可沿滑索直达目标空间。无法回收，场景结束时摧毁。",
+				},
+			],
 		},
 	],
 
