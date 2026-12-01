@@ -34,6 +34,7 @@ function createRuntime(saved) {
 		"assets/js/mfecane-data.js",
 		"assets/js/dead-rings-data.js",
 		"assets/js/grimm-sons-data.js",
+		"assets/js/wfz-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",
@@ -87,9 +88,9 @@ var p = fixture(), m = p.mechs[0];
 `);
 
 test("Grimm & Sons bundle: G&S maker, 2 new tags (Exceed reused cleanly), 6 CBs, 10 frames, 61 mech items, Book #22", () => {
-	assert.equal(run("D.manufacturers.length"), 15);
-	assert.equal(run("D.frames.length"), 191);
-	assert.equal(run("D.frame_books.length"), 22);
+	assert.equal(run("D.manufacturers.length"), 16);
+	assert.equal(run("D.frames.length"), 208);
+	assert.equal(run("D.frame_books.length"), 23);
 	assert.deepEqual({ ...run(`(() => {
 		const mk = D.manufacturers.find(m => m.id === 'G&S');
 		const gsFrames = D.frames.filter(f => f.book_id === 'grimm_sons');

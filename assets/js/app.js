@@ -126,7 +126,7 @@ function blankPilot() {
 	};
 }
 function blankMech(frame = EVEREST) {
-	return { sentryWeapon:"", beltMount:"", beltSystem1:"", beltSystem2:"", podMode:"Main", podWeapon1:"", podWeapon2:"", podProfile1:0, podProfile2:0, name: "新机甲", frame, retrofit: -1, stabilized: "", truestrike: "", drinkMount: "", adaptiveHase: "", overpower: "", extraModSlot: "", narrowband: "", integratedMods: {}, signature: "", loadout: {}, systems: [], notes: "", legacyFrame:"", legacyTrait:"" };
+	return { sentryWeapon:"", beltMount:"", beltSystem1:"", beltSystem2:"", podMode:"Main", podWeapon1:"", podWeapon2:"", podProfile1:0, podProfile2:0, name: "新机甲", frame, retrofit: -1, stabilized: "", truestrike: "", drinkMount: "", adaptiveHase: "", aftermarketTrait: "", wfzHardpointSys: "", overpower: "", extraModSlot: "", narrowband: "", integratedMods: {}, signature: "", loadout: {}, systems: [], notes: "", legacyFrame:"", legacyTrait:"" };
 }
 function load() {
 	try {
@@ -160,8 +160,9 @@ const licenseRank = (p, licName) => {
 	const f = FRAME_BY_NAME[nk(licName).toLowerCase()];
 	return f ? (p.licenses[f.id] || 0) : 0;
 };
-function itemAvailable(p, it) {
+function itemAvailable(p, it, m = null) {
 	if (it.exotic) return !!db.ignoreLimits || (p.exoticUnlocked || []).includes(it.id);
+	if (it.frame_only) { const cur = m || p?.mechs?.[p.activeMech]; return !!cur && cur.frame === it.frame_only; }
 	if (db.ignoreLimits && it.source) return true;
 	if (it.talent_item) return talentEquipment(p, 'special_equipment').some(x => x.id === it.id);
 	if (!it.source) return false;
@@ -226,6 +227,12 @@ const hasCB = (p, id) => p.coreBonuses.includes(id);
 function talentBudget(p) { return LV(p.ll).talents + (p.coreBonuses.includes("cb_kkca_private_tutor") ? 2 : 0); }
 // K/KCA「招牌动作」：指定系统 SP 成本 -2（最低 0）
 function signatureDiscount(p, m) { return hasCB(p, "cb_kkca_signature_move") && m.systems.includes(m.signature) && SYSTEMS[m.signature] ? Math.min(2, SYSTEMS[m.signature].sp || 0) : 0; }
+// WA.ZAL TR-8 黑使节「内置挂点」：指定榴弹/地雷系统 SP 成本 -1（最低 0）
+function wfzHardpointDiscount(m) {
+	if (!mechHasTrait(m, "内置挂点") || !m.wfzHardpointSys || !m.systems.includes(m.wfzHardpointSys)) return 0;
+	const s = SYSTEMS[m.wfzHardpointSys];
+	return s && systemCategories(s).some(c => c === "Grenade" || c === "Mine") ? Math.min(1, s.sp || 0) : 0;
+}
 const isUnique = it => (it.tags || []).some(t => t.id === "tg_unique");
 
 function mountsOf(p, m) {
@@ -300,12 +307,13 @@ function mechStats(p, m) {
 	const bonus = id => staticBonus(p, m, id);
 	const size = adjustedSize(s.size, bonus("size"));
 	const intModSp = integratedOf(f, p, m).filter(w => w.mount && w.allow_mods).reduce((a, w) => a + (combinedWeaponMod(w, integratedSlotState(m, w.id))?.sp || 0), 0);
-	const spUsed = m.systems.reduce((a, id) => a + (SYSTEMS[id] ? SYSTEMS[id].sp || 0 : 0), 0) - signatureDiscount(p, m) - tacticalBeltDiscount(p,m) +
+	const aiSpExtra = mechHasTrait(m, "简易处理器") ? m.systems.filter(id => (SYSTEMS[id]?.tags || []).some(t => t.id === "tg_ai")).length : 0;
+	const spUsed = m.systems.reduce((a, id) => a + (SYSTEMS[id] ? SYSTEMS[id].sp || 0 : 0), 0) + aiSpExtra - signatureDiscount(p, m) - wfzHardpointDiscount(m) - tacticalBeltDiscount(p,m) +
 		equippedWeapons(p, m).reduce((a, e) => a + (e.w.sp || 0) + (e.mod ? e.mod.sp || 0 : 0), 0) + intModSp;
 	return {
 		size, structure: s.structure, stress: s.stress,
 		hp: s.hp + (f.no_grit_hp || (inheritedTrait(m)?.inherited_from==='mf_ext_emperor' && FRAMES[m.legacyFrame].traits[Number(m.legacyTrait)]?.name==='风暴盾') ? 0 : L.grit) + h.hull * 2 + bonus("hp"), // 风暴盾（包括遗产）不以毅力提高 HP
-		armor: Math.min(4, s.armor + bonus("armor")),
+		armor: mechHasTrait(m, "柔性机体") ? 0 : Math.min(4, s.armor + bonus("armor")),
 		evasion: s.evasion + h.agi + bonus("evasion"),
 		speed: s.speed + Math.floor(h.agi / 2) + bonus("speed"),
 		edef: s.edef + h.sys + bonus("edef"),
@@ -373,7 +381,8 @@ function checks(p) {
 			}
 		});
 		const seen = {};
-		all.filter(isUnique).forEach(it => { if (seen[it.id]) out.push(["err", `${tag}：${plain("item", it)} 是独特装备，只能装一件`]); seen[it.id] = 1; });
+		const modularArm = mechHasTrait(m, "模块化武装");
+		all.filter(it => isUnique(it) && !(modularArm && MODS[it.id])).forEach(it => { if (seen[it.id]) out.push(["err", `${tag}：${plain("item", it)} 是独特装备，只能装一件`]); seen[it.id] = 1; });
 		mountsOf(p, m).forEach(mt => {
 			const st2 = slotState(m, mt.key), w = st2.slots[0] && WEAPONS[st2.slots[0].w];
 			if (w && w.mount === "Superheavy" && !st2.link) out.push(["err", `${tag}：超重型武器 ${plain("item", w)} 需要另外占用一个挂载点`]);
@@ -613,11 +622,13 @@ function renderProgress(p) {
 function itemOptions(p, list, cur, filter, m = M()) {
 	const groups = {};
 	list.filter(filter).forEach(it => {
-		const ok = itemAvailable(p, it) || it.id === cur;
+		const ok = itemAvailable(p, it, m) || it.id === cur;
 		if (!ok) return;
 		const g = it.exotic
 			? `异域 · ${it.pack_name || ""}${it.official ? "" : "（第三方）"}`
-			: (it.source ? `${it.source}${it.license && it.license !== "GMS" ? " · " + (Z.frames[nk(it.license)] || it.license) + " " + it.license_level : ""}` : "天赋") + (it.ext ? " · 扩展" : "");
+			: it.frame_only && FRAMES[it.frame_only]
+				? `核心专属 · ${frameName(FRAMES[it.frame_only])}`
+				: (it.source ? `${it.source}${it.license && it.license !== "GMS" ? " · " + (Z.frames[nk(it.license)] || it.license) + " " + it.license_level : ""}` : "天赋") + (it.ext ? " · 扩展" : "");
 		(groups[g] = groups[g] || []).push(it);
 	});
 	return Object.entries(groups).map(([g, items]) => `<optgroup label="${esc(g)}">${items.map(it => {
@@ -641,6 +652,7 @@ function makeStatCtx(p, m, st = mechStats(p, m)) {
 		drone_armor: staticBonus(p, m, "drone_armor"),
 		deployable_armor: staticBonus(p, m, "deployable_armor"),
 		drone_evasion: staticBonus(p, m, "drone_evasion"),
+		deployable_evasion: staticBonus(p, m, "deployable_evasion"),
 		drone_edef: staticBonus(p, m, "drone_edef"),
 		drone_min_evasion: maxBonus("drone_min_evasion"),
 		drone_min_edef: maxBonus("drone_min_edef"),
@@ -714,7 +726,7 @@ function actsHtml(o) {
 			const effArmor = minDepArmor && typeof sumArmor === "number" ? Math.max(minDepArmor, sumArmor) : sumArmor;
 			const armorStr = effArmor ? "装甲" + effArmor : "";
 			const rawEva = d.evasion != null ? statVal(d.evasion) : null;
-			const evaBonus = d.type === "Drone" ? (STAT_CTX.drone_evasion || 0) : 0;
+			const evaBonus = STAT_CTX[d.type === "Drone" ? "drone_evasion" : "deployable_evasion"] || 0;
 			const minDroneEva = d.type === "Drone" ? (STAT_CTX.drone_min_evasion || 0) : 0;
 			const effEva = rawEva == null ? null : (typeof rawEva === "number" ? Math.max(minDroneEva, rawEva + evaBonus) : (evaBonus ? `${rawEva}+${evaBonus}` : rawEva));
 			const evaStr = effEva == null ? "" : "回避" + effEva;
@@ -874,6 +886,7 @@ function mechParts(p) {
 	}).join("");
 	const retro = hasCB(p, "cb_mount_retrofitting") ? `<div class="row"><span class="muted">挂载点改装（核心奖励）：把哪个挂载点换成主/副？</span><select data-act="retro"><option value="-1">—</option>${f.mounts.map((t, i) => opt(i, `${i + 1}. ${T.mount[t]}挂载点`, m.retrofit === i)).join("")}</select></div>` : "";
 	const adaptive = hasCB(p, "cb_ic_adaptive_solutions") ? `<div class="row"><span class="muted">自适应方案™（核心奖励）+2 准度检定/豁免技能：</span><select data-k="mech.adaptiveHase"><option value="">— 选择机甲技能 —</option>${Object.entries(T.hase).map(([k, lbl]) => opt(k, lbl, m.adaptiveHase === k)).join("")}</select></div>` : "";
+	const aftermarket = hasCB(p, "cb_wfz_aftermarket_upgrades") ? `<div class="row"><span class="muted">售后改装（核心奖励）移除一项骨架特征：</span><select data-k="mech.aftermarketTrait"><option value="">— 不移除 —</option>${(f.traits || []).map((t, i) => opt(String(i), esc(t.name), String(m.aftermarketTrait) === String(i))).join("")}</select></div>` : "";
 	const overpower = hasCB(p, "cb_overpower_caliber") ? `<div class="row"><span class="muted">超功率口径（核心奖励）指定武器：</span><select data-k="mech.overpower"><option value="">—</option>${equippedWeapons(p, m).filter(e => e.mount.type !== "Integrated" && !e.w.no_core_bonus && !e.w.no_bonus_damage).map(e => opt(`${e.mount.key}|${e.i}`, `${T.mount[e.mount.type]} ${e.mount.key}/${e.i + 1} · ${esc(plain("item", e.w))}`, m.overpower === `${e.mount.key}|${e.i}`)).join("")}</select></div>` : "";
 	const extraModOpts = [
 		...equippedWeapons(p, m).filter(e => !e.mount.noMods && !e.w.no_mods).map(e => [`${e.mount.key}|${e.i}`, `${T.mount[e.mount.type]} ${e.mount.key}/${e.i + 1} · ${plain("item", e.w)}`]),
@@ -903,7 +916,7 @@ function mechParts(p) {
         <p class="fc-access">${esc(frameAccess(p,f))}</p>
         <p class="muted fc-cur-source">规则出处：${esc(frameBookSourceLine(f))}${f.ext ? ` · ${f.required_core_bonus ? "核心奖励提供的备用骨架，不占用独立牌照。" : f.variant_of ? esc(frameVariantDescription(f)) : "授权骨架：牌照 I–III 解锁其骨架与装备。"}${f.maker_note ? esc("（" + f.maker_note + "）") : ""}` : ""}</p>
         <div class="fc-mounts">${f.mounts.map(x=>`<span>${T.mount[x]}挂载点</span>`).join('')}</div>
-        ${kanggeduoSetup(p,m)}${adaptive}${compactSummary}<div class="desc">${frameRulesHtml(f,'current',m)}</div>
+        ${kanggeduoSetup(p,m)}${adaptive}${aftermarket}${compactSummary}<div class="desc">${frameRulesHtml(f,'current',m)}</div>
     </div>`,
 	stats: `<div class="card" id="card-mech-stats">
 		<h3>数值 <span class="muted">悬停或点击格子查看数值构成明细</span></h3>
@@ -917,6 +930,7 @@ function mechParts(p) {
 	systems: `<div class="card" id="card-mech-systems">
 		<h3>系统 <span class="muted">剩余 ${st.sp - st.spUsed} SP</span></h3>
 		${hasCB(p, "cb_kkca_signature_move") ? `<div class="row"><span class="muted">招牌动作（核心奖励）指定系统，SP −2：</span><select data-k="mech.signature"><option value="">—</option>${[...new Set(m.systems)].filter(id => SYSTEMS[id]).map(id => opt(id, `${esc(plain("item", SYSTEMS[id]))} [${SYSTEMS[id].sp || 0}SP]`, m.signature === id)).join("")}</select></div>` : ""}
+		${mechHasTrait(m, "内置挂点") ? `<div class="row"><span class="muted">内置挂点（TR-8 特征）指定榴弹/地雷系统，SP −1 且充能 +1：</span><select data-k="mech.wfzHardpointSys"><option value="">— 未指定 —</option>${[...new Set(m.systems)].filter(id => SYSTEMS[id] && systemCategories(SYSTEMS[id]).some(c => c === "Grenade" || c === "Mine")).map(id => opt(id, `${esc(plain("item", SYSTEMS[id]))} [${SYSTEMS[id].sp || 0}SP]`, m.wfzHardpointSys === id)).join("")}</select></div>` : ""}
 		${sysHtml || '<p class="muted">尚未安装系统</p>'}
 		<div class="system-picker"><div class="sys-picker-top"><span class="muted">可视化选装可按动作、类型、SP 筛选并连续安装</span><button type="button" class="primary" data-ux-pick="system">打开系统可视化选装器</button></div><label class="search-field"><span>快速搜索添加系统</span><input type="search" data-ui="systemSearch" value="${esc(uiState.systemQuery)}" placeholder="搜索系统名称、标签或效果"></label><p class="muted" id="systemSearchCount" role="status"></p><div class="row"><select id="sysAdd" aria-label="选择要安装的系统" style="flex:1"><option value="">— 选择系统 —</option>${itemOptions(p, allSystems(), "", s => !(isUnique(s) && m.systems.includes(s.id)))}</select><button data-act="addSys" class="primary" disabled>安装</button></div></div>
 		<h4>备注</h4><textarea data-k="mech.notes">${esc(m.notes)}</textarea>
@@ -1168,6 +1182,7 @@ document.addEventListener("click", e => {
 					if (arg === "cb_ic_truestrike_stabilizers") mx.truestrike = "";
 					if (arg === "cb_dr_drink_of_the_gods") mx.drinkMount = "";
 					if (arg === "cb_ic_adaptive_solutions") mx.adaptiveHase = "";
+					if (arg === "cb_wfz_aftermarket_upgrades") mx.aftermarketTrait = "";
 					if (arg === "cb_overpower_caliber") mx.overpower = "";
 					if (arg === "cb_ls_additional_device_rails") mx.extraModSlot = "";
 					if (arg === "cb_ls_narrowband_targeting") mx.narrowband = "";
@@ -1284,6 +1299,8 @@ function normalizePilot(raw, warn) {
 		m.truestrike = str(rm.truestrike);
 		m.drinkMount = str(rm.drinkMount);
 		m.adaptiveHase = ["hull", "agi", "sys", "eng"].includes(rm.adaptiveHase) ? rm.adaptiveHase : "";
+		m.aftermarketTrait = rm.aftermarketTrait !== "" && rm.aftermarketTrait != null && Number.isInteger(Number(rm.aftermarketTrait)) && FRAMES[m.frame]?.traits?.[Number(rm.aftermarketTrait)] ? String(Number(rm.aftermarketTrait)) : "";
+		m.wfzHardpointSys = str(rm.wfzHardpointSys);
 		m.overpower = str(rm.overpower);
 		m.extraModSlot = str(rm.extraModSlot);
 		m.narrowband = str(rm.narrowband);
@@ -1465,6 +1482,7 @@ function tacticalBeltDiscount(p,m) {
 }
 function cleanMechSystemRefs(m) {
  if(m.signature&&!m.systems.includes(m.signature))m.signature='';
+ if(m.wfzHardpointSys&&!m.systems.includes(m.wfzHardpointSys))m.wfzHardpointSys='';
  if(!m.systems.includes('ms_pl_sentry_drone'))m.sentryWeapon='';
  if(!m.systems.includes('ms_pl_weapon_pod')) { m.podWeapon1=''; m.podWeapon2=''; m.podProfile1=0; m.podProfile2=0; }
  if(!m.systems.includes('ms_pl_tactical_belt')) { m.beltMount=''; m.beltSystem1=''; m.beltSystem2=''; return; }

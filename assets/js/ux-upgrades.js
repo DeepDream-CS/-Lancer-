@@ -81,11 +81,11 @@ function resolveCheckTarget(text, p) {
 		const m = mechIdx >= 0 ? p.mechs[mechIdx] : M();
 		const mtMatch = s.match(/挂载点\s+(m\d+|ia|sh|iw)/);
 		if (mtMatch) return { tab: "mech", mechIdx, anchor: "#mount-" + mtMatch[1], label: `机甲 · 挂载点 ${mtMatch[1]}` };
-		if ((s.includes("骨架") && !s.includes("无机械手") && !s.includes("内建武器")) || s.includes("康格多") || s.includes("自适应方案")) return { tab: "mech", mechIdx, anchor: "#card-mech-frame", label: "机甲 · 骨架" };
-		if (s.includes("SP 超出") || s.includes("AI 数量") || s.includes("AI 系统") || s.includes("招牌动作") || s.includes("战术带") || s.includes("武器舱") || s.includes("哨兵无人机") || s.includes("仅可安装于大小")) {
+		if ((s.includes("骨架") && !s.includes("无机械手") && !s.includes("内建武器") && !s.includes("分布式电网") && !s.includes("模拟核心") && !s.includes("模块化武装")) || s.includes("康格多") || s.includes("自适应方案")) return { tab: "mech", mechIdx, anchor: "#card-mech-frame", label: "机甲 · 骨架" };
+		if (s.includes("SP 超出") || s.includes("AI 数量") || s.includes("AI 系统") || s.includes("模拟核心") || s.includes("分布式电网") || s.includes("招牌动作") || s.includes("战术带") || s.includes("武器舱") || s.includes("哨兵无人机") || s.includes("仅可安装于大小")) {
 			return { tab: "mech", mechIdx, anchor: "#card-mech-systems", label: "机甲 · 系统" };
 		}
-		if (s.includes("超重型") || s.includes("超功率口径") || s.includes("自稳定") || s.includes("真击稳定器") || s.includes("诸神甘露") || s.includes("挂载点改装") || s.includes("附加设备导轨") || s.includes("窄带瞄准") || s.includes("无机械手") || s.includes("内建武器") || s.includes("模组") || s.includes("武器") || s.includes("工程师原型")) {
+		if (s.includes("超重型") || s.includes("超功率口径") || s.includes("自稳定") || s.includes("真击稳定器") || s.includes("诸神甘露") || s.includes("挂载点改装") || s.includes("附加设备导轨") || s.includes("窄带瞄准") || s.includes("无机械手") || s.includes("模块化武装") || s.includes("内建武器") || s.includes("模组") || s.includes("武器") || s.includes("工程师原型")) {
 			return { tab: "mech", mechIdx, anchor: "#card-mech-weapons", label: "机甲 · 武器" };
 		}
 		if (s.includes("未解锁") || s.includes("独特装备")) {
@@ -442,7 +442,7 @@ function equipPickerCandidates(pk, p, m) {
 			if (otherId && md.id === otherId) return false;
 			const o = systemLibraryOrigin(md);
 			if (pk.src === "ext" ? !md.ext : pk.src === "core" ? (md.ext || md.exotic) : pk.src && o.key !== pk.src) return false;
-			if (pk.avail && !(itemAvailable(p, md) || md.id === curId)) return false;
+			if (pk.avail && !(itemAvailable(p, md, m) || md.id === curId)) return false;
 			if (pk.fitSp && effSp(md) - curSp > spRem) return false;
 			if (!words.length) return true;
 			const hay = `${plain("item", md)} ${md.name} ${o.text} ${tagsPlain(md.tags)} ${modRestrictionsText(md)} ${stripHtml(md.effect)}`.toLocaleLowerCase();

@@ -1,6 +1,6 @@
 "use strict";
-// 全部 191 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
-// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js、dead-rings-data.js、grimm-sons-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
+// 全部 208 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
+// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js、dead-rings-data.js、grimm-sons-data.js、wfz-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
 // 不改动 assets/js/data.js 原始核心结构。
 (function () {
 	const groups = [
@@ -40,6 +40,7 @@
 		{ id: "mfecane", name: "姆费卡内实地指南", short: "姆费卡内", group: "thirdparty", official: false, file: "枪骑兵：姆费卡内实地指南（玩家选项中文版）.pdf" },
 		{ id: "dead_rings", name: "死环实地指南", short: "死环", group: "thirdparty", official: false, file: "死环实地指南（Field Guide to the Dead Rings 中文版）.pdf" },
 		{ id: "grimm_sons", name: "格林父子公司", short: "格林父子", group: "thirdparty", official: false, file: "枪骑兵：格林父子公司（Grimm & Sons 中文版）.pdf" },
+		{ id: "waffenfabrik_zalewski", name: "扎莱夫斯基兵工厂", short: "扎莱夫斯基", group: "thirdparty", official: false, file: "枪骑兵：扎莱夫斯基兵工厂（Waffenfabrik Zalewski 中文版）.pdf" },
 	];
 
 	const frameMap = {
@@ -277,6 +278,25 @@
 		mf_gs_orlando: { book: "grimm_sons", page: 26 },
 		mf_gs_max: { book: "grimm_sons", page: 29 },
 		mf_gs_scheherazade: { book: "grimm_sons", page: 32 },
+
+		// 第三方制造商扩展：扎莱夫斯基兵工厂 Waffenfabrik Zalewski v2.2.1（17 部：WA.ZAL 12 标准 + 5 变体）
+		mf_wfz_brown_goose: { book: "waffenfabrik_zalewski", page: 5 },
+		mf_wfz_grey_goose: { book: "waffenfabrik_zalewski", page: 7 },
+		mf_wfz_pink_disk: { book: "waffenfabrik_zalewski", page: 10 },
+		mf_wfz_purple_flytrap: { book: "waffenfabrik_zalewski", page: 13 },
+		mf_wfz_violet_courage: { book: "waffenfabrik_zalewski", page: 16 },
+		mf_wfz_blue_lake: { book: "waffenfabrik_zalewski", page: 19 },
+		mf_wfz_red_yoke: { book: "waffenfabrik_zalewski", page: 22 },
+		mf_wfz_basalt_tower: { book: "waffenfabrik_zalewski", page: 24 },
+		mf_wfz_orange_worm: { book: "waffenfabrik_zalewski", page: 27 },
+		mf_wfz_black_ambassador: { book: "waffenfabrik_zalewski", page: 30 },
+		mf_wfz_black_sun: { book: "waffenfabrik_zalewski", page: 32 },
+		mf_wfz_green_praise: { book: "waffenfabrik_zalewski", page: 35 },
+		mf_wfz_indigo_dream: { book: "waffenfabrik_zalewski", page: 38 },
+		mf_wfz_navy_projection: { book: "waffenfabrik_zalewski", page: 40 },
+		mf_wfz_jade_clipper: { book: "waffenfabrik_zalewski", page: 43 },
+		mf_wfz_yellow_hypothesis: { book: "waffenfabrik_zalewski", page: 46 },
+		mf_wfz_seafoam_printer: { book: "waffenfabrik_zalewski", page: 48 },
 	};
 
 	const byId = Object.fromEntries(books.map(b => [b.id, b]));

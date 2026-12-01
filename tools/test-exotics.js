@@ -34,6 +34,7 @@ function createRuntime(saved) {
 		"assets/js/mfecane-data.js",
 		"assets/js/dead-rings-data.js",
 		"assets/js/grimm-sons-data.js",
+		"assets/js/wfz-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",

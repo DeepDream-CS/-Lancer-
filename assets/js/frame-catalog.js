@@ -20,13 +20,15 @@ function frameIdentity(f) {
 function frameRulesHtml(f, prefix='frame', m=null) {
   const cs=f.core_system;
   const traits=m?mechTraits({...m,frame:f.id}):f.traits;
+  const skipIdx=m&&m.frame===f.id&&m.aftermarketTrait!==''&&m.aftermarketTrait!=null&&Number.isInteger(Number(m.aftermarketTrait))?Number(m.aftermarketTrait):-1;
+  const removedTrait=skipIdx>=0&&skipIdx<(f.traits||[]).length?f.traits[skipIdx]:null;
   const passiveActs=actsHtml({id:f.id,passive_actions:cs.passive_actions,deployables:cs.deployables});
   const activeActs=actsHtml({id:f.id,active_effect:cs.active_effect,actions:cs.actions,active_actions:cs.active_actions,active_deployables:cs.active_deployables});
   const hasPassive=!!(cs.passive_name||cs.passive_effect||passiveActs);
   const deact=cs.deactivation?`（${ACT[cs.deactivation]||cs.deactivation}关闭）`:'';
   const integIds=prefix==='preview'?[...new Set([...(cs.integrated||[]),...traits.flatMap(t=>t.integrated||[])])]:[];
   const integHtml=integIds.map(id=>WEAPONS[id]||SYSTEMS[id]).filter(Boolean).map(it=>`<div class="fc-core-part"><span class="fc-kicker">骨架内建${it.mount?'武器':'系统'}</span><b>${esc(plain('item',it))}</b>${it.mount?weaponInfo(it,null,P(),m||M()):integratedSystemInfo(it,P(),m||M())}</div>`).join('');
-  return `<section class="fc-rules"><h4>骨架特征</h4>${traits.map(t=>`<article class="blk"><div class="blk-h">${esc(t.name)}</div><p>${t.description}</p>${actsHtml(t)}</article>`).join('')}
+  return `<section class="fc-rules"><h4>骨架特征${removedTrait?` <small class="muted">（售后改装已移除：${esc(removedTrait.name)}）</small>`:''}</h4>${traits.map(t=>`<article class="blk"><div class="blk-h">${esc(t.name)}</div><p>${t.description}</p>${actsHtml(t)}</article>`).join('')}
     <h4>核心系统 <small>${cs.efficient?'高效 · 场景结束时返还 1 CP':'每任务通常可启动一次'}</small></h4><article class="fc-core"><h5>${esc(cs.name)}${cs.tags?.length ? ' ' + tagsHtml(cs.tags) : ''}</h5>
     ${hasPassive?`<div class="fc-core-part"><span class="fc-kicker">被动</span>${cs.passive_name?`<b>${esc(cs.passive_name)}</b>`:''}${cs.passive_effect?`<p>${cs.passive_effect}</p>`:''}${passiveActs}</div>`:''}
     <div class="fc-core-part"><span class="fc-kicker">${esc(ACT[cs.activation]||cs.activation||'主动')} · 1 CP${esc(deact)}</span><b>${esc(cs.active_name||cs.name)}</b><p>${cs.active_effect||''}</p>${activeActs}</div>${integHtml}</article>
@@ -64,7 +66,7 @@ function framePreviewHtml(p,f) {
   const m=M(),s=f.stats,base=FRAMES[m.frame],current=f.id===m.frame,available=frameAvailable(p,f);
   const metrics=[['size','大小'],['hp','HP'],['armor','装甲'],['speed','速度'],['evasion','回避'],['edef','电子防御'],['heatcap','热度上限'],['repcap','维修上限'],['sensor_range','感应'],['save','豁免目标'],['tech_attack','科技攻击'],['sp','SP']];
   // 预览内的可展开物使用候选机甲的数值，避免沿用上一部机甲的上下文。
-  const old=STAT_CTX,candidate={...m,frame:f.id,loadout:{},retrofit:-1,stabilized:'',overpower:'',extraModSlot:'',narrowband:'',integratedMods:{}};
+  const old=STAT_CTX,candidate={...m,frame:f.id,loadout:{},retrofit:-1,stabilized:'',overpower:'',extraModSlot:'',narrowband:'',integratedMods:{},aftermarketTrait:current?m.aftermarketTrait:'',wfzHardpointSys:current?m.wfzHardpointSys:''};
   let rules;try {STAT_CTX=typeof makeStatCtx==='function'?makeStatCtx(p,candidate):{...mechStats(p,candidate),grit:LV(p.ll).grit,drone_hp:staticBonus(p,candidate,'drone_hp'),deployable_hp:staticBonus(p,candidate,'deployable_hp')};rules=frameRulesHtml(f,'preview',candidate);}finally{STAT_CTX=old;}
   return `<button class="fc-return" data-ui="backFrameList">↑ 返回骨架目录</button><div class="fc-preview-head" tabindex="-1"><p class="fc-kicker">${current?'当前使用的骨架':'正在浏览 · 尚未换装'}</p>${frameIdentity(f)}<p class="fc-access">${esc(frameAccess(p,f))}</p>
     <p class="fc-source">规则出处：${esc(frameBookSourceLine(f))}</p>

@@ -8,6 +8,7 @@ function systemLibraryOrigin(it){
  return weaponOrigin(it);
 }
 function systemLibraryAvailable(it,p){
+ if(it.frame_only)return !!FRAMES[it.frame_only]&&frameAvailable(p,FRAMES[it.frame_only]);
  if(it.talent_item)return [...talentEquipment(p,'integrated'),...talentEquipment(p,'special_equipment')].some(x=>x.id===it.id);
  if(it.source)return itemAvailable(p,it);
  return D.frames.some(f=>frameAvailable(p,f)&&[...(f.core_system?.integrated||[]),...f.traits.flatMap(t=>t.integrated||[])].includes(it.id))

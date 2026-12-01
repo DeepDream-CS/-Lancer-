@@ -9,7 +9,10 @@ function inheritedTrait(m) {
 }
 function mechTraits(m) {
   const extra=inheritedTrait(m);
-  return [...(FRAMES[m.frame]?.traits || []), ...(extra?[extra]:[])];
+  const raw = FRAMES[m?.frame]?.traits || [];
+  const skipIdx = m?.aftermarketTrait !== '' && m?.aftermarketTrait != null && Number.isInteger(Number(m.aftermarketTrait)) ? Number(m.aftermarketTrait) : -1;
+  const base = skipIdx >= 0 && skipIdx < raw.length ? raw.filter((_, i) => i !== skipIdx) : raw;
+  return [...base, ...(extra?[extra]:[])];
 }
 function createKanggeduo(p, original) {
   if((!hasCB(p,'cb_ext_kanggeduo_chassis')&&!db.ignoreLimits) || !original || FRAMES[original.frame]?.required_core_bonus) return null;
@@ -220,7 +223,7 @@ function mechStatBreakdown(p, m) {
 
   return {
     hp: make('HP', st.hp, s.hp, hpRows),
-    armor: make('装甲', st.armor, s.armor, armorRows, rawArmor > 4 ? '规则上限为 4 点装甲' : ''),
+    armor: make('装甲', st.armor, s.armor, armorRows, mechHasTrait(m, '柔性机体') ? '柔性机体：装甲恒为 0，无法从任何来源获得装甲' : (rawArmor > 4 ? '规则上限为 4 点装甲' : '')),
     structure: make('结构', st.structure, s.structure, [['骨架基础', String(s.structure)]]),
     stress: make('压力', st.stress, s.stress, [['骨架基础', String(s.stress)]]),
     evasion: make('回避', st.evasion, s.evasion, evaRows),
@@ -284,6 +287,7 @@ function mechWeaponTypes(w, m, base) {
 function canModify(w, mod, mount, m) {
   const wtypes = mechWeaponTypes(w, m);
   if ((mount.noMods && !w.allow_mods) || w.no_mods) return false;
+  if (mod.frame_only && m?.frame !== mod.frame_only) return false;
   if (mod.allowed_types?.length && !wtypes.some(t => mod.allowed_types.includes(t))) return false;
   if (mod.allowed_sizes?.length && !mod.allowed_sizes.includes(w.mount)) return false;
   if (!wtypes.some(t => !(mod.restricted_types || []).includes(t))) return false;
@@ -330,8 +334,9 @@ function addLimitedVal(val, bonus) {
 }
 function limitedTags(tags, p, m, item) {
   if (item?.no_limited_bonus) return (tags || []).map(t => ({ ...t }));
-  let bonus = Math.floor(p.hase.eng / 2) + staticBonus(p, m, 'limited_bonus');
+  let bonus = (item?.no_eng_limited_bonus ? 0 : Math.floor(p.hase.eng / 2)) + staticBonus(p, m, 'limited_bonus');
   if (item && SYSTEMS[item.id] && hasCB(p, 'cb_piof_curveball') && systemCategories(item).includes('Grenade')) bonus += 2;
+  if (item && SYSTEMS[item.id] && mechHasTrait(m, '内置挂点') && m?.wfzHardpointSys === item.id && systemCategories(item).some(c => c === 'Grenade' || c === 'Mine')) bonus += 1;
   return (tags || []).map(t => t.id === 'tg_limited' && bonus ? { ...t, val: addLimitedVal(t.val, bonus) } : t);
 }
 function configuredWeapon(w, m, slot) {
@@ -402,6 +407,7 @@ function effectiveProfile(w, profile, mod, p, m, ctx = null) {
     }
     value += (mod?.added_range || []).filter(b => b.type === r.type).reduce((n,b) => n + (+b.val || 0), 0);
     if (r.type === 'Range') {
+      if (mod?.half_range) value = Math.ceil(value / 2);
       if (hasAcediaSlow) value += 3;
       if (rasputinSize > 0) value += rasputinSize;
       if (hasHoliday && value >= 1) {
@@ -543,6 +549,10 @@ function loadoutChecks(p, m) {
       occupiedLinks.add(st.link);
     }
     if (links.has(mt.key) && st.slots.some(s => s.w || s.mod)) error('超重型武器占用的挂载点必须清空');
+    if (mechHasTrait(m, '模块化武装')) {
+      const modCountOnMount = st.slots.reduce((n, sl) => n + (sl?.mod ? 1 : 0) + (sl?.mod2 ? 1 : 0), 0);
+      if (modCountOnMount > 1) error(`挂载点 ${mt.key}：骨架特征「模块化武装」规定每个挂载点最多只能装配一个模块`);
+    }
     for (const [i,sl] of st.slots.entries()) {
       if (!sl.w) continue;
       const w = WEAPONS[sl.w], cw = w && configuredWeapon(w, m, sl);
@@ -575,7 +585,8 @@ function loadoutChecks(p, m) {
   const intMods = typeof integratedWeaponMods === 'function' ? integratedWeaponMods(p, m) : [];
   const all = [...eq.map(e=>e.w),...eq.flatMap(e=>e.mods || (e.mod?[e.mod]:[])),...intMods,...m.systems.map(id=>SYSTEMS[id]).filter(Boolean)];
   const aiInfo = mechAiSummary(p, m);
-  if (aiInfo.noOtherAi && aiInfo.nonCoreAi > 0) error('因布托内建「沙卡级 NHP」，无法再安装其他 AI 系统');
+  if (mechHasTrait(m, '模拟核心') && aiInfo.nonCoreAi > 0) error('骨架特征「模拟核心」禁止挂载带有 AI 标签的系统');
+  else if (aiInfo.noOtherAi && aiInfo.nonCoreAi > 0) error('因布托内建「沙卡级 NHP」，无法再安装其他 AI 系统');
   else if (aiInfo.used > aiInfo.cap) error(`AI 数量超限（${aiInfo.used}/${aiInfo.cap}，含武器模块）`);
   const exo = mechExoticSummary(p, m);
   if (exo.used > exo.cap) error(`异域装备数量超限（${exo.used}/${exo.cap}：${exo.entries.map(x => x.name).join('、')}）`);
@@ -584,6 +595,10 @@ function loadoutChecks(p, m) {
     const s = SYSTEMS[id];
     if (s && !itemAvailable(p, s)) error(`${plain('item', s)} 未解锁或已由天赋内建提供`);
     if (s?.min_size && stNow && stNow.size < s.min_size) error(`${plain('item', s)} 仅可安装于大小 ${s.min_size === 0.5 ? '½' : s.min_size} 或更大的机甲（当前大小 ${stNow.size === 0.5 ? '½' : stNow.size}）`);
+    if (s && mechHasTrait(m, '分布式电网')) {
+      const hpDisc = (mechHasTrait(m, '内置挂点') && m.wfzHardpointSys === s.id && systemCategories(s).some(c => c === 'Grenade' || c === 'Mine')) ? 1 : 0;
+      if ((s.sp || 0) - hpDisc > 2) error(`骨架特征「分布式电网」禁止挂载消耗超过 2 SP 的系统：${plain('item', s)}（${s.sp} SP）`);
+    }
   }
   const families = all.filter(x=>x.talent_item).map(x=>x.talent_id);
   if (new Set(families).size < families.length) error('同一天赋提供的装备不能重复安装或同时安装多个等级');
