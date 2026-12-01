@@ -1178,8 +1178,8 @@ function collectActionSheet(p, m) {
 			push(bks[0], { title: plain("cb", c), source: `核心奖励 · ${c.source}`, meta: "永久改造", body: html });
 		}
 
-		// 7. 驾驶员装备
-		const gearIds = [p.gear.armor, ...(p.gear.weapons || []), ...(p.gear.items || [])].filter(id => id && GEAR[id]);
+		// 7. 驾驶员装备（含星际宠物）
+		const gearIds = [p.gear.armor, ...(p.gear.weapons || []), ...(p.gear.items || []), p.gear.pet].filter(id => id && GEAR[id]);
 		for (const id of gearIds) {
 			const g = GEAR[id], z = Z.gear[g.name];
 			const actTxt = pilotGearActionText(g);
@@ -1187,7 +1187,7 @@ function collectActionSheet(p, m) {
 			const meta = [g.damage ? dmgText(g.damage) : "", g.range ? rngText(g.range) : "", armorText(g), actTxt].filter(Boolean).join(" · ");
 			push(bk, {
 				title: plain("gear", g),
-				source: "驾驶员装备",
+				source: g.pet ? "星际宠物" : "驾驶员装备",
 				meta,
 				tags: tagsHtml(g.tags),
 				body: (z && z.html) || (g.effect ? `<p>${g.effect}</p>` : g.description ? `<p>${g.description}</p>` : ""),

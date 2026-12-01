@@ -130,6 +130,7 @@ function foundryPilotData(p) {
 	}).filter(Boolean);
 
 	const active = mechs.find(x => x.id === `${p.id}-mech-${p.activeMech}`);
+	if (p.gear?.pet && GEAR[p.gear.pet]) pilotNotes.push(`星际宠物：${plain("gear", GEAR[p.gear.pet])}`);
 	const history = [p.bio, pilotNotes.length ? `【车卡器】${pilotNotes.join("；")}` : ""].filter(Boolean).join("\n\n");
 	return {
 		id: p.id, cc_ver: "lancer-builder", name: p.name || "驾驶员", callsign: p.callsign || "", player_name: p.player || "",

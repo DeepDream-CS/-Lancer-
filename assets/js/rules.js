@@ -148,6 +148,10 @@ function mechExoticSummary(p, m) {
     const it = GEAR[id];
     if (it?.counts_as_exotic) entries.push({ id: it.id, name: plain('gear', it), kind: 'pilot_gear', note: it.madrigal_suit ? '含牧歌子装备' : '驾驶员装备' });
   }
+  for (const id of p?.coreBonuses || []) {
+    const cb = CBS[id];
+    if (cb?.counts_as_exotic) entries.push({ id: cb.id, name: plain('cb', cb), kind: 'core_bonus', note: '核心奖励（奇异装备）' });
+  }
   return { used: entries.length, cap: 2, entries };
 }
 function mechStatBreakdown(p, m) {
@@ -442,6 +446,12 @@ function effectiveProfile(w, profile, mod, p, m, ctx = null) {
     const kbIdx = tags.findIndex(x => x.id === 'tg_knockback' && Number.isFinite(+x.val));
     if (kbIdx >= 0) tags[kbIdx] = { ...tags[kbIdx], val: +tags[kbIdx].val + thr };
     else tags.push({ id: 'tg_knockback', val: thr });
+  }
+  if (allowTraitBonus && mechHasTrait(m, '超密度弹药') && isRanged) {
+    const kbVal = tags.some(t => t.id === 'tg_loading') ? 2 : 1;
+    const kbIdx = tags.findIndex(x => x.id === 'tg_knockback' && Number.isFinite(+x.val));
+    if (kbIdx >= 0) tags[kbIdx] = { ...tags[kbIdx], val: Math.max(+tags[kbIdx].val, kbVal) };
+    else tags.push({ id: 'tg_knockback', val: kbVal });
   }
   if (hasAcediaSlow && !tags.some(t => t.id === 'tg_ordnance')) tags.push({ id: 'tg_ordnance' });
   if (allowTraitBonus && mechHasTrait(m, '全封闭囊壳') && !tags.some(t => t.id === 'tg_smart')) tags.push({ id: 'tg_smart' });

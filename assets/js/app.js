@@ -120,7 +120,7 @@ function blankPilot() {
 		hase: { hull: 0, agi: 0, sys: 0, eng: 0 },
 		talents: {}, licenses: {}, professionalLicenses: [], extraLicenseRanks: 0, coreBonuses: [],
 		exoticUnlocked: [],
-		gear: { armor: "", weapons: ["", ""], items: ["", "", ""] },
+		gear: { armor: "", weapons: ["", ""], items: ["", "", ""], pet: "" },
 		mechs: [blankMech()], activeMech: 0,
 		wizard: null, // 引导式车卡当前步骤 id；null 表示用自定义编辑器
 	};
@@ -434,11 +434,13 @@ function pilotParts(p) {
 	const trigSum = p.triggers.reduce((s, t) => s + (+t.val || 0), 0);
 	const skillOpts = D.skills.slice().sort((a, b) => a.family.localeCompare(b.family));
 	const gearSel = (path, type, val) => {
-		const stdOpts = D.pilot_gear.filter(g => g.type === type).map(g => opt(g.id, plain("gear", g) + (g.ext ? (g.pack && g.pack !== "所有扩展" ? `（${g.pack}）` : "（扩展）") : ""), g.id === val)).join("");
+		const stdOpts = D.pilot_gear.filter(g => g.type === type && !g.pet).map(g => opt(g.id, plain("gear", g) + (g.ext ? (g.pack && g.pack !== "所有扩展" ? `（${g.pack}）` : "（扩展）") : ""), g.id === val)).join("");
 		const exoList = EXO_DATA.pilot_gear.filter(g => g.type === type && (itemAvailable(p, g) || g.id === val));
 		const exoGroup = exoList.length ? `<optgroup label="异域与战役装备">${exoList.map(g => opt(g.id, `${plain("gear", g)}（${g.pack_name}）`, g.id === val)).join("")}</optgroup>` : "";
 		return `<select data-k="${path}"><option value="">—</option>${stdOpts}${exoGroup}</select>`;
 	};
+	const petList = D.pilot_gear.filter(g => g.pet);
+	const petSel = `<select data-k="gear.pet"><option value="">— 无随行宠物 —</option>${petList.map(g => opt(g.id, plain("gear", g) + (g.pack ? `（${g.pack}）` : ""), g.id === (p.gear.pet || ""))).join("")}</select>`;
 	const gearInfo = (id, slot) => {
 		const g = GEAR[id];
 		if (!g) return "";
@@ -500,6 +502,7 @@ function pilotParts(p) {
 			["装甲", "防护服或其他个人装甲，会改变驾驶员数值", [["装甲", gearSel("gear.armor", "Armor", p.gear.armor), gearInfo(p.gear.armor, "a")]]],
 			["武器", "最多两件", p.gear.weapons.map((w, i) => [`武器 ${i + 1}`, gearSel(`gear.weapons.${i}`, "Weapon", w), gearInfo(w, "w" + i)])],
 			["其他装备", "最多三件", p.gear.items.map((w, i) => [`装备 ${i + 1}`, gearSel(`gear.items.${i}`, "Gear", w), gearInfo(w, "g" + i)])],
+			...(petList.length ? [["星际宠物", "无战斗属性、不占常规装备栏位，同一时间至多随行 1 只", [["随行宠物", petSel, gearInfo(p.gear.pet || "", "pet")]]]] : []),
 		].map(([title, hint, slots]) => `<section class="gear-group"><h4>${title} <span class="muted">${hint}</span></h4>
 			<div class="gear-slots">${slots.map(([lab, sel, info]) => `<div class="gear-slot"><span class="gear-label">${lab}</span>${sel}${info}</div>`).join("")}</div></section>`).join("")}
 	</div>`,
@@ -594,7 +597,7 @@ function progressParts(p) {
 			const have = hasCB(p, c.id);
 			const ok = have || cbEligible(p, c, 1);
 			const z = Z.cb[nk(c.name)];
-			return `<div class="list-item ${have ? "active" : ok ? "" : "locked"}" data-cb-id="${esc(c.id)}" data-cb-maker="${esc(mk)}"><div class="li-head"><span class="li-title">${label("cb", c)}${extBadge(c)}</span>
+			return `<div class="list-item ${have ? "active" : ok ? "" : "locked"}" data-cb-id="${esc(c.id)}" data-cb-maker="${esc(mk)}"><div class="li-head"><span class="li-title">${label("cb", c)}${extBadge(c)}${c.counts_as_exotic ? ' <span class="tag exo" title="规则上视作 1 件奇异装备，计入机甲 2 件奇异装备上限">奇异装备</span>' : ""}</span>
 				<button data-act="cb" data-arg="${c.id}" ${!have && !ok ? "disabled" : ""}>${have ? "移除" : "选择"}</button></div>
 				<div class="desc">${z ? z.html : esc(c.effect)}</div>${officialSupplementHtml(c)}</div>`;
 		}).join("")}`).join("")}
@@ -956,7 +959,7 @@ function sheetText(p) {
 	lines.push(...(p.professionalLicenses||[]).map(x=>`专业牌照：${x.source} ${x.name} ${x.rank}级（额外奖励 ${x.rewardRanks}级）${x.notes?"；"+x.notes:""}`));
 	lines.push(`牌照：GMS${Object.entries(p.licenses).filter(([, r]) => r).map(([id, r]) => `、${plain("frame", FRAMES[id])} ${["", "I", "II", "III"][r]}`).join("")}`);
 	lines.push(`核心奖励：${p.coreBonuses.map(id => plain("cb", CBS[id])).join("、") || "—"}`);
-	const g = p.gear, gearIds = [g.armor, ...g.weapons, ...g.items].filter(id => id && GEAR[id]);
+	const g = p.gear, gearIds = [g.armor, ...g.weapons, ...g.items, g.pet].filter(id => id && GEAR[id]);
 	lines.push(`驾驶员装备：${gearIds.map(id => { const it = GEAR[id], act = pilotGearActionText(it); return plain("gear", it) + (act ? `（${act}）` : ""); }).join("、") || "—"}`);
 	if (p.bio) lines.push(`经历：${p.bio}`);
 	lines.push('驾驶员规则详述：');
@@ -1285,6 +1288,7 @@ function normalizePilot(raw, warn) {
 		p.gear.armor = g(raw.gear.armor, "Armor");
 		p.gear.weapons = [0, 1].map(i => g((raw.gear.weapons || [])[i], "Weapon"));
 		p.gear.items = [0, 1, 2].map(i => g((raw.gear.items || [])[i], "Gear"));
+		p.gear.pet = !raw.gear.pet ? "" : GEAR[raw.gear.pet]?.pet ? raw.gear.pet : (drop("该栏位可用的随行宠物", raw.gear.pet), "");
 	}
 	if (typeof raw.portrait === "string" && raw.portrait.startsWith("data:image/")) p.portrait = raw.portrait;
 	if (Array.isArray(raw.mechs) && raw.mechs.length) p.mechs = raw.mechs.map(rm => {

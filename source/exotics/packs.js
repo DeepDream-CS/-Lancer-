@@ -160,4 +160,13 @@ module.exports = [
 		source_book: "《枪骑兵》第三方扩展：死环实地指南 v1.26/1.27",
 		spoiler: "含 7 件死环奇异武器/系统（加压射剑、脉冲波大炮、大地穿刺发射器、“破裂”增幅热能步枪、感应扫描无人机、“信徒级”伙伴/礼宾单元、碎屑重甲板）与 2 件 LCP 附带武器（破核步枪、“饮油者”纳米刃）",
 	},
+	{
+		id: "stellar_codex",
+		name: "星海法典 1.5.1",
+		en: "Stellar Codex 1.5.1",
+		official: false,
+		group: "thirdparty",
+		source_book: "星海法典 1.5.1（Stellar Codex 1.5.1 中文版）",
+		spoiler: "含 DataNinja 著 32 项奇异机甲装备（8 件奇异武器、23 项奇异系统含「小步舞曲」虚拟人格 AI、1 项近战 AI 改装「实体」级主控单元）",
+	},
 ];

@@ -392,16 +392,16 @@ function buildLoreCatalog() {
 		add({
 			id: `gear:${g.id}`,
 			cat: "pilot",
-			kindLabel: { Armor: "驾驶装甲", Weapon: "驾驶武器", Gear: "随身装备" }[g.type] || "驾驶装备",
+			kindLabel: g.pet ? "星际宠物" : ({ Armor: "驾驶装甲", Weapon: "驾驶武器", Gear: "随身装备" }[g.type] || "驾驶装备"),
 			title: plain("gear", g),
 			en: g.name,
 			maker: "",
 			ext: !!g.ext,
-			sub: [armorText(g), g.damage ? dmgText(g.damage) : "", g.range ? rngText(g.range) : "", pilotGearActionText(g)].filter(Boolean).join(" · ") || "驾驶员装备",
+			sub: [armorText(g), g.damage ? dmgText(g.damage) : "", g.range ? rngText(g.range) : "", pilotGearActionText(g)].filter(Boolean).join(" · ") || (g.pet ? "星际宠物" : "驾驶员装备"),
 			sourceText: g.pack || "核心规则书",
 			plainBody: text,
 			bodyHtml: paraHtml(text),
-			ownCheck: p => p.gear.armor === g.id || (p.gear.weapons || []).includes(g.id) || (p.gear.items || []).includes(g.id),
+			ownCheck: p => p.gear.armor === g.id || (p.gear.weapons || []).includes(g.id) || (p.gear.items || []).includes(g.id) || p.gear.pet === g.id,
 		});
 	}
 
