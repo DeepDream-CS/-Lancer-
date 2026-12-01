@@ -60,7 +60,7 @@ module.exports = [
 		spoiler: "含宜保星异域系统与灵能阀驾驶员装备",
 	},
 
-	// ---------- 第三方中文模组与设定（10 部） ----------
+	// ---------- 第三方中文模组与设定（11 部） ----------
 	{
 		id: "golden_flame",
 		name: "浴金焰",
@@ -150,5 +150,14 @@ module.exports = [
 		group: "thirdparty",
 		source_book: "《枪骑兵》第三方扩展：姆费卡内实地指南",
 		spoiler: "含因德鲁延格工程分团 5 件奇异武器与系统（引燃手雷、伊维萨战锤、萨詹博克电鞭、祖鲁霰弹枪、猴面包树滑索）",
+	},
+	{
+		id: "dead_rings",
+		name: "死环实地指南",
+		en: "Field Guide to the Dead Rings",
+		official: false,
+		group: "thirdparty",
+		source_book: "《枪骑兵》第三方扩展：死环实地指南 v1.26/1.27",
+		spoiler: "含 7 件死环奇异武器/系统（加压射剑、脉冲波大炮、大地穿刺发射器、“破裂”增幅热能步枪、感应扫描无人机、“信徒级”伙伴/礼宾单元、碎屑重甲板）与 2 件 LCP 附带武器（破核步枪、“饮油者”纳米刃）",
 	},
 ];

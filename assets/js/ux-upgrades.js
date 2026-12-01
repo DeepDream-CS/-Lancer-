@@ -85,7 +85,7 @@ function resolveCheckTarget(text, p) {
 		if (s.includes("SP 超出") || s.includes("AI 数量") || s.includes("AI 系统") || s.includes("招牌动作") || s.includes("战术带") || s.includes("武器舱") || s.includes("哨兵无人机") || s.includes("仅可安装于大小")) {
 			return { tab: "mech", mechIdx, anchor: "#card-mech-systems", label: "机甲 · 系统" };
 		}
-		if (s.includes("超重型") || s.includes("超功率口径") || s.includes("自稳定") || s.includes("真击稳定器") || s.includes("挂载点改装") || s.includes("附加设备导轨") || s.includes("窄带瞄准") || s.includes("无机械手") || s.includes("内建武器") || s.includes("模组") || s.includes("武器") || s.includes("工程师原型")) {
+		if (s.includes("超重型") || s.includes("超功率口径") || s.includes("自稳定") || s.includes("真击稳定器") || s.includes("诸神甘露") || s.includes("挂载点改装") || s.includes("附加设备导轨") || s.includes("窄带瞄准") || s.includes("无机械手") || s.includes("内建武器") || s.includes("模组") || s.includes("武器") || s.includes("工程师原型")) {
 			return { tab: "mech", mechIdx, anchor: "#card-mech-weapons", label: "机甲 · 武器" };
 		}
 		if (s.includes("未解锁") || s.includes("独特装备")) {

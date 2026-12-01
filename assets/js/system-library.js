@@ -10,7 +10,8 @@ function systemLibraryOrigin(it){
 function systemLibraryAvailable(it,p){
  if(it.talent_item)return [...talentEquipment(p,'integrated'),...talentEquipment(p,'special_equipment')].some(x=>x.id===it.id);
  if(it.source)return itemAvailable(p,it);
- return D.frames.some(f=>frameAvailable(p,f)&&[...(f.core_system?.integrated||[]),...f.traits.flatMap(t=>t.integrated||[])].includes(it.id));
+ return D.frames.some(f=>frameAvailable(p,f)&&[...(f.core_system?.integrated||[]),...f.traits.flatMap(t=>t.integrated||[])].includes(it.id))
+  || D.core_bonuses.some(cb=>hasCB(p,cb.id)&&(cb.integrated||[]).includes(it.id));
 }
 function systemLibraryTypes(it){
  const types=systemCategories(it);

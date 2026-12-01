@@ -4,7 +4,7 @@
 // 字段：t 术语；cat 分类；d 说明（可含 <b>）；a 其他写法；re 只在这些正则匹配时高亮（用于「系统」「机体」等多义词）。
 // 用语以本项目 v3.5 译名为准；条目依据《枪骑兵》核心规则书整理，如有出入以规则书为准。
 // 这些标签的名称常以字面意义出现（如「独特的造型」「无限宽广」），只在标签列表的位置（顿号、逗号分隔等）标记
-const GLOSSARY_STRICT_TAGS = ["tg_unique", "tg_unlimited", "tg_invulnerable", "tg_mod", "tg_shield", "tg_arcing", "tg_indestructible", "tg_accurate", "tg_inaccurate"];
+const GLOSSARY_STRICT_TAGS = ["tg_unique", "tg_unlimited", "tg_invulnerable", "tg_mod", "tg_shield", "tg_arcing", "tg_indestructible", "tg_accurate", "tg_inaccurate", "tg_dr_recoil"];
 const GLOSSARY_SRC = [
 	// ---------- 检定与骰子 ----------
 	{ t: "准度", cat: "检定", d: "每 1 点准度，在攻击、检定或豁免时额外掷 1d6，取最高的一颗加到 d20 结果上。准度和难度会一对一互相抵消。" },

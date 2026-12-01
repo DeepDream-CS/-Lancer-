@@ -276,6 +276,8 @@ function mechWeaponTypes(w, m, base) {
   const rawTypes = src.types || (src.type ? [src.type] : null) || w.types || [w.type];
   const out = rawTypes.includes('???') ? ['CQB','Rifle','Launcher','Cannon','Nexus'] : [...rawTypes];
   if (!src.no_bonuses && !w.no_bonus && !w.no_bonuses && mechHasTrait(m, '近威胁目标处理器') && out.includes('Launcher') && !out.includes('CQB')) out.push('CQB');
+  const rawTags = [...(src.tags || []), ...(w.tags || [])];
+  if (!src.no_bonuses && !w.no_bonus && !w.no_bonuses && mechHasTrait(m, '“军团”集群被甲') && out.some(t => t && t !== 'Melee') && rawTags.some(t => t.id === 'tg_loading') && !out.includes('Nexus')) out.push('Nexus');
   return out;
 }
 function canModify(w, mod, mount, m) {
@@ -326,6 +328,7 @@ function addLimitedVal(val, bonus) {
   return m ? `${m[1]}+${+m[2] + bonus}` : `${val}+${bonus}`;
 }
 function limitedTags(tags, p, m, item) {
+  if (item?.no_limited_bonus) return (tags || []).map(t => ({ ...t }));
   let bonus = Math.floor(p.hase.eng / 2) + staticBonus(p, m, 'limited_bonus');
   if (item && SYSTEMS[item.id] && hasCB(p, 'cb_piof_curveball') && systemCategories(item).includes('Grenade')) bonus += 2;
   return (tags || []).map(t => t.id === 'tg_limited' && bonus ? { ...t, val: addLimitedVal(t.val, bonus) } : t);
@@ -435,6 +438,7 @@ function effectiveProfile(w, profile, mod, p, m, ctx = null) {
   }
   if (hasAcediaSlow && !tags.some(t => t.id === 'tg_ordnance')) tags.push({ id: 'tg_ordnance' });
   if (allowTraitBonus && mechHasTrait(m, '全封闭囊壳') && !tags.some(t => t.id === 'tg_smart')) tags.push({ id: 'tg_smart' });
+  if (allowTraitBonus && mechHasTrait(m, '“军团”集群被甲') && isRanged && tags.some(t => t.id === 'tg_loading') && !tags.some(t => t.id === 'tg_smart')) tags.push({ id: 'tg_smart' });
   return {...base, range, tags: limitedTags(tags, p, m, w)};
 }
 function mk3DiffuserCone(w) {
@@ -471,9 +475,11 @@ function buildWeaponNote(p, m, entry) {
   const noAtkRoll = w.no_attack || w.id === 'mw_gravity_gun' || w.id === 'mw_autopod' || w.id === 'mw_autogun';
   if (hasCB(p, 'cb_auto_stabilizing_hardpoints') && m.stabilized === entry.mount.key && !w.no_core_bonus && !noAtkRoll) notes.push('+1准度');
   if (hasCB(p, 'cb_ic_truestrike_stabilizers') && m.truestrike === entry.mount.key && !w.no_core_bonus && !noAtkRoll) notes.push('真击稳定器：不受准度/难度影响');
+  if (hasCB(p, 'cb_dr_drink_of_the_gods') && m.drinkMount === entry.mount.key && !w.no_core_bonus) notes.push(`诸神甘露：1/轮命中自由动作恢复 ${2 + LV(p.ll).grit} HP`);
   if (hasCB(p, 'cb_overpower_caliber') && m.overpower === `${entry.mount.key}|${entry.i}` && !w.no_core_bonus && !w.no_bonus_damage) notes.push('超功率口径：每轮一次，命中时+1d6额外伤害');
   const wtypes = mechWeaponTypes(w, m);
   const isRanged = wtypes.some(t => t && t !== 'Melee');
+  if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '“军团”集群被甲') && isRanged && [...(w.tags || []), ...(w.profiles || []).flatMap(pf => pf.tags || [])].some(t => t.id === 'tg_loading')) notes.push('“军团”集群被甲：装填远程武器同时视为带智慧标签的巢房武器');
   if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '缓速瞄准') && ['Main', 'Heavy', 'Superheavy'].includes(w.mount) && isRanged) notes.push('缓速瞄准：主/重/超重远程武器获得重火器与 +3 射程');
   if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '全封闭囊壳')) notes.push('全封闭囊壳：获得智慧标签');
   if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '聚焦瞄准') && isRanged) notes.push('聚焦瞄准：远程武器获得威胁 3');
@@ -582,6 +588,7 @@ function loadoutChecks(p, m) {
   if (new Set(families).size < families.length) error('同一天赋提供的装备不能重复安装或同时安装多个等级');
   if (hasCB(p,'cb_auto_stabilizing_hardpoints') && !mounts.some(mt=>mt.key===m.stabilized && !links.has(mt.key) && !(m.systems.includes('ms_pl_tactical_belt') && m.beltMount===mt.key) && mt.type!=='Integrated')) error('请为自稳定承力点选择一个可用的普通挂载点');
   if (hasCB(p,'cb_ic_truestrike_stabilizers') && !mounts.some(mt=>mt.key===m.truestrike && !links.has(mt.key) && !(m.systems.includes('ms_pl_tactical_belt') && m.beltMount===mt.key) && mt.type!=='Integrated')) error('请为真击稳定器选择一个可用的普通挂载点');
+  if (hasCB(p,'cb_dr_drink_of_the_gods') && !mounts.some(mt=>mt.key===m.drinkMount && !links.has(mt.key) && !(m.systems.includes('ms_pl_tactical_belt') && m.beltMount===mt.key) && mt.type!=='Integrated')) error('请为诸神甘露选择一个可用的普通挂载点');
   if (hasCB(p,'cb_ic_adaptive_solutions') && !['hull','agi','sys','eng'].includes(m.adaptiveHase)) error('请为自适应方案指定一项机甲技能（HASE）');
   if (hasCB(p,'cb_mount_retrofitting') && !mounts.some(mt=>mt.retro)) error('请指定挂载点改装的目标');
   if (hasCB(p,'cb_kkca_signature_move') && !(m.systems.includes(m.signature) && SYSTEMS[m.signature])) error('请为招牌动作指定一个已安装的系统');

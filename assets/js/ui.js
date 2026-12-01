@@ -117,7 +117,7 @@ function changeFrame(m,id) {
   if(m.frame===id) return true;
   const equipped=Object.values(m.loadout).some(s=>s.slots?.some(slot=>slot.w));
   if(equipped&&!confirm('切换骨架会清空当前机甲的武器挂载与挂载点设置。系统会保留。\n\n建议先通过「角色管理」复制角色或导出备份。确定切换吗？')) return false;
-  m.frame=id; m.loadout={}; m.retrofit=-1; m.stabilized=''; m.truestrike=''; m.overpower=''; m.extraModSlot=''; m.narrowband=''; m.integratedMods={}; m.beltMount=''; m.sentryWeapon='';
+  m.frame=id; m.loadout={}; m.retrofit=-1; m.stabilized=''; m.truestrike=''; m.drinkMount=''; m.overpower=''; m.extraModSlot=''; m.narrowband=''; m.integratedMods={}; m.beltMount=''; m.sentryWeapon='';
   return true;
 }
 function enhanceUI() {
@@ -306,7 +306,10 @@ function weaponOrigin(w) {
   if (w.talent_item) return { key: 'talent', text: `天赋：${plain('talent', TALENTS[w.talent_id]) || ''}` };
   if (!w.source) {
     const f = D.frames.find(f => [...(f.core_system?.integrated || []), ...f.traits.flatMap(t => t.integrated || [])].includes(w.id));
-    return { key: 'integrated', text: `内建：${f ? frameName(f) : '骨架'}` };
+    if (f) return { key: 'integrated', text: `内建：${frameName(f)}` };
+    const cb = D.core_bonuses.find(c => (c.integrated || []).includes(w.id));
+    if (cb) return { key: 'integrated', text: `核心奖励：${plain('cb', cb)}` };
+    return { key: 'integrated', text: '内建：骨架' };
   }
   if (w.source === 'GMS' && (!w.license || w.license === 'GMS')) return { key: 'GMS', text: 'GMS' };
   return { key: w.source, text: `${w.source} · ${Z.frames[nk(w.license)] || w.license} ${['', 'I', 'II', 'III'][w.license_level] || ''}` };

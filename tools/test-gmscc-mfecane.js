@@ -48,6 +48,7 @@ function createRuntime(saved) {
 		"assets/js/liminal-space-data.js",
 		"assets/js/gms-crisis-core-data.js",
 		"assets/js/mfecane-data.js",
+		"assets/js/dead-rings-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",
@@ -102,9 +103,9 @@ var p = fixture(), m = p.mechs[0];
 `);
 
 test("GMS Crisis Core bundle: Denali Everest variant + 11 LL0 weapons + 4 LL0 systems, Book #19", () => {
-	assert.equal(run("D.frames.length"), 170);
-	assert.equal(run("D.frame_books.length"), 20);
-	assert.equal(run("D.manufacturers.length"), 13);
+	assert.equal(run("D.frames.length"), 181);
+	assert.equal(run("D.frame_books.length"), 21);
+	assert.equal(run("D.manufacturers.length"), 14);
 	assert.equal(run(`(() => {
 		const f = FRAMES.mf_gmscc_denali;
 		const iEv = D.frames.findIndex(x => x.id === EVEREST);

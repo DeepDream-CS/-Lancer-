@@ -58,7 +58,7 @@ for (const dir of dataDirs) for (const f of fs.readdirSync(dir).filter(f => f.en
 }
 // 专业牌照由模组的「导入车卡器资料」建立；车卡器新增第三方异域包（思乡病/姆费卡内）尚未并入独立 FVTT LCP
 const professionalIds = new Set(run("D.professional_licenses.map(x=>x.id)"));
-const builderOnlyExoPacks = new Set(["homesick", "mfecane"]);
+const builderOnlyExoPacks = new Set(["homesick", "mfecane", "dead_rings"]);
 const builderOnlyExoIds = new Set(JSON.parse(run(`JSON.stringify([...window.LANCER_EXOTICS.weapons, ...window.LANCER_EXOTICS.systems, ...window.LANCER_EXOTICS.mods, ...window.LANCER_EXOTICS.pilot_gear].filter(x => ${JSON.stringify([...builderOnlyExoPacks])}.includes(x.pack)).map(x => x.id))`)));
 
 function checkExport(label, data) {
@@ -176,11 +176,11 @@ ok(extLo.integratedSystems.some(s => s.id === "ms_spaceborn_1"), "太空民 I �
 ok(extLo.systems.find(s => s.id === "ms_pattern_a_smoke_charges")?.uses === 5, "曲线球核心奖励为榴弹系统导出 +2 受限次数");
 ok(extExp.mechs[0].notes.includes("突击步枪") && !extExp.mechs[0].notes.includes("手枪"), "武器舱主武器模式下不导出残留的第二把副武器");
 
-// ---- 3c. 全部 127 项异域装备（官方 + 第三方：42 武器 / 43 系统 / 5 改装 / 37 驾驶员装备）原生导出；既有 120 项全量存在于 Foundry 内容包
+// ---- 3c. 全部 136 项异域装备（官方 + 第三方：48 武器 / 46 系统 / 5 改装 / 37 驾驶员装备）原生导出；既有 120 项全量存在于 Foundry 内容包
 {
 	const exoCounts = JSON.parse(run("JSON.stringify({ w: window.LANCER_EXOTICS.weapons.length, s: window.LANCER_EXOTICS.systems.length, m: window.LANCER_EXOTICS.mods.length, g: window.LANCER_EXOTICS.pilot_gear.length })"));
-	ok(exoCounts.w + exoCounts.s + exoCounts.m + exoCounts.g === 127, `异域库共 127 项（实际 ${JSON.stringify(exoCounts)}）`);
-	// 导出全部 42 把异域武器（逐件按挂载尺寸装到适配机甲）
+	ok(exoCounts.w + exoCounts.s + exoCounts.m + exoCounts.g === 136, `异域库共 136 项（实际 ${JSON.stringify(exoCounts)}）`);
+	// 导出全部 48 把异域武器（逐件按挂载尺寸装到适配机甲）
 	const exoWeapons = JSON.parse(run("JSON.stringify(window.LANCER_EXOTICS.weapons.map(w => ({ id: w.id, mount: w.mount })))"));
 	for (const w of exoWeapons) {
 		const expW = JSON.parse(run(`(() => {
@@ -196,7 +196,7 @@ ok(extExp.mechs[0].notes.includes("突击步枪") && !extExp.mechs[0].notes.incl
 		ok(exportedWIds.includes(w.id), `异域武器 ${w.id} 应原生导出到挂载槽位`);
 		ok(!/没有对应条目|第三方异域武器/.test(expW.mechs[0].notes), `异域武器 ${w.id} 不应退回文本备注`);
 	}
-	// 导出全部 43 项异域系统（打包在同一导出校验）
+	// 导出全部 46 项异域系统（打包在同一导出校验）
 	const exoSysIds = JSON.parse(run("JSON.stringify(window.LANCER_EXOTICS.systems.map(s => s.id))"));
 	const expSys = JSON.parse(run(`(() => {
 		const ids = ${JSON.stringify(exoSysIds)};
@@ -205,9 +205,9 @@ ok(extExp.mechs[0].notes.includes("突击步枪") && !extExp.mechs[0].notes.incl
 		q.mechs = [mm];
 		return JSON.stringify(foundryPilotData(q));
 	})()`));
-	checkExport("全部 43 项异域系统", expSys);
+	checkExport("全部 46 项异域系统", expSys);
 	const gotSysIds = new Set(expSys.mechs[0].loadouts[0].systems.map(s => s.id));
-	ok(exoSysIds.every(id => gotSysIds.has(id)), `全部 43 项异域系统均应原生导出（实际 ${gotSysIds.size}）`);
+	ok(exoSysIds.every(id => gotSysIds.has(id)), `全部 46 项异域系统均应原生导出（实际 ${gotSysIds.size}）`);
 	ok(!/第三方异域系统/.test(expSys.mechs[0].notes), "异域系统不应退回文本备注");
 
 	// 导出全部 5 项异域武器改装（配对各自兼容的武器）

@@ -126,7 +126,7 @@ function blankPilot() {
 	};
 }
 function blankMech(frame = EVEREST) {
-	return { sentryWeapon:"", beltMount:"", beltSystem1:"", beltSystem2:"", podMode:"Main", podWeapon1:"", podWeapon2:"", podProfile1:0, podProfile2:0, name: "新机甲", frame, retrofit: -1, stabilized: "", truestrike: "", adaptiveHase: "", overpower: "", extraModSlot: "", narrowband: "", integratedMods: {}, signature: "", loadout: {}, systems: [], notes: "", legacyFrame:"", legacyTrait:"" };
+	return { sentryWeapon:"", beltMount:"", beltSystem1:"", beltSystem2:"", podMode:"Main", podWeapon1:"", podWeapon2:"", podProfile1:0, podProfile2:0, name: "新机甲", frame, retrofit: -1, stabilized: "", truestrike: "", drinkMount: "", adaptiveHase: "", overpower: "", extraModSlot: "", narrowband: "", integratedMods: {}, signature: "", loadout: {}, systems: [], notes: "", legacyFrame:"", legacyTrait:"" };
 }
 function load() {
 	try {
@@ -240,7 +240,8 @@ function mountsOf(p, m) {
 }
 function integratedOf(f, p, m = p.mechs.find(m => m.frame === f?.id) || {}) {
 	if (!f) return [];
-	const ids = [...(f.core_system.integrated || []), ...mechTraits({...m,frame:f.id}).flatMap(t => t.integrated || []), ...talentEquipment(p, "integrated").map(x => x.id)];
+	const cbInt = (p?.coreBonuses || []).flatMap(id => CBS[id]?.integrated || []);
+	const ids = [...(f.core_system.integrated || []), ...mechTraits({...m,frame:f.id}).flatMap(t => t.integrated || []), ...talentEquipment(p, "integrated").map(x => x.id), ...cbInt];
 	return [...new Set(ids)].map(id => WEAPONS[id] || SYSTEMS[id]).filter(Boolean).map(x => x.mount ? configuredWeapon(x, m) : x);
 }
 const slotState = (m, key) => (m.loadout[key] = m.loadout[key] || { slots: [], link: "" });
@@ -631,14 +632,19 @@ const txt = v => (v && typeof v === "object" ? v.detail || "" : v || "");
 let STAT_CTX = {}; // 当前机甲数值，用于展开可展开物数值里的 {grit}、{evasion} 等
 function makeStatCtx(p, m, st = mechStats(p, m)) {
 	if (!st) return {};
+	const maxBonus = id => Math.max(0, ...buildBonuses(p, m).filter(b => b.id === id).map(b => Number(b.val) || 0));
 	return {
 		...st,
 		grit: LV(p.ll).grit,
 		drone_hp: staticBonus(p, m, "drone_hp"),
 		deployable_hp: staticBonus(p, m, "deployable_hp"),
+		drone_armor: staticBonus(p, m, "drone_armor"),
+		deployable_armor: staticBonus(p, m, "deployable_armor"),
 		drone_evasion: staticBonus(p, m, "drone_evasion"),
 		drone_edef: staticBonus(p, m, "drone_edef"),
-		deployable_min_armor: staticBonus(p, m, "deployable_min_armor"),
+		drone_min_evasion: maxBonus("drone_min_evasion"),
+		drone_min_edef: maxBonus("drone_min_edef"),
+		deployable_min_armor: maxBonus("deployable_min_armor"),
 	};
 }
 const STAT_FALLBACK = { grit: "毅力", evasion: "同机甲", edef: "同机甲", speed: "同机甲" };
@@ -702,15 +708,21 @@ function actsHtml(o) {
 			const hpBonus = STAT_CTX[d.type === "Drone" ? "drone_hp" : "deployable_hp"] || 0;
 			const hpStr = rawHp == null ? "" : (typeof rawHp === "number" ? (rawHp + hpBonus) : (hpBonus ? `${rawHp}+${hpBonus}` : rawHp)) + " HP";
 			const rawArmor = d.armor != null ? statVal(d.armor) : 0;
+			const armorBonus = STAT_CTX[d.type === "Drone" ? "drone_armor" : "deployable_armor"] || 0;
+			const sumArmor = typeof rawArmor === "number" ? (rawArmor + armorBonus) : (armorBonus ? `${rawArmor}+${armorBonus}` : rawArmor);
 			const minDepArmor = d.type === "Deployable" ? (STAT_CTX.deployable_min_armor || 0) : 0;
-			const effArmor = minDepArmor && typeof rawArmor === "number" ? Math.max(minDepArmor, rawArmor) : rawArmor;
+			const effArmor = minDepArmor && typeof sumArmor === "number" ? Math.max(minDepArmor, sumArmor) : sumArmor;
 			const armorStr = effArmor ? "装甲" + effArmor : "";
 			const rawEva = d.evasion != null ? statVal(d.evasion) : null;
 			const evaBonus = d.type === "Drone" ? (STAT_CTX.drone_evasion || 0) : 0;
-			const evaStr = rawEva == null ? "" : "回避" + (typeof rawEva === "number" ? (rawEva + evaBonus) : (evaBonus ? `${rawEva}+${evaBonus}` : rawEva));
+			const minDroneEva = d.type === "Drone" ? (STAT_CTX.drone_min_evasion || 0) : 0;
+			const effEva = rawEva == null ? null : (typeof rawEva === "number" ? Math.max(minDroneEva, rawEva + evaBonus) : (evaBonus ? `${rawEva}+${evaBonus}` : rawEva));
+			const evaStr = effEva == null ? "" : "回避" + effEva;
 			const rawEdef = d.edef != null ? statVal(d.edef) : null;
 			const edefBonus = d.type === "Drone" ? (STAT_CTX.drone_edef || 0) : 0;
-			const edefStr = rawEdef == null ? "" : "电子防御" + (typeof rawEdef === "number" ? (rawEdef + edefBonus) : (edefBonus ? `${rawEdef}+${edefBonus}` : rawEdef));
+			const minDroneEdef = d.type === "Drone" ? (STAT_CTX.drone_min_edef || 0) : 0;
+			const effEdef = rawEdef == null ? null : (typeof rawEdef === "number" ? Math.max(minDroneEdef, rawEdef + edefBonus) : (edefBonus ? `${rawEdef}+${edefBonus}` : rawEdef));
+			const edefStr = effEdef == null ? "" : "电子防御" + effEdef;
 			const spdStr = d.speed != null ? "速度" + statVal(d.speed) : "";
 			const st = [depAct, rngText(d.range), sizeStr, hpStr, armorStr, evaStr, edefStr, spdStr].filter(Boolean).join(" · ");
 			const body = d.detail && d.detail !== o.effect ? `<p>${d.detail}</p>` : "";
@@ -825,6 +837,7 @@ function mechParts(p) {
 		if (hasBelt && !hasWeapon) return `<div class="mount" id="mount-${esc(mt.key)}"><div class="mount-h"><span>${title}</span></div><div class="muted">被战术带占用</div></div>`;
 		const stab = mt.type !== "Integrated" && !hasBelt && hasCB(p, "cb_auto_stabilizing_hardpoints") ? `<label class="chk"><input type="radio" name="stab" data-act="stab" data-arg="${mt.key}" ${m.stabilized === mt.key ? "checked" : ""}> 自动稳定（+1准度）</label>` : "";
 		const tstrike = mt.type !== "Integrated" && !hasBelt && hasCB(p, "cb_ic_truestrike_stabilizers") ? `<label class="chk"><input type="radio" name="truestrike" data-act="truestrike" data-arg="${mt.key}" ${m.truestrike === mt.key ? "checked" : ""}> 真击稳定器（不受准度/难度）</label>` : "";
+		const drink = mt.type !== "Integrated" && !hasBelt && hasCB(p, "cb_dr_drink_of_the_gods") ? `<label class="chk"><input type="radio" name="drinkMount" data-act="drinkMount" data-arg="${mt.key}" ${m.drinkMount === mt.key ? "checked" : ""}> 诸神甘露（命中回 ${2 + LV(p.ll).grit} HP）</label>` : "";
 		const slots = MOUNT_SLOTS[mt.type].map((acc, i) => {
 			const s = sst.slots[i] || {};
 			const first = sst.slots[0] && WEAPONS[sst.slots[0].w];
@@ -844,7 +857,7 @@ function mechParts(p) {
 			}
 			return html;
 		}).join("");
-		return `<div class="mount" id="mount-${esc(mt.key)}"><div class="mount-h"><span>${title}</span>${stab}${tstrike}</div>${slots}</div>`;
+		return `<div class="mount" id="mount-${esc(mt.key)}"><div class="mount-h"><span>${title}</span>${stab}${tstrike}${drink}</div>${slots}</div>`;
 	}).join("");
 	const integ = integratedOf(f, p, m).map(w => {
 		if (!w.mount) return `<div class="mount"><div class="mount-h">内建：${esc(plain("item", w))}</div>${integratedSystemInfo(w, p, m)}</div>`;
@@ -1107,6 +1120,7 @@ document.addEventListener("change", e => {
 	} else if (act === "retro") { m.retrofit = +el.value; m.loadout = {}; }
 	else if (act === "stab") m.stabilized = arg;
 	else if (act === "truestrike") m.truestrike = arg;
+	else if (act === "drinkMount") m.drinkMount = arg;
 	else if (act === "portrait") return loadPortrait(el, p);
 	else return;
 	render();
@@ -1152,6 +1166,7 @@ document.addEventListener("click", e => {
 				p.mechs.forEach(mx => {
 					if (arg === "cb_auto_stabilizing_hardpoints") mx.stabilized = "";
 					if (arg === "cb_ic_truestrike_stabilizers") mx.truestrike = "";
+					if (arg === "cb_dr_drink_of_the_gods") mx.drinkMount = "";
 					if (arg === "cb_ic_adaptive_solutions") mx.adaptiveHase = "";
 					if (arg === "cb_overpower_caliber") mx.overpower = "";
 					if (arg === "cb_ls_additional_device_rails") mx.extraModSlot = "";
@@ -1267,6 +1282,7 @@ function normalizePilot(raw, warn) {
 		m.retrofit = int(rm.retrofit, -1, 9, -1);
 		m.stabilized = str(rm.stabilized);
 		m.truestrike = str(rm.truestrike);
+		m.drinkMount = str(rm.drinkMount);
 		m.adaptiveHase = ["hull", "agi", "sys", "eng"].includes(rm.adaptiveHase) ? rm.adaptiveHase : "";
 		m.overpower = str(rm.overpower);
 		m.extraModSlot = str(rm.extraModSlot);
