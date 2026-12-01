@@ -33,6 +33,7 @@ function createRuntime(saved) {
 		"assets/js/gms-crisis-core-data.js",
 		"assets/js/mfecane-data.js",
 		"assets/js/dead-rings-data.js",
+		"assets/js/grimm-sons-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",
@@ -86,9 +87,9 @@ var p = fixture(), m = p.mechs[0];
 `);
 
 test("Dead Rings bundle: AF maker, 3 tags, 3 conditions, 10 pilot gear, 5 talents, 16 CBs, 11 frames, Book #21", () => {
-	assert.equal(run("D.manufacturers.length"), 14);
-	assert.equal(run("D.frames.length"), 181);
-	assert.equal(run("D.frame_books.length"), 21);
+	assert.equal(run("D.manufacturers.length"), 15);
+	assert.equal(run("D.frames.length"), 191);
+	assert.equal(run("D.frame_books.length"), 22);
 	assert.equal(run(`(() => {
 		const drFrames = D.frames.filter(f => f.pack === '死环实地指南');
 		const stdFrames = drFrames.filter(f => !f.variant_of);

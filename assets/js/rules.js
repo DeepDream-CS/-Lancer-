@@ -56,22 +56,23 @@ function buildBonuses(p, m) {
   return sources.flatMap(s => (s.bonuses || []).map(b=>({...b,coreBonus:!!CBS[s.id]})));
 }
 function staticBonus(p, m, id) {
-  return buildBonuses(p, m).filter(b => b.id === id && !b.weapon_types && !b.weapon_sizes && !b.damage_types && !b.range_types)
-    .reduce((n, b) => n + (Number(b.val) || 0), 0);
+  const list = buildBonuses(p, m).filter(b => b.id === id && !b.weapon_types && !b.weapon_sizes && !b.damage_types && !b.range_types);
+  const hasOtherCbBonus = list.some(b => b.coreBonus && !b.no_cb_stack && (Number(b.val) || 0) > 0);
+  return list.reduce((n, b) => n + (b.coreBonus && b.no_cb_stack && hasOtherCbBonus ? 0 : (Number(b.val) || 0)), 0);
 }
 function staticBonusEntries(p, m, id) {
   const entries = [];
-  const collect = (label, list) => {
+  const cbObjs = [...new Set(p.coreBonuses || [])].map(cbId => CBS[cbId]).filter(Boolean);
+  const hasOtherCbBonus = cbObjs.some(c => (c.bonuses || []).some(b => b.id === id && !b.weapon_types && !b.weapon_sizes && !b.damage_types && !b.range_types && !b.no_cb_stack && (Number(b.val) || 0) > 0));
+  const collect = (label, list, isCb = false) => {
     for (const b of list || []) {
       if (b.id !== id || b.weapon_types || b.weapon_sizes || b.damage_types || b.range_types) continue;
+      if (isCb && b.no_cb_stack && hasOtherCbBonus) continue;
       const val = Number(b.val) || 0;
       if (val) entries.push({ label, val });
     }
   };
-  for (const cbId of new Set(p.coreBonuses || [])) {
-    const c = CBS[cbId];
-    if (c) collect(`核心奖励「${plain('cb', c)}」`, c.bonuses);
-  }
+  for (const c of cbObjs) collect(`核心奖励「${plain('cb', c)}」`, c.bonuses, true);
   for (const sysId of new Set(m.systems || [])) {
     const s = SYSTEMS[sysId];
     if (s) collect(`系统「${plain('item', s)}」`, s.bonuses);

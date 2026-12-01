@@ -1,6 +1,6 @@
 "use strict";
-// 全部 181 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
-// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js、dead-rings-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
+// 全部 191 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
+// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js、dead-rings-data.js、grimm-sons-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
 // 不改动 assets/js/data.js 原始核心结构。
 (function () {
 	const groups = [
@@ -39,6 +39,7 @@
 		{ id: "gms_crisis_core", name: "GMS 危机核心扩展目录", short: "GMS 危机核心", group: "thirdparty", official: false, file: "枪骑兵：GMS 危机核心扩展目录（玩家选项中文版）.pdf" },
 		{ id: "mfecane", name: "姆费卡内实地指南", short: "姆费卡内", group: "thirdparty", official: false, file: "枪骑兵：姆费卡内实地指南（玩家选项中文版）.pdf" },
 		{ id: "dead_rings", name: "死环实地指南", short: "死环", group: "thirdparty", official: false, file: "死环实地指南（Field Guide to the Dead Rings 中文版）.pdf" },
+		{ id: "grimm_sons", name: "格林父子公司", short: "格林父子", group: "thirdparty", official: false, file: "枪骑兵：格林父子公司（Grimm & Sons 中文版）.pdf" },
 	];
 
 	const frameMap = {
@@ -264,6 +265,18 @@
 		mf_dr_oswald: { book: "dead_rings", page: 25 },
 		mf_dr_princip: { book: "dead_rings", page: 28 },
 		mf_dr_sanson: { book: "dead_rings", page: 30 },
+
+		// 第三方制造商扩展：格林父子公司 Grimm & Sons（10 部：G&S 10）
+		mf_gs_john_henry: { book: "grimm_sons", page: 5 },
+		mf_gs_volk: { book: "grimm_sons", page: 8 },
+		mf_gs_bunyan: { book: "grimm_sons", page: 11 },
+		mf_gs_jack: { book: "grimm_sons", page: 14 },
+		mf_gs_dorothy: { book: "grimm_sons", page: 17 },
+		mf_gs_noel: { book: "grimm_sons", page: 20 },
+		mf_gs_anansi: { book: "grimm_sons", page: 23 },
+		mf_gs_orlando: { book: "grimm_sons", page: 26 },
+		mf_gs_max: { book: "grimm_sons", page: 29 },
+		mf_gs_scheherazade: { book: "grimm_sons", page: 32 },
 	};
 
 	const byId = Object.fromEntries(books.map(b => [b.id, b]));
