@@ -35,7 +35,6 @@ function createRuntime(saved) {
 		"assets/js/dead-rings-data.js",
 		"assets/js/grimm-sons-data.js",
 		"assets/js/wfz-data.js",
-		"assets/js/stellar-codex-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",
@@ -101,8 +100,8 @@ test("Liminal Space bundle merges cleanly: 3 makers, 19 CBs, 33 frames (24 std +
 	assert.equal(run("D.weapons.filter(w => w.pack === '阈限空间实地指南').length"), 55);
 	assert.equal(run("D.systems.filter(s => s.pack === '阈限空间实地指南').length"), 88);
 	assert.equal(run("D.mods.filter(md => md.pack === '阈限空间实地指南').length"), 6);
-	assert.equal(run("D.frames.length"), 228);
-	assert.equal(run("D.frame_books.length"), 24);
+	assert.equal(run("D.frames.length"), 208);
+	assert.equal(run("D.frame_books.length"), 23);
 	assert.equal(run("D.frames.filter(f => f.pack === '阈限空间实地指南').every(f => f.book_id === 'liminal_space' && f.book_group === 'thirdparty' && f.official === false)"), true);
 	// Morgan (TMT IPS-N) and Morgana (Liminal Space MOI) coexist without frame name collision
 	assert.equal(run("FRAMES.bnf_morgan.name === 'Morgan' && FRAMES.mf_ls_morgana.name === 'Morgana' && frameName(FRAMES.bnf_morgan) === '摩根' && frameName(FRAMES.mf_ls_morgana) === '摩根'"), true);

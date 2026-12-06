@@ -15,4 +15,6 @@ desktop.ini
 
 # 导出的角色卡与角色存档
 *.png
+!assets/img/showcase/**/*.png
+!assets/img/showcase/**/*.jpg
 lancer-*.json

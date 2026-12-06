@@ -1,6 +1,6 @@
 "use strict";
-// 全部 228 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
-// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js、dead-rings-data.js、grimm-sons-data.js、wfz-data.js、stellar-codex-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
+// 全部 208 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
+// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js、dead-rings-data.js、grimm-sons-data.js、wfz-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
 // 不改动 assets/js/data.js 原始核心结构。
 (function () {
 	const groups = [
@@ -41,7 +41,6 @@
 		{ id: "dead_rings", name: "死环实地指南", short: "死环", group: "thirdparty", official: false, file: "死环实地指南（Field Guide to the Dead Rings 中文版）.pdf" },
 		{ id: "grimm_sons", name: "格林父子公司", short: "格林父子", group: "thirdparty", official: false, file: "枪骑兵：格林父子公司（Grimm & Sons 中文版）.pdf" },
 		{ id: "waffenfabrik_zalewski", name: "扎莱夫斯基兵工厂", short: "扎莱夫斯基", group: "thirdparty", official: false, file: "枪骑兵：扎莱夫斯基兵工厂（Waffenfabrik Zalewski 中文版）.pdf" },
-		{ id: "stellar_codex", name: "星海法典 1.5.1", short: "星海法典", group: "thirdparty", official: false, file: "星海法典 1.5.1（Stellar Codex 1.5.1 中文版）.pdf" },
 	];
 
 	const frameMap = {
@@ -298,28 +297,6 @@
 		mf_wfz_jade_clipper: { book: "waffenfabrik_zalewski", page: 43 },
 		mf_wfz_yellow_hypothesis: { book: "waffenfabrik_zalewski", page: 46 },
 		mf_wfz_seafoam_printer: { book: "waffenfabrik_zalewski", page: 48 },
-
-		// 第三方扩展：星海法典 1.5.1（Stellar Codex 1.5.1，20 部四大巨头变体骨架）
-		mf_sc_bonny: { book: "stellar_codex", page: 5 },
-		mf_sc_carmine: { book: "stellar_codex", page: 7 },
-		mf_sc_cerulean: { book: "stellar_codex", page: 9 },
-		mf_sc_asimov: { book: "stellar_codex", page: 11 },
-		mf_sc_libra: { book: "stellar_codex", page: 13 },
-		mf_sc_hummingbird: { book: "stellar_codex", page: 15 },
-		mf_sc_azure: { book: "stellar_codex", page: 17 },
-		mf_sc_sable: { book: "stellar_codex", page: 19 },
-		mf_sc_arbutus: { book: "stellar_codex", page: 21 },
-		mf_sc_verne: { book: "stellar_codex", page: 23 },
-		mf_sc_unicorn: { book: "stellar_codex", page: 25 },
-		mf_sc_viridian: { book: "stellar_codex", page: 27 },
-		mf_sc_cerise: { book: "stellar_codex", page: 29 },
-		mf_sc_virgo: { book: "stellar_codex", page: 31 },
-		mf_sc_dove: { book: "stellar_codex", page: 33 },
-		mf_sc_tomyris: { book: "stellar_codex", page: 35 },
-		mf_sc_onyx: { book: "stellar_codex", page: 37 },
-		mf_sc_ochre: { book: "stellar_codex", page: 39 },
-		mf_sc_sakura: { book: "stellar_codex", page: 41 },
-		mf_sc_nightingale: { book: "stellar_codex", page: 43 },
 	};
 
 	const byId = Object.fromEntries(books.map(b => [b.id, b]));

@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml" };
 const PORT = +process.env.PORT || 8765;
 
 http.createServer((req, res) => {
@@ -13,7 +13,7 @@ http.createServer((req, res) => {
 	if (!file.startsWith(ROOT)) return res.writeHead(403).end();
 	fs.readFile(file, (err, buf) => {
 		if (err) return res.writeHead(404).end("not found");
-		res.writeHead(200, { "Content-Type": (TYPES[path.extname(file)] || "application/octet-stream") + "; charset=utf-8", "Cache-Control": "no-store" });
+		res.writeHead(200, { "Content-Type": TYPES[path.extname(file).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-store" });
 		res.end(buf);
 	});
 }).listen(PORT, "127.0.0.1", () => console.log(`http://localhost:${PORT}`));

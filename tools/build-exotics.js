@@ -14,7 +14,6 @@ const packs = require("../source/exotics/packs");
 const partOfficial = require("../source/exotics/official");
 const partThirdA = require("../source/exotics/thirdparty-a");
 const partThirdB = require("../source/exotics/thirdparty-b");
-const partStellarCodex = require("../source/exotics/stellar-codex");
 
 // 加载现有 data.js 以校验 ID 零冲突、所有标准标签合法
 const dataCtx = { window: {} };
@@ -98,10 +97,10 @@ function mergeCategory(kind, ...lists) {
 
 const data = {
 	packs,
-	weapons: mergeCategory("weapons", partOfficial.weapons, partThirdA.weapons, partThirdB.weapons, partStellarCodex.weapons),
-	systems: mergeCategory("systems", partOfficial.systems, partThirdA.systems, partThirdB.systems, partStellarCodex.systems),
-	mods: mergeCategory("mods", partOfficial.mods, partThirdA.mods, partThirdB.mods, partStellarCodex.mods),
-	pilot_gear: mergeCategory("pilot_gear", partOfficial.pilot_gear, partThirdA.pilot_gear, partThirdB.pilot_gear, partStellarCodex.pilot_gear),
+	weapons: mergeCategory("weapons", partOfficial.weapons, partThirdA.weapons, partThirdB.weapons),
+	systems: mergeCategory("systems", partOfficial.systems, partThirdA.systems, partThirdB.systems),
+	mods: mergeCategory("mods", partOfficial.mods, partThirdA.mods, partThirdB.mods),
+	pilot_gear: mergeCategory("pilot_gear", partOfficial.pilot_gear, partThirdA.pilot_gear, partThirdB.pilot_gear),
 };
 
 // 校验成对武器互指有效

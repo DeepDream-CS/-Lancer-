@@ -447,12 +447,6 @@ function effectiveProfile(w, profile, mod, p, m, ctx = null) {
     if (kbIdx >= 0) tags[kbIdx] = { ...tags[kbIdx], val: +tags[kbIdx].val + thr };
     else tags.push({ id: 'tg_knockback', val: thr });
   }
-  if (allowTraitBonus && mechHasTrait(m, '超密度弹药') && isRanged) {
-    const kbVal = tags.some(t => t.id === 'tg_loading') ? 2 : 1;
-    const kbIdx = tags.findIndex(x => x.id === 'tg_knockback' && Number.isFinite(+x.val));
-    if (kbIdx >= 0) tags[kbIdx] = { ...tags[kbIdx], val: Math.max(+tags[kbIdx].val, kbVal) };
-    else tags.push({ id: 'tg_knockback', val: kbVal });
-  }
   if (hasAcediaSlow && !tags.some(t => t.id === 'tg_ordnance')) tags.push({ id: 'tg_ordnance' });
   if (allowTraitBonus && mechHasTrait(m, '全封闭囊壳') && !tags.some(t => t.id === 'tg_smart')) tags.push({ id: 'tg_smart' });
   if (allowTraitBonus && mechHasTrait(m, '“军团”集群被甲') && isRanged && tags.some(t => t.id === 'tg_loading') && !tags.some(t => t.id === 'tg_smart')) tags.push({ id: 'tg_smart' });

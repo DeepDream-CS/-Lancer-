@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="assets/css/ux-upgrades.css">
 <link rel="stylesheet" href="assets/css/lore-codex.css">
 <link rel="stylesheet" href="assets/css/exotics.css">
+<link rel="stylesheet" href="assets/css/showcase.css">
+<link rel="stylesheet" href="assets/css/compendium.css">
 </head>
 <body>
 <a class="skip-link" href="#app">跳到编辑区域</a>
@@ -45,6 +47,8 @@
 		<div class="top-group top-ref">
 			<button type="button" data-ui="openQuickLookup" class="quick-lookup-btn" title="全局检索术语、武器、系统、骨架、天赋与 FAQ（Ctrl+K）"><span>速查</span><kbd>Ctrl+K</kbd></button>
 			<details class="top-dropdown" id="refMenu"><summary>规则与图鉴</summary><div class="top-dropdown-panel ref-menu-panel">
+				<button type="button" data-tab="compendium" title="全书目只读机甲图鉴：按书筛选全部机甲，含面板、骨架、核心、I–III级牌照装备、风味与官方立绘"><span>📖 机甲图鉴</span><small>全书目机甲立绘与规格档案</small></button>
+				<button type="button" data-tab="showcase" title="浏览不纳入正式车卡、仅作分享阅读的扩展机甲与奇异设定"><span>✦ 扩展展示库</span><small>非车卡机甲与扩展阅览室</small></button>
 				<button data-ui="openLoreCodex" title="统一浏览骨架、牌照合集、装备、天赋与背景的世界观风味文本"><span>风味典藏</span><small>世界观与设定档案集</small></button>
 				<button data-ui="openGlossary" title="查询规则术语"><span>术语库</span><small>状态、标签与动作</small></button>
 				<button data-ui="openWeaponTable" title="查看全部机甲武器"><span>武器表</span><small>全部机甲武器图鉴</small></button>
@@ -69,6 +73,9 @@
 	<button data-tab="exotic" aria-label="④ 异域奖励">④ <span class="tab-full">异域奖励</span><span class="tab-short">异域</span></button>
 	<button data-tab="sheet" aria-label="⑤ 角色卡 / 导出">⑤ <span class="tab-full">角色卡 / 实战</span><span class="tab-short">卡/实战</span></button>
 	<button data-tab="battle">⑥ 战斗地图</button>
+	<span class="tab-divider" aria-hidden="true"></span>
+	<button data-tab="compendium" class="tab-compendium" aria-label="机甲图鉴（全部书目机甲总览）">📖 <span class="tab-full">机甲图鉴</span><span class="tab-short">图鉴</span></button>
+	<button data-tab="showcase" class="tab-showcase" aria-label="扩展展示库（仅阅览分享）">✦ <span class="tab-full">扩展展示库</span><span class="tab-short">展示库</span></button>
 	<div class="badge-wrap"><button id="checkBadge" class="badge" aria-haspopup="true" aria-expanded="false" title="点击查看并定位规则检查项"></button><div id="checkPopover" class="check-popover" hidden role="region" aria-label="规则检查定位清单"></div></div>
 </nav>
 <div id="notice"></div>
@@ -105,9 +112,10 @@
 <script src="assets/js/dead-rings-data.js"></script>
 <script src="assets/js/grimm-sons-data.js"></script>
 <script src="assets/js/wfz-data.js"></script>
-<script src="assets/js/stellar-codex-data.js"></script>
 <script src="assets/js/frame-books.js"></script>
 <script src="assets/js/exotics-data.js"></script>
+<script src="assets/js/showcase-data.js"></script>
+<script src="assets/js/compendium-art.js"></script>
 <script src="assets/js/equipment-lore.js"></script>
 <script src="assets/js/wizard.js"></script>
 <script src="assets/js/cardexport.js"></script>
@@ -118,7 +126,7 @@
 <script src="assets/js/faq-data.js"></script>
 <script src="assets/js/faq.js"></script>
 <script src="assets/js/frame-catalog.js"></script><link rel="stylesheet" href="assets/css/frame-catalog.css">
-<script src="assets/js/battlemap.js"></script><script src="assets/js/lore-codex.js"></script><script src="assets/js/exotics.js"></script><script src="assets/js/ux-upgrades.js"></script><script src="assets/js/app.js"></script><script src="assets/js/foundry-export.js"></script><link rel="stylesheet" href="assets/css/battlemap.css">
+<script src="assets/js/battlemap.js"></script><script src="assets/js/lore-codex.js"></script><script src="assets/js/exotics.js"></script><script src="assets/js/showcase.js"></script><script src="assets/js/compendium.js"></script><script src="assets/js/ux-upgrades.js"></script><script src="assets/js/app.js"></script><script src="assets/js/foundry-export.js"></script><link rel="stylesheet" href="assets/css/battlemap.css">
 <link rel="stylesheet" href="assets/css/damage-reference.css">
 <script src="assets/js/damage-reference.js"></script>
 <link rel="stylesheet" href="assets/css/announcements.css">

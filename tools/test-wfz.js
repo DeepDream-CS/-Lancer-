@@ -35,7 +35,6 @@ function createRuntime(saved) {
 		"assets/js/dead-rings-data.js",
 		"assets/js/grimm-sons-data.js",
 		"assets/js/wfz-data.js",
-		"assets/js/stellar-codex-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",
@@ -90,8 +89,8 @@ var p = fixture(), m = p.mechs[0];
 
 test("Wa.Zal bundle: WA.ZAL maker, Serjeant talent, 6 CBs, 17 frames (12 std + 5 var), 21W/47S/9M, Book #23", () => {
 	assert.equal(run("D.manufacturers.length"), 16);
-	assert.equal(run("D.frames.length"), 228);
-	assert.equal(run("D.frame_books.length"), 24);
+	assert.equal(run("D.frames.length"), 208);
+	assert.equal(run("D.frame_books.length"), 23);
 	assert.deepEqual({ ...run(`(() => {
 		const mk = D.manufacturers.find(m => m.id === 'WA.ZAL');
 		const wfzFrames = D.frames.filter(f => f.book_id === 'waffenfabrik_zalewski');
