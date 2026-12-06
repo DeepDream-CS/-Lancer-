@@ -1789,16 +1789,89 @@ function renderCompendium() {
 	return `<section class="mc-root" id="compendiumRoot" aria-label="机甲图鉴">${heroHtml}${bookBarHtml}${toolbarHtml}<div id="mcBody">${bodyHtml}</div>${mcRenderLightbox(cat, filtered)}</section>`;
 }
 
-// ---------- 局部刷新与剪贴板 ----------
+// ---------- 局部刷新、目录滚动保持与剪贴板 ----------
+function mcScrollRosterToActive(roster, targetBtn, center = false) {
+	if (!roster || !targetBtn || typeof roster.getBoundingClientRect !== "function" || typeof targetBtn.getBoundingClientRect !== "function") return;
+	const rRect = roster.getBoundingClientRect();
+	const bRect = targetBtn.getBoundingClientRect();
+	if (center) {
+		roster.scrollTop += (bRect.top + bRect.height / 2) - (rRect.top + rRect.height / 2);
+		return;
+	}
+	if (bRect.top < rRect.top + 8) {
+		roster.scrollTop -= (rRect.top + 8 - bRect.top);
+	} else if (bRect.bottom > rRect.bottom - 8) {
+		roster.scrollTop += (bRect.bottom - (rRect.bottom - 8));
+	}
+}
+
+function mcUpdateActiveDossier(opts = {}) {
+	if (typeof tab !== "undefined" && tab !== "compendium") return;
+	if (mcState.viewMode !== "split") return mcRerender(opts);
+	const split = document.querySelector("#compendiumRoot .mc-split");
+	const roster = split?.querySelector?.(".mc-roster");
+	const oldDossier = split?.querySelector?.("[data-mc-dossier]");
+	if (!split || !roster || !oldDossier || typeof oldDossier.replaceWith !== "function") {
+		return mcRerender(opts);
+	}
+	const cat = mcBuildCatalog();
+	const words = mcSearchWords();
+	const filtered = cat.entries.filter(e => mcMatches(e, words));
+	if (!filtered.length) return mcRerender(opts);
+	if (!filtered.some(e => e.uid === mcState.selectedId)) mcState.selectedId = filtered[0].uid;
+	const active = filtered.find(e => e.uid === mcState.selectedId) || filtered[0];
+
+	// 仅原地切换左侧目录高亮，不销毁重建 .mc-roster，彻底避免目录回弹到顶部
+	let targetBtn = null;
+	for (const btn of roster.querySelectorAll(".mc-roster-item")) {
+		const isOn = btn.dataset?.uid === active.uid;
+		btn.classList.toggle("on", isOn);
+		btn.setAttribute("aria-pressed", String(isOn));
+		if (isOn) targetBtn = btn;
+	}
+	if (opts.ensureRosterVisible && targetBtn) {
+		mcScrollRosterToActive(roster, targetBtn, !!opts.centerRoster);
+	}
+
+	// 仅原地替换右侧档案区
+	const tmp = document.createElement("div");
+	tmp.innerHTML = mcRenderDossier(active, cat, filtered);
+	const nextDossier = tmp.firstElementChild;
+	if (!nextDossier) return mcRerender(opts);
+	oldDossier.replaceWith(nextDossier);
+	if (typeof highlightTerms === "function") highlightTerms(nextDossier);
+
+	if (opts.scrollDossier && typeof nextDossier.scrollIntoView === "function") {
+		nextDossier.scrollIntoView({ behavior: "smooth", block: "start" });
+	} else if (opts.alignDossierTop && typeof split.getBoundingClientRect === "function" && typeof window.scrollTo === "function") {
+		const top = split.getBoundingClientRect().top;
+		if (top < 72) {
+			window.scrollTo({ top: Math.max(0, window.scrollY + top - 74), behavior: "auto" });
+		}
+	}
+}
+
 function mcRerender(opts = {}) {
 	if (typeof tab !== "undefined" && tab !== "compendium") return;
 	const app = document.getElementById("app");
 	if (!app) return;
 	const keepFocus = opts.keepSearchFocus && document.activeElement?.id === "mcSearchInput";
 	const selStart = keepFocus ? document.activeElement.selectionStart : null;
+	const prevRoster = document.querySelector("#compendiumRoot .mc-roster");
+	const savedRosterScroll = (!opts.resetRosterScroll && prevRoster && typeof prevRoster.scrollTop === "number")
+		? prevRoster.scrollTop
+		: null;
 	app.innerHTML = renderCompendium();
 	const bodyEl = document.getElementById("mcBody");
 	if (typeof highlightTerms === "function") highlightTerms(bodyEl || app);
+	const nextRoster = document.querySelector("#compendiumRoot .mc-roster");
+	if (nextRoster) {
+		if (savedRosterScroll != null) nextRoster.scrollTop = savedRosterScroll;
+		if (opts.ensureRosterVisible) {
+			const onBtn = nextRoster.querySelector(".mc-roster-item.on");
+			if (onBtn) mcScrollRosterToActive(nextRoster, onBtn, !!opts.centerRoster);
+		}
+	}
 	if (keepFocus) {
 		const inp = document.getElementById("mcSearchInput");
 		if (inp) {
@@ -1832,14 +1905,14 @@ if (typeof document !== "undefined") {
 	document.addEventListener("input", e => {
 		if (e.target?.dataset?.mcSearch) {
 			mcState.q = e.target.value;
-			mcRerender({ keepSearchFocus: true });
+			mcRerender({ keepSearchFocus: true, resetRosterScroll: true });
 		}
 	});
 	document.addEventListener("change", e => {
 		const k = e.target?.dataset?.mcSel;
 		if (!k) return;
 		mcState[k] = e.target.value;
-		mcRerender();
+		mcRerender({ resetRosterScroll: true });
 	});
 	document.addEventListener("click", e => {
 		const el = e.target?.closest?.("[data-mc]");
@@ -1860,7 +1933,7 @@ if (typeof document !== "undefined") {
 				if (mcState.shelfMode === "collapsed") mcState.shelfMode = "auto";
 				mcState.maker = "";
 				mcState.licRank = 0;
-				mcRerender();
+				mcRerender({ resetRosterScroll: true });
 				break;
 			}
 			case "bookId": {
@@ -1868,7 +1941,7 @@ if (typeof document !== "undefined") {
 				mcState.bookId = nextId && nextId === mcState.bookId ? "" : nextId;
 				mcState.maker = "";
 				mcState.licRank = 0;
-				mcRerender();
+				mcRerender({ resetRosterScroll: true });
 				break;
 			}
 			case "shelfMode":
@@ -1877,19 +1950,19 @@ if (typeof document !== "undefined") {
 				break;
 			case "artMode":
 				mcState.artMode = el.dataset.val || "all";
-				mcRerender();
+				mcRerender({ resetRosterScroll: true });
 				break;
 			case "groupBy":
 				mcState.groupBy = el.dataset.val === "maker" ? "maker" : "book";
-				mcRerender();
+				mcRerender({ resetRosterScroll: true });
 				break;
 			case "viewMode":
 				mcState.viewMode = el.dataset.val === "grid" ? "grid" : "split";
-				mcRerender();
+				mcRerender({ ensureRosterVisible: mcState.viewMode === "split", centerRoster: true });
 				break;
 			case "clearSearch":
 				mcState.q = "";
-				mcRerender();
+				mcRerender({ resetRosterScroll: true });
 				break;
 			case "resetAll":
 				mcState.q = "";
@@ -1900,13 +1973,19 @@ if (typeof document !== "undefined") {
 				mcState.artMode = "all";
 				mcState.licType = "";
 				mcState.licRank = 0;
-				mcRerender();
+				mcRerender({ resetRosterScroll: true });
 				break;
 			case "selectFrame":
 				if (el.dataset.uid) {
+					const fromRoster = !!el.closest?.(".mc-roster");
 					mcState.selectedId = el.dataset.uid;
 					mcState.licRank = 0;
-					mcRerender({ scrollDossier: window.innerWidth <= 980 });
+					mcUpdateActiveDossier({
+						fromRoster,
+						ensureRosterVisible: !fromRoster,
+						scrollDossier: window.innerWidth <= 980,
+						alignDossierTop: window.innerWidth > 980,
+					});
 				}
 				break;
 			case "openDossier":
@@ -1914,16 +1993,16 @@ if (typeof document !== "undefined") {
 					mcState.selectedId = el.dataset.uid;
 					mcState.licRank = 0;
 					mcState.viewMode = "split";
-					mcRerender({ scrollDossier: true });
+					mcRerender({ scrollDossier: true, ensureRosterVisible: true, centerRoster: true });
 				}
 				break;
 			case "licRank":
 				mcState.licRank = Number(el.dataset.val) || 0;
-				mcRerender();
+				mcUpdateActiveDossier();
 				break;
 			case "gmsTab":
 				mcState.gmsTab = el.dataset.val === "system" ? "system" : "weapon";
-				mcRerender();
+				mcUpdateActiveDossier();
 				break;
 			case "jumpLicense": {
 				const sec = document.getElementById("mcLicenseSection");
