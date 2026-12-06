@@ -1,6 +1,6 @@
 "use strict";
 // 📖 机甲图鉴（Lancer Mech Compendium）独立全量阅览模块
-// 统一聚合全库全部机甲（208 部正式规则书机甲 + 55 部扩展展示库机甲 = 263 部 · 26 本书目），纯只读阅览，绝不改动正式车卡数据与角色存档。
+// 统一聚合全库全部机甲（255 部正式规则书机甲 + 55 部扩展展示库机甲 = 310 部 · 29 本书目），纯只读阅览，绝不改动正式车卡数据与角色存档。
 // 为「有官方立绘机甲」与「纯文字档案机甲」分别提供两套独立设计的 UI 体系（画册双栏展台 / 军工战术规格书头图，以及独立的目录条目与总览卡片），杜绝无图留白。
 
 const mcState = {
@@ -1089,7 +1089,7 @@ function mcFramePlainText(e) {
 	const tagMap = mcTagMap(e.bookTags);
 	const lines = [
 		`【机甲图鉴 · ${e.book_name}${e.isShowcase ? "（展示库 · 非车卡）" : ""}】${e.source} · ${e.zh_name}${e.en_name ? `（${e.en_name}）` : ""}`,
-		`定位：${(e.mechtype || []).map(r => MC_ROLE_ZH[r] || r).join(" / ")}｜${e.license_note}${e.pdf_page ? `｜原书 P.${e.pdf_page}` : ""}`,
+		`定位：${(e.mechtype || []).length ? (e.mechtype || []).map(r => MC_ROLE_ZH[r] || r).join(" / ") : "未指定（测试版）"}｜${e.license_note}${e.pdf_page ? `｜原书 P.${e.pdf_page}` : ""}`,
 		`基础面板：大小 ${mcSizeText(s.size)}｜结构 ${s.structure ?? 4}｜压力 ${s.stress ?? 4}｜装甲 ${s.armor}｜HP ${s.hp}｜维修上限 ${s.repcap}｜回避 ${s.evasion}｜速度 ${s.speed}｜电子防御 ${s.edef}｜科技攻击 ${s.tech_attack >= 0 ? "+" : ""}${s.tech_attack}｜感应 ${s.sensor_range}｜SP ${s.sp}｜热度上限 ${s.heatcap}｜豁免目标 ${s.save}`,
 		`挂载点：${(e.mounts || []).map(m => MC_MOUNT_ZH[m] || m).join("、") || "无常规挂载点"}`,
 		"",
@@ -1168,7 +1168,7 @@ function mcRenderDossierStage(e, prev, next) {
 
 	const rolesHtml = `
 		<div class="mc-role-row">
-			${(e.mechtype || []).map(r => `<span class="mc-role-pill">${mcEsc(MC_ROLE_ZH[r] || r)}</span>`).join("")}
+			${(e.mechtype || []).length ? (e.mechtype || []).map(r => `<span class="mc-role-pill">${mcEsc(MC_ROLE_ZH[r] || r)}</span>`).join("") : `<span class="mc-role-pill">未指定（测试版）</span>`}
 			${e.variant_of ? `<span class="mc-role-pill is-var">变体骨架</span>` : e.licType === "special" ? `<span class="mc-role-pill is-var">特殊骨架</span>` : `<span class="mc-role-pill is-std">独立牌照</span>`}
 		</div>`;
 
@@ -1401,7 +1401,7 @@ function mcRenderDossier(e, cat, list) {
 function mcRenderRosterItem(e, activeUid) {
 	const s = e.stats || {}, on = e.uid === activeUid;
 	const lineageShort = e.base_frame_zh ? `↳ ${e.base_frame_zh}变体` : e.licType === "special" ? "◈ 通用/备用" : "✦ 独立牌照";
-	const rolesTxt = (e.mechtype || []).map(r => MC_ROLE_ZH[r] || r).join("/");
+	const rolesTxt = (e.mechtype || []).length ? (e.mechtype || []).map(r => MC_ROLE_ZH[r] || r).join("/") : "未指定（测试版）";
 
 	if (e.hasArt) {
 		return `
@@ -1480,7 +1480,7 @@ function mcRenderIllustratedCard(e) {
 				<b>${mcEsc(e.zh_name)}</b>
 				${e.en_name ? `<small>${mcEsc(e.en_name)}</small>` : ""}
 			</div>
-			<div class="mc-card-lineage">${mcEsc(lineageTag)} · ${(e.mechtype || []).map(r => MC_ROLE_ZH[r] || r).join(" / ")}${e.core_system?.efficient ? " · 高效" : ""}</div>
+			<div class="mc-card-lineage">${mcEsc(lineageTag)}${(e.mechtype || []).length ? ` · ${(e.mechtype || []).map(r => MC_ROLE_ZH[r] || r).join(" / ")}` : " · 未指定（测试版）"}${e.core_system?.efficient ? " · 高效" : ""}</div>
 			<p class="mc-card-teaser">${mcEsc(mcStripHtml(e.description))}</p>
 			<div class="mc-card-stats">
 				<div><b>${mcEsc(mcSizeText(s.size))}</b><span>大小</span></div>
@@ -1518,7 +1518,7 @@ function mcRenderEditorialCard(e) {
 				<b>${mcEsc(e.zh_name)}</b>
 				${e.en_name ? `<small>${mcEsc(e.en_name)}</small>` : ""}
 			</div>
-			<div class="mc-card-lineage">${mcEsc(lineageTag)} · ${(e.mechtype || []).map(r => MC_ROLE_ZH[r] || r).join(" / ")}${cs.efficient ? " · 高效核心" : ""}</div>
+			<div class="mc-card-lineage">${mcEsc(lineageTag)}${(e.mechtype || []).length ? ` · ${(e.mechtype || []).map(r => MC_ROLE_ZH[r] || r).join(" / ")}` : " · 未指定（测试版）"}${cs.efficient ? " · 高效核心" : ""}</div>
 		</div>
 		<div class="mc-card-body">
 			<p class="mc-card-teaser is-editorial">${mcEsc(mcStripHtml(e.description))}</p>

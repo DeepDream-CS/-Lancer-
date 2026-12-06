@@ -1,6 +1,6 @@
 "use strict";
-// 全部 208 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
-// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js、dead-rings-data.js、grimm-sons-data.js、wfz-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
+// 全部 255 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
+// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js、dead-rings-data.js、grimm-sons-data.js、wfz-data.js、odeon-data.js、new-wild-west-data.js、sixth-voice-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
 // 不改动 assets/js/data.js 原始核心结构。
 (function () {
 	const groups = [
@@ -41,6 +41,9 @@
 		{ id: "dead_rings", name: "死环实地指南", short: "死环", group: "thirdparty", official: false, file: "死环实地指南（Field Guide to the Dead Rings 中文版）.pdf" },
 		{ id: "grimm_sons", name: "格林父子公司", short: "格林父子", group: "thirdparty", official: false, file: "枪骑兵：格林父子公司（Grimm & Sons 中文版）.pdf" },
 		{ id: "waffenfabrik_zalewski", name: "扎莱夫斯基兵工厂", short: "扎莱夫斯基", group: "thirdparty", official: false, file: "枪骑兵：扎莱夫斯基兵工厂（Waffenfabrik Zalewski 中文版）.pdf" },
+		{ id: "odeon", name: "奥德翁实地指南", short: "奥德翁", group: "thirdparty", official: false, file: "枪骑兵：奥德翁实地指南（The Field Guide to Odeon 玩家资料 中文版）.pdf" },
+		{ id: "new_wild_west", name: "新狂野西部", short: "新狂野西部", group: "thirdparty", official: false, file: "枪骑兵：新狂野西部（New Wild West V1.1.10 玩家资料 中文版）.pdf" },
+		{ id: "sixth_voice", name: "第六之声", short: "第六之声", group: "thirdparty", official: false, file: "枪骑兵：第六之声（The Sixth Voice 中文版）.pdf" },
 	];
 
 	const frameMap = {
@@ -297,6 +300,59 @@
 		mf_wfz_jade_clipper: { book: "waffenfabrik_zalewski", page: 43 },
 		mf_wfz_yellow_hypothesis: { book: "waffenfabrik_zalewski", page: 46 },
 		mf_wfz_seafoam_printer: { book: "waffenfabrik_zalewski", page: 48 },
+
+		// 第三方制造商扩展：奥德翁实地指南 V1.5（19 部：PPMC 7 + AZAI 7 + GMS 变体 1 + 四大巨头 4）
+		mf_ode_oseberg: { book: "odeon", page: 12 },
+		mf_ode_kurgan: { book: "odeon", page: 15 },
+		mf_ode_ossuary: { book: "odeon", page: 18 },
+		mf_ode_dakhma: { book: "odeon", page: 21 },
+		mf_ode_tholos: { book: "odeon", page: 24 },
+		mf_ode_grave_hopper: { book: "odeon", page: 28 },
+		mf_ode_pyre: { book: "odeon", page: 31 },
+		mf_ode_calliope: { book: "odeon", page: 36 },
+		mf_ode_clio: { book: "odeon", page: 39 },
+		mf_ode_erato: { book: "odeon", page: 42 },
+		mf_ode_melpomene: { book: "odeon", page: 45 },
+		mf_ode_terpsichore: { book: "odeon", page: 48 },
+		mf_ode_thalia: { book: "odeon", page: 51 },
+		mf_ode_urania: { book: "odeon", page: 54 },
+		mf_ode_stetind: { book: "odeon", page: 58 },
+		mf_ode_calais: { book: "odeon", page: 59 },
+		mf_ode_adonis: { book: "odeon", page: 63 },
+		mf_ode_dungeonmaster: { book: "odeon", page: 66 },
+		mf_ode_mendel: { book: "odeon", page: 69 },
+
+		// 第三方制造商扩展：新狂野西部 V1.1.10（11 部：SCRAPPER 11）
+		mf_nww_cloud: { book: "new_wild_west", page: 7 },
+		mf_nww_details: { book: "new_wild_west", page: 10 },
+		mf_nww_dime: { book: "new_wild_west", page: 13 },
+		mf_nww_flies: { book: "new_wild_west", page: 17 },
+		mf_nww_poe: { book: "new_wild_west", page: 20 },
+		mf_nww_midnight: { book: "new_wild_west", page: 23 },
+		mf_nww_nickel: { book: "new_wild_west", page: 26 },
+		mf_nww_onion: { book: "new_wild_west", page: 29 },
+		mf_nww_spill: { book: "new_wild_west", page: 32 },
+		mf_nww_lorrain: { book: "new_wild_west", page: 35 },
+		mf_nww_zola: { book: "new_wild_west", page: 37 },
+
+		// 第三方扩展：第六之声 The Sixth Voice（17 部：四大巨头 8 标准 + 核心/扩展变体 8 + GMS 变体 1）
+		mf_sv_fitzgerald: { book: "sixth_voice", page: 4 },
+		mf_sv_hazard: { book: "sixth_voice", page: 7 },
+		mf_sv_naga: { book: "sixth_voice", page: 10 },
+		mf_sv_sluagh: { book: "sixth_voice", page: 13 },
+		mf_sv_primrose: { book: "sixth_voice", page: 16 },
+		mf_sv_purple_thorn: { book: "sixth_voice", page: 19 },
+		mf_sv_koremasa: { book: "sixth_voice", page: 22 },
+		mf_sv_leoleth: { book: "sixth_voice", page: 25 },
+		mf_sv_grutte_pier: { book: "sixth_voice", page: 29 },
+		mf_sv_gloire: { book: "sixth_voice", page: 31 },
+		mf_sv_maidens_blush: { book: "sixth_voice", page: 33 },
+		mf_sv_black_mountain: { book: "sixth_voice", page: 35 },
+		mf_sv_rakshasa: { book: "sixth_voice", page: 37 },
+		mf_sv_myconid: { book: "sixth_voice", page: 39 },
+		mf_sv_subutai: { book: "sixth_voice", page: 41 },
+		mf_sv_vauban: { book: "sixth_voice", page: 43 },
+		mf_sv_mk2: { book: "sixth_voice", page: 45 },
 	};
 
 	const byId = Object.fromEntries(books.map(b => [b.id, b]));

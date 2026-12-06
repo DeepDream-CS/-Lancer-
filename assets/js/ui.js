@@ -117,7 +117,7 @@ function changeFrame(m,id) {
   if(m.frame===id) return true;
   const equipped=Object.values(m.loadout).some(s=>s.slots?.some(slot=>slot.w));
   if(equipped&&!confirm('切换骨架会清空当前机甲的武器挂载与挂载点设置。系统会保留。\n\n建议先通过「角色管理」复制角色或导出备份。确定切换吗？')) return false;
-  m.frame=id; m.loadout={}; m.retrofit=-1; m.stabilized=''; m.truestrike=''; m.drinkMount=''; m.overpower=''; m.extraModSlot=''; m.narrowband=''; m.aftermarketTrait=''; m.wfzHardpointSys=''; m.integratedMods={}; m.beltMount=''; m.sentryWeapon='';
+  m.frame=id; m.loadout={}; m.retrofit=-1; m.stabilized=''; m.truestrike=''; m.drinkMount=''; m.smartfireMount=''; m.stetindSpSpeed=0; m.stetindSpSave=0; m.stetindSpSensor=0; m.overpower=''; m.extraModSlot=''; m.narrowband=''; m.aftermarketTrait=''; m.wfzHardpointSys=''; m.integratedMods={}; m.beltMount=''; m.sentryWeapon='';
   return true;
 }
 function enhanceUI() {
@@ -307,7 +307,10 @@ function weaponOrigin(w) {
   if (!w.source) {
     if (w.frame_only && FRAMES[w.frame_only]) return { key: 'integrated', text: `核心专属：${frameName(FRAMES[w.frame_only])}` };
     const f = D.frames.find(f => [...(f.core_system?.integrated || []), ...f.traits.flatMap(t => t.integrated || [])].includes(w.id));
-    if (f) return { key: 'integrated', text: `内建：${frameName(f)}` };
+    if (f) {
+      const dup = D.frames.filter(x => frameName(x) === frameName(f)).length > 1;
+      return { key: 'integrated', text: `内建：${frameName(f)}${dup && f.book_short ? `（${f.book_short}）` : ''}` };
+    }
     const cb = D.core_bonuses.find(c => (c.integrated || []).includes(w.id));
     if (cb) return { key: 'integrated', text: `核心奖励：${plain('cb', cb)}` };
     return { key: 'integrated', text: '内建：骨架' };

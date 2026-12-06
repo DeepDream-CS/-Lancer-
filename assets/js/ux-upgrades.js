@@ -405,7 +405,7 @@ function equipPickerCandidates(pk, p, m) {
 		const mt = mounts.find(x => x.key === pk.mountKey);
 		if (!mt) return [];
 		const sst = slotState(m, mt.key);
-		const acc = slotAccepts(mt, pk.slotIdx, sst.slots);
+		const acc = slotAccepts(mt, pk.slotIdx, sst.slots, m);
 		const curId = sst.slots[pk.slotIdx]?.w || "";
 		const curSp = curId && WEAPONS[curId] ? (WEAPONS[curId].sp || 0) : 0;
 		const noMelee = mechHasTrait(m, "无机械手");
@@ -435,7 +435,7 @@ function equipPickerCandidates(pk, p, m) {
 		if (!mt || !cw) return [];
 		const curId = isSecond ? (sl.mod2 || "") : (sl.mod || "");
 		const otherId = isSecond ? (sl.mod || "") : (sl.mod2 || "");
-		const effSp = md => cw.mod_sp_discount ? Math.max(1, (md.sp || 0) - cw.mod_sp_discount) : (md.sp || 0);
+		const effSp = md => cw.mod_sp_discount ? Math.max(cw.mod_sp_min ?? 1, (md.sp || 0) - cw.mod_sp_discount) : (md.sp || 0);
 		const curSp = curId && MODS[curId] ? effSp(MODS[curId]) : 0;
 		return allMods().filter(md => {
 			if (!canModify(cw, md, mt, m)) return false;
@@ -601,7 +601,7 @@ function renderEquipPicker() {
 	if (pk.mode === "weapon") {
 		const mt = mountsOf(p, m).find(x => x.key === pk.mountKey);
 		const sst = mt ? slotState(m, mt.key) : { slots: [] };
-		const acc = mt ? slotAccepts(mt, pk.slotIdx, sst.slots) : [];
+		const acc = mt ? slotAccepts(mt, pk.slotIdx, sst.slots, m) : [];
 		const curId = sst.slots[pk.slotIdx]?.w || "";
 		titleEl.textContent = `为「${T.mount[mt?.type] || mt?.type || ""}挂载点 · 槽位 ${pk.slotIdx + 1}」选装武器`;
 		subEl.textContent = `允许尺寸：${acc.map(x => T.mount[x] || x).join(" / ")} · 可实时预览射程、伤害、标签与完整效果`;
@@ -622,7 +622,7 @@ function renderEquipPicker() {
 		const w = isInt ? WEAPONS[pk.weaponId] : WEAPONS[sl.w];
 		const curId = isSecond ? (sl.mod2 || "") : (sl.mod || "");
 		titleEl.textContent = `为「${w ? plain("item", w) : "武器"}」选装${isSecond ? "第二模组" : "武器模块"}`;
-		subEl.textContent = `已自动过滤所有不适用于该武器类型/尺寸的模块${w?.mod_sp_discount ? "（双模组减免：各模组 -1 SP，最低 1 SP）" : isSecond ? "（附加设备导轨：正常支付 SP）" : ""}`;
+		subEl.textContent = `已自动过滤所有不适用于该武器类型/尺寸的模块${w?.mod_sp_discount ? `（模组减免：各模组 -${w.mod_sp_discount} SP，最低 ${w.mod_sp_min ?? 1} SP）` : isSecond ? "（附加设备导轨：正常支付 SP）" : ""}`;
 		tbEl.innerHTML = `<label class="search-field"><span>搜索模块</span><input type="search" data-ep="q" value="${esc(pk.q)}" placeholder="模块名称、标签或效果"></label>` +
 			sel("src", "来源", [["", "全部来源"], ...MAKERS.map(mk => [mk, makerName(mk)]), ["core", "核心规则书"], ["ext", "扩展"], ["exotic_official", "异域（官方模组）"], ["exotic_3p", "异域（第三方）"]]) +
 			`<label class="chk"><input type="checkbox" data-ep="avail" ${pk.avail ? "checked" : ""}>只看已解锁</label>` +
@@ -684,7 +684,7 @@ function renderEquipPickerList() {
 			const baseW = isInt ? WEAPONS[pk.weaponId] : WEAPONS[sl.w];
 			const cw = baseW && configuredWeapon(baseW, m, isInt ? null : sl);
 			const curId = isSecond ? (sl.mod2 || "") : (sl.mod || "");
-			const effSp = md => cw?.mod_sp_discount ? Math.max(1, (md.sp || 0) - cw.mod_sp_discount) : (md.sp || 0);
+			const effSp = md => cw?.mod_sp_discount ? Math.max(cw.mod_sp_min ?? 1, (md.sp || 0) - cw.mod_sp_discount) : (md.sp || 0);
 			const curSp = curId && MODS[curId] ? effSp(MODS[curId]) : 0;
 			bodyEl.innerHTML = `<p class="muted" style="margin:0">匹配 ${list.length} 件可用模块</p>` + list.map(md => {
 				const o = systemLibraryOrigin(md), unlocked = itemAvailable(p, md), isCur = md.id === curId;

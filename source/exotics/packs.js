@@ -160,4 +160,13 @@ module.exports = [
 		source_book: "《枪骑兵》第三方扩展：死环实地指南 v1.26/1.27",
 		spoiler: "含 7 件死环奇异武器/系统（加压射剑、脉冲波大炮、大地穿刺发射器、“破裂”增幅热能步枪、感应扫描无人机、“信徒级”伙伴/礼宾单元、碎屑重甲板）与 2 件 LCP 附带武器（破核步枪、“饮油者”纳米刃）",
 	},
+	{
+		id: "odeon",
+		name: "奥德翁实地指南",
+		en: "The Field Guide to Odeon",
+		official: false,
+		group: "thirdparty",
+		source_book: "《枪骑兵》第三方扩展：奥德翁实地指南 V1.5",
+		spoiler: "含 1 件机甲奇异科技系统（土葬 Inhumation）与 17 件奇异驾驶员装备（12 件扶柩者义体改造 [其中 3 件不计入异域上限] + 5 件飞天财阀奇异演出装备）",
+	},
 ];

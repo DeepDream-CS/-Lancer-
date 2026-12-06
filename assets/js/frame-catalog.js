@@ -1,6 +1,6 @@
 /* 骨架目录：浏览状态不写入角色，只有确认使用后才改变配装。 */
 const frameBrowse = { open:false, preview:'', owner:'' };
-const frameRoles = f => f.required_core_bonus ? '备用机甲' : f.mechtype.map(r => T.role[r] || r).join(' / ');
+const frameRoles = f => f.required_core_bonus ? '备用机甲' : (f.mechtype?.length ? f.mechtype.map(r => T.role[r] || r).join(' / ') : '未指定（测试版）');
 const frameSize = s => s === 0.5 ? '½' : s;
 function frameVariantDescription(f) {
   if(!f.variant_of)return '';
@@ -66,7 +66,7 @@ function framePreviewHtml(p,f) {
   const m=M(),s=f.stats,base=FRAMES[m.frame],current=f.id===m.frame,available=frameAvailable(p,f);
   const metrics=[['size','大小'],['hp','HP'],['armor','装甲'],['speed','速度'],['evasion','回避'],['edef','电子防御'],['heatcap','热度上限'],['repcap','维修上限'],['sensor_range','感应'],['save','豁免目标'],['tech_attack','科技攻击'],['sp','SP']];
   // 预览内的可展开物使用候选机甲的数值，避免沿用上一部机甲的上下文。
-  const old=STAT_CTX,candidate={...m,frame:f.id,loadout:{},retrofit:-1,stabilized:'',overpower:'',extraModSlot:'',narrowband:'',integratedMods:{},aftermarketTrait:current?m.aftermarketTrait:'',wfzHardpointSys:current?m.wfzHardpointSys:''};
+  const old=STAT_CTX,candidate={...m,frame:f.id,loadout:{},retrofit:-1,stabilized:'',smartfireMount:'',stetindSpSpeed:0,stetindSpSave:0,stetindSpSensor:0,overpower:'',extraModSlot:'',narrowband:'',integratedMods:{},aftermarketTrait:current?m.aftermarketTrait:'',wfzHardpointSys:current?m.wfzHardpointSys:''};
   let rules;try {STAT_CTX=typeof makeStatCtx==='function'?makeStatCtx(p,candidate):{...mechStats(p,candidate),grit:LV(p.ll).grit,drone_hp:staticBonus(p,candidate,'drone_hp'),deployable_hp:staticBonus(p,candidate,'deployable_hp')};rules=frameRulesHtml(f,'preview',candidate);}finally{STAT_CTX=old;}
   return `<button class="fc-return" data-ui="backFrameList">↑ 返回骨架目录</button><div class="fc-preview-head" tabindex="-1"><p class="fc-kicker">${current?'当前使用的骨架':'正在浏览 · 尚未换装'}</p>${frameIdentity(f)}<p class="fc-access">${esc(frameAccess(p,f))}</p>
     <p class="fc-source">规则出处：${esc(frameBookSourceLine(f))}</p>

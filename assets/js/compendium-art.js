@@ -1,6 +1,6 @@
 "use strict";
 // 机甲图鉴（Compendium）本地官方立绘清单（本地离线托管，零外链依赖）
-// 覆盖 20 册正式书目共 176 部官方/作者原画立绘（透明去背 176 张 + 精装画板 0 张），全量正式立绘均已透明去背处理。
+// 覆盖 23 册正式书目共 219 部官方/作者原画立绘（透明去背 219 张 + 精装画板 0 张），全量正式立绘均已透明去背处理。
 window.LANCER_COMPENDIUM_ART = {
 	"mf_standard_pattern_i_everest": {
 		"hasAlpha": true,
@@ -1057,5 +1057,263 @@ window.LANCER_COMPENDIUM_ART = {
 		"path": "assets/img/compendium/waffenfabrik_zalewski/mf_wfz_seafoam_printer.png",
 		"w": 960,
 		"h": 930
+	},
+	"mf_ode_oseberg": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_oseberg.png",
+		"w": 806,
+		"h": 960
+	},
+	"mf_ode_kurgan": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_kurgan.png",
+		"w": 960,
+		"h": 737
+	},
+	"mf_ode_ossuary": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_ossuary.png",
+		"w": 787,
+		"h": 960
+	},
+	"mf_ode_dakhma": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_dakhma.png",
+		"w": 954,
+		"h": 960
+	},
+	"mf_ode_tholos": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_tholos.png",
+		"w": 583,
+		"h": 960
+	},
+	"mf_ode_grave_hopper": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_grave_hopper.png",
+		"w": 577,
+		"h": 960
+	},
+	"mf_ode_pyre": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_pyre.png",
+		"w": 806,
+		"h": 960
+	},
+	"mf_ode_calliope": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_calliope.png",
+		"w": 633,
+		"h": 960
+	},
+	"mf_ode_clio": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_clio.png",
+		"w": 581,
+		"h": 960
+	},
+	"mf_ode_erato": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_erato.png",
+		"w": 668,
+		"h": 960
+	},
+	"mf_ode_melpomene": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_melpomene.png",
+		"w": 697,
+		"h": 960
+	},
+	"mf_ode_terpsichore": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_terpsichore.png",
+		"w": 923,
+		"h": 960
+	},
+	"mf_ode_thalia": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_thalia.png",
+		"w": 771,
+		"h": 960
+	},
+	"mf_ode_urania": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_urania.png",
+		"w": 801,
+		"h": 960
+	},
+	"mf_ode_calais": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_calais.png",
+		"w": 710,
+		"h": 960
+	},
+	"mf_ode_adonis": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_adonis.png",
+		"w": 426,
+		"h": 960
+	},
+	"mf_ode_dungeonmaster": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_dungeonmaster.png",
+		"w": 467,
+		"h": 960
+	},
+	"mf_ode_mendel": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/odeon/mf_ode_mendel.png",
+		"w": 649,
+		"h": 960
+	},
+	"mf_nww_cloud": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/new_wild_west/mf_nww_cloud.png",
+		"w": 738,
+		"h": 960
+	},
+	"mf_nww_details": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/new_wild_west/mf_nww_details.png",
+		"w": 660,
+		"h": 625
+	},
+	"mf_nww_dime": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/new_wild_west/mf_nww_dime.png",
+		"w": 784,
+		"h": 960
+	},
+	"mf_nww_flies": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/new_wild_west/mf_nww_flies.png",
+		"w": 773,
+		"h": 960
+	},
+	"mf_nww_poe": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/new_wild_west/mf_nww_poe.png",
+		"w": 927,
+		"h": 752
+	},
+	"mf_nww_midnight": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/new_wild_west/mf_nww_midnight.png",
+		"w": 533,
+		"h": 615
+	},
+	"mf_nww_nickel": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/new_wild_west/mf_nww_nickel.png",
+		"w": 960,
+		"h": 836
+	},
+	"mf_nww_onion": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/new_wild_west/mf_nww_onion.png",
+		"w": 707,
+		"h": 960
+	},
+	"mf_nww_spill": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/new_wild_west/mf_nww_spill.png",
+		"w": 960,
+		"h": 922
+	},
+	"mf_sv_fitzgerald": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_fitzgerald.png",
+		"w": 891,
+		"h": 949
+	},
+	"mf_sv_hazard": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_hazard.png",
+		"w": 764,
+		"h": 793
+	},
+	"mf_sv_naga": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_naga.png",
+		"w": 960,
+		"h": 863
+	},
+	"mf_sv_sluagh": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_sluagh.png",
+		"w": 960,
+		"h": 808
+	},
+	"mf_sv_primrose": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_primrose.png",
+		"w": 959,
+		"h": 960
+	},
+	"mf_sv_purple_thorn": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_purple_thorn.png",
+		"w": 690,
+		"h": 960
+	},
+	"mf_sv_koremasa": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_koremasa.png",
+		"w": 789,
+		"h": 960
+	},
+	"mf_sv_leoleth": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_leoleth.png",
+		"w": 581,
+		"h": 960
+	},
+	"mf_sv_grutte_pier": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_grutte_pier.png",
+		"w": 759,
+		"h": 960
+	},
+	"mf_sv_gloire": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_gloire.png",
+		"w": 933,
+		"h": 952
+	},
+	"mf_sv_maidens_blush": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_maidens_blush.png",
+		"w": 777,
+		"h": 960
+	},
+	"mf_sv_black_mountain": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_black_mountain.png",
+		"w": 646,
+		"h": 960
+	},
+	"mf_sv_rakshasa": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_rakshasa.png",
+		"w": 739,
+		"h": 950
+	},
+	"mf_sv_myconid": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_myconid.png",
+		"w": 960,
+		"h": 912
+	},
+	"mf_sv_subutai": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_subutai.png",
+		"w": 960,
+		"h": 886
+	},
+	"mf_sv_vauban": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/sixth_voice/mf_sv_vauban.png",
+		"w": 960,
+		"h": 927
 	}
 };

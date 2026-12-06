@@ -35,6 +35,9 @@ function createRuntime(saved) {
 		"assets/js/dead-rings-data.js",
 		"assets/js/grimm-sons-data.js",
 		"assets/js/wfz-data.js",
+		"assets/js/odeon-data.js",
+		"assets/js/new-wild-west-data.js",
+		"assets/js/sixth-voice-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",
@@ -87,11 +90,11 @@ function fixture(ll = 0, frame = EVEREST) {
 var p = fixture(), m = p.mechs[0];
 `);
 
-test("Exotics bundle loaded with all 17 packs and 136 entries without mutating D.*", () => {
-	assert.equal(run("window.LANCER_EXOTICS.packs.length"), 17);
+test("Exotics bundle loaded with all 18 packs and 154 entries without mutating D.*", () => {
+	assert.equal(run("window.LANCER_EXOTICS.packs.length"), 18);
 	assert.equal(run("window.LANCER_EXOTICS.packs.filter(x=>x.official).length"), 6);
-	assert.equal(run("window.LANCER_EXOTICS.packs.filter(x=>!x.official).length"), 11);
-	assert.equal(run("allExoticEntries().length"), 136);
+	assert.equal(run("window.LANCER_EXOTICS.packs.filter(x=>!x.official).length"), 12);
+	assert.equal(run("allExoticEntries().length"), 154);
 	assert.equal(run("window.LANCER_EXOTICS.rewards"), undefined);
 	assert.equal(run("EXO_CATS.some(c=>c.id==='reward')"), false);
 	assert.equal(run("window.LANCER_EXOTICS.systems.filter(s=>s.is_nhp).length"), 7);

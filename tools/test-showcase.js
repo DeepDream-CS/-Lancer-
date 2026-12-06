@@ -56,6 +56,9 @@ function createRuntime(saved) {
 		"assets/js/dead-rings-data.js",
 		"assets/js/grimm-sons-data.js",
 		"assets/js/wfz-data.js",
+		"assets/js/odeon-data.js",
+		"assets/js/new-wild-west-data.js",
+		"assets/js/sixth-voice-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/showcase-data.js",
@@ -89,9 +92,9 @@ function test(name, fn) {
 	passed++;
 }
 
-test("Formal Character Builder cleanly isolated from Stellar Codex (208 frames / 23 books / 17 exotic packs 136 entries)", () => {
-	assert.equal(run("D.frames.length"), 208);
-	assert.equal(run("D.frame_books.length"), 23);
+test("Formal Character Builder cleanly isolated from Stellar Codex (255 frames / 26 books / 18 exotic packs 154 entries)", () => {
+	assert.equal(run("D.frames.length"), 255);
+	assert.equal(run("D.frame_books.length"), 26);
 	assert.equal(run("D.frames.some(f => f.id.startsWith('mf_sc_') || f.id.startsWith('ir_mf_') || f.id.startsWith('thm_mf_') || f.book_id === 'stellar_codex' || f.book_id === 'iridia' || f.book_id === 'thy_hubris_manifest')"), false);
 	assert.equal(run("D.core_bonuses.some(c => c.id.startsWith('cb_sc_') || c.id.startsWith('cbb_iridia_'))"), false);
 	assert.equal(run("D.talents.some(t => t.id.startsWith('mofft_'))"), false);
@@ -99,9 +102,9 @@ test("Formal Character Builder cleanly isolated from Stellar Codex (208 frames /
 	assert.equal(run("D.weapons.some(w => w.id.startsWith('mw_sc_') || w.id.startsWith('moff_') || w.id.startsWith('thm_mw_'))"), false);
 	assert.equal(run("D.systems.some(s => s.id.startsWith('moff_') || s.id.startsWith('thm_ms_'))"), false);
 	assert.equal(run("D.tags.some(t => t.id === 'tg_sc_pet' || t.id.startsWith('tg_thm_'))"), false);
-	assert.equal(run("window.LANCER_EXOTICS.packs.length"), 17);
+	assert.equal(run("window.LANCER_EXOTICS.packs.length"), 18);
 	assert.equal(run("window.LANCER_EXOTICS.packs.some(pk => pk.id === 'stellar_codex' || pk.id === 'iridia' || pk.id === 'thy_hubris_manifest')"), false);
-	assert.equal(run("allExoticEntries().length"), 136);
+	assert.equal(run("allExoticEntries().length"), 154);
 	// 正式驾驶员页不显示空的「星际宠物」栏位
 	const pilotHtml = run("renderPilot(P())");
 	assert.equal(pilotHtml.includes("星际宠物"), false);

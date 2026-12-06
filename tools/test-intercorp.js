@@ -96,7 +96,7 @@ test("Intercorp 3.2 bundle merges cleanly into D.* with full counts and 16th rul
 	assert.equal(run("D.systems.filter(s => s.pack === '星际公司 3.2').length"), 35);
 	assert.equal(run("D.mods.filter(m => m.pack === '星际公司 3.2').length"), 7);
 	assert.equal(run("D.frames.length"), 208);
-	assert.equal(run("D.frame_books.length"), 23);
+	assert.equal(run("D.frame_books.length"), 26);
 	assert.equal(run("D.frames.filter(f => f.source === 'IC').every(f => f.book_id === 'intercorp' && f.book_group === 'thirdparty' && f.official === false && f.pack === '星际公司 3.2')"), true);
 });
 

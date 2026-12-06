@@ -90,7 +90,7 @@ var p = fixture(), m = p.mechs[0];
 test("Grimm & Sons bundle: G&S maker, 2 new tags (Exceed reused cleanly), 6 CBs, 10 frames, 61 mech items, Book #22", () => {
 	assert.equal(run("D.manufacturers.length"), 16);
 	assert.equal(run("D.frames.length"), 208);
-	assert.equal(run("D.frame_books.length"), 23);
+	assert.equal(run("D.frame_books.length"), 26);
 	assert.deepEqual({ ...run(`(() => {
 		const mk = D.manufacturers.find(m => m.id === 'G&S');
 		const gsFrames = D.frames.filter(f => f.book_id === 'grimm_sons');
