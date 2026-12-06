@@ -172,6 +172,8 @@ test("Every single one of the 263 mechs renders cleanly with strict Illustrated 
 			if (/&lt;\\/?(br|p|b|i|em|strong|code|span|div|ul|ol|li)\\b/i.test(html)) issues.push('escaped-html:' + e.uid);
 			if (/\\{(grit|evasion|edef|speed)\\}/i.test(html)) issues.push('raw-stat-placeholder:' + e.uid);
 			if (/\\btg_(moff|thm|sc|dr|gs|wfz|ic|ls)_/.test(html)) issues.push('raw-tag-id:' + e.uid);
+			// 校验全库 263 部机甲规则正文无已知非 v3.5 术语漏译
+			if (/(?:执行|进行)(?:<b>)?防备|防备（Brace）|躲藏（Hidden）|藏匿（Hide）|匿迹（Hide）|脱离接触|过度杀伤|过量杀伤|打出暴击|巴尔巴罗萨|巴罗尔|米诺陶洛斯|完全维修/.test(html)) issues.push('non-v35-term:' + e.uid);
 			// 校验无同名重复副标题 <b>X</b><small>X</small>
 			const dupRe = /<b>([^<]+)<\\/b><small>\\1<\\/small>/;
 			if (dupRe.test(html)) issues.push('dup-title:' + e.uid + ':' + html.match(dupRe)[1]);

@@ -491,13 +491,13 @@ const frames = [
 			{
 				name: "碎裂力场",
 				en: "Shatterfield",
-				description: "<b>1/场景</b>，“凡尔纳”可以作为<b>自由动作</b>执行<b>脱离接触</b>。",
+				description: "<b>1/场景</b>，“凡尔纳”可以作为<b>自由动作</b>执行<b>脱离</b>。",
 				actions: [
 					{
 						name: "碎裂力场",
 						activation: "Free",
 						frequency: "1/scene",
-						detail: "执行<b>脱离接触</b>。",
+						detail: "执行<b>脱离</b>。",
 					},
 				],
 			},

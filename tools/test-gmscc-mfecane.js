@@ -136,7 +136,7 @@ test("GMS Crisis Core charges integrate with Curveball (+2) and Tactical Belt; o
 		const dlg = __dialogs.find(d => d.id === 'damageReference');
 		return c1 === 5 && c2 === 5 && cats.includes('Grenade') && cats.includes('Mine') &&
 			dlg && dlg.innerHTML.includes('可选替代规则（GMS 危机核心）') &&
-			dlg.innerHTML.includes('替代防备规则') && dlg.innerHTML.includes('供能故障') && dlg.innerHTML.includes('临界反应炉失效');
+			dlg.innerHTML.includes('替代受身规则') && dlg.innerHTML.includes('供能故障') && dlg.innerHTML.includes('临界反应炉失效');
 	})()`), true);
 });
 
@@ -251,7 +251,7 @@ test("7 new companion exotics (Homesick 2 + Mfecane 5): dynamic Vehicle stats, C
 test("v3.5 terminology clean across both new data bundles and all 5 new frames render across Mech/Sheet/Play/Lore/Lookup", () => {
 	const raw1 = fs.readFileSync(path.join(ROOT, "assets/js/gms-crisis-core-data.js"), "utf8");
 	const raw2 = fs.readFileSync(path.join(ROOT, "assets/js/mfecane-data.js"), "utf8");
-	for (const banned of ["定身", "眩晕", "强韧", "攻击骰", "挂载位", "散弹枪", "勇气", "完全修理", "伙伴礼宾单元"]) {
+	for (const banned of ["定身", "眩晕", "强韧", "攻击骰", "挂载位", "散弹枪", "勇气", "防备", "藏匿", "完全修理", "伙伴礼宾单元"]) {
 		assert(!raw1.includes(banned), `Found banned term "${banned}" in gms-crisis-core-data.js`);
 		assert(!raw2.includes(banned), `Found banned term "${banned}" in mfecane-data.js`);
 	}

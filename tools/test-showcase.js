@@ -145,7 +145,7 @@ test("Showcase bundle schema, Stellar Codex full counts, and all 20 PNG mech art
 
 test("Full content fidelity & v3.5 calibration (multi-paragraph lore, integrated weapon, 5 mounts, drones, 1d6 table, footnotes)", () => {
 	const raw = run("JSON.stringify(window.LANCER_SHOWCASE)");
-	for (const bad of ["轻掩护", "重掩护", "匿迹", "瀑布失控", "炉心熔解", "加农炮", "杂兵", "执照", "哈里森军械库", "哈里森", "过度杀伤", "完全维修", "通用兼容", "暮翼", "鬼面天蛾", "丧服蝶", "白女巫", "德雷克", "九头蛇", "巴巴罗萨", "眩晕瀑流炮"]) {
+	for (const bad of ["轻掩护", "重掩护", "躲藏（Hidden）", "防备（Brace）", "脱离接触", "瀑布失控", "反应堆熔毁", "加农炮", "杂兵", "执照", "哈里森军械库", "哈里森", "过度杀伤", "过量杀伤", "完全维修", "通用兼容", "暮翼", "鬼面天蛾", "丧服蝶", "白女巫", "德雷克", "九头蛇", "巴罗尔", "巴尔巴罗萨", "眩晕瀑流炮", "定身", "擒抱", "打出暴击"]) {
 		assert.equal(raw.includes(bad), false, `Found non-v3.5 term: ${bad}`);
 	}
 	assert.equal(raw.includes("勇气真正地"), true, "Protected quote 勇气真正地 preserved");

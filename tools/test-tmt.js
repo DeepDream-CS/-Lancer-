@@ -270,4 +270,15 @@ test("All 20 TMT frames render across Mech, Catalog (by book), Licenses, Play Sh
 	})()`), true);
 });
 
+test("TMT bundle enforces v3.5 core terminology (Brace = 受身, zero 防备/定身/眩晕/俯卧/擒抱/藏匿)", () => {
+	const raw = fs.readFileSync(path.join(ROOT, "assets/js/tmt-data.js"), "utf8");
+	for (const banned of ["防备", "定身", "眩晕", "俯卧", "擒抱", "藏匿", "躲藏（Hidden）", "脱离接触", "完全维修"]) {
+		assert.equal(raw.includes(banned), false, `Found non-v3.5 term "${banned}" in tmt-data.js`);
+	}
+	assert.equal(run("SYSTEMS.bns_interjection_weave.effect.includes('执行受身')"), true);
+	assert.equal(run("SYSTEMS.bns_full_chassis_reinforcement.effect.includes('进行受身')"), true);
+	assert.equal(run("FRAMES.bnf_dulius.traits[1].description.includes('执行受身')"), true);
+	assert.equal(run("FRAMES.bnf_suleiman.core_system.passive_effect.includes('进行受身')"), true);
+});
+
 console.log(`\ntest-tmt：${passed} 项检查全部通过`);

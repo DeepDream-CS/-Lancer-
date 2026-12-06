@@ -9,13 +9,18 @@ function apply(data, root) {
  const mapping=JSON.parse(fs.readFileSync(path.join(root,'source/fvtt/official-map.json'),'utf8'));
  const overrides=JSON.parse(fs.readFileSync(path.join(root,'source/fvtt/zh-overrides.json'),'utf8'));
  const byId=new Map(KINDS.flatMap(k=>data[k]).map(item=>[item.id,item]));
+ const exoticIds=new Set();
+ try {
+  const exo=require(path.join(root,'source/exotics/official.js'));
+  for(const k of ['weapons','systems','mods','pilot_gear'])for(const x of exo[k]||[])exoticIds.add(x.id);
+ } catch(_) {}
  const reverse=new Map();
  for(const [local,official]of Object.entries(mapping)) {if(local.startsWith('_'))continue;if(reverse.has(official))throw Error('Ambiguous official mapping: '+official);reverse.set(official,local);}
  let items=0,fields=0;
  for(const [official,texts]of Object.entries(overrides)) {
   if(official.startsWith('_')||official.startsWith('tg_')||official.startsWith('st_'))continue;
   const id=reverse.get(official)||official,item=byId.get(id);
-  if(!item)throw Error('Supplement has no builder item: '+official);
+  if(!item){if(exoticIds.has(id))continue;throw Error('Supplement has no builder item: '+official);}
   if(!item.ext)throw Error('Expansion supplement targets a core item: '+id);
   const entries=Object.entries(texts).filter(([,text])=>typeof text==='string').map(([field,text])=>{
    fields++;return {label:label(field),text};

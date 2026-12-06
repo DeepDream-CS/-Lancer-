@@ -930,7 +930,7 @@ const PLAY_BUCKETS = [
 ];
 const PLAY_CONDITIONS = [
 	{ id: "bolstered", name: "强化", pos: true },
-	{ id: "hidden", name: "隐蔽", pos: true },
+	{ id: "hidden", name: "匿迹", pos: true },
 	{ id: "lockon", name: "锁定" },
 	{ id: "prone", name: "伏卧" },
 	{ id: "slowed", name: "缓慢" },
@@ -938,7 +938,7 @@ const PLAY_CONDITIONS = [
 	{ id: "jammed", name: "受扰" },
 	{ id: "exposed", name: "暴露" },
 	{ id: "shredded", name: "离散" },
-	{ id: "immobilized", name: "定身" },
+	{ id: "immobilized", name: "固定" },
 	{ id: "stunned", name: "晕眩" },
 	{ id: "shutdown", name: "关机" },
 ];
@@ -1315,9 +1315,9 @@ function renderPlaySheet(p) {
 			</div>
 			<details style="margin-top:8px"><summary>Lancer 常规基础动作速查（所有机甲通用）</summary>
 				<div class="play-core-ref">
-					<div><b>快速动作</b><p class="muted">交战（单挂载点攻击）、推进（移动速度格）、隐蔽、搜索、快速科技（强化 / 锁定 / 扫描 / 入侵）、擒抱、冲撞、预备、开关机</p></div>
-					<div><b>完整动作</b><p class="muted">齐射（两个挂载点或 1 把超重型武器）、完整科技（执行两次快速科技或一次完整科技）、稳住阵脚（排热或花 1 维修回满 HP + 清部分状况）、即兴近战（1d6 动能）、脱离交战</p></div>
-					<div><b>自由动作与反应</b><p class="muted">超限（1/回合自由动作执行任一快速动作，按阶梯承受热度）；守望（1/轮反应，在威胁内敌方开始移动时发起交战）；护盾/抵御（受伤害时以反应减半伤害，次回合仅 1 快速动作）</p></div>
+					<div><b>快速动作</b><p class="muted">交火（单挂载点攻击）、推进（移动速度格）、躲藏、搜索、快速科技（强化 / 锁定 / 扫描 / 入侵）、擒拿、冲撞、准备、关机</p></div>
+					<div><b>完整动作</b><p class="muted">弹幕（两个挂载点或 1 把超重型武器）、完整科技（执行两次快速科技或一次完整科技）、稳住阵脚（排热或花 1 维修回满 HP + 清部分状况）、权宜攻击（1d6 动能）、脱离、开机、上马 / 下马</p></div>
+					<div><b>自由动作与反应</b><p class="muted">超限（1/回合自由动作执行任一快速动作，按阶梯承受热度）；守望（1/轮反应，在威胁内敌方开始移动时发起交火）；受身（1/轮反应，被命中且伤害已掷骰时对本次攻击获得抗性，次回合仅 1 快速动作且不能移动、超限或执行自由动作）</p></div>
 				</div>
 			</details>
 		</section>

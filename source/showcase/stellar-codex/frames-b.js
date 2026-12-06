@@ -169,9 +169,9 @@ const frames = [
 		origin_faction_id: "PRISM",
 		origin_faction: "棱镜 (Prism)",
 		base_frame_id: "mf_balor",
-		base_frame_zh: "巴罗尔",
+		base_frame_zh: "炎魔",
 		base_frame_en: "Balor",
-		license_note: "隶属 巴罗尔（Balor）牌照 II · 变体骨架",
+		license_note: "隶属 炎魔（Balor）牌照 II · 变体骨架",
 		mechtype: ["Defender"],
 		pdf_page: 31,
 		image: "assets/img/showcase/stellar-codex/virgo.png",
@@ -192,8 +192,8 @@ const frames = [
 				name: "投射底盘",
 				en: "Projected Chassis",
 				description:
-					"<p>当“室女”的驾驶员下机或弹射，或者“室女”化为残骸时，“室女”会从战场上移除，直至驾驶员重新登机为止（对于能够维修被毁机甲的效果而言，它视为位于驾驶员所在空间）。当驾驶员重新登机时，将其尽可能贴近驾驶员所在位置放置。</p>" +
-					"<p>若“室女”在以此方式从战场上移除时正处于<b>反应堆熔毁</b>状态，则终止熔毁过程，并改为直接化为残骸。</p>",
+					"<p>当“室女”的驾驶员下马或弹射，或者“室女”化为残骸时，“室女”会从战场上移除，直至驾驶员重新上马为止（对于能够维修被毁机甲的效果而言，它视为位于驾驶员所在空间）。当驾驶员重新上马时，将其尽可能贴近驾驶员所在位置放置。</p>" +
+					"<p>若“室女”在以此方式从战场上移除时正处于<b>炉心熔解</b>状态，则终止熔解过程，并改为直接化为残骸。</p>",
 			},
 		],
 		core_system: {
@@ -294,9 +294,9 @@ const frames = [
 		origin_faction_id: "BIG4",
 		origin_faction: "HA 试验型变体",
 		base_frame_id: "mf_barbarossa",
-		base_frame_zh: "巴尔巴罗萨",
+		base_frame_zh: "巴巴罗萨",
 		base_frame_en: "Barbarossa",
-		license_note: "隶属 巴尔巴罗萨（Barbarossa）牌照 II · 变体骨架",
+		license_note: "隶属 巴巴罗萨（Barbarossa）牌照 II · 变体骨架",
 		mechtype: ["Artillery"],
 		pdf_page: 35,
 		image: "assets/img/showcase/stellar-codex/tomyris.png",
@@ -333,7 +333,7 @@ const frames = [
 				"压力波是一项迄今仍所知甚少的技术，有人认为它借用了苍穹之力——不过谁也无法确证。\n\n" +
 				"压力波并不让弹药在物理上穿越中间空间，而是让物质“相信”弹体已经出现在指定位置——从而彻底绕过了实际投送弹药的繁琐过程。",
 		},
-		description: "与同门的巴尔巴罗萨不同，托米丽司并未搭载重力弹射器，而是配备了“压力波”——一种实验性的弹药投送装置。尽管这使其在交战高吨位目标时略显乏力，但人们仍寄望于该系统最终能够放大规格，适配更大口径的武装。",
+		description: "与同门的巴巴罗萨不同，托米丽司并未搭载重力弹射器，而是配备了“压力波”——一种实验性的弹药投送装置。尽管这使其在交战高吨位目标时略显乏力，但人们仍寄望于该系统最终能够放大规格，适配更大口径的武装。",
 	},
 	{
 		id: "sc_mf_onyx",

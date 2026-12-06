@@ -3,7 +3,7 @@
 // 《GMS 危机核心扩展目录》（GMS Crisis Core Catalog v2.8）完整玩家数据：
 // 1 部 GMS LL0 起始骨架（德纳利 Denali，埃弗勒斯变体）、11 件 GMS LL0 通用武器、4 套 GMS LL0 通用系统。
 // 注：原书不含新天赋与新核心奖励；配套任务异域装备（第七课、最后一课）收录于 ④ 异域奖励（source/exotics/thirdparty-b.js），
-//     可选替代战斗规则（防备/结构/压力）收录于「判定速查」（assets/js/damage-reference.js）。
+//     可选替代战斗规则（受身/结构/压力）收录于「判定速查」（assets/js/damage-reference.js）。
 // 由 tools/build-gms-crisis-core.js 校验并生成 assets/js/gms-crisis-core-data.js。
 
 const PACK = "GMS 危机核心扩展目录";

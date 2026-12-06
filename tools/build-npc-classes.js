@@ -53,6 +53,32 @@ function officialTemplates() {
   return { templates, missing };
 }
 
+const NPC_V35_TERMS = [
+  [/智能武器/g, "智慧武器"],
+  [/以协议/g, "以协定"],
+  [/\+1 精度/g, "+1 准度"],
+  [/眩晕/g, "晕眩"],
+  [/俯卧/g, "伏卧"],
+  [/10 闪避\/ED/g, "10 回避/电子防御"],
+  [/闪避 (\d+)/g, "回避 $1"],
+  [/保持隐匿/g, "保持匿迹"],
+  [/埃佛勒斯/g, "埃弗勒斯"],
+];
+function calibrateNpc(v) {
+  if (typeof v === "string") {
+    let s = v;
+    for (const [re, rep] of NPC_V35_TERMS) s = s.replace(re, rep);
+    return s;
+  }
+  if (Array.isArray(v)) return v.map(calibrateNpc);
+  if (v && typeof v === "object") {
+    const out = {};
+    for (const [k, x] of Object.entries(v)) out[k] = k === "id" ? x : calibrateNpc(x);
+    return out;
+  }
+  return v;
+}
+
 function build() {
   const core = read("source/npc/core-npcs.json");
   const books = read("source/npc/books-npcs.json").books;
@@ -60,7 +86,7 @@ function build() {
   // 尘墓模板放在官方模组之前，其后是第三方书
   const packs = ["核心规则书", "尘墓", ...books.map(b => b.pack).filter((p, i, a) => a.indexOf(p) === i)];
   const bookPacks = Object.fromEntries(books.map(b => [b.pack, { book: b.book, official: b.official, note: b.note, source: b.source }]));
-  const data = {
+  const data = calibrateNpc({
     source: core.source,
     template_intro: core.template_intro,
     roles: ["突击", "炮击", "操纵", "卫兵", "支援", "生物"],
@@ -74,7 +100,7 @@ function build() {
       ...off.templates,
       ...books.flatMap(b => b.templates),
     ],
-  };
+  });
   return { data, missing: off.missing };
 }
 

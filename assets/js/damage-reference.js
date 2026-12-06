@@ -35,9 +35,9 @@
         <p class="dr-source">依据：《枪骑兵》核心规则书 v3.5，PDF 第 75–76 页。机体／工程<strong>检定</strong>与敏捷<strong>豁免</strong>请勿混用。特殊能力另有说明时，按其规则处理。本面板只供查询，不自动扣除角色数值。</p>
       </div>
       <div class="dr-panel" data-dr-panel="gmscc_alt" hidden>
-        <nav class="dr-links" aria-label="替代规则章节"><a href="#dr-alt-brace">替代防备</a><a href="#dr-alt-structure">替代结构伤害</a><a href="#dr-alt-heat">替代过热／压力</a></nav>
-        <p class="dr-note"><strong>设计说明（Maria Lopez）：</strong>这套针对结构、压力与防备的第三方可选规则旨在大幅减少任务早期因“双 1 秒杀”或一次普通暴露掷骰导致的意外暴毙（对玩家与 NPC 均适用），同时保持损失结构或压力时的沉重战术代价。（GM 提示：若采用本套规则，建议在多数场合取消终极 NPC 的“传奇”特征。）</p>
-        <section id="dr-alt-brace" class="dr-note dr-alt-brace"><h3>替代防备规则（Alternative Brace）</h3><p>在常规<strong>防备（Brace）</strong>的全部效果之外，持续至你的下一回合结束，<strong>针对你的攻击无法从准度（Accuracy）中获益</strong>。</p></section>
+        <nav class="dr-links" aria-label="替代规则章节"><a href="#dr-alt-brace">替代受身</a><a href="#dr-alt-structure">替代结构伤害</a><a href="#dr-alt-heat">替代过热／压力</a></nav>
+        <p class="dr-note"><strong>设计说明（Maria Lopez）：</strong>这套针对结构、压力与受身的第三方可选规则旨在大幅减少任务早期因“双 1 秒杀”或一次普通暴露掷骰导致的意外暴毙（对玩家与 NPC 均适用），同时保持损失结构或压力时的沉重战术代价。（GM 提示：若采用本套规则，建议在多数场合取消终极 NPC 的“传奇”特征。）</p>
+        <section id="dr-alt-brace" class="dr-note dr-alt-brace"><h3>替代受身规则（Alternative Brace）</h3><p>在常规<strong>受身（Brace）</strong>的全部效果之外，持续至你的下一回合结束，<strong>针对你的攻击无法从准度（Accuracy）中获益</strong>。</p></section>
         <div class="dr-columns">
           <section id="dr-alt-structure"><h3>替代结构伤害表</h3><p class="dr-danger"><strong>结构降至 0：机甲被摧毁。</strong></p>
             <table><caption>Alternative Structure</caption><thead><tr><th scope="col">最低骰值</th><th scope="col">结果</th></tr></thead><tbody>

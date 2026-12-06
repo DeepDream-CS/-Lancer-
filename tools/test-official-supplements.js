@@ -10,11 +10,15 @@ const overrides=JSON.parse(fs.readFileSync(path.join(root,'source/fvtt/zh-overri
 const kinds=['frames','weapons','systems','mods','core_bonuses','talents','pilot_gear'];
 const items=JSON.parse(run('JSON.stringify('+JSON.stringify(kinds)+'.flatMap(k=>D[k]))'));
 const by=new Map(items.map(x=>[x.id,x]));let count=0;
+const exoticIds=new Set();
+try{const exo=require(path.join(root,'source/exotics/official.js'));for(const k of ['weapons','systems','mods','pilot_gear'])for(const x of exo[k]||[])exoticIds.add(x.id);}catch(_){}
 for(const [id,fields]of Object.entries(overrides)){
  if(id.startsWith('_')||id.startsWith('tg_')||id.startsWith('st_'))continue;
  const texts=Object.values(fields).filter(v=>typeof v==='string');
  if(!texts.length)continue;
- const item=by.get(reverse[id]||id);assert(item?.ext,id);
+ const resolved=reverse[id]||id;
+ if(!by.has(resolved)&&exoticIds.has(resolved))continue;
+ const item=by.get(resolved);assert(item?.ext,id);
  assert.deepEqual(item.official_supplement.entries.map(x=>x.text),texts,id);
  const html=run('officialSupplementHtml('+JSON.stringify(item)+')');assert.match(html,/官方补充说明/);
  for(const text of texts){assert(html.includes(text),id);count++;}
