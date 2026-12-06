@@ -1,6 +1,7 @@
 "use strict";
 
-// 从本地已收录的 19 本含官方插图的规则书 PDF 批量提取全部 171 部正式机甲的官方立绘，
+// 从本地已收录的 19 本含官方插图的规则书 PDF 批量提取正式机甲的官方立绘，
+// 同时保留经 LANCER Wiki / Comp/Con CDN / 官方 LCP 校验补全的 33 张高质量透明 PNG（含萨迦玛塔、珠穆朗玛、午夜伊菲革涅亚 4 机与核心/尘墓/苏丹/卡斯特与帕勒克全去背升级），
 // 输出至 assets/img/compendium/<book_id>/<frame_id>.(png|jpg)，并自动生成运行时清单 assets/js/compendium-art.js。
 // 纯 Node.js + Windows 内置 .NET System.Drawing（零外部 npm 依赖）。
 
@@ -16,7 +17,51 @@ const OUT_IMG_ROOT = path.join(ROOT, "assets", "img", "compendium");
 const OUT_MANIFEST = path.join(ROOT, "assets", "js", "compendium-art.js");
 const VERIFY_DIR = process.argv[3] || "";
 
-// ---------- 精确核对过的 19 册书目 · 171 部机甲 PDF 对象映射 ----------
+// ---------- 已通过 LANCER Wiki / Comp/Con CDN / 官方第三方 LCP 校验入库的 33 张高清透明 PNG ----------
+// 若目标 .png 已存在于 assets/img/compendium/<bookId>/<id>.png，则重跑提取时自动保留该高清去背版本，不以旧 PDF 灰底/误提取图覆盖。
+const CURATED_LOCAL_PNGS = [
+	// 官方新增与修正（壁花不容：萨迦玛塔；至日雨：珠穆朗玛真机原画）
+	{ id: "mf_ext_sagarmatha", bookId: "wallflower" },
+	{ id: "mf_ext_chomolungma", bookId: "osr" },
+	// 官方核心 / 长环 / 尘墓透明去背升级
+	{ id: "mf_lancaster", bookId: "core" },
+	{ id: "mf_nelson", bookId: "core" },
+	{ id: "mf_monarch", bookId: "core" },
+	{ id: "mf_balor", bookId: "core" },
+	{ id: "mf_goblin", bookId: "core" },
+	{ id: "mf_saladin", bookId: "core" },
+	{ id: "mf_ext_zheng", bookId: "long_rim" },
+	{ id: "mf_ext_stortebeker", bookId: "dustgrave" },
+	{ id: "mf_ext_viceroy", bookId: "dustgrave" },
+	// 第三方《午夜伊菲革涅亚》作者官方 LCP 全部 4 机
+	{ id: "mf_ext_mitchell", bookId: "iphigenia" },
+	{ id: "mf_ext_stetchkin", bookId: "iphigenia" },
+	{ id: "mf_ext_spectre", bookId: "iphigenia" },
+	{ id: "mf_ext_hubble", bookId: "iphigenia" },
+	// 第三方《卡斯特与帕勒克》作者官方 LCP 透明去背升级（5 机）
+	{ id: "mf_ext_pharos", bookId: "castor_pollux" },
+	{ id: "mf_ext_sicklewing", bookId: "castor_pollux" },
+	{ id: "mf_ext_feathered_serpent", bookId: "castor_pollux" },
+	{ id: "mf_ext_tametomo", bookId: "castor_pollux" },
+	{ id: "mf_piof_lemongrass", bookId: "castor_pollux" },
+	// 第三方《域指南：苏丹》作者官方 LCP 透明去背升级（13 机）
+	{ id: "mf_ch_charioteer", bookId: "suldan" },
+	{ id: "mf_ch_callista", bookId: "suldan" },
+	{ id: "mf_ch_kalalani", bookId: "suldan" },
+	{ id: "mf_ch_matador", bookId: "suldan" },
+	{ id: "mf_ch_pesilat", bookId: "suldan" },
+	{ id: "mf_ch_retiarius", bookId: "suldan" },
+	{ id: "mf_ch_pemada", bookId: "suldan" },
+	{ id: "mf_ch_sagittarius", bookId: "suldan" },
+	{ id: "mf_ext_wodeng", bookId: "suldan" },
+	{ id: "mf_ext_comet_moth", bookId: "suldan" },
+	{ id: "mf_ext_night_cutter", bookId: "suldan" },
+	{ id: "mf_ext_ifrit", bookId: "suldan" },
+	{ id: "mf_ext_agrippa", bookId: "suldan" },
+];
+const CURATED_BY_ID = new Map(CURATED_LOCAL_PNGS.map(c => [c.id, c]));
+
+// ---------- 精确核对过的书目 PDF 对象映射 ----------
 // 每条支持：{ id, obj, crop?: [top, right, bottom, left] }（或按页自动拾取唯一非模板大图：{ id, page }）
 const BOOKS = [
 	{
@@ -90,7 +135,7 @@ const BOOKS = [
 		bookId: "osr",
 		pdf: path.join(REC, "官方模组", "《枪骑兵》模组：至日雨【正式版V1.3】.pdf"),
 		items: [
-			{ id: "mf_ext_chomolungma", obj: 149 },
+			// 注：珠穆朗玛（mf_ext_chomolungma）原画取自 LANCER Wiki（CURATED_LOCAL_PNGS），PDF obj #149 为 VSAF 敌方 NPC
 		],
 	},
 	{
@@ -370,6 +415,20 @@ function main() {
 		const objs = parsePdfObjects(buf);
 
 		for (const it of bk.items) {
+			const curated = CURATED_BY_ID.get(it.id);
+			if (curated) {
+				const curatedPng = path.join(OUT_IMG_ROOT, curated.bookId, `${curated.id}.png`);
+				if (fs.existsSync(curatedPng)) {
+					jobs.push({
+						mode: "preserve_existing",
+						bookId: curated.bookId,
+						id: curated.id,
+						outPath: curatedPng,
+						relPath: `assets/img/compendium/${curated.bookId}/${curated.id}.png`,
+					});
+					continue;
+				}
+			}
 			const obj = objs.get(String(it.obj));
 			if (!obj) throw new Error(`Missing obj #${it.obj} in ${bk.bookId} (${it.id})`);
 			const w = +(obj.text.match(/\/Width\s+(\d+)/) || [0, 0])[1];
@@ -436,6 +495,19 @@ function main() {
 			}
 		}
 		console.log(`Prepared ${bk.bookId}: ${bk.items.length} frames`);
+	}
+	const queuedIds = new Set(jobs.map(j => j.id));
+	for (const c of CURATED_LOCAL_PNGS) {
+		if (queuedIds.has(c.id)) continue;
+		const curatedPng = path.join(OUT_IMG_ROOT, c.bookId, `${c.id}.png`);
+		if (!fs.existsSync(curatedPng)) throw new Error(`Missing curated local PNG for ${c.id}: ${curatedPng}`);
+		jobs.push({
+			mode: "preserve_existing",
+			bookId: c.bookId,
+			id: c.id,
+			outPath: curatedPng,
+			relPath: `assets/img/compendium/${c.bookId}/${c.id}.png`,
+		});
 	}
 
 	const jobFile = path.join(tmpDir, "jobs.json");
@@ -628,7 +700,11 @@ $cfg = Get-Content -Raw -Encoding UTF8 '${jobFile.replace(/'/g, "''")}' | Conver
 $maxDim = [int]$cfg.maxDim
 $outMap = @{}
 foreach ($j in $cfg.jobs) {
-    if ($j.mode -eq "raw_rgb") {
+    if ($j.mode -eq "preserve_existing") {
+        $im = New-Object System.Drawing.Bitmap($j.outPath)
+        $res = @($im.Width, $im.Height, 1)
+        $im.Dispose()
+    } elseif ($j.mode -eq "raw_rgb") {
         $res = [CompendiumArtProcessor]::ProcessRawRgb($j.srcPath, $j.alpPath, $j.outPath, [int]$j.w, [int]$j.h, [int]$j.smW, [int]$j.smH, $maxDim)
     } elseif ($j.mode -eq "dct_smask") {
         $res = [CompendiumArtProcessor]::ProcessDctSmask($j.srcPath, $j.alpPath, $j.outPath, [int]$j.smW, [int]$j.smH, $maxDim)

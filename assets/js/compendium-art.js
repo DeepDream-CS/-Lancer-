@@ -1,6 +1,6 @@
 "use strict";
-// 机甲图鉴（Compendium）本地官方立绘清单（由 tools/extract-compendium-art.js 自已收录 PDF 自动提取，零外链依赖）
-// 覆盖 19 册正式书目共 171 部官方机甲立绘（透明去背 121 张 + 精装画板 50 张）。
+// 机甲图鉴（Compendium）本地官方立绘清单（本地离线托管，零外链依赖）
+// 覆盖 20 册正式书目共 176 部官方/作者原画立绘（透明去背 143 张 + 精装画板 33 张），含 LANCER Wiki / Comp/Con CDN 与官方 LCP 原画补全与去背升级。
 window.LANCER_COMPENDIUM_ART = {
 	"mf_standard_pattern_i_everest": {
 		"hasAlpha": true,
@@ -23,14 +23,14 @@ window.LANCER_COMPENDIUM_ART = {
 	"mf_lancaster": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/core/mf_lancaster.png",
-		"w": 667,
-		"h": 855
+		"w": 744,
+		"h": 960
 	},
 	"mf_nelson": {
-		"hasAlpha": false,
+		"hasAlpha": true,
 		"path": "assets/img/compendium/core/mf_nelson.png",
-		"w": 666,
-		"h": 831
+		"w": 774,
+		"h": 960
 	},
 	"mf_raleigh": {
 		"hasAlpha": true,
@@ -75,10 +75,10 @@ window.LANCER_COMPENDIUM_ART = {
 		"h": 960
 	},
 	"mf_monarch": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/core/mf_monarch.jpg",
-		"w": 566,
-		"h": 816
+		"hasAlpha": true,
+		"path": "assets/img/compendium/core/mf_monarch.png",
+		"w": 640,
+		"h": 960
 	},
 	"mf_mourning_cloak": {
 		"hasAlpha": true,
@@ -93,16 +93,16 @@ window.LANCER_COMPENDIUM_ART = {
 		"h": 831
 	},
 	"mf_balor": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/core/mf_balor.jpg",
-		"w": 617,
-		"h": 761
+		"hasAlpha": true,
+		"path": "assets/img/compendium/core/mf_balor.png",
+		"w": 838,
+		"h": 960
 	},
 	"mf_goblin": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/core/mf_goblin.jpg",
-		"w": 582,
-		"h": 813
+		"hasAlpha": true,
+		"path": "assets/img/compendium/core/mf_goblin.png",
+		"w": 669,
+		"h": 960
 	},
 	"mf_gorgon": {
 		"hasAlpha": true,
@@ -159,10 +159,10 @@ window.LANCER_COMPENDIUM_ART = {
 		"h": 861
 	},
 	"mf_saladin": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/core/mf_saladin.jpg",
-		"w": 579,
-		"h": 760
+		"hasAlpha": true,
+		"path": "assets/img/compendium/core/mf_saladin.png",
+		"w": 706,
+		"h": 960
 	},
 	"mf_sherman": {
 		"hasAlpha": true,
@@ -209,8 +209,8 @@ window.LANCER_COMPENDIUM_ART = {
 	"mf_ext_zheng": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/long_rim/mf_ext_zheng.png",
-		"w": 710,
-		"h": 854
+		"w": 775,
+		"h": 960
 	},
 	"mf_ext_white_witch": {
 		"hasAlpha": true,
@@ -242,6 +242,12 @@ window.LANCER_COMPENDIUM_ART = {
 		"w": 660,
 		"h": 836
 	},
+	"mf_ext_sagarmatha": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/wallflower/mf_ext_sagarmatha.png",
+		"w": 960,
+		"h": 860
+	},
 	"mf_ext_enkidu": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/wallflower/mf_ext_enkidu.png",
@@ -263,19 +269,19 @@ window.LANCER_COMPENDIUM_ART = {
 	"mf_ext_chomolungma": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/osr/mf_ext_chomolungma.png",
-		"w": 794,
-		"h": 960
+		"w": 478,
+		"h": 592
 	},
 	"mf_ext_stortebeker": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/dustgrave/mf_ext_stortebeker.png",
-		"w": 534,
+		"w": 807,
 		"h": 960
 	},
 	"mf_ext_viceroy": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/dustgrave/mf_ext_viceroy.png",
-		"w": 762,
+		"w": 525,
 		"h": 960
 	},
 	"mf_ext_empakaai": {
@@ -327,112 +333,136 @@ window.LANCER_COMPENDIUM_ART = {
 		"h": 960
 	},
 	"mf_ch_charioteer": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/suldan/mf_ch_charioteer.jpg",
-		"w": 910,
-		"h": 870
+		"hasAlpha": true,
+		"path": "assets/img/compendium/suldan/mf_ch_charioteer.png",
+		"w": 960,
+		"h": 953
 	},
 	"mf_ch_callista": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/suldan/mf_ch_callista.png",
-		"w": 823,
-		"h": 836
+		"w": 960,
+		"h": 960
 	},
 	"mf_ch_kalalani": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/suldan/mf_ch_kalalani.jpg",
-		"w": 649,
-		"h": 780
+		"hasAlpha": true,
+		"path": "assets/img/compendium/suldan/mf_ch_kalalani.png",
+		"w": 764,
+		"h": 960
 	},
 	"mf_ch_matador": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/suldan/mf_ch_matador.jpg",
-		"w": 666,
-		"h": 727
+		"hasAlpha": true,
+		"path": "assets/img/compendium/suldan/mf_ch_matador.png",
+		"w": 893,
+		"h": 960
 	},
 	"mf_ch_pesilat": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/suldan/mf_ch_pesilat.png",
-		"w": 932,
-		"h": 865
+		"w": 960,
+		"h": 916
 	},
 	"mf_ch_retiarius": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/suldan/mf_ch_retiarius.png",
-		"w": 868,
-		"h": 813
+		"w": 960,
+		"h": 960
 	},
 	"mf_ch_pemada": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/suldan/mf_ch_pemada.jpg",
-		"w": 845,
-		"h": 850
+		"hasAlpha": true,
+		"path": "assets/img/compendium/suldan/mf_ch_pemada.png",
+		"w": 926,
+		"h": 960
 	},
 	"mf_ch_sagittarius": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/suldan/mf_ch_sagittarius.png",
-		"w": 845,
-		"h": 817
+		"w": 960,
+		"h": 947
 	},
 	"mf_ext_wodeng": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/suldan/mf_ext_wodeng.png",
-		"w": 766,
-		"h": 828
+		"w": 870,
+		"h": 960
 	},
 	"mf_ext_comet_moth": {
-		"hasAlpha": false,
+		"hasAlpha": true,
 		"path": "assets/img/compendium/suldan/mf_ext_comet_moth.png",
 		"w": 960,
-		"h": 793
+		"h": 823
 	},
 	"mf_ext_night_cutter": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/suldan/mf_ext_night_cutter.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/suldan/mf_ext_night_cutter.png",
 		"w": 960,
-		"h": 782
+		"h": 737
 	},
 	"mf_ext_ifrit": {
 		"hasAlpha": true,
 		"path": "assets/img/compendium/suldan/mf_ext_ifrit.png",
-		"w": 675,
-		"h": 737
+		"w": 875,
+		"h": 960
 	},
 	"mf_ext_agrippa": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/suldan/mf_ext_agrippa.jpg",
-		"w": 886,
-		"h": 803
+		"hasAlpha": true,
+		"path": "assets/img/compendium/suldan/mf_ext_agrippa.png",
+		"w": 960,
+		"h": 912
 	},
 	"mf_ext_pharos": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/castor_pollux/mf_ext_pharos.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/castor_pollux/mf_ext_pharos.png",
 		"w": 960,
-		"h": 786
+		"h": 865
 	},
 	"mf_ext_sicklewing": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/castor_pollux/mf_ext_sicklewing.jpg",
-		"w": 813,
-		"h": 769
+		"hasAlpha": true,
+		"path": "assets/img/compendium/castor_pollux/mf_ext_sicklewing.png",
+		"w": 960,
+		"h": 907
 	},
 	"mf_ext_feathered_serpent": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/castor_pollux/mf_ext_feathered_serpent.jpg",
-		"w": 801,
-		"h": 733
+		"hasAlpha": true,
+		"path": "assets/img/compendium/castor_pollux/mf_ext_feathered_serpent.png",
+		"w": 960,
+		"h": 807
 	},
 	"mf_ext_tametomo": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/castor_pollux/mf_ext_tametomo.jpg",
-		"w": 807,
-		"h": 699
+		"hasAlpha": true,
+		"path": "assets/img/compendium/castor_pollux/mf_ext_tametomo.png",
+		"w": 960,
+		"h": 853
 	},
 	"mf_piof_lemongrass": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/castor_pollux/mf_piof_lemongrass.jpg",
-		"w": 800,
-		"h": 610
+		"hasAlpha": true,
+		"path": "assets/img/compendium/castor_pollux/mf_piof_lemongrass.png",
+		"w": 449,
+		"h": 394
+	},
+	"mf_ext_mitchell": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/iphigenia/mf_ext_mitchell.png",
+		"w": 960,
+		"h": 474
+	},
+	"mf_ext_stetchkin": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/iphigenia/mf_ext_stetchkin.png",
+		"w": 960,
+		"h": 702
+	},
+	"mf_ext_spectre": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/iphigenia/mf_ext_spectre.png",
+		"w": 960,
+		"h": 694
+	},
+	"mf_ext_hubble": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/iphigenia/mf_ext_hubble.png",
+		"w": 795,
+		"h": 960
 	},
 	"mf_ext_bligh": {
 		"hasAlpha": true,
