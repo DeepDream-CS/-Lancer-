@@ -126,14 +126,17 @@ test("Compendium catalog aggregates all 263 mechs across 26 books (231 illustrat
 		const isJpg = hdr[0] === 0xff && hdr[1] === 0xd8 && hdr[2] === 0xff;
 		assert.equal(isPng || isJpg, true, `Invalid PNG/JPEG header for ${a.uid}: ${a.path}`);
 	}
-	// 校验全部 55 部官方机甲 100% 具备透明 PNG 立绘（含萨迦玛塔、珠穆朗玛与核心/尘墓全去背升级）
-	const officialEntries = JSON.parse(run("JSON.stringify(mcBuildCatalog().entries.filter(e => e.official).map(e => ({ id: e.id, hasArt: e.hasArt, hasAlpha: e.art?.hasAlpha, path: e.art?.path })))"));
-	assert.equal(officialEntries.length, 55);
-	for (const o of officialEntries) {
-		assert.equal(o.hasArt, true, `Official mech missing art: ${o.id}`);
-		assert.equal(o.hasAlpha, true, `Official mech should be transparent PNG: ${o.id}`);
-		assert.equal(o.path.endsWith(".png"), true, `Official mech should be .png: ${o.id}`);
+	// 校验全部 55 部官方机甲及全部 33 部阈限空间机甲（乃至全部 176 部正式图鉴有图机甲）均为透明去背 PNG
+	const formalArt = JSON.parse(run("JSON.stringify(mcBuildCatalog().entries.filter(e => !e.isShowcase && e.hasArt).map(e => ({ id: e.id, book: e.book_id, official: e.official, hasAlpha: e.art?.hasAlpha, path: e.art?.path })))"));
+	assert.equal(formalArt.length, 176);
+	assert.equal(formalArt.filter(x => x.official).length, 55);
+	assert.equal(formalArt.filter(x => x.book === "liminal_space").length, 33);
+	for (const f of formalArt) {
+		assert.equal(f.hasAlpha, true, `Formal mech should be transparent PNG: ${f.id}`);
+		assert.equal(f.path.endsWith(".png"), true, `Formal mech should be .png: ${f.id}`);
 	}
+	const lsLeftoverJpgs = fs.readdirSync(path.join(ROOT, "assets/img/compendium/liminal_space")).filter(n => n.endsWith(".jpg"));
+	assert.deepEqual(lsLeftoverJpgs, []);
 
 	// 校验 3 本纯文字书目（coldcore 6, lrbt 4, gms_crisis_core 1）、3 本图文混合书目（suldan, castor_pollux, dead_rings）与新增满图鉴书目（wallflower 5/5, iphigenia 4/4）
 	const bookStats = JSON.parse(run("JSON.stringify(Object.fromEntries(mcBuildCatalog().books.map(b => [b.id, { t: b.total, a: b.artCount, tx: b.textCount }])))"));

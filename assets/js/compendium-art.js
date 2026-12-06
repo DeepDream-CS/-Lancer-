@@ -1,6 +1,6 @@
 "use strict";
 // 机甲图鉴（Compendium）本地官方立绘清单（本地离线托管，零外链依赖）
-// 覆盖 20 册正式书目共 176 部官方/作者原画立绘（透明去背 143 张 + 精装画板 33 张），含 LANCER Wiki / Comp/Con CDN 与官方 LCP 原画补全与去背升级。
+// 覆盖 20 册正式书目共 176 部官方/作者原画立绘（透明去背 176 张 + 精装画板 0 张），全量正式立绘均已透明去背处理。
 window.LANCER_COMPENDIUM_ART = {
 	"mf_standard_pattern_i_everest": {
 		"hasAlpha": true,
@@ -663,200 +663,200 @@ window.LANCER_COMPENDIUM_ART = {
 		"h": 819
 	},
 	"mf_ls_acedia": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_acedia.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_acedia.png",
 		"w": 960,
 		"h": 726
 	},
 	"mf_ls_avarice": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_avarice.jpg",
-		"w": 960,
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_avarice.png",
+		"w": 959,
 		"h": 911
 	},
 	"mf_ls_temperance": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_temperance.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_temperance.png",
 		"w": 744,
 		"h": 960
 	},
 	"mf_ls_envy": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_envy.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_envy.png",
 		"w": 767,
 		"h": 960
 	},
 	"mf_ls_gluttony": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_gluttony.jpg",
-		"w": 960,
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_gluttony.png",
+		"w": 956,
 		"h": 949
 	},
 	"mf_ls_lust": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_lust.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_lust.png",
 		"w": 614,
 		"h": 960
 	},
 	"mf_ls_charity": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_charity.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_charity.png",
 		"w": 628,
 		"h": 960
 	},
 	"mf_ls_pride": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_pride.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_pride.png",
 		"w": 960,
 		"h": 799
 	},
 	"mf_ls_sloth": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_sloth.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_sloth.png",
 		"w": 960,
 		"h": 678
 	},
 	"mf_ls_wrath": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_wrath.jpg",
-		"w": 796,
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_wrath.png",
+		"w": 789,
 		"h": 960
 	},
 	"mf_ls_justice": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_justice.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_justice.png",
 		"w": 666,
 		"h": 960
 	},
 	"mf_ls_houdini": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_houdini.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_houdini.png",
 		"w": 670,
-		"h": 960
+		"h": 943
 	},
 	"mf_ls_mk1_houdini": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_mk1_houdini.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_mk1_houdini.png",
 		"w": 640,
 		"h": 960
 	},
 	"mf_ls_solomon": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_solomon.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_solomon.png",
 		"w": 797,
 		"h": 960
 	},
 	"mf_ls_flamel": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_flamel.jpg",
-		"w": 749,
-		"h": 829
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_flamel.png",
+		"w": 745,
+		"h": 827
 	},
 	"mf_ls_zou_yan": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_zou_yan.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_zou_yan.png",
 		"w": 785,
 		"h": 960
 	},
 	"mf_ls_amakusa": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_amakusa.jpg",
-		"w": 740,
-		"h": 960
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_amakusa.png",
+		"w": 650,
+		"h": 958
 	},
 	"mf_ls_medea": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_medea.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_medea.png",
 		"w": 744,
 		"h": 960
 	},
 	"mf_ls_nimue": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_nimue.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_nimue.png",
 		"w": 960,
 		"h": 865
 	},
 	"mf_ls_ptolemy": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_ptolemy.jpg",
-		"w": 960,
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_ptolemy.png",
+		"w": 955,
 		"h": 928
 	},
 	"mf_ls_morgana": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_morgana.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_morgana.png",
 		"w": 717,
 		"h": 960
 	},
 	"mf_ls_ozymandias": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_ozymandias.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_ozymandias.png",
 		"w": 747,
 		"h": 960
 	},
 	"mf_ls_carmilla": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_carmilla.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_carmilla.png",
 		"w": 763,
 		"h": 960
 	},
 	"mf_ls_tepes": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_tepes.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_tepes.png",
 		"w": 751,
 		"h": 960
 	},
 	"mf_ls_celeste": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_celeste.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_celeste.png",
 		"w": 883,
 		"h": 960
 	},
 	"mf_ls_donner": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_donner.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_donner.png",
 		"w": 833,
 		"h": 960
 	},
 	"mf_ls_frankenstein": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_frankenstein.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_frankenstein.png",
 		"w": 705,
 		"h": 960
 	},
 	"mf_ls_jack": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_jack.jpg",
-		"w": 648,
-		"h": 960
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_jack.png",
+		"w": 632,
+		"h": 950
 	},
 	"mf_ls_holiday": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_holiday.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_holiday.png",
 		"w": 718,
 		"h": 960
 	},
 	"mf_ls_kelly": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_kelly.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_kelly.png",
 		"w": 532,
 		"h": 960
 	},
 	"mf_ls_phoenix": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_phoenix.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_phoenix.png",
 		"w": 960,
 		"h": 828
 	},
 	"mf_ls_rasputin": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_rasputin.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_rasputin.png",
 		"w": 900,
 		"h": 960
 	},
 	"mf_ls_zahhak": {
-		"hasAlpha": false,
-		"path": "assets/img/compendium/liminal_space/mf_ls_zahhak.jpg",
+		"hasAlpha": true,
+		"path": "assets/img/compendium/liminal_space/mf_ls_zahhak.png",
 		"w": 950,
 		"h": 960
 	},
