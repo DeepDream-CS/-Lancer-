@@ -96,6 +96,8 @@ test('Glossary: tags merged, ambiguous words not tagged',()=>{
   assert.equal(terms("三式护盾与迅子护盾不赋予临时生命值，但获得4护盾会"),"护盾");
   assert.equal(terms("上层结构武器化；失去 1 点结构"),"结构");
   assert.equal(terms("触发其他反应；+2 触发"),"反应,触发");
+  assert.equal(terms("被动能力、行动能力、机动能力、移动能力、拖动能力、振动能量"),"");
+  assert.equal(terms("造成 2 动能伤害；动能武器"),"动能,动能");
   assert(terms("无形").includes("无形")&&run("getGlossary().list.find(g=>g.term==='无形').cat")==='扩展规则');
 });
 test('Weapon table: origin, filters and effects for every weapon',()=>assert(run("(()=>{p=fixture(2);const ok=D.weapons.every(w=>weaponOrigin(w).text&&typeof weaponEffectHtml(w)==='string');const set=s=>{Object.assign(weaponTableState,{q:'',mount:'',type:'',src:'',avail:false},s);return D.weapons.filter(w=>weaponTableMatches(w,p)).map(w=>w.id);};const integ=set({src:'integrated'}),gms=set({src:'GMS',avail:true}),sh=set({mount:'Superheavy'}),q=set({q:'突击步枪'});set({});return ok&&integ.includes('mw_ext_colossus_pyroclaw')&&weaponOrigin(WEAPONS.mw_ext_colossus_pyroclaw).text==='内建：因帕卡伊'&&weaponOrigin(WEAPONS.mw_prototype_1).text.startsWith('天赋：')&&gms.includes('mw_assault_rifle')&&sh.every(id=>WEAPONS[id].mount==='Superheavy')&&q.includes('mw_assault_rifle')})()")));
