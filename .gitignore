@@ -15,6 +15,7 @@ desktop.ini
 
 # 导出的角色卡与角色存档
 *.png
-!assets/img/showcase/**/*.png
-!assets/img/showcase/**/*.jpg
+!assets/img/**/*.png
+!assets/img/**/*.jpg
+!assets/img/**/*.webp
 lancer-*.json
