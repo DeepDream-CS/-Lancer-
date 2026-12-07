@@ -1,6 +1,6 @@
 "use strict";
 // 机甲图鉴（Compendium）本地官方立绘清单（本地离线托管，零外链依赖）
-// 覆盖 23 册正式书目共 219 部官方/作者原画立绘（透明去背 219 张 + 精装画板 0 张），全量正式立绘均已透明去背处理。
+// 覆盖 23 册正式书目共 220 部官方/作者原画立绘（透明去背 220 张 + 精装画板 0 张），全量正式立绘均已透明去背处理。
 window.LANCER_COMPENDIUM_ART = {
 	"mf_standard_pattern_i_everest": {
 		"hasAlpha": true,
@@ -409,6 +409,12 @@ window.LANCER_COMPENDIUM_ART = {
 		"path": "assets/img/compendium/suldan/mf_ext_agrippa.png",
 		"w": 960,
 		"h": 912
+	},
+	"mf_ext_nelson_wing": {
+		"hasAlpha": true,
+		"path": "assets/img/compendium/suldan/mf_ext_nelson_wing.png",
+		"w": 896,
+		"h": 960
 	},
 	"mf_ext_pharos": {
 		"hasAlpha": true,

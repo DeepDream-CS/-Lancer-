@@ -103,24 +103,24 @@ test("Formal character builder remains 100% isolated after loading compendium & 
 	assert.equal(run("D.frame_books.length"), 26);
 	assert.equal(run("window.LANCER_EXOTICS.packs.length"), 18);
 	assert.equal(run("allExoticEntries().length"), 154);
-	assert.equal(run("Object.keys(window.LANCER_COMPENDIUM_ART).length"), 219);
+	assert.equal(run("Object.keys(window.LANCER_COMPENDIUM_ART).length"), 220);
 	assert.equal(run("D.frames.some(f => f.id.startsWith('sc_mf_') || f.id.startsWith('ir_mf_') || f.id.startsWith('thm_mf_'))"), false);
 });
 
-test("Compendium catalog aggregates all 310 mechs across 29 books (274 illustrated + 36 text-only) and verifies every artwork file on disk", () => {
+test("Compendium catalog aggregates all 310 mechs across 29 books (275 illustrated + 35 text-only) and verifies every artwork file on disk", () => {
 	const stats = JSON.parse(run("JSON.stringify(mcBuildCatalog().stats)"));
 	assert.deepEqual(stats, {
 		total: 310,
 		formal: 255,
 		showcase: 55,
-		art: 274,
-		text: 36,
+		art: 275,
+		text: 35,
 		books: 29,
 	});
 
-	// 校验全部 274 张本地立绘真实存在且为合法 PNG / JPEG
+	// 校验全部 275 张本地立绘真实存在且为合法 PNG / JPEG
 	const artList = JSON.parse(run("JSON.stringify(mcBuildCatalog().entries.filter(e => e.hasArt).map(e => ({ uid: e.uid, id: e.id, official: e.official, hasAlpha: e.art.hasAlpha, path: e.art.path })))"));
-	assert.equal(artList.length, 274);
+	assert.equal(artList.length, 275);
 	for (const a of artList) {
 		const abs = path.join(ROOT, a.path);
 		assert.equal(fs.existsSync(abs), true, `Missing artwork file for ${a.uid}: ${a.path}`);
@@ -129,9 +129,9 @@ test("Compendium catalog aggregates all 310 mechs across 29 books (274 illustrat
 		const isJpg = hdr[0] === 0xff && hdr[1] === 0xd8 && hdr[2] === 0xff;
 		assert.equal(isPng || isJpg, true, `Invalid PNG/JPEG header for ${a.uid}: ${a.path}`);
 	}
-	// 校验全部 219 部正式图鉴有图机甲（含 55 部官方机甲、33 部阈限空间机甲及 43 部新增三书机甲）均为透明去背 PNG
+	// 校验全部 220 部正式图鉴有图机甲（含 55 部官方机甲、33 部阈限空间机甲及 43 部新增三书机甲）均为透明去背 PNG
 	const formalArt = JSON.parse(run("JSON.stringify(mcBuildCatalog().entries.filter(e => !e.isShowcase && e.hasArt).map(e => ({ id: e.id, book: e.book_id, official: e.official, hasAlpha: e.art?.hasAlpha, path: e.art?.path })))"));
-	assert.equal(formalArt.length, 219);
+	assert.equal(formalArt.length, 220);
 	assert.equal(formalArt.filter(x => x.official).length, 55);
 	assert.equal(formalArt.filter(x => x.book === "liminal_space").length, 33);
 	assert.equal(formalArt.filter(x => x.book === "odeon").length, 18);
@@ -155,7 +155,7 @@ test("Compendium catalog aggregates all 310 mechs across 29 books (274 illustrat
 	assert.deepEqual(bookStats.lrbt, { t: 4, a: 0, tx: 4 });
 	assert.deepEqual(bookStats.gms_crisis_core, { t: 1, a: 0, tx: 1 });
 	assert.deepEqual(bookStats.dead_rings, { t: 11, a: 2, tx: 9 });
-	assert.deepEqual(bookStats.suldan, { t: 18, a: 13, tx: 5 });
+	assert.deepEqual(bookStats.suldan, { t: 18, a: 14, tx: 4 });
 	assert.deepEqual(bookStats.castor_pollux, { t: 12, a: 5, tx: 7 });
 	assert.deepEqual(bookStats.odeon, { t: 19, a: 18, tx: 1 });
 	assert.deepEqual(bookStats.new_wild_west, { t: 11, a: 9, tx: 2 });
@@ -209,8 +209,8 @@ test("Every single one of the 310 mechs renders cleanly with strict Illustrated 
 		}
 		return JSON.stringify({ artRendered, textRendered, issues });
 	})()`));
-	assert.equal(report.artRendered, 274);
-	assert.equal(report.textRendered, 36);
+	assert.equal(report.artRendered, 275);
+	assert.equal(report.textRendered, 35);
 	assert.deepEqual(report.issues, []);
 });
 
@@ -222,8 +222,8 @@ test("Compendium tab bypasses wizard/pageIntro and verifies key specialized mech
 	assert.equal(html.includes("page-intro"), false);
 	assert.equal(html.includes("<b>310</b><span>全部机甲</span>"), true);
 	assert.equal(html.includes("<b>29</b><span>收录书目</span>"), true);
-	assert.equal(html.includes("<b>274</b><span>含官方立绘</span>"), true);
-	assert.equal(html.includes("<b>36</b><span>纯文字档案</span>"), true);
+	assert.equal(html.includes("<b>275</b><span>含官方立绘</span>"), true);
+	assert.equal(html.includes("<b>35</b><span>纯文字档案</span>"), true);
 
 	// 1. 埃弗勒斯（有图 + GMS LL0 免费通用武器/系统目录）
 	run("mcState.selectedId = 'formal:mf_standard_pattern_i_everest'; mcState.gmsTab = 'weapon';");
@@ -288,9 +288,9 @@ test("Compendium tab bypasses wizard/pageIntro and verifies key specialized mech
 	assert.equal(searchHits.includes("sc:sc_mf_carmine"), true);
 
 	run("mcState.q = ''; mcState.artMode = 'text';");
-	assert.equal(run("mcBuildCatalog().entries.filter(e => mcMatches(e, [])).length"), 36);
+	assert.equal(run("mcBuildCatalog().entries.filter(e => mcMatches(e, [])).length"), 35);
 	run("mcState.artMode = 'art';");
-	assert.equal(run("mcBuildCatalog().entries.filter(e => mcMatches(e, [])).length"), 274);
+	assert.equal(run("mcBuildCatalog().entries.filter(e => mcMatches(e, [])).length"), 275);
 
 	// 8. Lightbox 仅在有图机甲打开且支持上下翻页
 	run("mcState.artMode = 'all'; mcState.lightboxId = 'formal:mf_blackbeard';");

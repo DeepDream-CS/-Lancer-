@@ -44,7 +44,7 @@ const CURATED_LOCAL_PNGS = [
 	{ id: "mf_ext_feathered_serpent", bookId: "castor_pollux" },
 	{ id: "mf_ext_tametomo", bookId: "castor_pollux" },
 	{ id: "mf_piof_lemongrass", bookId: "castor_pollux" },
-	// 第三方《域指南：苏丹》作者官方 LCP 透明去背升级（13 机）
+	// 第三方《域指南：苏丹》作者官方 LCP 透明去背升级 + 纳尔逊飞翼型（14 机）
 	{ id: "mf_ch_charioteer", bookId: "suldan" },
 	{ id: "mf_ch_callista", bookId: "suldan" },
 	{ id: "mf_ch_kalalani", bookId: "suldan" },
@@ -58,6 +58,7 @@ const CURATED_LOCAL_PNGS = [
 	{ id: "mf_ext_night_cutter", bookId: "suldan" },
 	{ id: "mf_ext_ifrit", bookId: "suldan" },
 	{ id: "mf_ext_agrippa", bookId: "suldan" },
+	{ id: "mf_ext_nelson_wing", bookId: "suldan" },
 	// 第三方《阈限空间实地指南》全部 33 机精修去白底透明 PNG（DFG 11 / MOI 11 / MO&S 11）
 	{ id: "mf_ls_acedia", bookId: "liminal_space" },
 	{ id: "mf_ls_avarice", bookId: "liminal_space" },
