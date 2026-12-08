@@ -8,7 +8,7 @@ function runtime(saved) {
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
     document:{body:el(),addEventListener(){},getElementById(id){if(!elements.has(id))elements.set(id,el());return elements.get(id);},querySelectorAll(){return[];}},
     window:{scrollTo(){},addEventListener(){}},navigator:{},confirm:()=>true});
-  for(const file of ['assets/js/data.js','assets/js/intercorp-data.js','assets/js/tmt-data.js','assets/js/liminal-space-data.js','assets/js/gms-crisis-core-data.js','assets/js/mfecane-data.js','assets/js/dead-rings-data.js','assets/js/grimm-sons-data.js','assets/js/wfz-data.js','assets/js/odeon-data.js','assets/js/new-wild-west-data.js','assets/js/sixth-voice-data.js','assets/js/frame-books.js','assets/js/wizard.js','assets/js/cardexport.js','assets/js/rules.js','assets/js/glossary.js','assets/js/ui.js','assets/js/frame-catalog.js','assets/js/system-library.js','assets/js/battlemap.js','assets/js/lore-codex.js','assets/js/ux-upgrades.js','assets/js/app.js','assets/js/announcements.js']) vm.runInContext(fs.readFileSync(require('path').join(root,file),'utf8'),ctx,{filename:file});
+  for(const file of ['assets/js/data.js','assets/js/intercorp-data.js','assets/js/tmt-data.js','assets/js/liminal-space-data.js','assets/js/gms-crisis-core-data.js','assets/js/mfecane-data.js','assets/js/dead-rings-data.js','assets/js/grimm-sons-data.js','assets/js/wfz-data.js','assets/js/odeon-data.js','assets/js/new-wild-west-data.js','assets/js/sixth-voice-data.js','assets/js/short-rim-data.js','assets/js/frame-books.js','assets/js/wizard.js','assets/js/cardexport.js','assets/js/rules.js','assets/js/glossary.js','assets/js/ui.js','assets/js/frame-catalog.js','assets/js/system-library.js','assets/js/battlemap.js','assets/js/lore-codex.js','assets/js/ux-upgrades.js','assets/js/app.js','assets/js/announcements.js']) vm.runInContext(fs.readFileSync(require('path').join(root,file),'utf8'),ctx,{filename:file});
   return code=>vm.runInContext(code,ctx);
 }
 const run=runtime(); let passed=0;
@@ -46,7 +46,7 @@ test('Cancel frame switch preserves weapons and frame',()=>assert(run(`p=fixture
 test('Confirmed frame switch resets mounts and keeps systems',()=>assert(run(`m.systems=['ms_manipulators'];m.overpower='m0|0';confirm=()=>true;changeFrame(m,'mf_nelson')&&m.frame==='mf_nelson'&&Object.keys(m.loadout).length===0&&m.systems[0]==='ms_manipulators'&&m.overpower===''`)));
 test('Storage failure preserves in-memory character and shows failure',()=>assert(run(`const oldSet=localStorage.setItem;localStorage.setItem=()=>{throw Error('QuotaExceededError');};const before=JSON.stringify(db),saved=save();localStorage.setItem=oldSet;!saved&&JSON.stringify(db)===before&&document.getElementById('saveStatus').textContent.includes('保存失败')`)));
 // ---------- 扩展内容（source/expansions/all-expansions.js） ----------
-test('Expansion content merged and marked',()=>assert.equal(run("['frames','talents','backgrounds','core_bonuses','pilot_gear','weapons','systems','mods'].map(k=>D[k].filter(x=>x.ext).length).join()"),'226,39,5,96,22,399,657,57'));
+test('Expansion content merged and marked',()=>assert.equal(run("['frames','talents','backgrounds','core_bonuses','pilot_gear','weapons','systems','mods'].map(k=>D[k].filter(x=>x.ext).length).join()"),'237,41,5,102,22,424,697,61'));
 test('Variant frame follows base license II',()=>assert(run("p=fixture(2);!frameAvailable(p,FRAMES.mf_ext_empakaai)&&(p.licenses={mf_blackbeard:2},frameAvailable(p,FRAMES.mf_ext_empakaai))&&!frameAvailable(p,FRAMES.mf_ext_stortebeker)")));
 test('Everest variants free at LL0',()=>assert(run("p=fixture();frameAvailable(p,FRAMES.mf_ext_chomolungma)&&frameAvailable(p,FRAMES.mf_ext_sagarmatha)")));
 test('Variants have no license of their own',()=>assert(run("!licenseFrames().some(f=>f.variant_of)&&licenseFrames().some(f=>f.id==='mf_ext_gilgamesh')&&!('mf_ext_lycan' in normalizePilot({licenses:{mf_ext_lycan:2,mf_manticore:2}},[]).licenses)")));
@@ -432,13 +432,13 @@ test('UI/UX upgrades: stat breakdown, license/CB filters, equipment picker, chec
   })()`), 'play sheet and quick lookup check');
 });
 
-test('Frame rulebook subdivision: all 255 frames mapped to 26 books with filter, grouping, license & lookup integration',()=>{
+test('Frame rulebook subdivision: all 266 frames mapped to 27 books with filter, grouping, license & lookup integration',()=>{
   assert(run(`(()=>{
     const fb=D.frame_books||[];
-    const allOk=D.frames.length===255 && fb.length===26 && D.frames.every(f=>f.book_id && f.book_group && f.pack && f.pack!=='所有扩展' && (f.book_id==='intercorp'||f.book_id==='liminal_space'||f.pdf_page>0) && fb.some(b=>b.id===f.book_id));
+    const allOk=D.frames.length===266 && fb.length===27 && D.frames.every(f=>f.book_id && f.book_group && f.pack && f.pack!=='所有扩展' && (f.book_id==='intercorp'||f.book_id==='liminal_space'||f.pdf_page>0) && fb.some(b=>b.id===f.book_id));
     const counts={core:0,official_ext:0,official_mod:0,thirdparty:0};
     for(const f of D.frames) counts[f.book_group]=(counts[f.book_group]||0)+1;
-    const tierOk=counts.core===29 && counts.official_ext===10 && counts.official_mod===16 && counts.thirdparty===200;
+    const tierOk=counts.core===29 && counts.official_ext===10 && counts.official_mod===16 && counts.thirdparty===211;
     p=fixture(2);
     uiState.frame={q:'',maker:'',role:'',src:'official',book:'',groupBy:'maker',unlocked:false};
     const offN=D.frames.filter(f=>frameMatches(f,p)).length;
@@ -454,9 +454,9 @@ test('Frame rulebook subdivision: all 255 frames mapped to 26 books with filter,
     const lrbtLics=licenseFrames().filter(f=>licenseMatches(f,p)).map(f=>f.id).sort().join();
     uxState.lic={q:'',maker:'',book:'',selected:false};
     const qlLrbt=quickLookupSearch('LRBT','frame').map(x=>x.id).sort().join();
-    return allOk && tierOk && offN===55 && tpN===200 &&
+    return allOk && tierOk && offN===55 && tpN===211 &&
       lrbtIds==='mf_ext_banshee_vine,mf_ext_grant,mf_ext_nemo,mf_ext_red_admiral' &&
-      byBookHtml.includes('域指南：LRBT') && fullBookHtml.includes('核心规则书 v3.5') && fullBookHtml.includes('长环世界 v2.2') && fullBookHtml.includes('星际公司 3.2') && fullBookHtml.includes('阈限空间实地指南') && fullBookHtml.includes('GMS 危机核心扩展目录') && fullBookHtml.includes('姆费卡内实地指南') && fullBookHtml.includes('死环实地指南') && fullBookHtml.includes('格林父子公司') && fullBookHtml.includes('扎莱夫斯基兵工厂') && fullBookHtml.includes('奥德翁实地指南') && fullBookHtml.includes('新狂野西部') && fullBookHtml.includes('第六之声') &&
+      byBookHtml.includes('域指南：LRBT') && fullBookHtml.includes('核心规则书 v3.5') && fullBookHtml.includes('长环世界 v2.2') && fullBookHtml.includes('星际公司 3.2') && fullBookHtml.includes('阈限空间实地指南') && fullBookHtml.includes('GMS 危机核心扩展目录') && fullBookHtml.includes('姆费卡内实地指南') && fullBookHtml.includes('死环实地指南') && fullBookHtml.includes('格林父子公司') && fullBookHtml.includes('扎莱夫斯基兵工厂') && fullBookHtml.includes('奥德翁实地指南') && fullBookHtml.includes('新狂野西部') && fullBookHtml.includes('第六之声') && fullBookHtml.includes('短环带实地指南') &&
       lrbtLics==='mf_ext_atlas,mf_goblin,mf_nelson,mf_sherman' && qlLrbt===lrbtIds;
   })()`), 'frame book mapping and UI filters');
 });
@@ -491,7 +491,7 @@ test('Frame repeatable mount filter: contains, exact multiset, duplicate counts 
     const barHtml=frameToolbar();
     const activeOk=frameFilterActive();
     reset();
-    return twoMainContains.length===23 && twoMainContains.some(f=>f.id==='mf_barbarossa') && !twoMainContains.some(f=>f.id==='mf_standard_pattern_i_everest') &&
+    return twoMainContains.length===25 && twoMainContains.some(f=>f.id==='mf_barbarossa') && !twoMainContains.some(f=>f.id==='mf_standard_pattern_i_everest') &&
       twoMainExact.length===2 && !twoMainExact.some(f=>f.id==='mf_barbarossa') &&
       twoHeavy.length===0 && twoHeavyHtml.includes('2 个及以上常规重型挂载点') &&
       shIds.length===1 && shIds[0]==='mf_nww_details' &&
@@ -510,7 +510,7 @@ test('Comprehensive filters: Frame size/stat/sort, 100% itemBookId, Weapon Table
     resetF();
     uiState.frame.sizes=['0.5','3'];
     const szList=D.frames.filter(f=>frameMatches(f,p));
-    const szOk=szList.length===58 && szList.every(f=>f.stats.size===0.5||f.stats.size===3);
+    const szOk=szList.length===59 && szList.every(f=>f.stats.size===0.5||f.stats.size===3);
     resetF();
     uiState.frame.flags=['armor2','efficient'];
     const flList=D.frames.filter(f=>frameMatches(f,p));

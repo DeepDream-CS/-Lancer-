@@ -97,7 +97,7 @@ test("TMT v0.19.0.0 bundle merges cleanly with exact counts and 17th rulebook cl
 	assert.equal(run("D.systems.filter(s => s.pack === '特尔克机甲与科技').length"), 75);
 	assert.equal(run("D.mods.filter(md => md.pack === '特尔克机甲与科技').length"), 5);
 	assert.equal(run("D.frames.length"), 208);
-	assert.equal(run("D.frame_books.length"), 26);
+	assert.equal(run("D.frame_books.length"), 27);
 	assert.equal(run("D.frames.filter(f => f.pack === '特尔克机甲与科技').every(f => f.book_id === 'tmt' && f.book_group === 'thirdparty' && f.official === false && f.pdf_page > 0)"), true);
 });
 

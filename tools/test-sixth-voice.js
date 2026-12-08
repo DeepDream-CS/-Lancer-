@@ -38,6 +38,7 @@ function createRuntime() {
 		"assets/js/odeon-data.js",
 		"assets/js/new-wild-west-data.js",
 		"assets/js/sixth-voice-data.js",
+		"assets/js/short-rim-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",

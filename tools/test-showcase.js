@@ -59,6 +59,7 @@ function createRuntime(saved) {
 		"assets/js/odeon-data.js",
 		"assets/js/new-wild-west-data.js",
 		"assets/js/sixth-voice-data.js",
+		"assets/js/short-rim-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/showcase-data.js",
@@ -92,9 +93,9 @@ function test(name, fn) {
 	passed++;
 }
 
-test("Formal Character Builder cleanly isolated from Stellar Codex (255 frames / 26 books / 18 exotic packs 154 entries)", () => {
-	assert.equal(run("D.frames.length"), 255);
-	assert.equal(run("D.frame_books.length"), 26);
+test("Formal Character Builder cleanly isolated from Stellar Codex (266 frames / 27 books / 18 exotic packs 154 entries)", () => {
+	assert.equal(run("D.frames.length"), 266);
+	assert.equal(run("D.frame_books.length"), 27);
 	assert.equal(run("D.frames.some(f => f.id.startsWith('mf_sc_') || f.id.startsWith('ir_mf_') || f.id.startsWith('thm_mf_') || f.book_id === 'stellar_codex' || f.book_id === 'iridia' || f.book_id === 'thy_hubris_manifest')"), false);
 	assert.equal(run("D.core_bonuses.some(c => c.id.startsWith('cb_sc_') || c.id.startsWith('cbb_iridia_'))"), false);
 	assert.equal(run("D.talents.some(t => t.id.startsWith('mofft_'))"), false);

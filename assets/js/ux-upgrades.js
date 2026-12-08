@@ -1026,8 +1026,9 @@ function collectLimitedTrackers(p, m) {
 	const f = FRAMES[m.frame];
 	if (!f) return [];
 	const out = [];
-	const addItem = (key, name, tags, item) => {
-		const lt = limitedTags(tags, p, m, item).find(t => t.id === "tg_limited");
+	const addItem = (key, name, tags, item, alreadyScaled = false) => {
+		const list = alreadyScaled ? (tags || []) : limitedTags(tags, p, m, item);
+		const lt = list.find(t => t.id === "tg_limited");
 		if (!lt) return;
 		const max = Number.isFinite(+lt.val) ? +lt.val : 0;
 		out.push({ key, name, max, label: tagText(lt) });
@@ -1037,7 +1038,7 @@ function collectLimitedTrackers(p, m) {
 		const isl = it.mount && it.allow_mods && typeof integratedSlotState === "function" ? integratedSlotState(m, it.id) : null;
 		const imod = isl ? combinedWeaponMod(it, isl) : null;
 		const tags = it.mount ? (effectiveProfile(it, it.profiles?.[0] || it, imod, p, m, { mount: intMt, i: 0 }).tags || it.tags) : systemTags(it, p, m);
-		addItem(`int_${it.id}`, plain("item", it), tags, it);
+		addItem(`int_${it.id}`, plain("item", it), tags, it, true);
 		if (isl) {
 			for (const md of slotMods(isl)) {
 				addItem(`intmod_${it.id}_${md.id}`, `${plain("item", md)}（${plain("item", it)}）`, md.tags, md);
@@ -1046,14 +1047,14 @@ function collectLimitedTrackers(p, m) {
 	});
 	equippedWeapons(p, m).forEach((e, idx) => {
 		const prof = effectiveProfile(e.w, e.w.profiles ? e.w.profiles[0] : e.w, e.mod, p, m, { mount: e.mount, i: e.i });
-		addItem(`w_${e.mount.key}_${e.i}_${idx}`, plain("item", e.w), prof.tags || e.w.tags, e.w);
+		addItem(`w_${e.mount.key}_${e.i}_${idx}`, plain("item", e.w), prof.tags || e.w.tags, e.w, true);
 		for (const md of (e.mods || (e.mod ? [e.mod] : []))) {
 			addItem(`mod_${e.mount.key}_${e.i}_${md.id}`, `${plain("item", md)}（${plain("item", e.w)}）`, md.tags, md);
 		}
 	});
 	m.systems.forEach((id, idx) => {
 		const s = SYSTEMS[id];
-		if (s) addItem(`sys_${id}_${idx}`, plain("item", s), systemTags(s, p, m), s);
+		if (s) addItem(`sys_${id}_${idx}`, plain("item", s), systemTags(s, p, m), s, true);
 	});
 	return out;
 }

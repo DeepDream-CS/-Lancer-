@@ -1,6 +1,6 @@
 "use strict";
-// 全部 255 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
-// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js、dead-rings-data.js、grimm-sons-data.js、wfz-data.js、odeon-data.js、new-wild-west-data.js、sixth-voice-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
+// 全部 266 部机甲骨架的规则书细分归属（依据用户《枪骑兵》规则库及第三方汉化扩展逐书逐页核对）。
+// 在 assets/js/data.js、intercorp-data.js、tmt-data.js、liminal-space-data.js、gms-crisis-core-data.js、mfecane-data.js、dead-rings-data.js、grimm-sons-data.js、wfz-data.js、odeon-data.js、new-wild-west-data.js、sixth-voice-data.js、short-rim-data.js 之后加载，自动为每部骨架注入 book_id / book_group / official / pack / book_short / book_file / pdf_page，
 // 不改动 assets/js/data.js 原始核心结构。
 (function () {
 	const groups = [
@@ -44,6 +44,7 @@
 		{ id: "odeon", name: "奥德翁实地指南", short: "奥德翁", group: "thirdparty", official: false, file: "枪骑兵：奥德翁实地指南（The Field Guide to Odeon 玩家资料 中文版）.pdf" },
 		{ id: "new_wild_west", name: "新狂野西部", short: "新狂野西部", group: "thirdparty", official: false, file: "枪骑兵：新狂野西部（New Wild West V1.1.10 玩家资料 中文版）.pdf" },
 		{ id: "sixth_voice", name: "第六之声", short: "第六之声", group: "thirdparty", official: false, file: "枪骑兵：第六之声（The Sixth Voice 中文版）.pdf" },
+		{ id: "short_rim", name: "短环带实地指南", short: "短环带", group: "thirdparty", official: false, file: "枪骑兵：短环带实地指南（Field Guide The Short Rim V2.1.1 玩家资料 中文版）.pdf" },
 	];
 
 	const frameMap = {
@@ -353,6 +354,19 @@
 		mf_sv_subutai: { book: "sixth_voice", page: 41 },
 		mf_sv_vauban: { book: "sixth_voice", page: 43 },
 		mf_sv_mk2: { book: "sixth_voice", page: 45 },
+
+		// 第三方制造商扩展：短环带实地指南 V2.1.1（11 部：四大巨头 4 + 边疆方案 FS 7）
+		mf_sr_roberts: { book: "short_rim", page: 5 },
+		mf_sr_sulphur: { book: "short_rim", page: 7 },
+		mf_sr_rust_monster: { book: "short_rim", page: 9 },
+		mf_sr_harunobu: { book: "short_rim", page: 11 },
+		mf_sr_hereward: { book: "short_rim", page: 15 },
+		mf_sr_hickok: { book: "short_rim", page: 17 },
+		mf_sr_hong: { book: "short_rim", page: 19 },
+		mf_sr_kelly: { book: "short_rim", page: 21 },
+		mf_sr_moreira: { book: "short_rim", page: 23 },
+		mf_sr_oakley: { book: "short_rim", page: 25 },
+		mf_sr_saradiel: { book: "short_rim", page: 27 },
 	};
 
 	const byId = Object.fromEntries(books.map(b => [b.id, b]));

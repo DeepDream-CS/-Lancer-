@@ -2,7 +2,7 @@
 // UI-only state stays separate from character exports.
 const uiState = { talentQuery: '', selectedTalents: false, systemQuery: '', frame: { q: '', maker: '', role: '', src: '', book: '', groupBy: 'maker', unlocked: false, mounts: [], mountExact: false, sizes: [], flags: [], sort: '', advOpen: false } };
 
-// 全部常规挂载点类型（全库 310 台机甲完整枚举）+ 骨架内建武器
+// 全部常规挂载点类型（全库 321 台机甲完整枚举）+ 骨架内建武器
 const FRAME_MOUNT_FILTER_TYPES = [
   { key: 'Flex', short: '灵活', label: '灵活挂载点（1 主或 2 副）' },
   { key: 'Main', short: '主', label: '主武器挂载点' },
@@ -127,6 +127,7 @@ const ITEM_PACK_TO_BOOK = {
   '奥德翁实地指南': 'odeon',
   '新狂野西部': 'new_wild_west',
   '第六之声': 'sixth_voice',
+  '短环带实地指南': 'short_rim',
 };
 let itemBookCache = null;
 function itemBookId(it) {

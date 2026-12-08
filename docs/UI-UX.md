@@ -2,7 +2,7 @@
 
 [文档目录](README.md) · [项目说明](../README.md)
 
-维护更新：2026-12-08。文中原核对日期及当时结果保留；源码路径和命令均相对于项目根目录。
+维护更新：2026-12-09。文中原核对日期及当时结果保留；源码路径和命令均相对于项目根目录。
 
 日期：2026-10-21。保持离线、无依赖的使用方式，保留原有角色 JSON 格式和深色视觉风格。
 
@@ -177,3 +177,14 @@
   - 当筛选切至「武器改装」或类型为「改装」时，自动展开**适用武器类型**与**适用武器尺寸**兼容筛选行（支持按 `allowed_*` / `restricted_*` 精确过滤，如查找「重型近战」可用改装）。
   - 机甲页「系统选装弹窗」与「武器改装选装弹窗」同步接入规则书、牌照等级/SP、排序与特性/排除标签芯片栏。
 - **术语高亮防误伤与界面规范**：将 `.fc-sort-pill`、`.adv-filter-bar`、`.tag-filter-bar` 加入 `TERM_SKIP`，避免筛选标签按钮被术语高亮误拦截，同时在 [frame-catalog.css](../assets/css/frame-catalog.css)、[style.css](../assets/css/style.css) 与 [ux-upgrades.css](../assets/css/ux-upgrades.css) 中统一芯片视觉与响应式折行。
+
+## 第 27 本正式规则书《短环带实地指南 V2.1.1》入库与图鉴同步（2026-12-09）
+
+将 ArtfulBadger 创作的《**短环带实地指南（Field Guide: The Short Rim V2.1.1 玩家资料 中文版）**》全量导入**正式车卡器（`window.LANCER_DATA`）**与**📖 机甲图鉴**（正式车卡库升级至 **266 部机甲骨架 / 27 本规则书 / 20 家制造商 / 509 武器 / 821 系统 / 69 改装 / 70 天赋 / 132 核心奖励**；机甲图鉴升级至 **321 部机甲 / 30 册书目 / 275 含官方立绘 / 46 纯文字档案**）：
+
+- **模块化独立扩展包**：源码位于 `source/expansions/short-rim/{core,big-four,fs-a,fs-b,index}.js`，经 [build-short-rim.js](../tools/build-short-rim.js) 构建输出 [short-rim-data.js](../assets/js/short-rim-data.js)（不改动 `assets/js/data.js`），完整收录全新制造商 **`FS 边疆方案`（Frontier Solutions）**、**2 项扩展天赋**（`纵火犯`、`爆破手`[II 级自动内建 0 SP 受限 6「榴弹工具包」系统]）、**6 项 FS 核心奖励**（含「远征背负架」`repcap +1`）、**11 部完整牌照骨架**（四大巨头 4 部：IPS-N `罗伯茨`、SSC `粉蝶`、HORUS `锈蚀怪`、HA `晴信`；FS 7 部：`赫里沃德`、`希科克`、`洪`、`凯利`、`莫雷拉`、`奥克利`、`萨拉迪尔`），以及 **25 件武器**（含 2 件核心内建武器「战旗长矛」「VK1 金刚杵」、2 件多形态武器「橡木棍加农炮」「马车霰弹枪」与可变伤害「捕兽人 DMR」）、**40 项系统**（含 4 台 NHP 与 4 架无人机）与 **4 件武器改装**（破片子母弹、助推小火箭、瞬跃密钥、超压膛线）。
+- **规则引擎联动与同名骨架隔离**：
+  - `assets/js/app.js` 的 `licenseOf()`、`itemAvailable()` 与 `assets/js/compendium.js` 的 `getFormalLicenseRanks()` 升级为优先按 `license_id` 精确匹配，确保 FS 标准牌照骨架 `凯利（mf_sr_kelly）` 与《阈限空间》MO&S 变体骨架 `凯利（mf_ls_kelly，霍利迪变体）` 100% 隔离、牌照装备零串扰。
+  - `assets/js/app.js` 的 `makeStatCtx()` 接入 SSC 粉蝶骨架特征「指挥/控制网络」，自动为所有已部署无人机的回避与电子防御实时叠加机甲 `系统（SYS）` 属性值。
+  - 顺带修复 `assets/js/ux-upgrades.js` 中 `collectLimitedTrackers()` 对已缩放系统/武器二次调用 `limitedTags()` 导致实战速查卡工程受限次数重复叠加的缺陷。
+- **纯文字图鉴排版**：原书不含机甲立绘插图，全书 11 部骨架在「📖 机甲图鉴」中自动启用纯文字军工规格书 UI（`.mc-stage-text.is-editorial`，零占位图），并全部标注精确中文 PDF 页码与完整 I–III 级牌照装备清单。

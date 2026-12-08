@@ -90,7 +90,7 @@ var p = fixture(), m = p.mechs[0];
 test("Dead Rings bundle: AF maker, 3 tags, 3 conditions, 10 pilot gear, 5 talents, 16 CBs, 11 frames, Book #21", () => {
 	assert.equal(run("D.manufacturers.length"), 16);
 	assert.equal(run("D.frames.length"), 208);
-	assert.equal(run("D.frame_books.length"), 26);
+	assert.equal(run("D.frame_books.length"), 27);
 	assert.equal(run(`(() => {
 		const drFrames = D.frames.filter(f => f.pack === '死环实地指南');
 		const stdFrames = drFrames.filter(f => !f.variant_of);

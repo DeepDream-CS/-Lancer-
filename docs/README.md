@@ -2,7 +2,7 @@
 
 [返回项目说明](../README.md) · [开发约定](../CLAUDE.md) · [打开车卡器](../index.html)
 
-更新日期：2026-12-06。以下路径均指正式项目，命令默认从项目根目录执行；脚本在 `assets/js/`、样式在 `assets/css/`、机甲立绘在 `assets/img/`，网页入口是根目录 `index.html`。
+更新日期：2026-12-09。以下路径均指正式项目，命令默认从项目根目录执行；脚本在 `assets/js/`、样式在 `assets/css/`、机甲立绘在 `assets/img/`，网页入口是根目录 `index.html`。
 
 ## 文档索引
 
@@ -24,7 +24,7 @@
 
 | 文档 | 用途与范围 |
 |---|---|
-| [界面与交互改进](UI-UX.md) | 按日期记录布局、查询、地图、多模式、异域奖励、模块化正式扩展（至第 26 本）、扩展展示库（3 册）与全量机甲图鉴双形态 UI 演进 |
+| [界面与交互改进](UI-UX.md) | 按日期记录布局、查询、地图、多模式、异域奖励、模块化正式扩展（至第 27 本）、扩展展示库（3 册）、全维度筛选排序与全量机甲图鉴双形态 UI 演进 |
 
 ### Foundry VTT
 
@@ -40,8 +40,8 @@
 
 ## 数据维护入口
 
-- **模块化正式扩展数据源**（`source/expansions/`）：除 `all-expansions.js` 与 `professional-licenses.js` 外，11 部独立扩展包（星际公司、特尔克机甲、阈限空间、GMS 危机核心、姆费卡内、死环、格林父子、扎莱夫斯基、奥德翁、新狂野西部、第六之声）由各自 `tools/build-*.js` 生成 `assets/js/*-data.js`，书目页码登记于 `assets/js/frame-books.js`。
-- **异域奖励、展示库与机甲图鉴**：异域奖励源位于 `source/exotics/`（`node tools/build-exotics.js` → 18 册 154 项）；非车卡展示库源位于 `source/showcase/`（`node tools/build-showcase.js` → 3 册 55 台机甲）；正式机甲 219 张去背透明 PNG 存放于 `assets/img/compendium/` 并由 `tools/extract-compendium-art.js` 同步至 `assets/js/compendium-art.js`。
+- **模块化正式扩展数据源**（`source/expansions/`）：除 `all-expansions.js` 与 `professional-licenses.js` 外，12 部独立扩展包（星际公司、特尔克机甲、阈限空间、GMS 危机核心、姆费卡内、死环、格林父子、扎莱夫斯基、奥德翁、新狂野西部、第六之声、短环带实地指南）由各自 `tools/build-*.js` 生成 `assets/js/*-data.js`，书目页码登记于 `assets/js/frame-books.js`。
+- **异域奖励、展示库与机甲图鉴**：异域奖励源位于 `source/exotics/`（`node tools/build-exotics.js` → 18 册 154 项）；非车卡展示库源位于 `source/showcase/`（`node tools/build-showcase.js` → 3 册 55 台机甲）；正式机甲 220 张去背透明 PNG 存放于 `assets/img/compendium/` 并由 `tools/extract-compendium-art.js` 同步至 `assets/js/compendium-art.js`。
 - [FAQ 数据与许可](../source/faq/README.md)：英文固定版本、中文译文和独立构建方式。
 - [装备风味文本](../source/lore/README.md)：中文段落、来源、页码、缺项与构建方式。
 - [NPC 原书资料与结构化数据](../source/npc/README.md)：NPC 库的来源；NPC 构筑用的职业 / 模板数据如何解析、生成，已确认与待核对的原文写法。

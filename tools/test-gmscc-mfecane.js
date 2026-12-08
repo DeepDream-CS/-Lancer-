@@ -106,7 +106,7 @@ var p = fixture(), m = p.mechs[0];
 
 test("GMS Crisis Core bundle: Denali Everest variant + 11 LL0 weapons + 4 LL0 systems, Book #19", () => {
 	assert.equal(run("D.frames.length"), 208);
-	assert.equal(run("D.frame_books.length"), 26);
+	assert.equal(run("D.frame_books.length"), 27);
 	assert.equal(run("D.manufacturers.length"), 16);
 	assert.equal(run(`(() => {
 		const f = FRAMES.mf_gmscc_denali;

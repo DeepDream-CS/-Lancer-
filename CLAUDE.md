@@ -15,13 +15,13 @@
 | 文件 | 作用 |
 |---|---|
 | `assets/js/`、`assets/css/`、`assets/img/` | 网页资源统一收纳；生成器、测试与页面均引用此处，根目录不保留重复资源；`assets/img/compendium/` 存放 220 张正式机甲去背透明 PNG，`assets/img/showcase/` 存放 3 册展示库官方原画 |
-| `index.html` | 页面骨架；脚本顺序：`data.js → intercorp-data.js → tmt-data.js → liminal-space-data.js → gms-crisis-core-data.js → mfecane-data.js → dead-rings-data.js → grimm-sons-data.js → wfz-data.js → odeon-data.js → new-wild-west-data.js → sixth-voice-data.js → frame-books.js → exotics-data.js → showcase-data.js → compendium-art.js → equipment-lore.js → wizard.js → cardexport.js → rules.js → glossary.js → ui.js → system-library.js → faq-data.js → faq.js → frame-catalog.js → battlemap.js → lore-codex.js → exotics.js → showcase.js → compendium.js → ux-upgrades.js → app.js → foundry-export.js`；之后是判定速查（`damage-reference.js`）、更新公告（`announcements.js`）、`npc-data.js → npc-library.js`（NPC 库）、`npc-classes.js → npc-builder.js`（NPC 构筑） |
+| `index.html` | 页面骨架；脚本顺序：`data.js → intercorp-data.js → tmt-data.js → liminal-space-data.js → gms-crisis-core-data.js → mfecane-data.js → dead-rings-data.js → grimm-sons-data.js → wfz-data.js → odeon-data.js → new-wild-west-data.js → sixth-voice-data.js → short-rim-data.js → frame-books.js → exotics-data.js → showcase-data.js → compendium-art.js → equipment-lore.js → wizard.js → cardexport.js → rules.js → glossary.js → ui.js → system-library.js → faq-data.js → faq.js → frame-catalog.js → battlemap.js → lore-codex.js → exotics.js → showcase.js → compendium.js → ux-upgrades.js → app.js → foundry-export.js`；之后是判定速查（`damage-reference.js`）、更新公告（`announcements.js`）、`npc-data.js → npc-library.js`（NPC 库）、`npc-classes.js → npc-builder.js`（NPC 构筑） |
 | `assets/js/data.js` | **生成文件，不要手改**。由 `tools/build-data.js` 生成（含核心规则与 `all-expansions.js` / 专业牌照） |
-| `assets/js/*-data.js`（11 部模块化正式扩展） | **生成文件，不要手改**。`intercorp-data.js`、`tmt-data.js`、`liminal-space-data.js`、`gms-crisis-core-data.js`、`mfecane-data.js`、`dead-rings-data.js`、`grimm-sons-data.js`、`wfz-data.js`、`odeon-data.js`、`new-wild-west-data.js`、`sixth-voice-data.js`，按序并入 `window.LANCER_DATA` |
-| `assets/js/frame-books.js` | 全部 255 部正式骨架所属 26 本规则书的元信息、来源层级、书目映射与原书页码 |
+| `assets/js/*-data.js`（12 部模块化正式扩展） | **生成文件，不要手改**。`intercorp-data.js`、`tmt-data.js`、`liminal-space-data.js`、`gms-crisis-core-data.js`、`mfecane-data.js`、`dead-rings-data.js`、`grimm-sons-data.js`、`wfz-data.js`、`odeon-data.js`、`new-wild-west-data.js`、`sixth-voice-data.js`、`short-rim-data.js`，按序并入 `window.LANCER_DATA` |
+| `assets/js/frame-books.js` | 全部 266 部正式骨架所属 27 本规则书的元信息、来源层级、书目映射与原书页码 |
 | `assets/js/exotics-data.js` / `assets/js/exotics.js` / `assets/css/exotics.css` | **数据由 `tools/build-exotics.js` 生成，不要手改**；独立「④ 异域奖励」页签，收录 18 册（6 官方 + 12 第三方）共 154 项异域条目 |
 | `assets/js/showcase-data.js` / `assets/js/showcase.js` / `assets/css/showcase.css` | **数据由 `tools/build-showcase.js` 生成，不要手改**；独立只读「✦ 扩展展示库」（3 册、55 台机甲），与 `window.LANCER_DATA` 完全隔离 |
-| `assets/js/compendium-art.js` / `assets/js/compendium.js` / `assets/css/compendium.css` | 独立只读「📖 机甲图鉴」（汇总 29 册 310 部机甲，双形态有图画廊/纯文字规格书 UI）；`compendium-art.js` 登记 220 部正式车卡有图机甲的去背透明 PNG 路径与尺寸元数据 |
+| `assets/js/compendium-art.js` / `assets/js/compendium.js` / `assets/css/compendium.css` | 独立只读「📖 机甲图鉴」（汇总 30 册 321 部机甲，双形态有图画廊/纯文字规格书 UI）；`compendium-art.js` 登记 220 部正式车卡有图机甲的去背透明 PNG 路径与尺寸元数据 |
 | `assets/js/lore-codex.js` / `assets/css/lore-codex.css` | 世界观与风味典藏双栏阅读器（含牌照连读合集与 GMS T-1/T-2/T-3 系列去重） |
 | `assets/js/ux-upgrades.js` / `assets/css/ux-upgrades.css` | 顶栏分区、`Ctrl+K` 全局速查、可视化选装弹窗、实战速查卡与本地战局计数器（`lancer-play-state-v1`） |
 | `assets/js/equipment-lore.js` | **生成文件，不要手改**。风味文本独立数据，由 `tools/build-equipment-lore.js` 生成 |
@@ -47,7 +47,7 @@
 | `source/i18n/{en,zh}/` | 自译：键为 `id.字段路径`，英文相同的条目共用译文 |
 | `source/core-v35-overrides.json` | v3.5 译名与术语覆盖层 |
 | `source/expansions/all-expansions.js` | 早期扩展内容（PDF 与截图转录，原文即中文），由 `build-data.js` 编入 `assets/js/data.js` |
-| `source/expansions/<book>/`（11 部模块化正式扩展源） | `intercorp.js`、`tmt/`、`liminal-space/`、`gms-crisis-core.js`、`mfecane.js`、`dead-rings/`、`grimm-sons/`、`waffenfabrik-zalewski/`、`odeon/`、`new-wild-west/`、`sixth-voice/`，由对应 `tools/build-*.js` 独立生成 `assets/js/*-data.js` |
+| `source/expansions/<book>/`（12 部模块化正式扩展源） | `intercorp.js`、`tmt/`、`liminal-space/`、`gms-crisis-core.js`、`mfecane.js`、`dead-rings/`、`grimm-sons/`、`waffenfabrik-zalewski/`、`odeon/`、`new-wild-west/`、`sixth-voice/`、`short-rim/`，由对应 `tools/build-*.js` 独立生成 `assets/js/*-data.js` |
 | `source/expansions/professional-licenses.js` | 专业牌照（见 `docs/PROFESSIONAL-LICENSES.md`） |
 | `source/exotics/` | 异域奖励源数据（`packs.js` + 18 册数据源），由 `tools/build-exotics.js` 生成 `assets/js/exotics-data.js` |
 | `source/showcase/` | 非车卡展示库源数据（`books.js` + `stellar-codex/`、`iridia/`、`thy-hubris-manifest/`），由 `tools/build-showcase.js` 生成 `assets/js/showcase-data.js` |
@@ -79,7 +79,7 @@ FAQ 使用独立流水线：`node tools/build-faq.js` 读取保留的上游快�
 - 武器改装放在 `mods`，用 `allowed_types` / `allowed_sizes` / `restricted_types` / `restricted_sizes` 限制（`restricted_types` 按「武器至少具有一种非禁用类型」判定，兼容远近双类型武器）；`stack_tags: true` 表示同名数值标签相加（如超巨质量模块的击退 +1）。特殊限制武器可标 `no_mods`、`no_core_bonus`、`no_attack`、`no_bonus_damage`。
 - 新规则术语（变体骨架、高效、无形等）写在 `rules`，会出现在术语库和相关骨架的「扩展规则说明」。
 - 特殊机制需要代码支持时，在骨架或核心奖励上加字段并在 assets/js/app.js / assets/js/rules.js 处理。现有例子：`no_grit_hp`、`no_cb_stack`、`no_eng_limited_bonus`、`mod_sp_min`、`removed_tags`、`counts_as_exotic: false`、`cb_ext_superheavy_mounting`、`cb_kkca_private_tutor`（`talentBudget`）、`cb_kkca_signature_move`（机甲字段 `signature`，`signatureDiscount`）、`cb_piof_curveball`（榴弹系统受限次数 +2）、`mf_ext_viceroy`、`mf_ext_tagetes`（`fusilier`）、`cb_wfz_aftermarket_mod`（可移除 1 项骨架特征）、`cb_ode_blinkspace_arsenal`（备用挂载位）、`cb_ode_swan_song`（豁免上限 18）、`mf_ode_clio`（主/副装重 +1 SP）、`mf_ode_stetind`（极简空挂点 + SP 分配器）、`cb_nww_broken_smartfire`（指定挂载位获智能）、`mm_sv_ripper_mod`（`removed_tags: ["tg_ap"]`）。需要指定对象的核心奖励在 `loadoutChecks` 里加未指定的报错。
-- **模块化正式扩展架构**：新增正式规则书优先按独立模块写入 `source/expansions/<slug>/` + `tools/build-<slug>.js` → `assets/js/<slug>-data.js`（在页面启动时注入 `window.LANCER_DATA` 与 `window.LANCER_DATA.zh`，不改动 `assets/js/data.js` 既有基线），并在 `index.html`、`assets/js/frame-books.js`、配套 `tools/test-<slug>.js` 以及既有断言测试中登记；若新变体骨架与已有标准骨架重名（如《第六之声》`mf_sv_subutai` 与《特尔克机甲》`bnf_subutai` 同名「速不台」），`app.js` 的 `FRAME_BY_NAME` 强制标准骨架优先于变体骨架，确保牌照查找与 `weaponOrigin()` 来源标注不冲突。
+- **模块化正式扩展架构**：新增正式规则书优先按独立模块写入 `source/expansions/<slug>/` + `tools/build-<slug>.js` → `assets/js/<slug>-data.js`（在页面启动时注入 `window.LANCER_DATA` 与 `window.LANCER_DATA.zh`，不改动 `assets/js/data.js` 既有基线），并在 `index.html`、`assets/js/frame-books.js`、`assets/js/ui.js`（`ITEM_PACK_TO_BOOK`）、配套 `tools/test-<slug>.js` 以及既有断言测试中登记；牌照装备建议统一填写精确 `license_id`（`app.js` 的 `licenseOf`/`itemAvailable` 与 `compendium.js` 的 `getFormalLicenseRanks` 均优先按 `license_id` 解析，且 `FRAME_BY_NAME` 强制标准骨架优先于变体骨架，确保《第六之声》`mf_sv_subutai` vs 《特尔克》`bnf_subutai`、《短环带》`mf_sr_kelly` vs 《阈限空间》`mf_ls_kelly` 等同名骨架零冲突共存）。
 - 新增内容后更新 `tools/test-rules.js`、`tools/test-compendium.js`、`tools/test-exotics.js`、`tools/test-foundry-export.js` 及各扩展测试中的全局总数断言，并为新机制加专项回归检查；id 不能和已有条目重复（有专门检查）。
 
 ## 术语高亮
@@ -112,8 +112,9 @@ node tools/build-wfz.js / test-wfz.js                     # 《扎莱夫斯基�
 node tools/build-odeon.js / test-odeon.js                 # 《奥德翁实地指南 V1.5》构建与测试
 node tools/build-new-wild-west.js / test-new-wild-west.js # 《新狂野西部 V1.1.10》构建与测试
 node tools/build-sixth-voice.js / test-sixth-voice.js     # 《第六之声》构建与测试
+node tools/build-short-rim.js / test-short-rim.js         # 《短环带实地指南 V2.1.1》构建与测试
 node tools/build-showcase.js / test-showcase.js           # 「扩展展示库」（3 册 55 台机甲）构建与隔离测试
-node tools/extract-compendium-art.js / test-compendium.js # 机甲图鉴 220 张正式去背立绘索引与全量 310 机甲渲染测试
+node tools/extract-compendium-art.js / test-compendium.js # 机甲图鉴 220 张正式去背立绘索引与全量 321 机甲渲染测试
 node tools/test-system-library.js   # 系统库浏览器检查（需本机 Playwright / Edge）
 node tools/i18n-missing.js          # 自译缺项
 node tools/build-lcp.js             # Foundry 核心包与扩展包（dist/fvtt/）及核对表 docs/FVTT-LCP-*.md

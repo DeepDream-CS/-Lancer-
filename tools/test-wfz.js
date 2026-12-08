@@ -90,7 +90,7 @@ var p = fixture(), m = p.mechs[0];
 test("Wa.Zal bundle: WA.ZAL maker, Serjeant talent, 6 CBs, 17 frames (12 std + 5 var), 21W/47S/9M, Book #23", () => {
 	assert.equal(run("D.manufacturers.length"), 16);
 	assert.equal(run("D.frames.length"), 208);
-	assert.equal(run("D.frame_books.length"), 26);
+	assert.equal(run("D.frame_books.length"), 27);
 	assert.deepEqual({ ...run(`(() => {
 		const mk = D.manufacturers.find(m => m.id === 'WA.ZAL');
 		const wfzFrames = D.frames.filter(f => f.book_id === 'waffenfabrik_zalewski');

@@ -38,6 +38,7 @@ function createRuntime(saved) {
 		"assets/js/odeon-data.js",
 		"assets/js/new-wild-west-data.js",
 		"assets/js/sixth-voice-data.js",
+		"assets/js/short-rim-data.js",
 		"assets/js/frame-books.js",
 		"assets/js/exotics-data.js",
 		"assets/js/equipment-lore.js",
@@ -83,9 +84,9 @@ var p = fixture(), m = p.mechs[0];
 `);
 
 test("Odeon bundle: PPMC & AZAI makers, Rhythm tag, Entranced ext_rule, 7 std gear, 2 talents, 12 CBs, 19 frames, 40W/69S/3M, 18 exotics", () => {
-	assert.equal(run("D.manufacturers.length"), 19);
-	assert.equal(run("D.frames.length"), 255);
-	assert.equal(run("D.frame_books.length"), 26);
+	assert.equal(run("D.manufacturers.length"), 20);
+	assert.equal(run("D.frames.length"), 266);
+	assert.equal(run("D.frame_books.length"), 27);
 	assert.deepEqual({ ...run(`(() => {
 		const odeFrames = D.frames.filter(f => f.book_id === 'odeon');
 		const std = odeFrames.filter(f => !f.variant_of);

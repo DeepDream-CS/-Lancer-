@@ -172,6 +172,7 @@ function itemAvailable(p, it, m = null) {
 	if (!it.source) return false;
 	if (it.source === "GMS" && !it.license_level) return true;
 	if(it.professional_license) return professionalLicenseRank(p,it.professional_license) >= it.license_level;
+	if (it.license_id && FRAMES[it.license_id]) return (p.licenses[it.license_id] || 0) >= (it.license_level || 0);
 	return licenseRank(p, it.license) >= (it.license_level || 0);
 }
 // 变体骨架（扩展）沿用标准骨架的牌照：标准骨架牌照 II 即可使用；埃弗勒斯的变体人人可用
@@ -536,7 +537,7 @@ function itemHoverText(it) {
 	const restr = modRestrictionsText(it);
 	return hoverPlain(`${[tagsPlain(SYSTEMS[it.id] ? systemTags(it) : it.tags), restr].filter(Boolean).join(" · ")}<br>${it.effect || ""}${actsHtml(it)}`);
 }
-const licenseOf = it => (it.license && it.license !== "GMS" ? FRAME_BY_NAME[nk(it.license).toLowerCase()] : null);
+const licenseOf = it => (it.license_id && FRAMES[it.license_id] ? FRAMES[it.license_id] : (it.license && it.license !== "GMS" ? FRAME_BY_NAME[nk(it.license).toLowerCase()] : null));
 function licenseContents(p, f) {
 	const rank = p.licenses[f.id] || 0;
 	const items = [...D.weapons, ...D.systems, ...D.mods].filter(it => it.source && licenseOf(it) === f);
@@ -661,6 +662,7 @@ let STAT_CTX = {}; // 当前机甲数值，用于展开可展开物数值里的 
 function makeStatCtx(p, m, st = mechStats(p, m)) {
 	if (!st) return {};
 	const maxBonus = id => Math.max(0, ...buildBonuses(p, m).filter(b => b.id === id).map(b => Number(b.val) || 0));
+	const sulphurSys = mechHasTrait(m, "指挥/控制网络") ? (p.hase?.sys || 0) : 0;
 	return {
 		...st,
 		grit: LV(p.ll).grit,
@@ -668,9 +670,9 @@ function makeStatCtx(p, m, st = mechStats(p, m)) {
 		deployable_hp: staticBonus(p, m, "deployable_hp"),
 		drone_armor: staticBonus(p, m, "drone_armor"),
 		deployable_armor: staticBonus(p, m, "deployable_armor"),
-		drone_evasion: staticBonus(p, m, "drone_evasion"),
+		drone_evasion: staticBonus(p, m, "drone_evasion") + sulphurSys,
 		deployable_evasion: staticBonus(p, m, "deployable_evasion"),
-		drone_edef: staticBonus(p, m, "drone_edef"),
+		drone_edef: staticBonus(p, m, "drone_edef") + sulphurSys,
 		drone_min_evasion: maxBonus("drone_min_evasion"),
 		drone_min_edef: maxBonus("drone_min_edef"),
 		deployable_min_armor: maxBonus("deployable_min_armor"),

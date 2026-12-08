@@ -1,6 +1,6 @@
 "use strict";
 // 📖 机甲图鉴（Lancer Mech Compendium）独立全量阅览模块
-// 统一聚合全库全部机甲（255 部正式规则书机甲 + 55 部扩展展示库机甲 = 310 部 · 29 本书目），纯只读阅览，绝不改动正式车卡数据与角色存档。
+// 统一聚合全库全部机甲（266 部正式规则书机甲 + 55 部扩展展示库机甲 = 321 部 · 30 本书目），纯只读阅览，绝不改动正式车卡数据与角色存档。
 // 为「有官方立绘机甲」与「纯文字档案机甲」分别提供两套独立设计的 UI 体系（画册双栏展台 / 军工战术规格书头图，以及独立的目录条目与总览卡片），杜绝无图留白。
 
 const mcState = {
@@ -387,7 +387,7 @@ function mcBuildCatalog() {
 		const seen = new Set();
 		const candidates = [
 			...(formalLicIndex.get("id:" + baseFrame.id) || []),
-			...(formalLicIndex.get("nm:" + mcNormalizeKey(baseFrame.name)) || []),
+			...(formalLicIndex.get("nm:" + mcNormalizeKey(baseFrame.name)) || []).filter(e => !e.it.license_id || e.it.license_id === baseFrame.id),
 		];
 		for (const e of candidates) {
 			if (seen.has(e.it.id)) continue;
@@ -408,7 +408,7 @@ function mcBuildCatalog() {
 	const bookById = {};
 	const entries = [];
 
-	// 1. 注册全部 23 本正式书目
+	// 1. 注册全部正式书目
 	for (const bk of data.frame_books || []) {
 		const rec = {
 			id: bk.id,
@@ -1814,7 +1814,7 @@ function renderCompendium() {
 	if (!filtered.length) {
 		const heavyReq = (mcState.mounts || []).filter(x => x === "Heavy").length;
 		const emptyHint = heavyReq >= 2
-			? "当前全库 310 台机甲中尚无天然自带 2 个及以上常规重型挂载点的机甲（部分骨架如《奥德翁》克利俄可经特性在主/副位安装重型，或配合核心奖励获得额外挂载）。"
+			? `当前全库 ${cat.stats.total} 台机甲中尚无天然自带 2 个及以上常规重型挂载点的机甲（部分骨架如《奥德翁》克利俄可经特性在主/副位安装重型，或配合核心奖励获得额外挂载）。`
 			: "可以清空关键词，或调整书目、厂商、定位、挂载点与图文筛选。";
 		bodyHtml = `
 		<div class="mc-empty">
