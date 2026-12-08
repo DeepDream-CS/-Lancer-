@@ -401,8 +401,12 @@ pre.sheet { overflow-wrap:anywhere; }
 .wt-filters { display: contents; }
 .wt-scroll { flex: 1 0 auto; min-height: min(70vh, 520px); max-height: calc(100vh - 32px); overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
 .wt-toolbar { padding: 10px 12px; gap: 8px 10px; }
-.wt-toolbar .filter-field { flex: 0 1 140px; }
-.wt-toolbar .search-field { flex: 1 1 220px; }
+.wt-toolbar .filter-field { flex: 0 1 132px; }
+.wt-toolbar .search-field { flex: 1 1 210px; }
+.wt-tag-host { flex: 1 0 100%; width: 100%; }
+.sl-mod-compat { flex: 1 0 100%; width: 100%; display: flex; flex-wrap: wrap; align-items: end; gap: 8px 10px; padding-top: 7px; margin-top: 2px; border-top: 1px dashed rgba(182, 141, 242, 0.32); }
+.sl-mod-compat .mf-label { align-self: center; color: #d8c6f7; }
+.sl-mod-compat .filter-field { flex: 0 1 150px; }
 .wt-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.6; }
 .wt-table th { position: sticky; top: 0; z-index: 1; background: var(--panel2); color: var(--accent2); text-align: left; font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .wt-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }

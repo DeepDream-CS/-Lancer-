@@ -11,6 +11,12 @@ const mcState = {
 	role: "",
 	artMode: "all", // "all" | "art" | "text"
 	licType: "", // "" | "standard" | "variant" | "special"
+	mounts: [], // e.g. ["Heavy", "Heavy"] or ["Main", "Flex"]
+	mountExact: false, // false = 至少包含, true = 完全一致
+	sizes: [], // e.g. ["0.5", "1"]
+	flags: [], // e.g. ["armor2", "efficient"]
+	sort: "", // "" | "hp_desc" | "speed_desc" ...
+	advOpen: false,
 	groupBy: "book", // "book" | "maker"
 	viewMode: "split", // "split" | "grid"
 	selectedId: "",
@@ -663,9 +669,14 @@ function mcBuildCatalog() {
 		}
 	}
 
-	// 预构建搜索索引（含名称、书目、特性、核心系统、全部牌照装备与风味文本）
+	// 预构建搜索索引（含名称、书目、特性、核心系统、全部牌照装备与风味文本）与内建武器数量
 	for (const e of entries) {
 		const cs = e.core_system || {};
+		const intWepSeen = new Set();
+		for (const x of [...(cs.integrated_items || []), ...(e.traits || []).flatMap(t => t.integrated_items || [])]) {
+			if (x?.kind === "weapon") intWepSeen.add(x.it?.id || x.it?.name || Math.random());
+		}
+		e.integratedWeaponCount = intWepSeen.size;
 		const licParts = e.licenseData?.kind === "license"
 			? [1, 2, 3].flatMap(r => e.licenseData.ranks[r].flatMap(({ it }) => [
 				mcItemZhName(it), it.name, mcStripHtml(it.effect), mcStripHtml(it.on_attack), mcStripHtml(it.on_hit), mcStripHtml(it.on_crit), mcItemLoreText(it),
@@ -727,11 +738,19 @@ function mcMatches(e, words) {
 	if (mcState.artMode === "art" && !e.hasArt) return false;
 	if (mcState.artMode === "text" && e.hasArt) return false;
 	if (mcState.licType && e.licType !== mcState.licType) return false;
+	if (mcState.mounts?.length && typeof mountsMatchFilter === "function" && !mountsMatchFilter(e.mounts, e.integratedWeaponCount || 0, mcState.mounts, !!mcState.mountExact)) return false;
+	if (typeof frameAdvancedMatches === "function" && !frameAdvancedMatches(e.stats, !!e.core_system?.efficient, mcState.sizes, mcState.flags)) return false;
 	if (words.length && !words.every(w => e.searchHay.includes(w))) return false;
 	return true;
 }
 function mcHasActiveFilters() {
-	return !!(mcState.q.trim() || mcState.bookGroup || mcState.bookId || mcState.maker || mcState.role || mcState.artMode !== "all" || mcState.licType);
+	return !!(mcState.q.trim() || mcState.bookGroup || mcState.bookId || mcState.maker || mcState.role || mcState.artMode !== "all" || mcState.licType || (mcState.mounts && mcState.mounts.length) || (mcState.sizes && mcState.sizes.length) || (mcState.flags && mcState.flags.length) || mcState.sort);
+}
+function mcFilterAndSort(cat, words) {
+	const raw = cat.entries.filter(e => mcMatches(e, words));
+	return (mcState.sort && typeof sortFramesBy === "function")
+		? sortFramesBy(raw, mcState.sort, e => e.stats, e => e.mounts, e => e.zh_name)
+		: raw;
 }
 
 // ---------- 通用规则子组件渲染（动作 / 可展开物 / 弹药 / 装备卡） ----------
@@ -1402,18 +1421,24 @@ function mcRenderRosterItem(e, activeUid) {
 	const s = e.stats || {}, on = e.uid === activeUid;
 	const lineageShort = e.base_frame_zh ? `↳ ${e.base_frame_zh}变体` : e.licType === "special" ? "◈ 通用/备用" : "✦ 独立牌照";
 	const rolesTxt = (e.mechtype || []).length ? (e.mechtype || []).map(r => MC_ROLE_ZH[r] || r).join("/") : "未指定（测试版）";
+	const sortMet = mcState.sort && typeof frameSortMetric === "function" ? frameSortMetric(s, e.mounts, mcState.sort) : null;
+	const sortBadgeHtml = sortMet ? `<span class="fc-sort-pill">${mcEsc(sortMet.text)}</span>` : "";
+	const mountBadgesHtml = mcState.mounts?.length
+		? `<span class="mc-roster-mounts">${(e.mounts || []).map(mt => `<span>${mcEsc(MC_MOUNT_SHORT[mt] || mt)}</span>`).join("")}${e.integratedWeaponCount ? `<span class="is-integ">内建${e.integratedWeaponCount > 1 ? `×${e.integratedWeaponCount}` : ""}</span>` : ""}</span>`
+		: "";
 
 	if (e.hasArt) {
 		return `
 		<button type="button" class="mc-roster-item is-illustrated ${on ? "on" : ""}" style="--maker:${mcEsc(e.maker_color)}" data-mc="selectFrame" data-uid="${mcEsc(e.uid)}" aria-pressed="${on}">
 			<span class="mc-roster-thumb ${e.art.hasAlpha ? "is-alpha" : "is-plate"}"><img src="${mcEsc(e.art.path)}" alt="" loading="lazy"></span>
 			<span class="mc-roster-info">
-				<span class="mc-roster-title"><b>${mcEsc(e.zh_name)}</b>${e.en_name ? `<small>${mcEsc(e.en_name)}</small>` : ""}</span>
+				<span class="mc-roster-title"><b>${mcEsc(e.zh_name)}</b>${e.en_name ? `<small>${mcEsc(e.en_name)}</small>` : ""}${sortBadgeHtml}</span>
 				<span class="mc-roster-sub">
 					<span>${mcEsc(rolesTxt)}</span>
 					<span>${mcEsc(lineageShort)}</span>
 				</span>
 				<span class="mc-roster-stats">大小 ${mcEsc(mcSizeText(s.size))} · HP ${s.hp} · 速度 ${s.speed} · SP ${s.sp}</span>
+				${mountBadgesHtml}
 			</span>
 		</button>`;
 	}
@@ -1423,7 +1448,7 @@ function mcRenderRosterItem(e, activeUid) {
 	<button type="button" class="mc-roster-item is-editorial ${on ? "on" : ""}" style="--maker:${mcEsc(e.maker_color)}" data-mc="selectFrame" data-uid="${mcEsc(e.uid)}" aria-pressed="${on}">
 		<span class="mc-roster-ed-top">
 			<span class="mc-roster-ed-name"><b>${mcEsc(e.zh_name)}</b>${e.en_name ? `<small>${mcEsc(e.en_name)}</small>` : ""}</span>
-			<span class="mc-roster-ed-size">大小 ${mcEsc(mcSizeText(s.size))}</span>
+			${sortBadgeHtml || `<span class="mc-roster-ed-size">大小 ${mcEsc(mcSizeText(s.size))}</span>`}
 		</span>
 		<span class="mc-roster-sub">
 			<span class="mc-roster-ed-mfr">${mcEsc(e.source)}</span>
@@ -1431,10 +1456,19 @@ function mcRenderRosterItem(e, activeUid) {
 			<span>${mcEsc(lineageShort)}</span>
 		</span>
 		<span class="mc-roster-stats">HP ${s.hp} · 装甲 ${s.armor} · 回避 ${s.evasion} · 速度 ${s.speed} · 感应 ${s.sensor_range} · SP ${s.sp}</span>
+		${mountBadgesHtml}
 	</button>`;
 }
 
 function mcRenderRoster(filtered, activeUid, cat) {
+	if (mcState.sort && typeof FRAME_SORT_OPTS !== "undefined") {
+		const sortLabel = (FRAME_SORT_OPTS.find(([k]) => k === mcState.sort) || ["", ""])[1];
+		return `
+		<div class="mc-roster-group">
+			<div class="mc-roster-group-h" style="--maker:#6ec1e4">按「${mcEsc(sortLabel)}」排序<span>${filtered.length} 部</span></div>
+			<div class="mc-roster-list">${filtered.map(e => mcRenderRosterItem(e, activeUid)).join("")}</div>
+		</div>`;
+	}
 	if (mcState.groupBy === "maker") {
 		return cat.makers.map(mk => {
 			const rows = filtered.filter(e => e.source === mk.id);
@@ -1606,7 +1640,7 @@ function renderCompendium() {
 	}
 
 	const words = mcSearchWords();
-	const filtered = cat.entries.filter(e => mcMatches(e, words));
+	const filtered = mcFilterAndSort(cat, words);
 	if (filtered.length && !filtered.some(e => e.uid === mcState.selectedId)) {
 		mcState.selectedId = filtered[0].uid;
 	}
@@ -1749,31 +1783,43 @@ function renderCompendium() {
 					<option value="special" ${mcState.licType === "special" ? "selected" : ""}>GMS 通用 / 备用</option>
 				</select>
 			</label>
+			${typeof FRAME_SORT_OPTS !== "undefined" ? `<label class="mc-select-inline">排序
+				<select data-mc-sel="sort">
+					${FRAME_SORT_OPTS.map(([v, t]) => `<option value="${mcEsc(v)}" ${mcState.sort === v ? "selected" : ""}>${mcEsc(t)}</option>`).join("")}
+				</select>
+			</label>` : ""}
 			<div class="mc-seg" role="group" aria-label="图文筛选">
 				<button type="button" class="${mcState.artMode === "all" ? "on" : ""}" data-mc="artMode" data-val="all">全部</button>
 				<button type="button" class="${mcState.artMode === "art" ? "on" : ""}" data-mc="artMode" data-val="art">有立绘</button>
 				<button type="button" class="${mcState.artMode === "text" ? "on" : ""}" data-mc="artMode" data-val="text">纯文字</button>
 			</div>
 			<div class="mc-seg" role="group" aria-label="目录分组">
-				<button type="button" class="${mcState.groupBy === "book" ? "on" : ""}" data-mc="groupBy" data-val="book">按书本</button>
-				<button type="button" class="${mcState.groupBy === "maker" ? "on" : ""}" data-mc="groupBy" data-val="maker">按厂商</button>
+				<button type="button" class="${!mcState.sort && mcState.groupBy === "book" ? "on" : ""}" data-mc="groupBy" data-val="book">按书本</button>
+				<button type="button" class="${!mcState.sort && mcState.groupBy === "maker" ? "on" : ""}" data-mc="groupBy" data-val="maker">按厂商</button>
 			</div>
 			<div class="mc-seg" role="group" aria-label="视图模式">
 				<button type="button" class="${mcState.viewMode === "split" ? "on" : ""}" data-mc="viewMode" data-val="split">双栏精读</button>
 				<button type="button" class="${mcState.viewMode === "grid" ? "on" : ""}" data-mc="viewMode" data-val="grid">卡片总览</button>
 			</div>
+			${typeof frameAdvFilterBarHtml === "function" ? (() => { const n = (mcState.sizes?.length || 0) + (mcState.flags?.length || 0); const open = !!(mcState.advOpen || n); return `<button type="button" class="flt-adv-toggle${n ? " is-on" : ""}" data-mc="advToggle" aria-expanded="${open}">体型/属性${n ? ` (${n})` : ""} ${open ? "▴" : "▾"}</button>`; })() : ""}
 			${mcHasActiveFilters() ? `<button type="button" class="mc-btn" data-mc="resetAll">重置</button>` : ""}
 			<span class="mc-match-count" role="status">命中 <b>${filtered.length}</b> / ${cat.stats.total}</span>
 		</div>
+		${typeof mountFilterBarHtml === "function" ? `<div class="mc-mount-filter-host">${mountFilterBarHtml(mcState.mounts, mcState.mountExact, "data-mc", "is-mc")}</div>` : ""}
+		${typeof frameAdvFilterBarHtml === "function" && (mcState.advOpen || (mcState.sizes?.length || 0) + (mcState.flags?.length || 0) > 0) ? `<div class="mc-mount-filter-host">${frameAdvFilterBarHtml(mcState.sizes, mcState.flags, "data-mc", "is-mc")}</div>` : ""}
 	</div>`;
 
 	// 4. 主体区域
 	let bodyHtml = "";
 	if (!filtered.length) {
+		const heavyReq = (mcState.mounts || []).filter(x => x === "Heavy").length;
+		const emptyHint = heavyReq >= 2
+			? "当前全库 310 台机甲中尚无天然自带 2 个及以上常规重型挂载点的机甲（部分骨架如《奥德翁》克利俄可经特性在主/副位安装重型，或配合核心奖励获得额外挂载）。"
+			: "可以清空关键词，或调整书目、厂商、定位、挂载点与图文筛选。";
 		bodyHtml = `
 		<div class="mc-empty">
 			<b>没有符合筛选条件的机甲</b>
-			<p>可以清空关键词，或切换书目、厂商、定位与图文筛选。</p>
+			<p>${emptyHint}</p>
 			<button type="button" class="mc-btn is-primary" data-mc="resetAll">重置全部筛选</button>
 		</div>`;
 	} else if (mcState.viewMode === "grid") {
@@ -1816,7 +1862,7 @@ function mcUpdateActiveDossier(opts = {}) {
 	}
 	const cat = mcBuildCatalog();
 	const words = mcSearchWords();
-	const filtered = cat.entries.filter(e => mcMatches(e, words));
+	const filtered = mcFilterAndSort(cat, words);
 	if (!filtered.length) return mcRerender(opts);
 	if (!filtered.some(e => e.uid === mcState.selectedId)) mcState.selectedId = filtered[0].uid;
 	const active = filtered.find(e => e.uid === mcState.selectedId) || filtered[0];
@@ -1954,6 +2000,7 @@ if (typeof document !== "undefined") {
 				break;
 			case "groupBy":
 				mcState.groupBy = el.dataset.val === "maker" ? "maker" : "book";
+				mcState.sort = "";
 				mcRerender({ resetRosterScroll: true });
 				break;
 			case "viewMode":
@@ -1964,6 +2011,52 @@ if (typeof document !== "undefined") {
 				mcState.q = "";
 				mcRerender({ resetRosterScroll: true });
 				break;
+			case "mountAdd":
+				if (el.dataset.val) {
+					mcState.mounts = [...(mcState.mounts || []), el.dataset.val];
+					mcRerender({ resetRosterScroll: true });
+				}
+				break;
+			case "mountDel": {
+				const idx = Number(el.dataset.idx);
+				if (Number.isInteger(idx) && idx >= 0) {
+					mcState.mounts = (mcState.mounts || []).filter((_, i) => i !== idx);
+					mcRerender({ resetRosterScroll: true });
+				}
+				break;
+			}
+			case "mountMode":
+				mcState.mountExact = el.dataset.val === "exact";
+				mcRerender({ resetRosterScroll: true });
+				break;
+			case "mountClear":
+				mcState.mounts = [];
+				mcState.mountExact = false;
+				mcRerender({ resetRosterScroll: true });
+				break;
+			case "advToggle":
+				mcState.advOpen = !mcState.advOpen;
+				mcRerender();
+				break;
+			case "sizeToggle":
+				if (el.dataset.val) {
+					const cur = mcState.sizes || [];
+					mcState.sizes = cur.includes(el.dataset.val) ? cur.filter(x => x !== el.dataset.val) : [...cur, el.dataset.val];
+					mcRerender({ resetRosterScroll: true });
+				}
+				break;
+			case "flagToggle":
+				if (el.dataset.val) {
+					const cur = mcState.flags || [];
+					mcState.flags = cur.includes(el.dataset.val) ? cur.filter(x => x !== el.dataset.val) : [...cur, el.dataset.val];
+					mcRerender({ resetRosterScroll: true });
+				}
+				break;
+			case "advClear":
+				mcState.sizes = [];
+				mcState.flags = [];
+				mcRerender({ resetRosterScroll: true });
+				break;
 			case "resetAll":
 				mcState.q = "";
 				mcState.bookGroup = "";
@@ -1972,6 +2065,12 @@ if (typeof document !== "undefined") {
 				mcState.role = "";
 				mcState.artMode = "all";
 				mcState.licType = "";
+				mcState.mounts = [];
+				mcState.mountExact = false;
+				mcState.sizes = [];
+				mcState.flags = [];
+				mcState.sort = "";
+				mcState.advOpen = false;
 				mcState.licRank = 0;
 				mcRerender({ resetRosterScroll: true });
 				break;

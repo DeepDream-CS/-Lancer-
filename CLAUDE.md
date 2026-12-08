@@ -14,14 +14,14 @@
 
 | 文件 | 作用 |
 |---|---|
-| `assets/js/`、`assets/css/`、`assets/img/` | 网页资源统一收纳；生成器、测试与页面均引用此处，根目录不保留重复资源；`assets/img/compendium/` 存放 219 张正式机甲去背透明 PNG，`assets/img/showcase/` 存放 3 册展示库官方原画 |
+| `assets/js/`、`assets/css/`、`assets/img/` | 网页资源统一收纳；生成器、测试与页面均引用此处，根目录不保留重复资源；`assets/img/compendium/` 存放 220 张正式机甲去背透明 PNG，`assets/img/showcase/` 存放 3 册展示库官方原画 |
 | `index.html` | 页面骨架；脚本顺序：`data.js → intercorp-data.js → tmt-data.js → liminal-space-data.js → gms-crisis-core-data.js → mfecane-data.js → dead-rings-data.js → grimm-sons-data.js → wfz-data.js → odeon-data.js → new-wild-west-data.js → sixth-voice-data.js → frame-books.js → exotics-data.js → showcase-data.js → compendium-art.js → equipment-lore.js → wizard.js → cardexport.js → rules.js → glossary.js → ui.js → system-library.js → faq-data.js → faq.js → frame-catalog.js → battlemap.js → lore-codex.js → exotics.js → showcase.js → compendium.js → ux-upgrades.js → app.js → foundry-export.js`；之后是判定速查（`damage-reference.js`）、更新公告（`announcements.js`）、`npc-data.js → npc-library.js`（NPC 库）、`npc-classes.js → npc-builder.js`（NPC 构筑） |
 | `assets/js/data.js` | **生成文件，不要手改**。由 `tools/build-data.js` 生成（含核心规则与 `all-expansions.js` / 专业牌照） |
 | `assets/js/*-data.js`（11 部模块化正式扩展） | **生成文件，不要手改**。`intercorp-data.js`、`tmt-data.js`、`liminal-space-data.js`、`gms-crisis-core-data.js`、`mfecane-data.js`、`dead-rings-data.js`、`grimm-sons-data.js`、`wfz-data.js`、`odeon-data.js`、`new-wild-west-data.js`、`sixth-voice-data.js`，按序并入 `window.LANCER_DATA` |
 | `assets/js/frame-books.js` | 全部 255 部正式骨架所属 26 本规则书的元信息、来源层级、书目映射与原书页码 |
 | `assets/js/exotics-data.js` / `assets/js/exotics.js` / `assets/css/exotics.css` | **数据由 `tools/build-exotics.js` 生成，不要手改**；独立「④ 异域奖励」页签，收录 18 册（6 官方 + 12 第三方）共 154 项异域条目 |
 | `assets/js/showcase-data.js` / `assets/js/showcase.js` / `assets/css/showcase.css` | **数据由 `tools/build-showcase.js` 生成，不要手改**；独立只读「✦ 扩展展示库」（3 册、55 台机甲），与 `window.LANCER_DATA` 完全隔离 |
-| `assets/js/compendium-art.js` / `assets/js/compendium.js` / `assets/css/compendium.css` | 独立只读「📖 机甲图鉴」（汇总 29 册 310 部机甲，双形态有图画廊/纯文字规格书 UI）；`compendium-art.js` 登记 219 部正式车卡有图机甲的去背透明 PNG 路径与尺寸元数据 |
+| `assets/js/compendium-art.js` / `assets/js/compendium.js` / `assets/css/compendium.css` | 独立只读「📖 机甲图鉴」（汇总 29 册 310 部机甲，双形态有图画廊/纯文字规格书 UI）；`compendium-art.js` 登记 220 部正式车卡有图机甲的去背透明 PNG 路径与尺寸元数据 |
 | `assets/js/lore-codex.js` / `assets/css/lore-codex.css` | 世界观与风味典藏双栏阅读器（含牌照连读合集与 GMS T-1/T-2/T-3 系列去重） |
 | `assets/js/ux-upgrades.js` / `assets/css/ux-upgrades.css` | 顶栏分区、`Ctrl+K` 全局速查、可视化选装弹窗、实战速查卡与本地战局计数器（`lancer-play-state-v1`） |
 | `assets/js/equipment-lore.js` | **生成文件，不要手改**。风味文本独立数据，由 `tools/build-equipment-lore.js` 生成 |
@@ -113,7 +113,7 @@ node tools/build-odeon.js / test-odeon.js                 # 《奥德翁实地�
 node tools/build-new-wild-west.js / test-new-wild-west.js # 《新狂野西部 V1.1.10》构建与测试
 node tools/build-sixth-voice.js / test-sixth-voice.js     # 《第六之声》构建与测试
 node tools/build-showcase.js / test-showcase.js           # 「扩展展示库」（3 册 55 台机甲）构建与隔离测试
-node tools/extract-compendium-art.js / test-compendium.js # 机甲图鉴 219 张正式去背立绘索引与全量 310 机甲渲染测试
+node tools/extract-compendium-art.js / test-compendium.js # 机甲图鉴 220 张正式去背立绘索引与全量 310 机甲渲染测试
 node tools/test-system-library.js   # 系统库浏览器检查（需本机 Playwright / Edge）
 node tools/i18n-missing.js          # 自译缺项
 node tools/build-lcp.js             # Foundry 核心包与扩展包（dist/fvtt/）及核对表 docs/FVTT-LCP-*.md

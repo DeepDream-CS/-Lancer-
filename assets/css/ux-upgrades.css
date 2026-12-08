@@ -751,10 +751,18 @@ dialog.ux-dialog::backdrop {
 	border-bottom: 1px solid var(--line);
 }
 .ux-dlg-toolbar .search-field {
-	flex: 1 1 220px;
+	flex: 1 1 200px;
 }
 .ux-dlg-toolbar .filter-field {
-	flex: 0 1 138px;
+	flex: 0 1 128px;
+}
+.ep-tag-host {
+	flex: 1 0 100%;
+	width: 100%;
+}
+.ep-tag-host .tag-filter-bar {
+	padding-top: 6px;
+	margin-top: 2px;
 }
 .ux-dlg-body {
 	flex: 1 1 auto;

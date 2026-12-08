@@ -409,20 +409,26 @@ function equipPickerCandidates(pk, p, m) {
 		const curId = sst.slots[pk.slotIdx]?.w || "";
 		const curSp = curId && WEAPONS[curId] ? (WEAPONS[curId].sp || 0) : 0;
 		const noMelee = mechHasTrait(m, "无机械手");
-		return allWeapons().filter(w => {
+		const list = allWeapons().filter(w => {
 			if (!w.source && !w.talent_item) return false; // 内建武器不能装入普通挂载点
 			if (!acc.includes(w.mount)) return false;
-			if (noMelee && w.id !== curId && mechWeaponTypes(w, m).includes("Melee")) return false;
+			if (noMelee && w.id !== curId && weaponAllTypes(w, m).includes("Melee")) return false;
 			if (pk.size && w.mount !== pk.size) return false;
-			if (pk.type && !mechWeaponTypes(w, m).includes(pk.type)) return false;
+			if (pk.type && !weaponAllTypes(w, m).includes(pk.type)) return false;
 			const o = weaponOrigin(w);
 			if (pk.src === "ext" ? !w.ext : pk.src === "core" ? (w.ext || w.exotic) : pk.src && o.key !== pk.src) return false;
+			if (typeof weaponMatchesExtraFilters === "function" && !weaponMatchesExtraFilters(w, pk)) return false;
 			if (pk.avail && !(itemAvailable(p, w) || w.id === curId)) return false;
 			if (pk.fitSp && (w.sp || 0) - curSp > spRem) return false;
 			if (!words.length) return true;
-			const hay = `${plain("item", w)} ${w.name} ${o.text} ${T.mount[w.mount] || ""} ${T.wtype[w.type] || ""} ${tagsPlain(w.tags)} ${stripHtml(weaponEffectHtml(w))}`.toLocaleLowerCase();
+			const allTagsTxt = tagsPlain([...(w.tags || []), ...(w.profiles || []).flatMap(pf => pf.tags || [])]);
+			const bkTxt = typeof itemBookLabel === "function" && typeof itemBookId === "function" ? itemBookLabel(itemBookId(w)) : "";
+			const hay = `${plain("item", w)} ${w.name} ${o.text} ${bkTxt} ${T.mount[w.mount] || ""} ${weaponAllTypes(w, m).map(t => T.wtype[t] || t).join(" ")} ${allTagsTxt} ${stripHtml(weaponEffectHtml(w))}`.toLocaleLowerCase();
 			return words.every(wd => hay.includes(wd));
 		});
+		return pk.sort && typeof sortWeaponsList === "function"
+			? sortWeaponsList(list, pk.sort, (a, b) => plain("item", a).localeCompare(plain("item", b), "zh"))
+			: list;
 	}
 
 	if (pk.mode === "mod" || pk.mode === "mod2" || pk.mode === "intMod" || pk.mode === "intMod2") {
@@ -437,33 +443,44 @@ function equipPickerCandidates(pk, p, m) {
 		const otherId = isSecond ? (sl.mod || "") : (sl.mod2 || "");
 		const effSp = md => cw.mod_sp_discount ? Math.max(cw.mod_sp_min ?? 1, (md.sp || 0) - cw.mod_sp_discount) : (md.sp || 0);
 		const curSp = curId && MODS[curId] ? effSp(MODS[curId]) : 0;
-		return allMods().filter(md => {
+		const list = allMods().filter(md => {
 			if (!canModify(cw, md, mt, m)) return false;
 			if (otherId && md.id === otherId) return false;
 			const o = systemLibraryOrigin(md);
+			if (pk.sp !== "" && (pk.sp === "4+" ? effSp(md) < 4 : effSp(md) !== Number(pk.sp))) return false;
 			if (pk.src === "ext" ? !md.ext : pk.src === "core" ? (md.ext || md.exotic) : pk.src && o.key !== pk.src) return false;
+			if (typeof systemMatchesExtraFilters === "function" && !systemMatchesExtraFilters(md, pk)) return false;
 			if (pk.avail && !(itemAvailable(p, md, m) || md.id === curId)) return false;
 			if (pk.fitSp && effSp(md) - curSp > spRem) return false;
 			if (!words.length) return true;
-			const hay = `${plain("item", md)} ${md.name} ${o.text} ${tagsPlain(md.tags)} ${modRestrictionsText(md)} ${stripHtml(md.effect)}`.toLocaleLowerCase();
+			const bkTxt = typeof itemBookLabel === "function" && typeof itemBookId === "function" ? itemBookLabel(itemBookId(md)) : "";
+			const hay = `${plain("item", md)} ${md.name} ${o.text} ${bkTxt} ${tagsPlain(md.tags)} ${modRestrictionsText(md)} ${stripHtml(md.effect)}`.toLocaleLowerCase();
 			return words.every(wd => hay.includes(wd));
 		});
+		return pk.sort && typeof sortSystemsList === "function"
+			? sortSystemsList(list, pk.sort, (a, b) => plain("item", a).localeCompare(plain("item", b), "zh"))
+			: list;
 	}
 
 	if (pk.mode === "system") {
-		return allSystems().filter(s => {
+		const list = allSystems().filter(s => {
 			if (!s.source && !s.talent_item) return false; // 骨架内建系统不可手动装入
 			const o = systemLibraryOrigin(s);
 			if (pk.type && !systemLibraryTypes(s).includes(pk.type)) return false;
 			if (pk.activation && !systemLibraryActivations(s).includes(pk.activation)) return false;
 			if (pk.sp !== "" && (pk.sp === "4+" ? (s.sp || 0) < 4 : (s.sp || 0) !== Number(pk.sp))) return false;
 			if (pk.src === "ext" ? !s.ext : pk.src === "core" ? (s.ext || s.exotic) : pk.src && o.key !== pk.src) return false;
+			if (typeof systemMatchesExtraFilters === "function" && !systemMatchesExtraFilters(s, pk)) return false;
 			if (pk.avail && !itemAvailable(p, s)) return false;
 			if (pk.fitSp && (s.sp || 0) > spRem) return false;
 			if (!words.length) return true;
-			const hay = `${systemSearchText(s)} ${o.text} ${systemLibraryActivations(s).map(a => ACT[a] || a).join(" ")} ${stripHtml(actsHtml(s))}`.toLocaleLowerCase();
+			const bkTxt = typeof itemBookLabel === "function" && typeof itemBookId === "function" ? itemBookLabel(itemBookId(s)) : "";
+			const hay = `${systemSearchText(s)} ${o.text} ${bkTxt} ${systemLibraryActivations(s).map(a => ACT[a] || a).join(" ")} ${stripHtml(actsHtml(s))}`.toLocaleLowerCase();
 			return words.every(wd => hay.includes(wd));
 		});
+		return pk.sort && typeof sortSystemsList === "function"
+			? sortSystemsList(list, pk.sort, (a, b) => plain("item", a).localeCompare(plain("item", b), "zh"))
+			: list;
 	}
 	return [];
 }
@@ -552,12 +569,24 @@ function ensureEquipPickerDialog() {
 		renderEquipPickerList();
 	});
 	dlg.addEventListener("click", e => {
+		const epAct = e.target.closest("[data-ep-act]");
+		if (epAct && uxState.picker) {
+			const act = epAct.dataset.epAct, val = epAct.dataset.val;
+			const pk = uxState.picker;
+			pk.tags = pk.tags || [];
+			pk.excl = pk.excl || [];
+			if (act === "tagToggle" && val) pk.tags = pk.tags.includes(val) ? pk.tags.filter(x => x !== val) : [...pk.tags, val];
+			if (act === "exclToggle" && val) pk.excl = pk.excl.includes(val) ? pk.excl.filter(x => x !== val) : [...pk.excl, val];
+			if (act === "tagClear") { pk.tags = []; pk.excl = []; }
+			renderEquipPicker();
+			return;
+		}
 		const btn = e.target.closest("[data-ep]");
 		if (!btn) return;
 		const act = btn.dataset.ep;
 		if (act === "close") return closeEquipPicker();
 		if (act === "reset" && uxState.picker) {
-			Object.assign(uxState.picker, { q: "", size: "", type: "", src: "", activation: "", sp: "", avail: true, fitSp: false });
+			Object.assign(uxState.picker, { q: "", size: "", type: "", dmg: "", rangeType: "", src: "", book: "", tier: "", activation: "", sp: "", sort: "", tags: [], excl: [], avail: true, fitSp: false });
 			renderEquipPicker();
 			return;
 		}
@@ -569,7 +598,7 @@ function ensureEquipPickerDialog() {
 }
 
 function openEquipPicker(opts) {
-	uxState.picker = { q: "", size: "", type: "", src: "", activation: "", sp: "", avail: true, fitSp: false, ...opts };
+	uxState.picker = { q: "", size: "", type: "", dmg: "", rangeType: "", src: "", book: "", tier: "", activation: "", sp: "", sort: "", tags: [], excl: [], avail: true, fitSp: false, ...opts };
 	const dlg = ensureEquipPickerDialog();
 	if (!dlg) return;
 	renderEquipPicker();
@@ -605,15 +634,22 @@ function renderEquipPicker() {
 		const curId = sst.slots[pk.slotIdx]?.w || "";
 		titleEl.textContent = `为「${T.mount[mt?.type] || mt?.type || ""}挂载点 · 槽位 ${pk.slotIdx + 1}」选装武器`;
 		subEl.textContent = `允许尺寸：${acc.map(x => T.mount[x] || x).join(" / ")} · 可实时预览射程、伤害、标签与完整效果`;
-		const types = [...new Set(D.weapons.filter(w => acc.includes(w.mount)).map(w => w.type))];
-		tbEl.innerHTML = `<label class="search-field"><span>搜索武器</span><input type="search" data-ep="q" value="${esc(pk.q)}" placeholder="名称、牌照、标签或效果关键词"></label>` +
+		const types = [...new Set(allWeapons().filter(w => acc.includes(w.mount)).flatMap(w => weaponAllTypes(w, m)))];
+		const poolWeps = allWeapons().filter(w => (w.source || w.talent_item) && acc.includes(w.mount));
+		const pickerWepTags = typeof WEAPON_TAG_CHIPS !== "undefined" ? WEAPON_TAG_CHIPS.filter(c => !["tg_inaccurate", "tg_unique", "tg_limited"].includes(c.key)) : [];
+		tbEl.innerHTML = `<label class="search-field"><span>搜索武器</span><input type="search" data-ep="q" value="${esc(pk.q)}" placeholder="名称、牌照、规则书、标签或效果（空格多词）"></label>` +
 			(acc.length > 1 ? sel("size", "尺寸", [["", "全部允许尺寸"], ...acc.map(x => [x, T.mount[x] || x])]) : "") +
-			sel("type", "武器类型", [["", "全部类型"], ...types.map(t => [t, T.wtype[t] || t])]) +
+			sel("type", "武器类型", [["", "全部类型"], ...types.map(t => [t, T.wtype[t] || (t === "???" ? "特殊" : t)])]) +
+			(typeof WEAPON_DMG_OPTS !== "undefined" ? sel("dmg", "伤害", WEAPON_DMG_OPTS) : "") +
+			(typeof WEAPON_RANGE_OPTS !== "undefined" ? sel("rangeType", "射程/范围", WEAPON_RANGE_OPTS) : "") +
 			sel("src", "来源", [["", "全部来源"], ["GMS", "GMS"], ...MAKERS.slice(1).map(mk => [mk, makerName(mk)]), ["talent", "天赋"], ["core", "核心规则书"], ["ext", "扩展"], ["exotic_official", "异域（官方模组）"], ["exotic_3p", "异域（第三方）"]]) +
+			(typeof itemBookSelectOptions === "function" ? `<label class="filter-field"><span>规则书</span><select data-ep="book">${itemBookSelectOptions(poolWeps, pk.book || "")}</select></label>` : "") +
+			(typeof WEAPON_SORT_OPTS !== "undefined" ? sel("sort", "排序", WEAPON_SORT_OPTS.filter(([k]) => !["size_asc", "size_desc"].includes(k))) : "") +
 			`<label class="chk"><input type="checkbox" data-ep="avail" ${pk.avail ? "checked" : ""}>只看已解锁</label>` +
 			`<label class="chk"><input type="checkbox" data-ep="fitSp" ${pk.fitSp ? "checked" : ""}>剩余 SP 足够</label>` +
 			(curId ? `<button type="button" data-ep="clearSlot" class="danger">清空槽位</button>` : "") +
-			`<button type="button" data-ep="reset">重置</button>`;
+			`<button type="button" data-ep="reset">重置</button>` +
+			(typeof tagChipBarHtml === "function" ? `<div class="ep-tag-host">${tagChipBarHtml("武器标签", pickerWepTags, WEAPON_EXCL_CHIPS, pk.tags, pk.excl, "data-ep-act", "is-ep")}</div>` : "");
 	} else if (pk.mode === "mod" || pk.mode === "mod2" || pk.mode === "intMod" || pk.mode === "intMod2") {
 		const isInt = pk.mode === "intMod" || pk.mode === "intMod2";
 		const isSecond = pk.mode === "mod2" || pk.mode === "intMod2";
@@ -621,25 +657,45 @@ function renderEquipPicker() {
 		const sl = isInt ? integratedSlotState(m, pk.weaponId) : (mt ? (slotState(m, mt.key).slots[pk.slotIdx] || {}) : {});
 		const w = isInt ? WEAPONS[pk.weaponId] : WEAPONS[sl.w];
 		const curId = isSecond ? (sl.mod2 || "") : (sl.mod || "");
+		const modTagChips = [
+			{ key: "tg_ai", label: "AI / NHP" },
+			{ key: "tg_limited", label: "受限" },
+			{ key: "tg_heat_self", label: "自热" },
+			{ key: "tg_unique", label: "独特" },
+			{ key: "tg_ode_rhythm", label: "节拍" },
+		];
+		const modExclChips = [
+			{ key: "tg_limited", label: "非受限" },
+			{ key: "tg_heat_self", label: "非自热" },
+		];
 		titleEl.textContent = `为「${w ? plain("item", w) : "武器"}」选装${isSecond ? "第二模组" : "武器模块"}`;
 		subEl.textContent = `已自动过滤所有不适用于该武器类型/尺寸的模块${w?.mod_sp_discount ? `（模组减免：各模组 -${w.mod_sp_discount} SP，最低 ${w.mod_sp_min ?? 1} SP）` : isSecond ? "（附加设备导轨：正常支付 SP）" : ""}`;
-		tbEl.innerHTML = `<label class="search-field"><span>搜索模块</span><input type="search" data-ep="q" value="${esc(pk.q)}" placeholder="模块名称、标签或效果"></label>` +
+		tbEl.innerHTML = `<label class="search-field"><span>搜索模块</span><input type="search" data-ep="q" value="${esc(pk.q)}" placeholder="模块名称、规则书、标签或效果（空格多词）"></label>` +
+			sel("sp", "SP", [["", "全部 SP"], ["0", "0 SP"], ["1", "1 SP"], ["2", "2 SP"], ["3", "3 SP"], ["4+", "4+ SP"]]) +
 			sel("src", "来源", [["", "全部来源"], ...MAKERS.map(mk => [mk, makerName(mk)]), ["core", "核心规则书"], ["ext", "扩展"], ["exotic_official", "异域（官方模组）"], ["exotic_3p", "异域（第三方）"]]) +
+			(typeof itemBookSelectOptions === "function" ? `<label class="filter-field"><span>规则书</span><select data-ep="book">${itemBookSelectOptions(allMods(), pk.book || "")}</select></label>` : "") +
+			(typeof SYSTEM_SORT_OPTS !== "undefined" ? sel("sort", "排序", SYSTEM_SORT_OPTS) : "") +
 			`<label class="chk"><input type="checkbox" data-ep="avail" ${pk.avail ? "checked" : ""}>只看已解锁</label>` +
 			`<label class="chk"><input type="checkbox" data-ep="fitSp" ${pk.fitSp ? "checked" : ""}>剩余 SP 足够</label>` +
 			(curId ? `<button type="button" data-ep="clearSlot" class="danger">卸下当前模块</button>` : "") +
-			`<button type="button" data-ep="reset">重置</button>`;
+			`<button type="button" data-ep="reset">重置</button>` +
+			(typeof tagChipBarHtml === "function" ? `<div class="ep-tag-host">${tagChipBarHtml("模块标签", modTagChips, modExclChips, pk.tags, pk.excl, "data-ep-act", "is-ep")}</div>` : "");
 	} else {
+		const pickerSysTags = typeof SYSTEM_TAG_CHIPS !== "undefined" ? SYSTEM_TAG_CHIPS.filter(c => !["tg_unique", "tg_indestructible", "tg_danger_zone", "tg_ode_rhythm"].includes(c.key)) : [];
 		titleEl.textContent = `安装机甲系统 · ${m.name || "当前机甲"}`;
 		subEl.textContent = "可连续安装或移除多个系统，顶栏 SP 与 AI 数量实时更新";
-		tbEl.innerHTML = `<label class="search-field"><span>搜索系统</span><input type="search" data-ep="q" value="${esc(pk.q)}" placeholder="名称、标签、牌照或效果关键词"></label>` +
+		tbEl.innerHTML = `<label class="search-field"><span>搜索系统</span><input type="search" data-ep="q" value="${esc(pk.q)}" placeholder="名称、标签、规则书、牌照或效果（空格多词）"></label>` +
 			sel("type", "类别", [["", "全部类别"], ...Object.entries(SYSTEM_LIBRARY_TYPES).filter(([k]) => k !== "Mod")]) +
 			sel("activation", "动作", [["", "全部动作"], ...["Quick", "Full", "Protocol", "Reaction", "Free", "Quick Tech", "Full Tech", "Invade"].map(a => [a, ACT[a]]), ["Passive", "被动/其他"]]) +
 			sel("sp", "SP", [["", "全部 SP"], ["0", "0 SP"], ["1", "1 SP"], ["2", "2 SP"], ["3", "3 SP"], ["4+", "4+ SP"]]) +
 			sel("src", "来源", [["", "全部来源"], ...MAKERS.map(mk => [mk, makerName(mk)]), ["talent", "天赋"], ["core", "核心规则书"], ["ext", "扩展"], ["exotic_official", "异域（官方模组）"], ["exotic_3p", "异域（第三方）"]]) +
+			(typeof itemBookSelectOptions === "function" ? `<label class="filter-field"><span>规则书</span><select data-ep="book">${itemBookSelectOptions(allSystems().filter(s => s.source || s.talent_item), pk.book || "")}</select></label>` : "") +
+			(typeof ITEM_TIER_OPTS !== "undefined" ? sel("tier", "牌照等级", ITEM_TIER_OPTS) : "") +
+			(typeof SYSTEM_SORT_OPTS !== "undefined" ? sel("sort", "排序", SYSTEM_SORT_OPTS) : "") +
 			`<label class="chk"><input type="checkbox" data-ep="avail" ${pk.avail ? "checked" : ""}>只看已解锁</label>` +
 			`<label class="chk"><input type="checkbox" data-ep="fitSp" ${pk.fitSp ? "checked" : ""}>剩余 SP 足够</label>` +
-			`<button type="button" data-ep="reset">重置</button>`;
+			`<button type="button" data-ep="reset">重置</button>` +
+			(typeof tagChipBarHtml === "function" ? `<div class="ep-tag-host">${tagChipBarHtml("系统标签", pickerSysTags, SYSTEM_EXCL_CHIPS, pk.tags, pk.excl, "data-ep-act", "is-ep")}</div>` : "");
 	}
 	renderEquipPickerList();
 }

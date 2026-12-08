@@ -298,6 +298,45 @@ test("Compendium tab bypasses wizard/pageIntro and verifies key specialized mech
 	assert.equal(lbHtml.includes("id=\"mcLightbox\""), true);
 	assert.equal(lbHtml.includes("mf_blackbeard.png"), true);
 	run("mcState.lightboxId = '';");
+
+	// 9. 图鉴可重复挂载点筛选（含 2 主、2 重、超重、内建与完全一致切换）
+	run("mcState.mounts = ['Main', 'Main']; mcState.mountExact = false;");
+	assert.equal(run("mcBuildCatalog().entries.filter(e => mcMatches(e, [])).length"), 32);
+	const m2Html = run("renderCompendium()");
+	assert.equal(m2Html.includes("mc-mount-filter-host"), true);
+	assert.equal(m2Html.includes("×2"), true);
+	assert.equal(m2Html.includes("mc-roster-mounts"), true);
+
+	run("mcState.mounts = ['Heavy', 'Heavy']; mcState.mountExact = false;");
+	assert.equal(run("mcBuildCatalog().entries.filter(e => mcMatches(e, [])).length"), 0);
+	assert.equal(run("renderCompendium()").includes("2 个及以上常规重型挂载点"), true);
+
+	run("mcState.mounts = ['Superheavy']; mcState.mountExact = false;");
+	assert.deepEqual(JSON.parse(run("JSON.stringify(mcBuildCatalog().entries.filter(e => mcMatches(e, [])).map(e => e.uid))")), ["formal:mf_nww_details"]);
+
+	run("mcState.mounts = ['Flex', 'Flex', 'Flex', 'Flex']; mcState.mountExact = false;");
+	assert.deepEqual(JSON.parse(run("JSON.stringify(mcBuildCatalog().entries.filter(e => mcMatches(e, [])).map(e => e.uid))")), ["sc:sc_mf_unicorn"]);
+
+	run("mcState.mounts = ['Main', 'Main']; mcState.mountExact = true;");
+	assert.equal(run("mcBuildCatalog().entries.filter(e => mcMatches(e, [])).every(e => e.mounts.length === 2 && e.mounts.every(x => x === 'Main'))"), true);
+
+	run("mcState.mounts = ['Heavy', 'Integrated']; mcState.mountExact = false;");
+	const hiUids = JSON.parse(run("JSON.stringify(mcBuildCatalog().entries.filter(e => mcMatches(e, [])).map(e => e.uid))"));
+	assert.equal(hiUids.includes("formal:mf_ext_caliban"), true);
+	assert.equal(hiUids.includes("formal:mf_standard_pattern_i_everest"), false);
+	run("mcState.mounts = []; mcState.mountExact = false;");
+
+	// 10. 图鉴体型多选、属性速筛与数值排序
+	run("mcState.sizes = ['0.5', '3']; mcState.flags = ['efficient'];");
+	const advUids = JSON.parse(run("JSON.stringify(mcFilterAndSort(mcBuildCatalog(), []).map(e => ({ s: e.stats.size, eff: !!e.core_system?.efficient })))"));
+	assert.equal(advUids.length > 0 && advUids.every(x => (x.s === 0.5 || x.s === 3) && x.eff), true);
+	run("mcState.sizes = []; mcState.flags = []; mcState.sort = 'speed_desc';");
+	const speedSorted = JSON.parse(run("JSON.stringify(mcFilterAndSort(mcBuildCatalog(), []).slice(0, 5).map(e => e.stats.speed))"));
+	assert.equal(speedSorted[0] >= speedSorted[1] && speedSorted[1] >= speedSorted[4], true);
+	const sortedRender = run("renderCompendium()");
+	assert.equal(sortedRender.includes("按「速度 高→低」排序"), true);
+	assert.equal(sortedRender.includes("fc-sort-pill"), true);
+	run("mcState.sort = ''; mcState.advOpen = false;");
 });
 
 console.log(`\ntest-compendium：${passed} 项检查全部通过`);

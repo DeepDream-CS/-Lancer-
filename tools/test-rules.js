@@ -461,4 +461,143 @@ test('Frame rulebook subdivision: all 255 frames mapped to 26 books with filter,
   })()`), 'frame book mapping and UI filters');
 });
 
+test('Frame repeatable mount filter: contains, exact multiset, duplicate counts & integrated weapons',()=>{
+  assert(run(`(()=>{
+    p=fixture(3);
+    const reset=()=>{ uiState.frame={q:'',maker:'',role:'',src:'',book:'',groupBy:'maker',unlocked:false,mounts:[],mountExact:false}; };
+    reset();
+    // 1. 重复点选 2 个主挂载点（至少包含 vs 完全一致）
+    uiState.frame.mounts=['Main','Main'];
+    const twoMainContains=D.frames.filter(f=>frameMatches(f,p));
+    uiState.frame.mountExact=true;
+    const twoMainExact=D.frames.filter(f=>frameMatches(f,p));
+    // 2. 重复点选 2 个重型挂载点（当前全库 0 台，触发提示文案）
+    uiState.frame.mounts=['Heavy','Heavy']; uiState.frame.mountExact=false;
+    const twoHeavy=D.frames.filter(f=>frameMatches(f,p));
+    const twoHeavyHtml=frameCatalogList(p);
+    // 3. 超重型挂载点（仅 Details）
+    uiState.frame.mounts=['Superheavy'];
+    const shIds=D.frames.filter(f=>frameMatches(f,p)).map(f=>f.id);
+    // 4. 重复点选 2 个副/副（仅紫棘）
+    uiState.frame.mounts=['Aux/Aux','Aux/Aux'];
+    const twoAuxIds=D.frames.filter(f=>frameMatches(f,p)).map(f=>f.id);
+    // 5. 重型 + 内建武器组合，以及仅选重型完全一致仍包含卡利班（内建武器不占常规挂点）
+    uiState.frame.mounts=['Heavy','Integrated']; uiState.frame.mountExact=false;
+    const heavyIntIds=D.frames.filter(f=>frameMatches(f,p)).map(f=>f.id);
+    uiState.frame.mounts=['Heavy']; uiState.frame.mountExact=true;
+    const onlyHeavyIds=D.frames.filter(f=>frameMatches(f,p)).map(f=>f.id);
+    // 6. 工具栏 HTML 包含全部 7 个挂载点按钮、×2 计数与模式切换
+    uiState.frame.mounts=['Heavy','Heavy']; uiState.frame.mountExact=false;
+    const barHtml=frameToolbar();
+    const activeOk=frameFilterActive();
+    reset();
+    return twoMainContains.length===23 && twoMainContains.some(f=>f.id==='mf_barbarossa') && !twoMainContains.some(f=>f.id==='mf_standard_pattern_i_everest') &&
+      twoMainExact.length===2 && !twoMainExact.some(f=>f.id==='mf_barbarossa') &&
+      twoHeavy.length===0 && twoHeavyHtml.includes('2 个及以上常规重型挂载点') &&
+      shIds.length===1 && shIds[0]==='mf_nww_details' &&
+      twoAuxIds.length===1 &&
+      heavyIntIds.includes('mf_ext_caliban') && heavyIntIds.includes('mf_sherman') && !heavyIntIds.includes('mf_standard_pattern_i_everest') &&
+      onlyHeavyIds.includes('mf_ext_caliban') && !onlyHeavyIds.includes('mf_standard_pattern_i_everest') &&
+      activeOk && barHtml.includes('+ 灵活') && barHtml.includes('+ 超重') && barHtml.includes('+ 内建') && barHtml.includes('×2') && barHtml.includes('完全一致');
+  })()`), 'repeatable frame mount filter check');
+});
+
+test('Comprehensive filters: Frame size/stat/sort, 100% itemBookId, Weapon Table, System Library & Equipment Pickers',()=>{
+  assert(run(`(()=>{
+    p=fixture(6); db.ignoreLimits=true;
+    // 1. Frame size (OR), flags (AND), sort & ranked HTML
+    const resetF=()=>{ uiState.frame={q:'',maker:'',role:'',src:'',book:'',groupBy:'maker',unlocked:false,mounts:[],mountExact:false,sizes:[],flags:[],sort:'',advOpen:false}; };
+    resetF();
+    uiState.frame.sizes=['0.5','3'];
+    const szList=D.frames.filter(f=>frameMatches(f,p));
+    const szOk=szList.length===58 && szList.every(f=>f.stats.size===0.5||f.stats.size===3);
+    resetF();
+    uiState.frame.flags=['armor2','efficient'];
+    const flList=D.frames.filter(f=>frameMatches(f,p));
+    const flOk=flList.length>0 && flList.every(f=>f.stats.armor>=2 && f.core_system?.efficient);
+    resetF();
+    uiState.frame.flags=['sensor10','techPos'];
+    const hackList=D.frames.filter(f=>frameMatches(f,p));
+    const hackOk=hackList.length>0 && hackList.every(f=>f.stats.sensor_range>=10 && f.stats.tech_attack>=1);
+    resetF();
+    uiState.frame.sort='speed_desc';
+    const sortedHtml=frameCatalogList(p);
+    const sortedArr=sortFramesBy(D.frames,'speed_desc',f=>f.stats,f=>f.mounts,f=>frameName(f));
+    const sortOk=sortedArr[0].stats.speed>=sortedArr[1].stats.speed && sortedArr[0].stats.speed>=sortedArr[sortedArr.length-1].stats.speed && sortedHtml.includes('按「速度 高→低」排序') && sortedHtml.includes('fc-sort-pill');
+    resetF();
+
+    // 2. 100% of 1330 items resolve to a concrete book (zero 'other_ext')
+    const allItems=[...D.weapons,...D.systems,...D.mods];
+    const bookOk=allItems.every(it=>itemBookId(it)!=='other_ext') &&
+      itemBookId(WEAPONS.mw_ext_tempest_charged_blade)==='dustgrave' &&
+      itemBookId(SYSTEMS.ms_spaceborn_1)==='long_rim' &&
+      itemBookId(SYSTEMS.ms_ext_demolitions_toolkit)==='suldan';
+
+    // 3. Weapon Table comprehensive filters (dmg, rangeType, book, tier, sp, tags, excl, multi-mode dual type, sort)
+    const resetW=()=>Object.assign(weaponTableState,weaponTableDefaults());
+    resetW();
+    weaponTableState.dmg='Burn';
+    const burnW=D.weapons.filter(w=>weaponTableMatches(w,p));
+    resetW();
+    weaponTableState.rangeType='aoe'; weaponTableState.excl=['tg_loading','tg_ordnance'];
+    const aoeClean=D.weapons.filter(w=>weaponTableMatches(w,p));
+    resetW();
+    weaponTableState.tags=['tg_ap','tg_accurate'];
+    const apAcc=D.weapons.filter(w=>weaponTableMatches(w,p));
+    resetW();
+    weaponTableState.book='odeon'; weaponTableState.type='Melee';
+    const odeMelee=D.weapons.filter(w=>weaponTableMatches(w,p));
+    resetW();
+    weaponTableState.tags=['multi'];
+    const multiW=D.weapons.filter(w=>weaponTableMatches(w,p));
+    resetW();
+    weaponTableState.tier='0'; weaponTableState.sp='0';
+    const ll0Free=D.weapons.filter(w=>weaponTableMatches(w,p));
+    resetW();
+    const wepOk=burnW.length>0 && burnW.every(w=>weaponAllDamageTypes(w).includes('Burn')) &&
+      aoeClean.length>0 && aoeClean.every(w=>!weaponAllTagIds(w).has('tg_loading') && !weaponAllTagIds(w).has('tg_ordnance')) &&
+      apAcc.length>0 && apAcc.every(w=>weaponAllTagIds(w).has('tg_ap') && weaponAllTagIds(w).has('tg_accurate')) &&
+      odeMelee.some(w=>w.id==='mw_ode_taikoblarer_alphorn') &&
+      multiW.length>0 && multiW.every(w=>w.profiles && w.profiles.length>1) &&
+      ll0Free.length>0 && ll0Free.every(w=>itemLicenseTier(w)==='0' && (w.sp||0)===0);
+
+    // 4. System Library comprehensive filters (Tech/Flight, book, tier, tags, excl, mod compat, sort)
+    const resetS=()=>Object.assign(systemLibraryState,systemLibraryDefaults());
+    resetS();
+    systemLibraryState.type='Tech';
+    const techS=systemLibraryItems().filter(it=>systemLibraryMatches(it,p));
+    resetS();
+    systemLibraryState.type='Flight';
+    const flightS=systemLibraryItems().filter(it=>systemLibraryMatches(it,p));
+    resetS();
+    systemLibraryState.book='liminal_space'; systemLibraryState.tier='1';
+    const lsL1=systemLibraryItems().filter(it=>systemLibraryMatches(it,p));
+    resetS();
+    systemLibraryState.tags=['tg_ai']; systemLibraryState.excl=['tg_limited'];
+    const aiNoLim=systemLibraryItems().filter(it=>systemLibraryMatches(it,p));
+    resetS();
+    systemLibraryState.kind='mods'; systemLibraryState.modType='Melee'; systemLibraryState.modSize='Heavy';
+    const heavyMeleeMods=systemLibraryItems().filter(it=>systemLibraryMatches(it,p));
+    resetS();
+    const sysOk=techS.length>=100 && flightS.length>=3 &&
+      lsL1.length>0 && lsL1.every(it=>itemBookId(it)==='liminal_space' && itemLicenseTier(it)==='1') &&
+      aiNoLim.length>0 && aiNoLim.every(it=>systemItemTagIds(it).has('tg_ai') && !systemItemTagIds(it).has('tg_limited')) &&
+      heavyMeleeMods.length>0 && heavyMeleeMods.every(it=>MODS[it.id] && modSupportsWeaponType(it,'Melee') && modSupportsWeaponSize(it,'Heavy'));
+
+    // 5. Equipment Picker (weapon / system / mod) extra filters & sort
+    m=p.mechs[0];
+    const pkWep=equipPickerCandidates({mode:'weapon',mountKey:'m2',slotIdx:0,q:'',size:'',type:'',dmg:'Energy',rangeType:'',src:'',book:'',tier:'',sp:'',sort:'reach_desc',tags:['tg_ap'],excl:['tg_loading'],avail:false,fitSp:false},p,m);
+    const pkSys=equipPickerCandidates({mode:'system',q:'',type:'Tech',activation:'',sp:'2',src:'',book:'odeon',tier:'',sort:'sp_asc',tags:[],excl:['tg_limited'],avail:false,fitSp:false},p,m);
+    m.loadout.m2={slots:[{w:'mw_heavy_melee_weapon',mod:''}],link:''};
+    const pkMod=equipPickerCandidates({mode:'mod',mountKey:'m2',slotIdx:0,q:'',sp:'2',src:'',book:'',sort:'sp_asc',tags:[],excl:['tg_limited'],avail:false,fitSp:false},p,m);
+    db.ignoreLimits=false;
+    const pkOk=pkWep.length>0 && pkWep.every(w=>weaponAllDamageTypes(w).includes('Energy') && weaponAllTagIds(w).has('tg_ap') && !weaponAllTagIds(w).has('tg_loading')) &&
+      (pkWep.length<2 || weaponMaxReach(pkWep[0])>=weaponMaxReach(pkWep[pkWep.length-1])) &&
+      pkSys.length>0 && pkSys.every(s=>itemBookId(s)==='odeon' && (s.sp||0)===2 && !systemItemTagIds(s).has('tg_limited')) &&
+      pkMod.length>0 && pkMod.every(md=>(md.sp||0)===2 && !systemItemTagIds(md).has('tg_limited'));
+
+    return szOk && flOk && hackOk && sortOk && bookOk && wepOk && sysOk && pkOk;
+  })()`), 'comprehensive filters check');
+});
+
 console.log(passed+' regression checks passed.');

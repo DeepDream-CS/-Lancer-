@@ -38,14 +38,28 @@ function frameCatalogEntryHtml(f, p, m, showMaker) {
   const s=f.stats,available=frameAvailable(p,f),current=f.id===m.frame;
   const mfrTag=showMaker?`<span class="fc-entry-mfr" style="--maker:${MAKER_COLOR[f.source]||'#e0483e'}">${esc(f.source)}</span>`:'';
   const bkTag=showMaker?'':frameBookBadge(f);
+  const sortMet=uiState.frame.sort&&typeof frameSortMetric==='function'?frameSortMetric(s,f.mounts,uiState.frame.sort):null;
+  const mtParts=(f.mounts||[]).map(mt=>`<span>${esc(FRAME_MOUNT_SHORT_MAP[mt]||mt)}</span>`);
+  const intCnt=frameIntegratedWeaponCount(f);
+  if(intCnt) mtParts.push(`<span class="is-integ">内建${intCnt>1?`×${intCnt}`:''}</span>`);
   return `<button class="fc-entry ${f.id===frameBrowse.preview?'is-preview':''}" data-ui="previewFrame" data-frame-id="${esc(f.id)}" aria-pressed="${f.id===frameBrowse.preview}" aria-label="查看${esc(frameName(f))}骨架详情">
-    <span class="fc-entry-top"><b>${mfrTag}${esc(frameName(f))}</b><span class="fc-availability ${current?'current':available?'available':''}">${current?'使用中':available?'可用':'未解锁'}</span></span>
+    <span class="fc-entry-top"><b>${mfrTag}${esc(frameName(f))}</b><span class="fc-entry-badges">${sortMet?`<span class="fc-sort-pill">${esc(sortMet.text)}</span>`:''}<span class="fc-availability ${current?'current':available?'available':''}">${current?'使用中':available?'可用':'未解锁'}</span></span></span>
     <span class="fc-entry-role">${esc(frameRoles(f))}${bkTag}</span><span class="fc-entry-stats">大小 ${frameSize(s.size)} <i>·</i> HP ${s.hp} <i>·</i> 速度 ${s.speed} <i>·</i> SP ${s.sp}</span>
+    <span class="fc-entry-mounts">${mtParts.join('')}</span>
     ${f.variant_of?`<span class="fc-variant">↳ ${esc(variantNote(f))}</span>`:''}</button>`;
 }
 function frameCatalogList(p) {
   const m=M(), list=D.frames.filter(f=>frameMatches(f,p));
-  if(!list.length)return '<div class="fc-empty"><b>没有找到符合条件的骨架</b><p>可以减少筛选条件，或换一个名称、规则书或特征关键词。</p><button data-ui="resetFrames">清空筛选</button></div>';
+  if(!list.length){
+    const heavyReq=(uiState.frame.mounts||[]).filter(x=>x==='Heavy').length;
+    const hint=heavyReq>=2?'当前全库尚无天然自带 2 个及以上常规重型挂载点的机甲（部分骨架如《奥德翁》克利俄可经特性在主/副位安装重型，或搭配核心奖励额外挂载）。':'可以减少筛选条件，或换一个名称、规则书、挂载点、体型/属性或特征关键词。';
+    return `<div class="fc-empty"><b>没有找到符合条件的骨架</b><p>${hint}</p><button data-ui="resetFrames">清空筛选</button></div>`;
+  }
+  if (uiState.frame.sort && typeof sortFramesBy === 'function') {
+    const sorted = sortFramesBy(list, uiState.frame.sort, f => f.stats, f => f.mounts, f => frameName(f));
+    const sortLabel = (FRAME_SORT_OPTS.find(([k]) => k === uiState.frame.sort) || ['', ''])[1];
+    return `<section class="fc-group"><h4 style="--maker:#6ec1e4">按「${esc(sortLabel)}」排序<span>${sorted.length} 部</span></h4><div class="fc-entries">${sorted.map(f=>frameCatalogEntryHtml(f,p,m,true)).join('')}</div></section>`;
+  }
   if (uiState.frame.groupBy==='book' && (D.frame_books||[]).length) {
     const grpColors={core:'#7d90aa',official_ext:'#d4a24c',official_mod:'#4caea8',thirdparty:'#a07ad8'};
     const grpLabels=Object.fromEntries((D.frame_book_groups||[]).map(g=>[g.id,g.short||g.label]));
