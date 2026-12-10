@@ -45,7 +45,7 @@ function collect() {
 if (require.main === module) {
 	const list = collect();
 	const todo = {
-		_说明: "Foundry 官方数据中的 NPC 条目待译文字。键为官方 id 与字段路径；只翻译值，保留 HTML 标签、数字和 {VAL} 这类占位符。术语按 source/fvtt/README.md 的对照表（准度、回避、HP、护盾等）。同一模板名（如 Horror）在模板与特性中要译成同一个词。",
+		_说明: "Foundry 官方数据中的 NPC 条目待译文字。键为官方 id 与字段路径；只翻译值，保留 HTML 标签、数字和 {VAL} 这类占位符。术语按 docs/TRANSLATION-V35.md（准度、回避、HP、护盾等）。同一模板名（如 Horror）在模板与特性中要译成同一个词。",
 	};
 	for (const e of list) todo[e.rec.id] = e.text;
 	fs.mkdirSync(path.join(ROOT, "dist", "fvtt"), { recursive: true });

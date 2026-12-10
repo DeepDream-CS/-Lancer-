@@ -269,7 +269,8 @@ function equippedWeapons(p, m) {
 	const linked = linkedMounts(p, m);
 	for (const mt of mounts) {
 		if (linked.has(mt.key)) continue;
-		const st = slotState(m, mt.key);
+		const st = m?.loadout?.[mt.key];
+		if (!st?.slots?.length) continue;
 		MOUNT_SLOTS[mt.type].forEach((acc, i) => {
 			const s = st.slots[i];
 			if (s && s.w && WEAPONS[s.w] && slotAccepts(mt, i, st.slots, m).includes(WEAPONS[s.w].mount)) { const w=configuredWeapon(WEAPONS[s.w],m,s); out.push({ mount:mt,i,w,mod:combinedWeaponMod(w,s),mods:slotMods(s) }); }

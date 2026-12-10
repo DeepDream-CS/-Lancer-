@@ -370,7 +370,7 @@ function superheavyLinkTargets(mounts, mt) {
 function linkedMounts(p, m) {
   const mounts = mountsOf(p, m), links = new Map();
   for (const mt of mounts) {
-    const st = m.loadout[mt.key];
+    const st = m?.loadout?.[mt.key];
     const target = superheavyLinkTargets(mounts, mt).find(x => x.key === st?.link);
     if (['Heavy', 'Superheavy'].includes(mt.type) && WEAPONS[st?.slots?.[0]?.w]?.mount === 'Superheavy' && target && !links.has(target.key)) {
       links.set(target.key, mt.key);

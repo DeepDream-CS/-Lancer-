@@ -33,12 +33,12 @@
 | 武器 | JV-69“漩涡”钻机，收缩模式 | 内建／天赋 · 所有扩展 | mw_ext_maelstrom_drill_retracted |
 | 武器 | JV-69“漩涡”钻机，展开模式 | 内建／天赋 · 所有扩展 | mw_ext_maelstrom_drill_extended |
 | 武器 | 曲刀 | 伊芙利特 · 所有扩展 | mw_ext_ifrit_scimitar |
-| 武器 | 魔爪无人机巢房 | 奇美拉 · 所有扩展 | mw_ext_chimera_claw |
+| 武器 | 魔爪无人机巢房 | 内建／天赋 · 所有扩展 | mw_ext_chimera_claw |
 | 武器 | 末日之斧 | 内建／天赋 · 所有扩展 | mw_kkca_doom_axe |
 | 武器 | 远程锚定缆电枪 | 战车御手 · 所有扩展 | mw_ch_tether |
 | 武器 | 沙罗曼蛇狄火霰弹枪 | 卡拉拉尼 · 所有扩展 | mw_ch_sharovski |
 | 武器 | 智能刀 | 佩马刀者 · 所有扩展 | mw_ch_smart_blade |
-| 武器 | 黑荚克战斗弓 | 射手座 · 所有扩展 | mw_ch_blackjack |
+| 武器 | 黑荚克战斗弓 | 内建／天赋 · 所有扩展 | mw_ch_blackjack |
 | 系统 | 定制涂装作业 | GMS · 核心规则书 | ms_custom_paint_job |
 | 系统 | 扩张间隔 | GMS · 核心规则书 | ms_expanded_compartment |
 | 系统 | A型烟雾弹 | GMS · 核心规则书 | ms_pattern_a_smoke_charges |
