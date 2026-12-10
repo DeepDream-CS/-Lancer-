@@ -1760,7 +1760,7 @@ function renderCompendium() {
 	<div class="mc-toolbar">
 		<div class="mc-search-wrap">
 			<input type="search" id="mcSearchInput" data-mc-search="1" value="${mcEsc(mcState.q)}" placeholder="搜索机甲名、书名、特性、核心系统、牌照武器/系统或风味文本…" aria-label="搜索机甲图鉴">
-			${mcState.q ? `<button type="button" class="mc-btn" data-mc="clearSearch" aria-label="清空搜索">✕</button>` : ""}
+			<button type="button" class="mc-btn" data-mc="clearSearch" aria-label="清空搜索"${mcState.q ? "" : " hidden"}>✕</button>
 		</div>
 		<div class="mc-filter-group">
 			<label class="mc-select-inline">厂商
@@ -1802,7 +1802,7 @@ function renderCompendium() {
 				<button type="button" class="${mcState.viewMode === "grid" ? "on" : ""}" data-mc="viewMode" data-val="grid">卡片总览</button>
 			</div>
 			${typeof frameAdvFilterBarHtml === "function" ? (() => { const n = (mcState.sizes?.length || 0) + (mcState.flags?.length || 0); const open = !!(mcState.advOpen || n); return `<button type="button" class="flt-adv-toggle${n ? " is-on" : ""}" data-mc="advToggle" aria-expanded="${open}">体型/属性${n ? ` (${n})` : ""} ${open ? "▴" : "▾"}</button>`; })() : ""}
-			${mcHasActiveFilters() ? `<button type="button" class="mc-btn" data-mc="resetAll">重置</button>` : ""}
+			<button type="button" class="mc-btn" data-mc="resetAll"${mcHasActiveFilters() ? "" : " hidden"}>重置</button>
 			<span class="mc-match-count" role="status">命中 <b>${filtered.length}</b> / ${cat.stats.total}</span>
 		</div>
 		${typeof mountFilterBarHtml === "function" ? `<div class="mc-mount-filter-host">${mountFilterBarHtml(mcState.mounts, mcState.mountExact, "data-mc", "is-mc")}</div>` : ""}
@@ -1810,29 +1810,55 @@ function renderCompendium() {
 	</div>`;
 
 	// 4. 主体区域
-	let bodyHtml = "";
+	const bodyHtml = mcRenderBodyHtml(cat, filtered, active);
+
+	return `<section class="mc-root" id="compendiumRoot" aria-label="机甲图鉴">${heroHtml}${bookBarHtml}${toolbarHtml}<div id="mcBody">${bodyHtml}</div>${mcRenderLightbox(cat, filtered)}</section>`;
+}
+
+function mcRenderBodyHtml(cat, filtered, active) {
 	if (!filtered.length) {
 		const heavyReq = (mcState.mounts || []).filter(x => x === "Heavy").length;
 		const emptyHint = heavyReq >= 2
 			? `当前全库 ${cat.stats.total} 台机甲中尚无天然自带 2 个及以上常规重型挂载点的机甲（部分骨架如《奥德翁》克利俄可经特性在主/副位安装重型，或配合核心奖励获得额外挂载）。`
 			: "可以清空关键词，或调整书目、厂商、定位、挂载点与图文筛选。";
-		bodyHtml = `
+		return `
 		<div class="mc-empty">
 			<b>没有符合筛选条件的机甲</b>
 			<p>${emptyHint}</p>
 			<button type="button" class="mc-btn is-primary" data-mc="resetAll">重置全部筛选</button>
 		</div>`;
-	} else if (mcState.viewMode === "grid") {
-		bodyHtml = mcRenderGridOverview(filtered);
-	} else {
-		bodyHtml = `
+	}
+	if (mcState.viewMode === "grid") return mcRenderGridOverview(filtered);
+	return `
 		<div class="mc-split">
 			<aside class="mc-roster" aria-label="机甲图鉴目录">${mcRenderRoster(filtered, active?.uid || "", cat)}</aside>
 			${mcRenderDossier(active, cat, filtered)}
 		</div>`;
-	}
+}
 
-	return `<section class="mc-root" id="compendiumRoot" aria-label="机甲图鉴">${heroHtml}${bookBarHtml}${toolbarHtml}<div id="mcBody">${bodyHtml}</div>${mcRenderLightbox(cat, filtered)}</section>`;
+// 仅局部刷新搜索结果与计数，不重建 #mcSearchInput，彻底避免打断中文输入法（IME）组词
+function mcUpdateSearchResults() {
+	if (typeof tab !== "undefined" && tab !== "compendium") return;
+	const root = document.getElementById("compendiumRoot");
+	const bodyEl = document.getElementById("mcBody");
+	if (!root || !bodyEl) return mcRerender({ keepSearchFocus: true, resetRosterScroll: true });
+	const cat = mcBuildCatalog();
+	const words = mcSearchWords();
+	const filtered = mcFilterAndSort(cat, words);
+	if (filtered.length && !filtered.some(e => e.uid === mcState.selectedId)) {
+		mcState.selectedId = filtered[0].uid;
+	}
+	const active = filtered.find(e => e.uid === mcState.selectedId) || filtered[0] || null;
+	bodyEl.innerHTML = mcRenderBodyHtml(cat, filtered, active);
+	if (typeof highlightTerms === "function") highlightTerms(bodyEl);
+	const cnt = root.querySelector(".mc-match-count");
+	if (cnt) cnt.innerHTML = `命中 <b>${filtered.length}</b> / ${cat.stats.total}`;
+	const clearBtn = root.querySelector('.mc-search-wrap [data-mc="clearSearch"]');
+	if (clearBtn) clearBtn.hidden = !mcState.q;
+	const resetBtn = root.querySelector('.mc-filter-group [data-mc="resetAll"]');
+	if (resetBtn) resetBtn.hidden = !mcHasActiveFilters();
+	const nextRoster = root.querySelector(".mc-roster");
+	if (nextRoster) nextRoster.scrollTop = 0;
 }
 
 // ---------- 局部刷新、目录滚动保持与剪贴板 ----------
@@ -1948,10 +1974,22 @@ function mcCopyText(text, label) {
 
 // ---------- 事件代理 ----------
 if (typeof document !== "undefined") {
+	let mcComposing = false;
+	document.addEventListener("compositionstart", e => {
+		if (e.target?.dataset?.mcSearch) mcComposing = true;
+	});
+	document.addEventListener("compositionend", e => {
+		if (e.target?.dataset?.mcSearch) {
+			mcComposing = false;
+			mcState.q = e.target.value;
+			mcUpdateSearchResults();
+		}
+	});
 	document.addEventListener("input", e => {
 		if (e.target?.dataset?.mcSearch) {
+			if (mcComposing || e.isComposing) return;
 			mcState.q = e.target.value;
-			mcRerender({ keepSearchFocus: true, resetRosterScroll: true });
+			mcUpdateSearchResults();
 		}
 	});
 	document.addEventListener("change", e => {

@@ -28,11 +28,14 @@ function createRuntime() {
 		closest() { return null; }, focus() {}, scrollIntoView() {},
 	});
 	const els = {};
+	const docListeners = {};
 	const document = {
 		body: el(), activeElement: null,
 		getElementById: id => (els[id] = els[id] || el()),
 		querySelector: () => null, querySelectorAll: () => [],
-		addEventListener() {}, createElement: () => el(),
+		addEventListener(type, fn) { (docListeners[type] = docListeners[type] || []).push(fn); },
+		dispatchEvent(type, evt) { for (const fn of docListeners[type] || []) fn(evt); },
+		createElement: () => el(),
 	};
 	const window = {
 		document, scrollY: 0, innerWidth: 1440,
@@ -339,6 +342,60 @@ test("Compendium tab bypasses wizard/pageIntro and verifies key specialized mech
 	assert.equal(sortedRender.includes("按「速度 高→低」排序"), true);
 	assert.equal(sortedRender.includes("fc-sort-pill"), true);
 	run("mcState.sort = ''; mcState.advOpen = false;");
+});
+
+test("Compendium search preserves IME composition (Chinese input) and updates #mcBody without destroying #mcSearchInput", () => {
+	const res = JSON.parse(run(`JSON.stringify((() => {
+		tab = "compendium";
+		mcState.q = "";
+		const app = document.getElementById("app");
+		const root = document.getElementById("compendiumRoot");
+		const body = document.getElementById("mcBody");
+		const cnt = { innerHTML: "" };
+		const clearBtn = { hidden: true };
+		const resetBtn = { hidden: true };
+		root.querySelector = sel => sel === ".mc-match-count" ? cnt
+			: sel.includes("clearSearch") ? clearBtn
+			: sel.includes("resetAll") ? resetBtn
+			: null;
+		app.innerHTML = "__SENTINEL_UNTOUCHED__";
+		body.innerHTML = "";
+		const inp = { id: "mcSearchInput", dataset: { mcSearch: "1" }, value: "", closest() { return null; } };
+
+		// 1) 模拟中文输入法组词过程：compositionstart + input(isComposing=true) 不应触发筛选或重建 #app
+		document.dispatchEvent("compositionstart", { target: inp });
+		inp.value = "naerxun";
+		document.dispatchEvent("input", { target: inp, isComposing: true });
+		const midQ = mcState.q;
+		const midBody = body.innerHTML;
+		const appUntouchedMid = app.innerHTML === "__SENTINEL_UNTOUCHED__";
+
+		// 2) 模拟中文上屏：compositionend 立即以「纳尔逊」局部刷新 #mcBody，且不重建 #app（不销毁输入框）
+		inp.value = "纳尔逊";
+		document.dispatchEvent("compositionend", { target: inp });
+		const endQ = mcState.q;
+		const hasNelson = body.innerHTML.includes("纳尔逊");
+		const appUntouchedEnd = app.innerHTML === "__SENTINEL_UNTOUCHED__";
+		const clearShown = clearBtn.hidden === false;
+		const resetShown = resetBtn.hidden === false;
+		const cntHtml = cnt.innerHTML;
+
+		// 3) 模拟直接输入与清空：局部刷新并隐藏清除按钮
+		inp.value = "";
+		document.dispatchEvent("input", { target: inp, isComposing: false });
+		const clearedHidden = clearBtn.hidden === true && mcState.q === "";
+		return { midQ, midBodyEmpty: midBody === "", appUntouchedMid, endQ, hasNelson, appUntouchedEnd, clearShown, resetShown, cntHtml, clearedHidden };
+	})())`));
+	assert.equal(res.midQ, "");
+	assert.equal(res.midBodyEmpty, true);
+	assert.equal(res.appUntouchedMid, true);
+	assert.equal(res.endQ, "纳尔逊");
+	assert.equal(res.hasNelson, true);
+	assert.equal(res.appUntouchedEnd, true);
+	assert.equal(res.clearShown, true);
+	assert.equal(res.resetShown, true);
+	assert.equal(res.cntHtml.includes("命中 <b>") && !res.cntHtml.includes("命中 <b>0</b>"), true);
+	assert.equal(res.clearedHidden, true);
 });
 
 console.log(`\ntest-compendium：${passed} 项检查全部通过`);

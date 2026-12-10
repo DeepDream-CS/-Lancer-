@@ -460,13 +460,24 @@ function toggleExoticPilotGear(p, id) {
 
 // ---------- 事件委托 ----------
 if (typeof document !== "undefined") {
+	let exoComposing = false;
+	const exoApplyQuery = el => {
+		exoticUiState.q = el.value;
+		const pos = el.selectionStart;
+		render();
+		const next = document.querySelector('[data-exo-f="q"]');
+		if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch (_) {} }
+	};
+	document.addEventListener("compositionstart", e => {
+		if (e.target.dataset?.exoF === "q") exoComposing = true;
+	});
+	document.addEventListener("compositionend", e => {
+		if (e.target.dataset?.exoF === "q") { exoComposing = false; exoApplyQuery(e.target); }
+	});
 	document.addEventListener("input", e => {
 		if (e.target.dataset?.exoF === "q") {
-			exoticUiState.q = e.target.value;
-			const pos = e.target.selectionStart;
-			render();
-			const next = document.querySelector('[data-exo-f="q"]');
-			if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch (_) {} }
+			if (exoComposing || e.isComposing) return;
+			exoApplyQuery(e.target);
 		}
 	});
 	document.addEventListener("change", e => {

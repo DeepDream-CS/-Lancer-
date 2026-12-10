@@ -1660,18 +1660,57 @@ function renderShowcase() {
 		</div>
 		<div class="sc-search-wrap">
 			<input type="search" id="scSearchInput" data-sc-search="1" value="${scEsc(scState.q)}" placeholder="搜索本册机甲、牌照装备、天赋、奇异装备、宠物或设定…" aria-label="搜索扩展展示库">
-			${scState.q ? `<button type="button" class="sc-btn" data-sc="clearSearch" aria-label="清空搜索">✕</button>` : ""}
+			<button type="button" class="sc-btn" data-sc="clearSearch" aria-label="清空搜索"${scState.q ? "" : " hidden"}>✕</button>
 		</div>
 	</div>`;
 
-	let bodyHtml = "";
-	if (scState.section === "frames") bodyHtml = scRenderFramesSection(book);
-	else if (scState.section === "core_bonuses") bodyHtml = scRenderCoreBonusesSection(book);
-	else if (scState.section === "talents") bodyHtml = scRenderTalentsSection(book);
-	else if (scState.section === "exotics") bodyHtml = scRenderExoticsSection(book);
-	else if (scState.section === "pilot_gear") bodyHtml = scRenderPilotGearSection(book);
+	const bodyHtml = scRenderCurrentSectionBody(book);
 
 	return `<section class="sc-root" id="showcaseRoot" aria-label="扩展展示库">${heroHtml}${shelfHtml}${introHtml}${navBarHtml}<div id="scBody">${bodyHtml}</div>${scRenderLightbox(book)}</section>`;
+}
+
+function scRenderCurrentSectionBody(book) {
+	if (scState.section === "frames") return scRenderFramesSection(book);
+	if (scState.section === "core_bonuses") return scRenderCoreBonusesSection(book);
+	if (scState.section === "talents") return scRenderTalentsSection(book);
+	if (scState.section === "exotics") return scRenderExoticsSection(book);
+	if (scState.section === "pilot_gear") return scRenderPilotGearSection(book);
+	return "";
+}
+
+function scUpdateSearchResults() {
+	if (typeof tab !== "undefined" && tab !== "showcase") return;
+	const root = document.getElementById("showcaseRoot");
+	const bodyEl = document.getElementById("scBody");
+	const book = scCurrentBook();
+	if (!root || !bodyEl || !book) return scRerender({ keepSearchFocus: true });
+	const words = scSearchWords();
+	const allExos = scAllBookExotics(book);
+	const hitCounts = {
+		frames: (book.frames || []).filter(f => scFrameMatchesQuery(f, words, book)).length,
+		core_bonuses: (book.core_bonuses || []).filter(c => scCbMatchesQuery(c, words)).length,
+		talents: (book.talents || []).filter(t => scTalentMatchesQuery(t, words)).length,
+		exotics: allExos.filter(e => scExoMatchesQuery(e, book, words)).length,
+		pilot_gear: (book.pilot_gear || []).filter(g => scGearMatchesQuery(g, words)).length + (book.downtime_actions || []).filter(d => scDowntimeMatchesQuery(d, words)).length,
+	};
+	const totals = {
+		frames: (book.frames || []).length,
+		core_bonuses: (book.core_bonuses || []).length,
+		talents: (book.talents || []).length,
+		exotics: allExos.length,
+		pilot_gear: (book.pilot_gear || []).length + (book.downtime_actions || []).length,
+	};
+	root.querySelectorAll('.sc-sec-tab[data-sc="section"]').forEach(btn => {
+		const id = btn.dataset.val;
+		const badge = btn.querySelector(".sc-sec-cnt");
+		if (!badge || !(id in hitCounts)) return;
+		badge.textContent = words.length ? `${hitCounts[id]}/${totals[id]}` : `${totals[id]}`;
+		badge.classList.toggle("has-hit", words.length > 0 && hitCounts[id] > 0);
+	});
+	const clearBtn = root.querySelector('.sc-search-wrap [data-sc="clearSearch"]');
+	if (clearBtn) clearBtn.hidden = !scState.q;
+	bodyEl.innerHTML = scRenderCurrentSectionBody(book);
+	if (typeof highlightTerms === "function") highlightTerms(bodyEl);
 }
 
 // ---------- 局部刷新（保持搜索框焦点与滚动稳定） ----------
@@ -1714,10 +1753,22 @@ function scCopyText(text, label) {
 
 // ---------- 事件代理 ----------
 if (typeof document !== "undefined") {
+	let scComposing = false;
+	document.addEventListener("compositionstart", e => {
+		if (e.target?.dataset?.scSearch) scComposing = true;
+	});
+	document.addEventListener("compositionend", e => {
+		if (e.target?.dataset?.scSearch) {
+			scComposing = false;
+			scState.q = e.target.value;
+			scUpdateSearchResults();
+		}
+	});
 	document.addEventListener("input", e => {
 		if (e.target?.dataset?.scSearch) {
+			if (scComposing || e.isComposing) return;
 			scState.q = e.target.value;
-			scRerender({ keepSearchFocus: true });
+			scUpdateSearchResults();
 		}
 	});
 	document.addEventListener("change", e => {

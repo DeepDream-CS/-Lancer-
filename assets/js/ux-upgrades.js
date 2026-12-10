@@ -1409,12 +1409,26 @@ if (typeof document !== "undefined" && document.addEventListener) {
 	document.addEventListener("scroll", hideStatTip, true);
 
 	// Inputs & selects
+	let playComposing = false;
+	const applyPlaySearch = el => {
+		uxState.playQuery = el.value;
+		const pos = el.selectionStart ?? el.value.length;
+		render();
+		const inp = document.querySelector('[data-ui="playSearch"]');
+		if (inp) { inp.focus(); inp.setSelectionRange?.(pos, pos); }
+	};
+	document.addEventListener("compositionstart", e => {
+		if (e.target?.dataset?.ui === "playSearch") playComposing = true;
+	});
+	document.addEventListener("compositionend", e => {
+		if (e.target?.dataset?.ui === "playSearch") { playComposing = false; applyPlaySearch(e.target); }
+	});
 	document.addEventListener("input", e => {
 		const el = e.target;
 		if (el.id === "pilotSearchInput") { uxState.pilotQuery = el.value; syncPilotSwitcher(P()); return; }
 		if (el.dataset?.ui === "licSearch") { uxState.lic.q = el.value; filterLicenses(); return; }
 		if (el.dataset?.ui === "cbSearch") { uxState.cb.q = el.value; filterCoreBonuses(); return; }
-		if (el.dataset?.ui === "playSearch") { uxState.playQuery = el.value; render(); const inp = document.querySelector('[data-ui="playSearch"]'); if (inp) { inp.focus(); inp.setSelectionRange?.(inp.value.length, inp.value.length); } return; }
+		if (el.dataset?.ui === "playSearch") { if (playComposing || e.isComposing) return; applyPlaySearch(el); return; }
 	});
 	document.addEventListener("change", e => {
 		const el = e.target;
