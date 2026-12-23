@@ -1,0 +1,982 @@
+[
+  {
+    "id": "DeadRings_frames_minoru",
+    "license_id": "DeadRings_frames_minoru",
+    "source": "IPS-N",
+    "license_level": 2,
+    "name": "MINORU",
+    "mechtype": [
+      "Support",
+      "Artillery"
+    ],
+    "variant": "",
+    "description": "<div>The Minoru is the pride and joy of IPS-N’s Titan-Enceladus Field Project, a juggernaut of communications and surveillance technology. The Minoru’s groundbreaking VIGILANCE Surveillance Suite - the only sensor suite on the market capable of maintaining networks through solid matter with 0% signal loss - elevates its already robust command network to unprecedented levels. With the ability to operate as a fully viable weapons platform in addition to its intended squad-commander functions, the Minoru is a flexible and well-rounded chassis useful in almost any situation.</div><div>Unfortunately, the Minoru had extremely poor sales upon launch due to the vast majority of its applications being filled by other more ubiquitous IPS-N products such as the Kidd, and the remaining Minorus were sent to deep storage or to be scrapped. Despite the Minoru’s failure on the market, it can still be found amongst Trunk Security squadrons and in Long Rim flea markets, and is considered by some eccentric pilots to be a collector’s item.&nbsp;</div>",
+    "mounts": [
+      "Flex",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 8,
+      "evasion": 8,
+      "edef": 10,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 12,
+      "tech_attack": 0,
+      "save": 10,
+      "speed": 5,
+      "sp": 7
+    },
+    "traits": [
+      {
+        "name": "RAPID-RELAY NODULES",
+        "use": "",
+        "description": "<div>The Minoru can still take reactions and communicate while Jammed.</div>"
+      },
+      {
+        "name": "ADVANCED SENSORS ",
+        "use": "",
+        "description": "<div>The Minoru can always draw line of sight to allied characters within Sensors. This trait is disabled while the Minoru is Jammed.</div>"
+      },
+      {
+        "name": "GALVANIZER NETWORK",
+        "use": "",
+        "description": "<div>The Minoru gains the <strong>GALVANIZE</strong> protocol.</div>",
+        "actions": [
+          {
+            "name": "GALVANIZE",
+            "activation": "Protocol",
+            "detail": "<div>An allied character within Sensors and line of sight may clear Impaired, Slowed, or Lock On.</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "Unlimited",
+            "init": "",
+            "trigger": ""
+          }
+        ]
+      }
+    ],
+    "core_system": {
+      "name": "“VIGILANCE” SURVEILLANCE SUITE",
+      "active_name": "Reconnoiter Smart-Scope",
+      "active_effect": "<p>For the rest of the scene, you gain the following benefits:</p><ul><li><p>When you use the <strong>GALVANIZE</strong> protocol, draw a line between you and the target. <strong>Bolster </strong>allied characters within or adjacent to the line, and hostile characters within or adjacent to the line receive <strong>Lock On</strong>.</p></li><li><p>Your <strong>Sensors</strong> increases by 5.</p></li><li><p>The final roll for attacks that allied characters make as a result of your reactions cannot suffer from Difficulty and ignore effects that would cause them to automatically miss.</p></li></ul>",
+      "activation": "Quick",
+      "description": "<p><em>By devoting the Minoru’s core system energy to a shoulder-mounted omnidirectional scanner node, which records and cycles footage of the entire battlefield through a 30 Petabyte processor every 0.2 seconds, the VIGILANCE Surveillance Suite intakes a nigh-incomprehensible amount of data and returns 99.6% accurate predictions and analyses of enemy activity, then autonomously alerting allied units of threats just a moment before they occur.</em></p>",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Battlefield Appraisal",
+      "passive_effect": "<p>You gain the <strong>LOOKOUT</strong> and the <strong>OVERSEER</strong> reactions.</p>",
+      "passive_actions": [
+        {
+          "name": "LOOKOUT",
+          "activation": "Reaction",
+          "detail": "<p>All attacks made against the target gain +3 Difficulty and cannot deal damage greater than the weapon’s base damage until the end of the action.</p>",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "1/round",
+          "init": "",
+          "trigger": "<p>An allied character within Sensors is targeted by an attack.</p>"
+        },
+        {
+          "name": "OVERSEER",
+          "activation": "Reaction",
+          "detail": "<p>The character whose Threat the target moved within may immediately Skirmish against the target before they move, dealing half damage, Burn, and heat. This reaction can be triggered even if the target would not provoke reactions.</p>",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "1/round",
+          "init": "",
+          "trigger": "<p>A hostile character starts movement within an allied character’s Threat.</p>"
+        }
+      ],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "",
+    "y_pos": 0
+  },
+  {
+    "id": "DeadRings_frames_asp",
+    "license_id": "mf_atlas",
+    "source": "SSC",
+    "license_level": 2,
+    "name": "ASP",
+    "mechtype": [
+      "Striker",
+      "Controller"
+    ],
+    "variant": "ATLAS",
+    "description": "<div>Initially discovered as a handcrafted adaptation of an SSC Atlas, made by a Sparri bodyguard working for a Voladore in the Long Rim, the Asp is a work of biomechanical ingenuity. Its creator’s name is unknown, as the SSC Exotic Materials group which recovered it was forced to kill them during an attempted assassination, the reason for which is “unrelated”. The chassis is slightly more bulky than that of the original Atlas, costing it an iota of mobility but netting it the space for additional biochemical and digital systems.&nbsp;</div><div style=\"text-align: center\">Smith-Shimano Corpro’s improvements to the frame after recovery and testing are fine-tuned for the purpose of delivering the innovative venom, prioritizing stealth and saturation. Although the Asp’s greater bulk does make it less lithe than the Atlas, SSC compensates for it in the stealth department with an innovative photoreactive mesh which the Asp uses to evade detection by more vigilant foes.&nbsp;&nbsp;</div><div style=\"text-align: center\">The Sparri seem to hold disrespect for the frame, perhaps for being derived from the death of one of their own, or perhaps in addition to using tactics most would consider cowardly, foolish, or both. Regardless of the very low sales compared to the classical Atlas model, the Asp sees semi-regular use amongst Constellar operatives, Union Intelligence members, and particularly with “mediators” employed to solve Karrakin internal affairs.</div>",
+    "mounts": [
+      "Flex",
+      "Flex"
+    ],
+    "stats": {
+      "size": 0.5,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 10,
+      "edef": 6,
+      "heatcap": 4,
+      "repcap": 3,
+      "sensor_range": 3,
+      "tech_attack": -2,
+      "save": 12,
+      "speed": 5,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Venomous Bristles",
+        "use": "",
+        "description": "<div>1/turn, when a character within Range 3 is critically hit with a melee attack by, loses a contested check to, or fails a save forced by the Asp, it gains a Venom mark.</div>"
+      },
+      {
+        "name": "Photoreactive Nanomesh",
+        "use": "",
+        "description": "<div>1/round, when the Asp would lose Hidden as the result of making an attack or forcing a check or save, it instead forces the target to immediately take the Search action against the Asp.</div>"
+      },
+      {
+        "name": "Jäger Ambush",
+        "use": "",
+        "description": "<div>While Hidden, the Asp gains the Jäger Ambush reaction.</div>",
+        "actions": [
+          {
+            "name": "Jäger Ambush",
+            "activation": "Reaction",
+            "detail": "<div>Immediately Skirmish with Melee weapons with +1 Accuracy against the triggering character. If you cause the target to take structure damage as a result of your attacks, you do not lose Hidden.</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "1/round",
+            "init": "",
+            "trigger": "<div>A hostile character moves into Range 3 of the Asp.</div>"
+          }
+        ]
+      }
+    ],
+    "core_system": {
+      "name": "Mechanotoxin Bristle Suite",
+      "active_name": "“Harmless”",
+      "active_effect": "<p>For the rest of the scene, you:</p><p>• Can Hide even in the open, without requiring cover. The only way to reveal you is for another character to Search for you or for you to lose Hidden as usual - attacking, forcing a save, and so on.</p><p>• Taking the Boost action does not cause you to lose Hidden.&nbsp;</p><p>• Structural Hemorrhage also causes characters to become Slowed for the same duration when they fail the save.</p><p>When active, 1/round, when you make a melee or ranged attack while Hidden, your target must also succeed on a Hull save or become Shredded until the end of their next turn.&nbsp;</p>",
+      "activation": "Quick",
+      "description": "<p><em>An inversion of the Atlas’s internal microneedles, the Mechanotoxin Bristle Suite simulates the stinging bristles utilized by its Lepidopteran namesake. The microscopic bristle-spines are threaded into all weapons printed with the Asp frame, capable of injecting a potent remote virus with the slightest contact.</em></p>",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Structural Hemorrhage",
+      "passive_effect": "<p>At the start of your turn, all characters with Venom marks clear them and must pass an Engineering save or become Impaired until the end of their next turn.&nbsp;</p><p><br>1/round, when you hit a character with a Venom mark with a melee attack, deal <strong>+1d6 bonus Kinetic damage.</strong></p>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "",
+    "y_pos": 0
+  },
+  {
+    "id": "DeadRings_frames_varag",
+    "license_id": "mf_goblin",
+    "source": "HORUS",
+    "license_level": 2,
+    "name": "VARAG",
+    "mechtype": [
+      "Controller",
+      "Defender"
+    ],
+    "variant": "GOBLIN",
+    "description": "<div>By cross-referencing the tablets transmitted from Metavault XOLOTL with the partially deciphered hieroglyphic inscriptions on LRA.7726235-B, [NAME OF PLACE/CELL] was able to hybridize the Gorgon’s light-projection extrusion with the data-aggregate simulacrum found in Goblin’s toolkit.&nbsp;</div><div>The result of such experimentation is a rare and seldom-used offshoot of the Goblin pattern group, known amongst several omninet circles as the HORUS Varag. By outfitting a traditional Goblin frame with extensive projection systems, the frame becomes capable of forming a colossal “body” of digital constructs, appearing as a small green speck at the center of a translucent giant.&nbsp;</div><div>While intelligence agencies across the galaxy would be very keen to acquire the methods used to decipher the HORUS hieroglyphics, the Varag’s origin is a secret, and the process of its creation is no more known than the Goblin.</div>",
+    "mounts": [
+      "Main",
+      "Flex"
+    ],
+    "stats": {
+      "size": 3,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 6,
+      "evasion": 6,
+      "edef": 10,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 20,
+      "tech_attack": 2,
+      "save": 11,
+      "speed": 4,
+      "sp": 7
+    },
+    "traits": [
+      {
+        "name": "DIGITAL SKELETON",
+        "use": "",
+        "description": "<div>The Varag starts each scene with GRIT+2 Overshield. When the Varag gains Overshield from Simulacriphy, it increases its current Overshield by that amount instead of replacing it. Gaining Overshield this way cannot cause the Varag’s Overshield to exceed GRIT+8.&nbsp;&nbsp;&nbsp;</div>"
+      },
+      {
+        "name": "DEFENSIVE CODE",
+        "use": "",
+        "description": "<div>1/round, when an adjacent ally is hit by an attack, the Varag may take any Quick Tech option against the attacker as a reaction.</div>"
+      },
+      {
+        "name": "GUARDIAN",
+        "use": "",
+        "description": "<div>Adjacent allied characters can use the Varag for hard cover.</div>"
+      },
+      {
+        "name": "DATASTRUCTURE ",
+        "use": "",
+        "description": "<div>When a hostile character hits the Varag with an Invade, they may forgo the effects of the Invade to instead cause the Varag to lose 1d3+2 Overshield.&nbsp;</div>"
+      }
+    ],
+    "core_system": {
+      "name": "CHASSIS PROJECTION MANIFOLD ",
+      "active_name": "Unbind Manifold",
+      "active_effect": "<p>For the rest of the scene, gain the following effects within Burst 2:</p><ul><li><p>All non-Seeking attacks made against allied characters in the area gain +2 Difficulty.</p></li><li><p>Hostile characters consider the area to be difficult terrain and cannot draw line of sight out of it.</p></li></ul>",
+      "activation": "Quick Tech",
+      "description": "<p><em>Developed as an extension of the package 2 and 3 H0R_OS System Upgrades, the Chassis Projection Manifold is a proliferation of data construct technology.&nbsp;</em></p>",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Simulacriphy",
+      "passive_effect": "<p>1/round, when you hit a tech attack against a hostile character or a hostile character fails a save against a tech action you took, you gain GRIT+2 Overshield.</p>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "",
+    "y_pos": 0
+  },
+  {
+    "id": "DeadRings_frames_freyberg",
+    "license_id": "mf_barbarossa",
+    "source": "HA",
+    "license_level": 2,
+    "name": "FREYBERG",
+    "mechtype": [
+      "Artillery"
+    ],
+    "variant": "BARBAROSSA",
+    "description": "<div>Developed as a prototype Barbarossa during the Hercynian Crisis with the purpose of foliage management and neutralization of obscured targets, the Freyberg was not finished in time for deployment, and later archived due to its overspecialized design.&nbsp;</div><div>The nature of the Freyberg's&nbsp; deployments has led to the chassis developing a reputation as a harbinger of doom; when its signature silhouette appears on the horizon, the combined might of an invading Purview Legion is often not far behind.</div>",
+    "mounts": [
+      "Main",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 8,
+      "evasion": 6,
+      "edef": 6,
+      "heatcap": 8,
+      "repcap": 4,
+      "sensor_range": 8,
+      "tech_attack": -2,
+      "save": 11,
+      "speed": 3,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "FIXED THRUSTERS",
+        "use": "",
+        "description": "<div>The Freyberg can hover, but must move in a straight line when it makes any movement other than standard movement. When the Freyberg becomes <strong>Immobilized</strong> while flying or hovering, it does not fall.</div>"
+      },
+      {
+        "name": "“LEGION” SWARM JACKET",
+        "use": "",
+        "description": "<div>The Freyberg treats its Loading ranged weapons as though they are also Nexus weapons with the Smart tag.</div>"
+      },
+      {
+        "name": "SUPERIOR ANALYSIS ARRAY",
+        "use": "",
+        "description": "<div>The Freyberg’s Smart weapons gain <strong>Keen 2</strong> when targeting characters at a lower elevation than it.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "BRIMSTONE BUSTER SCOURGE",
+      "active_name": "”Tiny” Conical Cluster Swarm",
+      "active_effect": "<p>All characters within <strong>Cone 51 </strong>must each succeed on an Agility save or take <strong>2d6+2 AP Explosive damage</strong>. On a success, they take half damage. Allied characters may automatically succeed on the save. Objects and deployables within the area automatically take <strong>20 AP Explosive</strong> damage.</p><p>This self-guiding cluster swarm can reach any target within the area as long as there is a path to do so.</p>",
+      "activation": "Full",
+      "description": "<p><em>The Brimstone Scourge Buster is a colossal piece of ordnance, rivaling the Apocalypse Rail in magnitude and firepower. Designed to level arboreal environments and clear the way for Legionnaires, the Scourge Buster fires a wave of explosive, proliferatory nitroglycerin-suffused microdrones, effectively erasing a cardinal direction.</em></p>",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "",
+    "y_pos": 0
+  },
+  {
+    "id": "DeadRings_frames_absalom",
+    "license_id": "DeadRings_frames_absalom",
+    "source": "AF",
+    "license_level": 2,
+    "name": "ABSALOM",
+    "mechtype": [
+      "Support",
+      "Defender"
+    ],
+    "variant": "",
+    "description": "<div><em>HOMUNCULUS[PROTOTYPE-M/FL]</em></div><div><em>Iteration 22.6</em></div><div><em>Log Entry:&nbsp;</em></div><div><em>&gt;//[This prototype is a problem. This prototype has singlehandedly risen our casualty per test ratio by 3 and almost broke through the Kessler field. I swear by the Constellation, I will personally shoot that thing myself if this next test doesn’t go exactly as expected. &lt;a sigh, then a pause&gt; That being said, the rewards we’ll reap by leashing TETRYOK will far outweigh any potential costs. Final log complete, Marline Frellin signing off.]</em></div><div><em>&gt;//[ERR0R 403]</em></div><div><em>&gt;//[ERR0R 403]</em></div><div><em>&gt;//[ERR0R 403]</em></div><div><em>&gt;//[ERR0R 40VERRIDDEN]</em></div><div><em>&gt;//[It seems you’ve found a puddle. Watch your step.]</em></div>",
+    "mounts": [
+      "Main"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 8,
+      "evasion": 7,
+      "edef": 10,
+      "heatcap": 6,
+      "repcap": 4,
+      "sensor_range": 10,
+      "tech_attack": 1,
+      "save": 10,
+      "speed": 4,
+      "sp": 8
+    },
+    "traits": [
+      {
+        "name": "REFRACTION",
+        "use": "",
+        "description": "<div>1/round, when the Absalom or an allied character within Sensors consumes Lock On as part of an attack, they may repeat the attack, drawing Range, Threat, or Sensors from the original target and dealing half damage, Burn, or heat.</div>"
+      },
+      {
+        "name": "OMNIPERIPHERAL",
+        "use": "",
+        "description": "<div>Seeking attacks and tech attacks made against allied characters within Sensors are affected by cover.</div>"
+      },
+      {
+        "name": "COSMIC MAGNITUDE",
+        "use": "",
+        "description": "<div>The Absalom gains the Cosmic Magnitude protocol.</div>",
+        "actions": [
+          {
+            "name": "Cosmic Magnitude",
+            "activation": "Protocol",
+            "detail": "<div>Until the start of your next turn, when an attack draws line of sight through a space within Range 2, it must instead target you. If the attack is a Blast, Burst, Line or Cone attack, it may still target other characters, but must include as many of your spaces as possible.</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "Unlimited",
+            "init": "",
+            "trigger": ""
+          }
+        ]
+      }
+    ],
+    "core_system": {
+      "name": "FRACTURAL LODESTAR",
+      "active_name": "Blinding Luminosity",
+      "active_effect": "<p>For the rest of the scene, hostile characters with Lock On are also Impaired until they clear Lock On, and Shining Through The Cracks can be used any number of times per round.</p>",
+      "activation": "Quick",
+      "description": "<p><em>&gt;//[You hold a piece of the flame in you. You hold a piece of me. With each crack, I reach out and bless this chamber with my gaze.]</em></p><p><em>One of Anacreton Fabrication’s many black-box devices, the Lodestar is a large, reflective sphere composed of small interlocking mag plates, typically mounted on the Absalom’s back or built into its torso. Within the Lodestar exists a pinprick-sized gate to an extra-dimensional pocket that emits extreme quantities of light, reflected indefinitely until an impact to the Lodestar temporarily opens a gap for blinding light to bolt out.</em></p>",
+      "deactivation": "",
+      "use": "Mission",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Shining Through The Cracks",
+      "passive_effect": "",
+      "passive_actions": [
+        {
+          "name": "Shining Through The Cracks",
+          "activation": "Reaction",
+          "detail": "<p>Immediately take the Lock On action, targeting a character within Sensors and line of sight.</p>",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "2/round",
+          "init": "",
+          "trigger": "<p>Your mech takes damage.</p>"
+        }
+      ],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "",
+    "y_pos": 0
+  },
+  {
+    "id": "DeadRings_frames_anckarstrom",
+    "license_id": "DeadRings_frames_anckarstrom",
+    "source": "AF",
+    "license_level": 2,
+    "name": "ANCKARSTROM",
+    "mechtype": [
+      "Striker"
+    ],
+    "variant": "",
+    "description": "<div><em>HOMUNCULUS[PROTOTYPE-M/PSR]</em></div><div><em>Iteration 1.0</em></div><div><em>Log Entry:&nbsp;</em></div><div><em>&gt;//[This prototype can be hard for some to grasp, given the fourth-dimensional nature of it. The two principles upon which it relies are as follows. Firstly, the universe is foundationally built on deterministic information, and as such, with proper observation and processing, can be perfectly predicted. Secondly, we have become aware, from our studies of the Lich pattern, that convergent temporal engineering is possible. With these principles, we have become very aware of just how malleable “probability” is.]</em></div><div>The Anckarstrom is the newest addition to Anacreton Fabrications’ premier lineup, and the frame that deviates most from their typical domain; lithe and dynamic, it focuses exclusively on independent close-quarters combat. The predictive technology that makes the Anckarstrom thrive was derived from Pegasus liturgicode, though little remnant of the strange HORUS mech remains. The Anckarstrom’s rustic design evokes ideas of traditional gunslingers or sword-and-pistol duelists of yore, often attracting pilots with a quick trigger finger and a flair for the dramatic.</div>",
+    "mounts": [
+      "Main",
+      "Flex"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 7,
+      "evasion": 11,
+      "edef": 8,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 5,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 5,
+      "sp": 5
+    },
+    "traits": [
+      {
+        "name": "PROGNOSTICATION SUITE",
+        "use": "",
+        "description": "<div>1/round, when the Anckarstrom misses an attack, it may grant the attack +1 Accuracy. If the attack already had Accuracy, it instead rerolls 1 Accuracy die. This may cause the attack to hit. If the number rolled is a 6, the attack automatically hits.</div>"
+      },
+      {
+        "name": "EMBELLISH",
+        "use": "",
+        "description": "<div>1/round, when the Anckarstrom hits a ranged or melee attack against a character whom it has made an attack against or forced to make a save before exactly once this round, it may deal +1d6 bonus damage.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "PROPHESIZED SLING-RIG",
+      "active_name": "AUGUR Surge",
+      "active_effect": "<p>For the rest of the scene, gain the following benefits:</p><ul><li><p>Prognostication Suite adds or rerolls 2 Accuracy dice.</p></li><li><p>You may reroll 1s on Accuracy dice.</p></li><li><p>1s rolled on Difficulty dice on attacks against you must be rerolled.</p></li></ul>",
+      "activation": "Protocol",
+      "description": "<p><em>A reminder of Anacreton’s SSC origins, each Anckarstrom frame comes with a personalized and handcrafted Match-LOK pistol, designed for dual wielding with another weapon. The sling-rig holster itself, mounted externally on either belt or bandolier, is specially designed to eject the Match-LOK at high velocity for rapid-draw-and-holster techniques. With an integrated predictive targeting unit, and MirrorMotionTM software, shots with the Match-LOK pistol are almost guaranteed to make contact. Each Match-LOK is also accompanied by a pilot-scale version of the pistol.</em></p>",
+      "deactivation": "",
+      "use": "Mission",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [
+        "DeadRings_weapons_match-lok_twin_pistol"
+      ],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.imgur.com/uEMIstY.png",
+    "y_pos": "21"
+  },
+  {
+    "id": "DeadRings_frames_bresci",
+    "license_id": "DeadRings_frames_bresci",
+    "source": "AF",
+    "license_level": 2,
+    "name": "BRESCI",
+    "mechtype": [
+      "Controller"
+    ],
+    "variant": "",
+    "description": "<div><em>HOMUNCULUS[PROTOTYPE-M/MD]</em></div><div><em>Iteration 4.1</em></div><div><em>Log Entry:&nbsp;</em></div><div><em>&gt;//[This prototype is proceeding exactly on schedule. We expect it to be ready for field testing within the week. The stagnace of previous iterations stemmed from the test pilots being overwhelmed by the magnitude of management required. To counteract this, we have paired the ENKI-Class with this pattern to handle microdecisions and automate broad directives.]</em></div><div>Adapted from a pattern of industrial construction chassis used to develop colonies with minimal workforce, notably being used en masse for the construction of Orichalcum, the Bresci is a modular multi-component platform capable of artificial mitosis. The chassis separates into multiple independent units controlled by one singular on-site manager. The term “manager” is used in the case of the Bresci’s controller, as it is a much more accurate descriptor than “pilot”.</div>",
+    "mounts": [
+      "Main/Aux",
+      "Flex"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 10,
+      "edef": 8,
+      "heatcap": 6,
+      "repcap": 5,
+      "sensor_range": 12,
+      "tech_attack": 1,
+      "save": 11,
+      "speed": 5,
+      "sp": 10
+    },
+    "traits": [
+      {
+        "name": "INDUSTRIAL-STRENGTH",
+        "use": "",
+        "description": "<div>The Bresci’s <strong>Deployables</strong> and <strong>Drones</strong> gain <strong>+2 Armor</strong>.&nbsp;</div>"
+      },
+      {
+        "name": "REPAIR/RECOVERY SUB-UNITS",
+        "use": "",
+        "description": "<div>The Bresci’s Drones and Deployables leave wrecks. When the Bresci or its Steelweaver drone becomes adjacent to a wreck of one of its Drones or Deployables, it may spend a Repair to immediately repair the Drone or Deployable to full HP. A Drone or Deployable can only be repaired this way 1/scene.</div>"
+      },
+      {
+        "name": "OVERPRODUCTION",
+        "use": "",
+        "description": "<div>1/round, the Bresci can deploy a Drone or Deployable with a quick action deployment cost within Range 3 of its Steelweaver drone as a free action. The Steelweaver then becomes Exposed. If it is already Exposed, it also becomes Vulnerable. The Bresci or an allied character can clear Exposed from the Steelweaver drone when they Stabilize while adjacent to it.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "MACROSCOPIC DISARTICULATION",
+      "active_name": "DOUBLE-TIME Deployment",
+      "active_effect": "<p>For the rest of the scene, you may deploy a second Steeleweaver drone. The second drone can be a different Module than the first, and both drones can be deployed with a single quick action.</p>",
+      "activation": "Protocol",
+      "description": "<p><em>The defining trait of the Bresci is its capacity to divide itself, with its body aside from the cockpit consisting of integrated drones and emplacements, the most notable of which being the STEELWEAVER drone suite. Each Bresci frame is printed in one of twelve physical configurations, - or a custom one for pilots interested in developing their own - with most configurations integrating the STEELWEAVER as one of the arms. The STEELWEAVER drone is without a doubt (to Anacreton’s marketing team, at least) the most advanced independent military-grade drone on the market, supporting a wide array of infrastructural modules that can be swapped out on a dime between engagements.</em></p>",
+      "deactivation": "",
+      "use": "Mission",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "STEELWEAVER Drone",
+      "passive_effect": "<p>Your mech contains a powerful, integrated drone companion.</p><p>Your Steelweaver drone is the same Size as you, has 10+GRIT HP, and has Heat Cap, Evasion, E-Defense, and Speed equal to yours. It can move independently on your turn, but can’t take any other actions. If you can fly or teleport, it can too. The Steelweaver follows NPC rules for overheating. When you Stabilize, you can choose to clear the drone’s heat as well.</p><p>If the Steelweaver drone is within Sensors, you may recall it as a quick action, integrating it into your mech’s body where it cannot be targeted. You may redeploy it to a space within Sensors as a quick action.</p>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [
+        {
+          "name": "Steelweaver Drone",
+          "type": "Drone",
+          "detail": "<p>At creation, choose a single module for your Steelweaver drone from the following:</p><ul><li><p><strong>Barrier Module: </strong>When deployed, create a Line 5 area with at least one space adjacent to this drone. The line moves with the drone. Attacks made by hostile characters which pass through this drone or the area gain <strong>+2 Difficulty</strong>. The Line area can be redrawn (in keeping with the requirements) when this drone ends movement.</p></li></ul><ul><li><p><strong>Bolster Module:</strong> When this drone is adjacent to an allied character, you may attach it to the allied character as a free action. While attached, it occupies their space, moves with them, and benefits from soft cover, but can still be attacked and targeted separately. The attached character gains +1 Armor, and 1/round, you may Bolster the attached character as a free action. This drone detaches when it is Jammed or Stunned, or if you recall or detach it as a quick action.</p></li></ul><ul><li><p><strong>Carrier Module: </strong>This drone’s Speed is instead 2 greater than yours. Allied characters up to your size +1 that are adjacent to this drone may “ride” it when it moves, mirroring its movement. Movement made this way ignores engagement. Additionally, adjacent characters may have it move with them when they move, allowing their movement to ignore engagement and not provoke reactions (though the drone still provokes reactions).</p></li></ul><p>When you rest or perform a Full Repair, you may choose a different module; additionally, your Steelweaver drone regains all HP and is automatically repaired if it was destroyed.</p>",
+          "size": 1,
+          "activation": "",
+          "deactivation": "",
+          "recall": "",
+          "redeploy": "",
+          "instances": 1,
+          "cost": 1,
+          "armor": "",
+          "hp": "",
+          "evasion": "",
+          "edef": "",
+          "heatcap": "",
+          "repcap": "",
+          "sensor_range": "",
+          "tech_attack": "",
+          "save": "",
+          "speed": "",
+          "pilot": false,
+          "mech": false,
+          "actions": [],
+          "bonuses": [],
+          "synergies": [],
+          "counters": []
+        }
+      ],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "",
+    "y_pos": 0
+  },
+  {
+    "id": "DeadRings_frames_czolgosz",
+    "license_id": "DeadRings_frames_czolgosz",
+    "source": "AF",
+    "license_level": 2,
+    "name": "CZOLGOSZ",
+    "mechtype": [
+      "Controller",
+      "Defender"
+    ],
+    "variant": "",
+    "description": "<div><em>HOMUNCULUS[PROTOTYPE-M/EE]</em></div><div><em>Iteration 777,777,777</em></div><div><em>Log Entry:&nbsp;</em></div><div><em>&gt;//[This prototype is among the strangest we have. The mathematics of a conditionally infinite space are rather complex. Blinkspace is a curious thing. So is the Firmament. The two are alike, in some ways. The former can be used as a door between points in realspace, while the latter is more akin to a fourth plane of space- the x, y, and z coordinates remain unchanged, and yet, we cannot interact unless some q coordinate matches.&nbsp;</em></div><div><em>Many of our junior researchers have been stumped by its inner workings. Corporate has personally assigned me to supervise it, as they seem to expect much from it. I imagine once a stable beta is reached, it may be shipped out of the Rings, possibly even to Ex/Mats. In the meantime, I will learn as much as possible about it. Perhaps I will even be able to join it.]</em></div><div>The Czolgosz is the largest frame in the premier lineup, a midrange frame designed primarily to intercept and delay approaching units. To avoid the typical lethargy inherent to larger frames, the Czolgosz is built tall and thin, with multi-jointed limbs suitable for both bipedal and quadrupedal motion, yet still rather durable thanks to its recursion plating- a type of advanced experimental armor with an indefinite number of layers as a result of existing in complex theoretical space.&nbsp;</div><div>By far the most technologically complex product that Anacreton Fabrications has to offer, the Czolgosz realizes theoretical physics in a way suspiciously similar to Firmament. As Czolgosz frames are incredibly rare and expensive, most are custom-ordered and have a wide variety of appearances, with one throughline: their patented “Eternity Field” always appears as a vacant open landscape, whether it be a desert, a flower field, or a parking lot.</div>",
+    "mounts": [
+      "Heavy"
+    ],
+    "stats": {
+      "size": 3,
+      "structure": 4,
+      "stress": 4,
+      "armor": 3,
+      "hp": 7,
+      "evasion": 6,
+      "edef": 10,
+      "heatcap": 8,
+      "repcap": 5,
+      "sensor_range": 10,
+      "tech_attack": 1,
+      "save": 10,
+      "speed": 3,
+      "sp": 7
+    },
+    "traits": [
+      {
+        "name": "ENTROPIC AXIOM",
+        "use": "",
+        "description": "<div>1/round, when the Czolgosz hits a character with a tech attack, it can place a Line 3 Eternity Window 10 spaces high, originating in a free space within Range 3 of the target. The Eternity Window is an object that is both tangible and Intangible, doesn’t cause obstruction, and has Immunity to all damage and effects. Hostile characters cannot draw line of sight through Windows, though they can draw line of sight out of them. Hostile characters at least partially within a Window are Staggered. The Czolgosz can create any number of Eternity Windows, which collapse at the end of the scene.</div>"
+      },
+      {
+        "name": "SUPERPOSITION",
+        "use": "",
+        "description": "<div>The Czolgosz has Immunity to involuntary movement caused by other characters, can interact with hostile Intangible characters, and can be interacted with by hostile Intangible characters, but cannot become Intangible.</div>"
+      },
+      {
+        "name": "ABSTRUSE",
+        "use": "",
+        "description": "<div>Hostile characters cannot draw line of sight through the Czolgosz.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "ENIGMA ENGINE",
+      "active_name": "HINT OF ETERNITY",
+      "active_effect": "<p>Target an Intangible character within Sensors. They must pass a Systems save or become Stunned until another adjacent Intangible character releases them as a free action. At the end of each of their turns, if there are no other Intangible hostile characters, this effect ends. If they pass the save, your Core Power is refunded.<br><br>This action is Efficient and will refund 1 Core Power at the end of any scene in which this ability was used.</p>",
+      "activation": "Quick",
+      "description": "<p><em>This is not an engine. This is a chamber with no walls. There are only windows. If closed, you can only look through, see what’s inside but never beyond. If open, well… be careful not fall in. The chamber will be empty, except for you and it. Just you, and you, and you. But every room needs a door. It’s in there somewhere, if you can find it.</em></p>",
+      "deactivation": "",
+      "use": "Scene",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "DIVISION UNTO THE INFINITE",
+      "passive_effect": "",
+      "passive_actions": [
+        {
+          "name": "DIVISION UNTO THE INFINITE",
+          "activation": "Quick",
+          "detail": "<p>1/round, make a tech attack against a character within Range 3 of you or an Eternity Window. On a hit, the target becomes Intangible.<br><br>This effect lasts until they spend a free action while adjacent to the Czolgosz to clear Intangible.</p>",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "Unlimited",
+          "init": "",
+          "trigger": ""
+        }
+      ],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "",
+    "y_pos": 0
+  },
+  {
+    "id": "DeadRings_frames_oswald",
+    "license_id": "DeadRings_frames_oswald",
+    "source": "AF",
+    "license_level": 2,
+    "name": "OSWALD",
+    "mechtype": [
+      "Striker"
+    ],
+    "variant": "",
+    "description": "<div><em>HOMUNCULUS[PROTOTYPE-M/AFE]</em></div><div><em>Iteration 6.8</em></div><div><em>Log Entry:&nbsp;</em></div><div><em>&gt;//[This prototype, though initially unstable, is coming along nicely. The simplicity of the endeavor certainly serves to speed testing along, though the hurdles we do encounter end up rather troublesome as a result. Thankfully, a bright young intern had the idea to test the engine in isolation before attaching it to a chassis, so we won’t be having any more test pilot casualties like last week. We lost two days of precious time waiting for the chamber to be cleaned.]&nbsp;</em></div><div>The Oswald is a sturdy frontline chassis that excels in both open assault and CQC, soaring into battle donned in thick armor, guns blazing as hot as its integrated jet engine. By far the most down-to-earth of Anacreton Fabrication’s frames, despite being the only one capable of flight, the Oswald is the only frame on AF’s premier lineup that doesn’t distort&nbsp; traditional physics. Best known for being a breacher frame, the Oswald is the lynchpin of any shuttle raid team, cracking ships open like peanuts. A true embodiment of the saying “the only way out is through,” the frame quite literally punches through steel like a comet.</div>",
+    "mounts": [
+      "Flex",
+      "Main",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 9,
+      "evasion": 8,
+      "edef": 8,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 5,
+      "tech_attack": -1,
+      "save": 10,
+      "speed": 4,
+      "sp": 5
+    },
+    "traits": [
+      {
+        "name": "EXPLOSIVE ROUNDS",
+        "use": "",
+        "description": "<div>The Oswald’s ranged attacks gain AP and Knockback 1 against targets within Range 3.</div>"
+      },
+      {
+        "name": "DEFLECTION PLATING",
+        "use": "",
+        "description": "<div>The Oswald applies half its Armor when taking AP damage and while Shredded.</div>"
+      },
+      {
+        "name": "“WARNING SHOT”",
+        "use": "",
+        "description": "<div>The Oswald gains the<strong> Warning Shot</strong> reaction.</div>",
+        "actions": [
+          {
+            "name": "WARNING SHOT",
+            "activation": "Reaction",
+            "detail": "<div>Skirmish against the target with the triggering weapon, dealing half damage, burn, and heat.</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "1/round",
+            "init": "",
+            "trigger": "<div>A hostile character within Threat of one of your ranged weapons reloads a weapon, clears a condition, or stands from Prone.</div>"
+          }
+        ]
+      }
+    ],
+    "core_system": {
+      "name": "ASTRONAVAL FLIGHT ENGINE",
+      "active_name": "Full Throttle",
+      "active_effect": "<p>For the rest of the scene, you count all movement as flying, and the Ram made with Shuttlepunch can target any number of characters within Range 2.</p>",
+      "activation": "Protocol",
+      "description": "<p><em>The Astronaval Flight Engine is a version of the zero-g boosters that mounted chassis use in starfleet-scale naval combat. Even adjusted for atmospheric frames and with the understanding that it won’t be running 24/7, the engine is physically massive and requires joint reinforcement, strengthened limbs, and cushioning, much akin to an IPS-N Nelson. Since running the engine at full throttle will quickly drain power, toggling quick bursts of thrust is ideal for blasting through walls. Particularly useful for breaking open ships, “shuttlepunch” is a popular term in the Dead Rings for such maneuvers.</em></p>",
+      "deactivation": "",
+      "use": "Mission",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Shuttlepunch",
+      "passive_effect": "",
+      "passive_actions": [
+        {
+          "name": "Shuttlepunch",
+          "activation": "Quick",
+          "detail": "<p>Fly 3 spaces in a straight line, ignoring engagement and not provoking reactions. This counts as a Boost action for the purposes of talents. You may then make a special Ram attack against an adjacent character, dealing 3 AP Kinetic damage on hit.</p>",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "Unlimited",
+          "init": "",
+          "trigger": ""
+        }
+      ],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.imgur.com/RIAObNv.png",
+    "y_pos": "18"
+  },
+  {
+    "id": "DeadRings_frames_princip",
+    "license_id": "DeadRings_frames_princip",
+    "source": "AF",
+    "license_level": 2,
+    "name": "PRINCIP",
+    "mechtype": [
+      "Artillery"
+    ],
+    "variant": "",
+    "description": "<div><em>HOMUNCULUS[PROTOTYPE-M/KAF]</em></div><div><em>Iteration 5.0</em></div><div><em>Log Entry:&nbsp;</em></div><div><em>&gt;//[This prototype is… risky. Hard to contain. Not that it is dangerous, but simply unstable. The current iteration was struck with 2,000 newtons of force and did not return to rest for 7.3 hours. We must find a way to regulate the potency, before another engineer breaks a femur.]</em></div><div>The Princip is an oddly designed frame, though that means very little given Anacreton Fabrications’ catalog. It is small, mobile artillery chassis that takes advantage of its miniscule weight to maneuver via the excess force from weapons far too large for it. Though its appearance can be rather comical, it exemplifies conservation not only of resources but of energy as well. Nearly all kinetic energy released as the result of firing a gun is stored within the Princip’s frame, to await release on the next shot. The Princip combines maneuverability and firepower into a tasteful package, one which secures investments and repays them tenfold.</div>",
+    "mounts": [
+      "Flex",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 0.5,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 8,
+      "evasion": 10,
+      "edef": 8,
+      "heatcap": 6,
+      "repcap": 3,
+      "sensor_range": 10,
+      "tech_attack": 0,
+      "save": 11,
+      "speed": 4,
+      "sp": 5
+    },
+    "traits": [
+      {
+        "name": "KICKBACK REROUTER",
+        "use": "",
+        "description": "<div>1/round, when the Princip hits with a melee or ranged attack that has Difficulty from the Recoil tag, the attack gains Overkill.</div>"
+      },
+      {
+        "name": "DIRECTED STABILIZERS",
+        "use": "",
+        "description": "<div>When the Princip is pushed, pulled, or knocked back, it may choose the direction in which it is moved, so long as it does not move towards the provoking character.</div>"
+      },
+      {
+        "name": "LIGHT",
+        "use": "",
+        "description": "<div>When the Princip makes an attack with a weapon with the Recoil tag, if it is not Immobilized, it is pushed 1 space in a direction of its choice. The Princip may choose whether it is pushed before or after it makes the attack.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "KINETIC ABSORPTION FRAMEWORK",
+      "active_name": "Engage Directed Damper Plating",
+      "active_effect": "<p>For the rest of the scene, gain +2 Armor and the Dampen reaction.</p>",
+      "activation": "Protocol",
+      "description": "<p><em>Anacreton Fabrications’ patented Kinetic Absorption Framework represents a package of joint modifications, hyper-retention plating, and miscellaneous conservation modifications which collectively deliver a 97.2% kinetic conversion rate. When the system is used in tandem with potent weaponry, the recycling of “stored” energy is funneled back into the very weapons which charge it.</em></p>",
+      "deactivation": "",
+      "use": "Mission",
+      "active_actions": [
+        {
+          "name": "Dampen",
+          "activation": "Reaction",
+          "detail": "<p>Take 1 heat. You are pushed away from the attacker a number of spaces equal to half the damage dealt (before Armor and Resistance).</p>",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "1/round",
+          "init": "",
+          "trigger": "<p>You are hit by a ranged or melee attack.</p>"
+        }
+      ],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Accumulation Springcharger",
+      "passive_effect": "<p>You gain an Accumulation Die, 1d6 starting at 1. 1/turn, when you are pushed, pulled, knocked back, knocked prone, or otherwise subjected to involuntary movement, tick up the Accumulation Die by 1.</p><p>When the Accumulation die reaches 6, you may reset it to 1 as part of a ranged attack, causing it to gain Accurate, AP, Knockback 3, Recoil, and +3 bonus damage on hit.</p>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "",
+    "y_pos": 0
+  },
+  {
+    "id": "DeadRings_frames_sanson",
+    "license_id": "DeadRings_frames_sanson",
+    "source": "AF",
+    "license_level": 2,
+    "name": "SANSON",
+    "mechtype": [
+      "Striker"
+    ],
+    "variant": "",
+    "description": "<div><em>HOMUNCULUS[PROTOTYPE-M/TDS]</em></div><div><em>Iteration 12.3</em></div><div><em>Log Entry:&nbsp;</em></div><div><em>&gt;//[This prototype took some time to perfect, but the efforts were worth it. Today was our first frame-mounted test, since Jespar finished the temporal flow sensors at 02:00 this morning. The temporal compressor is operating within expected parameters, though capture windows still need to be refined, and it seems that the physicality of the frame has an effect on flow rate. Further testing is still needed.]</em></div><div>The Sanson is a slow but inevitable force, and though it is a melee specialist, the gradual windup and devastating impact mean that the frame functions more akin to an artillery frame. Built around a chronal dynamo, the Sanson “compresses” time into a theoretical singularity, holding it in quasi-stasis until it finds the perfect moment, spurring its lumbering mass to action with physically impossible speed. The Sanson is designed to wield colossal weapons and endure an onslaught of fire as it approaches, with layered armor plating and robust motors. With a staunch, imposing silhouette, its design invokes the semblance of an executioner, the sovereign arbiter of the inevitable.</div>",
+    "mounts": [
+      "Main",
+      "Main",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 10,
+      "evasion": 6,
+      "edef": 6,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 5,
+      "tech_attack": -2,
+      "save": 11,
+      "speed": 3,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "REIGN OF TERROR",
+        "use": "",
+        "description": "<div>1/round, when the Sanson critically hits with a melee attack, the Sanson may deal<strong> 3 AP Kinetic damage</strong> to another character within Sensors.</div>"
+      },
+      {
+        "name": "HIGH EXECUTIONER",
+        "use": "",
+        "description": "<div>The Sanson gains an Executioner Die, a d6 starting at 1. The Sanson may expend a quick action to tick up the die by 1, or a full action to tick it up by 2. On subsequent turns, the Sanson may tick the die down by 1 as a free action to gain an additional quick action, or by 2 to gain an additional full action. The die resets to 1 at the end of the scene.</div>"
+      },
+      {
+        "name": "EXPOSED REACTOR",
+        "use": "",
+        "description": "<div>The Sanson receives +1 Difficulty on Engineering checks and saves.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "CONSUMMATE EMISSARY",
+      "active_name": "THE FIRST DEATH",
+      "active_effect": "<p>For the rest of the scene, if the Sanson hasn’t made any melee or ranged attacks at the end of its turn, it gains the following benefits until the end of its next turn;</p><ul><li><p>Its next melee attack gains +1 Accuracy.</p></li><li><p>Its next melee attack cannot automatically miss, and its damage cannot be reduced in any way.</p></li></ul>",
+      "activation": "Full",
+      "description": "<p><em>It is said that there are three deaths: when the body is stilled, when the corpse is buried, and when the name is spoken for the final time. But there is a fourth, known only to the dead. The secret death is the true first- the moment when you realize you are about to die. The executioner’s job is not to take lives, no, that decision has already been made. The executioner is a messenger. To tell you that death is ready to greet you.</em></p>",
+      "deactivation": "",
+      "use": "Mission",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "",
+    "y_pos": 0
+  }
+]

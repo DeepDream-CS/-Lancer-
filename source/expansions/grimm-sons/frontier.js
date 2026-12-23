@@ -378,14 +378,14 @@ const weapons = [
 		sp: 0,
 		range: [{ type: "Threat", val: 2 }],
 		damage: [{ type: "Kinetic", val: "1d6+4" }],
-		tags: [{ id: "tg_loading" }],
+		tags: [{ id: "tg_inaccurate" }],
 		effect: "你可以在未装填的情况下继续使用此武器，命中时改为造成 <b>1d6 动能伤害</b>。",
 		profiles: [
 			{
 				name: "已装填形态",
 				range: [{ type: "Threat", val: 2 }],
 				damage: [{ type: "Kinetic", val: "1d6+4" }],
-				tags: [{ id: "tg_loading" }],
+				tags: [{ id: "tg_inaccurate" }],
 			},
 			{
 				name: "未装填形态",
@@ -443,7 +443,7 @@ const weapons = [
 		type: "Cannon",
 		sp: 0,
 		range: [{ type: "Range", val: 10 }, { type: "Blast", val: 2 }],
-		damage: [{ type: "Explosive", val: "1d6+3" }],
+		damage: [{ type: "Kinetic", val: "1d6+3" }],
 		tags: [{ id: "tg_arcing" }, { id: "tg_loading" }],
 		on_hit: "在此武器的溅射范围内绘制一道<b>线形 3</b> 的速凝钢混墙体。该墙体视为物体，<b>大小 1，长 3 格，回避 5，HP 30</b>。处于墙体所占空间内的角色会被推离至其自行选择的方向。",
 		description: "钢混打印机这玩意儿原理其实简单得很，明白不？装好原料，剩下的交给计算机把物质编排成型就行。于是罗克斯坦斯基氏族的一位工匠动了心思：那换成聚能装药呢？咱们早就已经能从轨道空投钢混建筑了，不过是把一台一次性载荷打印机裹进平地炸药里头。那要是装到骨架上呢？既然咱们本来就在往重力井下猛抛“班扬”，何不顺手让它们干这活儿？于是便有了速凝弹迫击炮——每当需要守卫城镇、抵御海盗、匪徒或凶猛本土野兽时，它都是“班扬”最得力的帮手！先一炮夷平，再躲到原地拔起的墙后头开火！",
@@ -816,7 +816,7 @@ const systems = [
 		license_level: 3,
 		type: "AI",
 		sp: 3,
-		tags: [{ id: "tg_unique" }, { id: "tg_ai" }],
+		tags: [{ id: "tg_heat_self", val: 4 }, { id: "tg_unique" }, { id: "tg_ai" }],
 		effect: "你的机甲获得 <b>AI</b> 标签及<b>斯卡哈协定</b>。斯卡哈并非完整 NHP，因此不会发生层流。",
 		actions: [
 			{
@@ -920,7 +920,7 @@ const systems = [
 		license_level: 3,
 		type: "System",
 		sp: 3,
-		tags: [{ id: "tg_limited", val: 3 }, { id: "tg_grenade" }, { id: "tg_mine" }],
+		tags: [{ id: "tg_limited", val: 3 }, { id: "tg_grenade" }, { id: "tg_overshield" }, { id: "tg_unique" }, { id: "tg_mine" }],
 		effect: "消耗本系统的 1 次充能，以使用<b>剥离集群装药（榴弹）</b>或<b>护甲集群装药（地雷）</b>。",
 		actions: [
 			{

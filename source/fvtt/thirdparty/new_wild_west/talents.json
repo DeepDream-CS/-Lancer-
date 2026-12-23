@@ -1,0 +1,96 @@
+[
+  {
+    "id": "NWW_talents_fine_tuned",
+    "name": "Fine Tuned",
+    "terse": "Learn to tune up your mech better than any mechanic this side of Cradle.",
+    "description": "<div>You learned at the most prestitigious engineerin' school in all the galaxy: the school of hard knocks. Pinned downn by fire on three sides with a half wrecked scrapheap by your side, you learned how to patch 'em up and send 'em to the front to fight again. No you ain't got much of that fancy book learnin'. Er, maybe you do but you realized that just knowin' this stuff ain't enough, you gotta <em>feel</em> it. You gotta be instinctually knowin' which bolts to tighten, which systems need the most critical repairs. You learned that. You learned it all. You know this. You got this. Get 'em out there, let them fight again. Be the glue that holds y'all together.</div>",
+    "ranks": [
+      {
+        "name": "Tune Up",
+        "description": "<div>As a Full Action, you may allow an adjacent allied character to Stabilize as a reaction.</div>",
+        "exclusive": false
+      },
+      {
+        "name": "Chop Shop",
+        "description": "<div>When you stabilize or use Tune Up, you gain +1 Speed and +1 Armor (to a maximum of 4 Armor) until you take a hostile action. This effect cannot stack with itself.</div>",
+        "exclusive": false
+      },
+      {
+        "name": "Refurbish",
+        "description": "<div>At your discretion, you may share your repairs with allies during a Rest. When you stabilize you may additionally mark 1 Repair to heal an adjacent ally to full HP. 1/scene, you can do so without expending a repair.</div>",
+        "exclusive": false
+      }
+    ]
+  },
+  {
+    "id": "NWW_talents_pen_testing",
+    "name": "PEN TESTING",
+    "terse": "Test even the safest reactors and systems.",
+    "description": "<div>Two minutes to bring the satellite offline, while the ground crew acts out their portion. Inelegant work for hardened hands. The greens and blues of the control module nearly look like Cradle. This far out in the Rim, it’s its own world too. So begins the rearrangement of the facsimile landscape, with one minute and thirty-four seconds remaining, there will be no day of rest here, no welcome for this novelty terraformer. Digital ocean and forest dim, and genuine, distant starlight takes its place. Abyss returns with twenty-two seconds to spare, and the shots ring out over comms.</div>",
+    "ranks": [
+      {
+        "name": "Stethoscope",
+        "description": "<div>Your tech attacks can now critically hit. 1/round, when they do so, the target takes +2 Heat.</div>",
+        "exclusive": false
+      },
+      {
+        "name": "Blowtorch",
+        "description": "<div>Your scanners can trace temporary target locks by splintering the target's reactor heat signature. When targeting a hostile character in the danger zone, you may clear two of their heat as part of the action. If you do, the action counts as consuming Lock On.</div>",
+        "exclusive": false
+      },
+      {
+        "name": "Dynamite",
+        "description": "<div>1/round, when you perform a critical hit with a tech attack, you may choose an additional effect for your attack:</div><ul><li><div>Prevention: Place two size 1 data constructs in spaces adjacent to your target. Hostile characters cannot voluntarily move into them or draw line of sight through them. The constructs can be destroyed by an adjacent character with a Systems save as a quick action.</div></li><li><div>Targeted Testing: Until the end of their next turn, your target does not cause engagement and is not an obstruction to you or your allies.</div></li><li><div>Null Choice: Choose one character adjacent to the target. They must make a Systems save or also take the chosen invasion option.</div></li><li><div>Extraction: Place 3 Sigils in spaces adjacent to your target. When a character steps on a Sigil, you may teleport them two spaces in a direction of your choice, consuming the Sigil.</div></li></ul>",
+        "exclusive": false
+      }
+    ]
+  },
+  {
+    "id": "NWW_talents_sacrifice",
+    "name": "SACRIFICE",
+    "terse": "Protect your allies and go out in dramtic fashion.",
+    "description": "<div>“His first swing with that Kinetic Hammer just completely flattened the enemy cockpit, but the momentum of that swing meant he had his back turned. Next thing he knows, he’s just getting skewered from the back of the chassis, all the way through. Obviously he’s pinned after this, I mean just dead in the water, right? He reaches out and grabs that spear with his free hand, drops that hammer with his other, and starts unloading on their reinforcements - just as they get on the scene. Gives us exactly enough time to get away. Enough time exactly. I start asking him ‘Who do you think you are? You think you’re Ra? Some Christ-the-Buddha reborn? Gilgamesh III?’ Anyway, he got them good, for what it’s worth”</div><div>“Brisket” Luciano Kovalevsky, last survivor of Drelep XI mission.</div>",
+    "ranks": [
+      {
+        "name": "Scapegoat",
+        "description": "<div>Gain access to the Confrontation reaction.</div>",
+        "actions": [
+          {
+            "name": "Confrontation",
+            "activation": "Reaction",
+            "detail": "<div>You may first move up to 2 spaces towards the attacker and, if you end your movement adjacent to the attacker, you force the attack to target you instead, even if it otherwise couldn't.</div>",
+            "cost": 1,
+            "synergy_locations": [],
+            "frequency": "1/round",
+            "init": "",
+            "trigger": "<div>A hostile character in range 3 declares an attack against an allied character.</div>"
+          }
+        ],
+        "exclusive": false
+      },
+      {
+        "name": "MARTYR",
+        "description": "<div>Your Confrontation ignores engagement and does not provoke reactions. Additionally, you may Ram the attacker as part of the same reaction if you end your movement adjacent to them.</div>",
+        "exclusive": false
+      },
+      {
+        "name": "Blaze of Glory",
+        "description": "<div>Confrontation can now trigger when a character in range 5 attacks an ally, and you may Boost rather than move 2 spaces.</div>",
+        "actions": [
+          {
+            "name": "Confrontation",
+            "activation": "Reaction",
+            "detail": "<div>You may first boost towards the attacker by the shortest path, ignoring engagement and reactions. If you end your movement adjacent to them, you may Ram them and you may force their attack to target you instead of your ally, even if it otherwise couldn't.</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "1/round",
+            "init": "",
+            "trigger": "<div>A hostile character in range 5 and line of sight declares an attack against one of your allies</div>"
+          }
+        ],
+        "exclusive": false
+      }
+    ]
+  }
+]

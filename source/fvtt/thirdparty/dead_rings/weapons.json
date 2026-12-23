@@ -1,0 +1,1130 @@
+[
+  {
+    "id": "DeadRings_weapons_predator_nexus",
+    "name": "Predator Nexus",
+    "source": "GMS",
+    "license": "",
+    "license_id": "",
+    "license_level": 0,
+    "description": "",
+    "mount": "Heavy",
+    "type": "Nexus",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6+3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_smart",
+        "name": "SMART",
+        "description": "This weapon has self-guidance systems, self-propelled projectiles, or even nanorobotic ammunition. These systems are effective enough that its attacks can’t simply be dodged – they must be scrambled or jammed. Because of this, all attacks with this weapon – including melee and ranged attacks – use the target’s E-Defense instead of Evasion. Targets with no E-Defense count as having 8 E-Defense."
+      },
+      {
+        "id": "tg_accurate",
+        "name": "ACCURATE",
+        "description": "Attacks made with this weapon receive +1 Accuracy."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_heavy_assault_shotgun",
+    "name": "Heavy Assault Shotgun",
+    "source": "GMS",
+    "license": "",
+    "license_id": "",
+    "license_level": 0,
+    "description": "",
+    "mount": "Heavy",
+    "type": "CQB",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "2d6+2"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 5
+      },
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_inaccurate",
+        "name": "INACCURATE",
+        "description": "Attacks made with this weapon receive +1 Difficulty."
+      },
+      {
+        "id": "tg_reliable",
+        "name": "RELIABLE {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_tactical_rifle",
+    "name": "Tactical Rifle",
+    "source": "GMS",
+    "license": "",
+    "license_id": "",
+    "license_level": 0,
+    "description": "",
+    "mount": "Auxilliary",
+    "type": "Rifle",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": 2
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 10
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_ap",
+        "name": "ARMOR-PIERCING (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_core_crusher",
+    "name": "Core Crusher",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "description": "",
+    "mount": "Heavy",
+    "type": "Rifle",
+    "sp": 0,
+    "effect": "<div>This weapon cannot gain additional Limited charges.</div>",
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>If the target is in the Danger Zone, this weapon’s base damage increases to 7. If the target’s current heat is equal to its Heat Cap, this weapon’s base damage instead increases to 10.</div>",
+    "damage": [
+      {
+        "type": "Energy",
+        "val": 4
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_ap",
+        "name": "ARMOR-PIERCING (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_tracer_carbine",
+    "name": "Tracer Carbine",
+    "source": "IPS-N",
+    "license": "MINORU",
+    "license_id": "DeadRings_frames_minoru",
+    "license_level": 1,
+    "description": "<div><em>The rounds fired by the Tracer Carbine are barely more than tracking chips wrapped in plasteel and gunpowder, which once embedded in a target relay positional and frame data back to the entire squadron. Light and easy to carry, the Tracer Carbine is commonly found amongst Trunk Security officers to be used for warning shots; if the subject displays hostility, then the opening volley flies much truer.</em></div>",
+    "mount": "Auxiliary",
+    "type": "Rifle",
+    "sp": "1",
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>The target receives <strong>Lock On</strong>.</div>",
+    "on_crit": "<div>The target also receives <strong>Vulnerable</strong>.</div>",
+    "damage": [
+      {
+        "type": "Energy",
+        "val": 1
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_lever-action_kill_rod_rifle",
+    "name": "Lever-Action Kill Rod Rifle",
+    "source": "IPS-N",
+    "license": "MINORU",
+    "license_id": "DeadRings_frames_minoru",
+    "license_level": 2,
+    "description": "<div><em>An upscaled and remodeled variant of an old Cradle rifle known for its distinct pinging sound, the Lever-Action Kill Rod Rifle is colloquially referred to by infantry as the “Lacquer Rifle”. Directly loaded with 20cm tungsten rods, the Kill Rod Rifle is reliable and accurate, though it has significant kickback due to the force with which the tungsten rods are expelled.</em></div>",
+    "mount": "Heavy",
+    "type": "Rifle",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_crit": "<div>The target is knocked Prone.</div>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "2d6+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_knockback",
+        "name": "KNOCKBACK {VAL}",
+        "description": "On a hit, the user may choose to knock their target {VAL} spaces in a straight line directly away from the point of origin (e.g., the attacking mech or the center of a Blast). Multiple Knockback effects stack with each other. This means that an attack made with a Knockback 1 weapon and a talent that grants Knockback 1 counts as having Knockback 2.",
+        "val": 2
+      },
+      {
+        "description": "<div>After using this weapon or system, the next ranged or melee attack you make before the start of your next turn gains +1 Difficulty.</div>",
+        "id": "DeadRings_tags_recoil",
+        "name": "Recoil"
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_“oil_drinker”_nanite_blade",
+    "name": "“Oil Drinker” Nanite Blade",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "description": "",
+    "mount": "Main",
+    "type": "Melee/Nexus",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>If the character is destroyed, gain Overshield equal to the damage dealt.</div>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 2
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_ap",
+        "name": "ARMOR-PIERCING (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      },
+      {
+        "id": "tg_smart",
+        "name": "SMART",
+        "description": "This weapon has self-guidance systems, self-propelled projectiles, or even nanorobotic ammunition. These systems are effective enough that its attacks can’t simply be dodged – they must be scrambled or jammed. Because of this, all attacks with this weapon – including melee and ranged attacks – use the target’s E-Defense instead of Evasion. Targets with no E-Defense count as having 8 E-Defense."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_skysplitter_tesla_cannon",
+    "name": "SKYSPLITTER Tesla Cannon",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "description": "",
+    "mount": "Main",
+    "type": "CQB",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_attack": "<div>For the duration of this attack, this weapon’s base damage increases by 2 for each target beyond the first.</div>",
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d6+2"
+      }
+    ],
+    "range": [
+      {
+        "type": "Cone",
+        "val": 5
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_ap",
+        "name": "ARMOR-PIERCING (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_luna_scatterbeam",
+    "name": "LUNA Scatterbeam",
+    "source": "AF",
+    "license": "ABSALOM",
+    "license_id": "DeadRings_frames_absalom",
+    "license_level": 2,
+    "description": "<div><em>“My light does not burn all. Only you. This chamber reflects me in every aspect, and it is better for it. You burn because you do not reflect me. You are alone in this place.”</em></div><div><em>- Salvaged recording from the TETRYOK Incident, 1.41</em></div>",
+    "mount": "Main",
+    "type": "Nexus",
+    "sp": 0,
+    "effect": "<div>This weapon does not attack allied characters caught in its area of effect; instead, allied characters caught in the area clear Slowed and Impaired.</div>",
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d3+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 5
+      },
+      {
+        "type": "Cone",
+        "val": 3
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_match-lok_twin_pistol",
+    "name": "Match-LOK Twin Pistol",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "description": "",
+    "mount": "Auxiliary",
+    "type": "CQB",
+    "sp": 0,
+    "effect": "<div>When you perform a Full Repair, choose one mounted non-integrated Main or Auxiliary weapon. This weapon gains the Tags of the chosen weapon and replaces its damage type with the damage type of the chosen weapon.&nbsp;</div><div>1/round, when the chosen weapon is used to attack, you may also attack with this weapon as a free action.</div>",
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>If you have already hit the target with the linked weapon this round, this attack automatically crits.</div>",
+    "damage": [
+      {
+        "type": "Variable",
+        "val": "1d3+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 5
+      },
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_auto-enervation_emitter",
+    "name": "Auto-Enervation Emitter",
+    "source": "AF",
+    "license": "ANCKARSTROM",
+    "license_id": "DeadRings_frames_anckarstrom",
+    "license_level": 1,
+    "description": "<div><em>Weaponizing the same “blinkwave” technology as a Disruption Field Generator, Enervation Emitters are tools used to create openings by disorienting hostiles. Due to their imprecise nature, deployment requires that many such emitters be activated simultaneously to increase odds of success. Mass engagement of Enervation Emitters also seems to produce negative readings on thermal scanners and geiger counters, though further research has yet to be completed.</em></div>",
+    "mount": "Auxiliary",
+    "type": "Cannon",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_crit": "<div>The target must pass a Systems save or become Vulnerable until the end of their next turn.</div>",
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 5
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_accurate",
+        "name": "ACCURATE",
+        "description": "Attacks made with this weapon receive +1 Accuracy."
+      },
+      {
+        "id": "tg_seeking",
+        "name": "SEEKING",
+        "description": "This weapon has a limited form of self-guidance and internal propulsion, allowing it to follow complicated paths to its targets. As long as it’s possible to draw a path to its target, this weapon ignores cover and doesn’t require line of sight."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_masque_mozambique",
+    "name": "MASQUE Mozambique",
+    "source": "AF",
+    "license": "ANCKARSTROM",
+    "license_id": "DeadRings_frames_anckarstrom",
+    "license_level": 3,
+    "description": "<div><em>One of Anacreton Fabrication’s few multi-product series, the MASQUE line of firearms emphasize power and precision for weapons that are traditionally considered sidearms. The MASQUE Mozambique is named for the Mozambique Drill, a close-quarters shooting technique which dictates two shots to the body and then one to the head of the target. As evidenced by the 4-gauge shotgun’s three-round chamber, the Mozambique was designed with the express purpose of fully unloading&nbsp; into a single target while also being general-use.</em></div>",
+    "mount": "Main",
+    "type": "CQB",
+    "sp": 0,
+    "effect": "<div>This can be fired three times before it must be reloaded.</div><div>When you consume Vulnerable on an attack with this weapon, Overkill triggers on 1s and 2s and does not generate heat.</div>",
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6+3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 5
+      },
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_ap",
+        "name": "ARMOR-PIERCING (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      },
+      {
+        "id": "tg_overkill",
+        "name": "OVERKILL",
+        "description": "When rolling for damage with this weapon, any damage dice that land on a 1 cause the attacker to take 1 Heat, and are then rerolled. Additional 1s continue to trigger this effect."
+      },
+      {
+        "id": "tg_loading",
+        "name": "LOADING",
+        "description": "This weapon must be reloaded after each use. Mechs can reload with Stabilize and some systems."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_thermal_bore",
+    "name": "Thermal Bore",
+    "source": "AF",
+    "license": "BRESCI",
+    "license_id": "DeadRings_frames_bresci",
+    "license_level": 2,
+    "description": "<div><em>Boring is a common construction procedure for drilling measured holes into dense substances such as stone or metal, often to clear the way for other processes. In a similar vein, thermal bores use instantaneous thermokinetic projectors to “drill” through nearly any obstacle, which is coincidentally also quite effective at penetrating armor plating regardless of thickness.</em></div>",
+    "mount": "Main",
+    "type": "Cannon",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_attack": "<div>Before you choose targets, this weapon deals <strong>20 AP Energy damage</strong> to objects and terrain within the area.</div>",
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d3+2"
+      }
+    ],
+    "range": [
+      {
+        "type": "Line",
+        "val": 8
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_ap",
+        "name": "ARMOR-PIERCING (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      },
+      {
+        "id": "tg_heat_self",
+        "name": "HEAT {VAL} (SELF)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_splintershell_projector",
+    "name": "Splintershell Projector",
+    "source": "AF",
+    "license": "CZOLGOSZ",
+    "license_id": "DeadRings_frames_czolgosz",
+    "license_level": 3,
+    "description": "<div><em>The SPLINTER Particle Smasher is not exactly a gun. A more accurate way to describe it would be a miniaturized atomic bomb. With two tungsten plates machined to zero tolerance, also known as “clappers”, a single atom is violently shattered, and the resulting release of energy is forcibly shunted through a slit “barrel” via directed gravitation rifling.</em></div>",
+    "mount": "Heavy",
+    "type": "CQB",
+    "sp": "1",
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>If the target is adjacent to you, they become Staggered until the end of their next turn.</div>",
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": "2d6+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 5
+      },
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ],
+    "tags": [
+      {
+        "description": "<div>After using this weapon or system, the next ranged or melee attack you make before the start of your next turn gains +1 Difficulty.</div>",
+        "id": "DeadRings_tags_recoil",
+        "name": "Recoil"
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_28’_rattler",
+    "name": "28’ Rattler",
+    "source": "AF",
+    "license": "OSWALD",
+    "license_id": "DeadRings_frames_oswald",
+    "license_level": 1,
+    "description": "<div><em>An assault weapon with massively increased fire rate, and a drum magazine to match. Sure, maybe it’s heavier, with more kickback, but more bullets is more bullets. Sure it might be harder to hit, but it’s also a lot harder to miss.</em></div>",
+    "mount": "Main",
+    "type": "Cannon",
+    "sp": 0,
+    "effect": "<div>This weapon gains +1 Difficulty against targets further than Range 8, and +2 Reliable against targets within Range 4.</div>",
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_reliable",
+        "name": "RELIABLE {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 2
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_hailstorm_carbine",
+    "name": "Hailstorm Carbine",
+    "source": "AF",
+    "license": "OSWALD",
+    "license_id": "DeadRings_frames_oswald",
+    "license_level": 2,
+    "description": "<div><em>The standard tool of Anacreton Fabrications security squadrons, the Hailstorm Carbine is versatile, reliable, and durable. Designed for CQC and to counter cavalry charges, but without compromising on range or precision, hostiles have nowhere to go but to hell.</em></div>",
+    "mount": "Heavy",
+    "type": "Rifle",
+    "sp": 0,
+    "effect": "<div>When this weapon is fired as part of an Overwatch, it gains +1 Accuracy and AP.</div>",
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6+4"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 10
+      },
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_accurate",
+        "name": "ACCURATE",
+        "description": "Attacks made with this weapon receive +1 Accuracy."
+      },
+      {
+        "description": "<div>After using this weapon or system, the next ranged or melee attack you make before the start of your next turn gains +1 Difficulty.</div>",
+        "id": "DeadRings_tags_recoil",
+        "name": "Recoil"
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_hullcracker",
+    "name": "HULLCRACKER",
+    "source": "AF",
+    "license": "OSWALD",
+    "license_id": "DeadRings_frames_oswald",
+    "license_level": 3,
+    "description": "<div><em>Though they may vary in size, caliber, alloy, and so on, at least one Hullcracker can be found in every shuttle raid crew across the Rings. Hullcrackers are not uniform in appearance or even weapon class:&nbsp; autocannons, railguns, pulse rifles, howitzers, mag devastators, RPGs, thermal rifles, machine guns, particle beams, and plain old kinetic cannons can all be labeled as a “Hullcracker”- at least, so long as they’re big enough to blast a ship wide open.</em></div>",
+    "mount": "Superheavy",
+    "type": "Cannon",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_attack": "<div>You are pushed 4 spaces directly away from the target and become Slowed until the start of your next turn.</div>",
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": "3d6+8"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_knockback",
+        "name": "KNOCKBACK {VAL}",
+        "description": "On a hit, the user may choose to knock their target {VAL} spaces in a straight line directly away from the point of origin (e.g., the attacking mech or the center of a Blast). Multiple Knockback effects stack with each other. This means that an attack made with a Knockback 1 weapon and a talent that grants Knockback 1 counts as having Knockback 2.",
+        "val": 4
+      },
+      {
+        "id": "tg_ordnance",
+        "name": "ORDNANCE",
+        "description": "This weapon can only be fired before the user moves or takes any other actions on their turn, excepting Protocols. The user can still act and move normally after attacking. Additionally, because of its size, this weapon can’t be used against targets in engagement with the user’s mech, and cannot be used for Overwatch."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_sledgehammer_cannon",
+    "name": "SLEDGEHAMMER Cannon",
+    "source": "AF",
+    "license": "PRINCIP",
+    "license_id": "DeadRings_frames_princip",
+    "license_level": 1,
+    "description": "<div><em>The SLEDGEHAMMER-pattern semi-automatic cannon’s name is well earned, regularly propelling targets backward with a relentless onslaught of shells. An adaptation of the deep-cooled autocannon model popularized by IPS-N, the SLEDGEHAMMER is designed for excessive use, as opposed to the excessive firepower of a standard assault cannon. The SLEDGEHAMMER’s twin barrels make up for lower caliber by significantly increasing volume of fire.</em></div>",
+    "mount": "Main",
+    "type": "Cannon",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>If Overkill is triggered more than once, the target must make a Hull save or be knocked Prone.</div>",
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": "2d3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_knockback",
+        "name": "KNOCKBACK {VAL}",
+        "description": "On a hit, the user may choose to knock their target {VAL} spaces in a straight line directly away from the point of origin (e.g., the attacking mech or the center of a Blast). Multiple Knockback effects stack with each other. This means that an attack made with a Knockback 1 weapon and a talent that grants Knockback 1 counts as having Knockback 2.",
+        "val": 2
+      },
+      {
+        "id": "tg_overkill",
+        "name": "OVERKILL",
+        "description": "When rolling for damage with this weapon, any damage dice that land on a 1 cause the attacker to take 1 Heat, and are then rerolled. Additional 1s continue to trigger this effect."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_spurn_micromissiles",
+    "name": "SPURN Micromissiles",
+    "source": "AF",
+    "license": "PRINCIP",
+    "license_id": "DeadRings_frames_princip",
+    "license_level": 2,
+    "description": "<div><em>SPURN-pattern missiles use small, directed blasts to change orientation mid-flight, mimicking the obstacle-circumvention features of smart weaponry.</em></div>",
+    "mount": "Auxiliary",
+    "type": "Launcher",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": 2
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 15
+      }
+    ],
+    "tags": [
+      {
+        "description": "<div>After using this weapon or system, the next ranged or melee attack you make before the start of your next turn gains +1 Difficulty.</div>",
+        "id": "DeadRings_tags_recoil",
+        "name": "Recoil"
+      },
+      {
+        "id": "tg_seeking",
+        "name": "SEEKING",
+        "description": "This weapon has a limited form of self-guidance and internal propulsion, allowing it to follow complicated paths to its targets. As long as it’s possible to draw a path to its target, this weapon ignores cover and doesn’t require line of sight."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_hbh-242_blackhand",
+    "name": "HBH-242 BLACKHAND",
+    "source": "AF",
+    "license": "PRINCIP",
+    "license_id": "DeadRings_frames_princip",
+    "license_level": 3,
+    "description": "<div><em>The AF Heavy Ballistic Howitzer has three secondary barrels each loaded with cluster munitions, whilst the primary barrel is chambered exclusively for 242mm armor-piercing high-explosive shells. The BLACKHAND is an artillery tool designed to replace the standard GMS Howitzer, with higher mobility and blast concentration. It is recommended that allied infantry within a 10 meter radius clear out before the BLACKHAND is fired, as the shockwave is intense enough to cause lacerations through up to 3 inches of kevlar.</em></div>",
+    "mount": "Heavy",
+    "type": "Launcher",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": "2d6+2"
+      }
+    ],
+    "range": [
+      {
+        "val": 15,
+        "type": "Range"
+      },
+      {
+        "type": "Blast",
+        "val": 2
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_arcing",
+        "name": "ARCING",
+        "description": "This weapon can be fired over obstacles, usually by lobbing a projectile in an arc. Attacks made with this weapon don’t require line of sight, as long as it’s possible to trace a path to the target; however, they are still affected by cover."
+      },
+      {
+        "description": "<div>After using this weapon or system, the next ranged or melee attack you make before the start of your next turn gains +1 Difficulty.</div>",
+        "id": "DeadRings_tags_recoil",
+        "name": "Recoil"
+      },
+      {
+        "id": "tg_knockback",
+        "name": "KNOCKBACK {VAL}",
+        "description": "On a hit, the user may choose to knock their target {VAL} spaces in a straight line directly away from the point of origin (e.g., the attacking mech or the center of a Blast). Multiple Knockback effects stack with each other. This means that an attack made with a Knockback 1 weapon and a talent that grants Knockback 1 counts as having Knockback 2.",
+        "val": 2
+      },
+      {
+        "id": "tg_loading",
+        "name": "LOADING",
+        "description": "This weapon must be reloaded after each use. Mechs can reload with Stabilize and some systems."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_tomahawk",
+    "name": "Tomahawk",
+    "source": "AF",
+    "license": "SANSON",
+    "license_id": "DeadRings_frames_sanson",
+    "license_level": 1,
+    "description": "<div><em>These carbon steel axes use the same molecular adjustment technology as a nanocarbon blade, but are lighter and easier to wield, as well as cheaper to manufacture in bulk.</em></div>",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": 0,
+    "effect": "<div>This weapon gains +1 Difficulty on attacks against adjacent targets.</div>",
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6+2"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_thrown",
+        "name": "THROWN {VAL}",
+        "description": "This melee weapon can be thrown at targets within {VAL} spaces. Thrown attacks follow the rules for melee attacks but are affected by cover; additionally, a thrown weapon comes to rest in an adjacent space to its target and must be retrieved as a free action while adjacent to that weapon before it can be used again.",
+        "val": 5
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_kingslayer_broadaxe",
+    "name": "KINGSLAYER Broadaxe",
+    "source": "AF",
+    "license": "SANSON",
+    "license_id": "DeadRings_frames_sanson",
+    "license_level": 3,
+    "description": "<div><em>Entropy is a patient predator. It does not challenge the great beasts of this place, but it wears them to the bone. Tyrants will fall, one after another. The wheel always turns. Be careful not to gaze too long at the blade’s reflection.</em></div>",
+    "mount": "Superheavy",
+    "type": "Melee",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_attack": "<div>You become Vulnerable.</div>",
+    "on_hit": "<div>If the target takes a structure check as a result of being hit by this weapon, they reduce the result of the roll by 1.</div>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "3d6+5"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 2
+      }
+    ],
+    "tags": [
+      {
+        "id": "DeadRings_tags_keen_{val}",
+        "name": "Keen {VAL}",
+        "description": "<div>This weapon's Critical Hit threshold is reduced by X after all other modifiers (for example, a Weapon with Keen 2 would Critically Hit on a 18+). Multiple instances of Keen stack.&nbsp;(Designed by Gunzales)</div>",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_weapons_fractalblade_rapier",
+    "name": "Fractalblade Rapier",
+    "source": "AF",
+    "license": "ANCKARSTROM",
+    "license_id": "DeadRings_frames_anckarstrom",
+    "license_level": 2,
+    "description": "<div><em>A fractal blade is a blade composed of a theoretically infinite number of shards, kept in check by a flexible magnetic field. The shards at the base of the blade are easily visible to the naked eye, but the farther up the blade one goes, the smaller they become. Past the midpoint, it becomes impossible to discern individual shards with the naked eye. At the tip, any level of magnification seems only to reveal that each shard is a cluster of more shards. The cutting edge of such blades is paralleled only by monomolecular wires. With a sufficiently precise strike, a fractal blade can slice clean through a mech.</em></div>",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>This weapon deals +1 bonus damage per Accuracy die on the attack roll (before canceling with any Difficulty).</div>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 2
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_accurate",
+        "name": "ACCURATE",
+        "description": "Attacks made with this weapon receive +1 Accuracy."
+      },
+      {
+        "id": "tg_ap",
+        "name": "ARMOR-PIERCING (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ]
+  },
+  {
+    "id": "c1048c70-07cd-4d96-8b92-09d1b474980c",
+    "name": "Pressurized Shot-Sword",
+    "source": "EXOTIC",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "description": "<div><em>A simple nanocarbon blade, but fitted onto an ejection mounting. The blade functions as normal, though the rigging makes it slightly unwieldy. However, the sudden burst of range and power of the explosive ejector is often useful for getting out of sticky situations.</em></div>",
+    "mount": "Heavy",
+    "type": "Melee",
+    "sp": 0,
+    "profiles": [
+      {
+        "name": "Standard",
+        "barrage": true,
+        "skirmish": true,
+        "on_attack": "<div>Choose to attack with either the Standard or the Eject Blade profile.</div>",
+        "damage": [
+          {
+            "type": "Kinetic",
+            "val": "1d6+4"
+          }
+        ],
+        "range": [
+          {
+            "type": "Threat",
+            "val": 2
+          }
+        ],
+        "tags": [
+          {
+            "id": "tg_ap",
+            "name": "ARMOR-PIERCING (AP)",
+            "description": "Damage dealt by this weapon ignores Armor."
+          },
+          {
+            "id": "tg_exotic",
+            "name": "EXOTIC GEAR",
+            "description": "EXOTIC GEAR is a general tag for equipment that exists outside the traditional licensing system.",
+            "filter_ignore": true
+          }
+        ]
+      },
+      {
+        "name": "Eject Blade",
+        "barrage": true,
+        "skirmish": true,
+        "on_attack": "<div>Choose to attack with either the Standard or the Eject Blade profile.</div>",
+        "damage": [
+          {
+            "type": "Kinetic",
+            "val": "3d6+4"
+          }
+        ],
+        "range": [
+          {
+            "type": "Threat",
+            "val": 1
+          }
+        ],
+        "tags": [
+          {
+            "id": "tg_ap",
+            "name": "ARMOR-PIERCING (AP)",
+            "description": "Damage dealt by this weapon ignores Armor."
+          },
+          {
+            "id": "tg_exotic",
+            "name": "EXOTIC GEAR",
+            "description": "EXOTIC GEAR is a general tag for equipment that exists outside the traditional licensing system.",
+            "filter_ignore": true
+          },
+          {
+            "id": "tg_thrown",
+            "name": "THROWN {VAL}",
+            "description": "This melee weapon can be thrown at targets within {VAL} spaces. Thrown attacks follow the rules for melee attacks but are affected by cover; additionally, a thrown weapon comes to rest in an adjacent space to its target and must be retrieved as a free action while adjacent to that weapon before it can be used again.",
+            "val": 5
+          },
+          {
+            "id": "tg_loading",
+            "name": "LOADING",
+            "description": "This weapon must be reloaded after each use. Mechs can reload with Stabilize and some systems."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c5d93ceb-25e4-491d-84c4-f5f505ee85d8",
+    "name": "Pulse Wave Cannon",
+    "source": "EXOTIC",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "description": "<div><em>Supersonic thumpers wouldn’t be a soldier’s first choice for a weapon. Instead, this cannon’s thumpers are fitted with a Displacer’s extension spool, allowing the waves to ricochet theoretically indefinitely. Additionally, the interweaving of sonic waves inflicts a resonant internal impact onto proximate targets.</em></div>",
+    "mount": "Main",
+    "type": "Cannon",
+    "sp": 0,
+    "effect": "<div>If the initial Line reaches a unique piece of terrain or object of Size 1 or larger, draw another Line 3 path from that object which doesn't overlap with the object it ricocheted off. This effect repeats until the Line does not reach another object or piece of terrain. Knockback is oriented in the direction of the Line the target is in instead of directly away from the attacker.</div>",
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d6+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Line",
+        "val": 6
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_knockback",
+        "name": "KNOCKBACK {VAL}",
+        "description": "On a hit, the user may choose to knock their target {VAL} spaces in a straight line directly away from the point of origin (e.g., the attacking mech or the center of a Blast). Multiple Knockback effects stack with each other. This means that an attack made with a Knockback 1 weapon and a talent that grants Knockback 1 counts as having Knockback 2.",
+        "val": 1
+      },
+      {
+        "id": "tg_reliable",
+        "name": "RELIABLE {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 2
+      },
+      {
+        "id": "tg_heat_self",
+        "name": "HEAT {VAL} (SELF)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 1
+      },
+      {
+        "id": "tg_exotic",
+        "name": "EXOTIC GEAR",
+        "description": "EXOTIC GEAR is a general tag for equipment that exists outside the traditional licensing system.",
+        "filter_ignore": true
+      }
+    ]
+  },
+  {
+    "id": "c0fa4195-fde0-4646-95b6-64e40c93edd9",
+    "name": "Verta-Terric Skewer",
+    "source": "EXOTIC",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "description": "<div><em>Through complex manipulation of gravitational and magnetic fields, the Omniferric Terrain Deformation Cannon conjures massive spikes from the battlefield. The massive area coverage of the device’s effect also disturbs and disrupts positioning, due to the shockwaves of the sudden deformation.</em></div>",
+    "mount": "Heavy",
+    "type": "Launcher",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_attack": "<div>Characters within the affected area must succeed on an Agility save or take 2d6+2 Kinetic damage and be pushed directly away from the center of the Blast until completely outside it, or as far as possible. On a success, they only take half damage. This weapon cannot be modified or benefit from core bonuses.</div>",
+    "range": [
+      {
+        "type": "Range",
+        "val": 10
+      },
+      {
+        "type": "Blast",
+        "val": 2
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_exotic",
+        "name": "EXOTIC GEAR",
+        "description": "EXOTIC GEAR is a general tag for equipment that exists outside the traditional licensing system.",
+        "filter_ignore": true
+      }
+    ]
+  },
+  {
+    "id": "788d0afc-d8e7-4034-929f-c82312e4e247",
+    "name": "“Rupture” Amplified Thermal Rifle",
+    "source": "EXOTIC",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "description": "<div><em>”WHO. WIRED. MY. THERMAL RIFLE. DIRECTLY. TO. MY. REACTOR?! I WAS GONE FOR 12 MINUTES!”</em></div>",
+    "mount": "Heavy",
+    "type": "Rifle",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>Each time Overkill triggers, the target takes 1 heat.</div>",
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "3d3+3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ],
+    "tags": [
+      {
+        "id": "DeadRings_tags_keen_{val}",
+        "name": "Keen {VAL}",
+        "description": "<div>This weapon's Critical Hit threshold is reduced by X after all other modifiers (for example, a Weapon with Keen 2 would Critically Hit on a 18+). Multiple instances of Keen stack.&nbsp;(Designed by Gunzales)</div>",
+        "val": 1
+      },
+      {
+        "id": "tg_overkill",
+        "name": "OVERKILL",
+        "description": "When rolling for damage with this weapon, any damage dice that land on a 1 cause the attacker to take 1 Heat, and are then rerolled. Additional 1s continue to trigger this effect.",
+        "val": 1
+      },
+      {
+        "id": "tg_exotic",
+        "name": "EXOTIC GEAR",
+        "description": "EXOTIC GEAR is a general tag for equipment that exists outside the traditional licensing system.",
+        "filter_ignore": true
+      }
+    ]
+  }
+]

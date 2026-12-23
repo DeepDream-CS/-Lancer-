@@ -1,0 +1,56 @@
+[
+    {
+      "id": "fgtot_Raider",
+      "name": "RAIDER",
+      "description": "When you step onto the battlefield both allies and enemies quake at your footsteps. They whisper that you're unhinged. Berserk. Maybe they're right, but who the hell cares about them? You drown the chaff out in the haze of adrenaline, bloodlust, and the screeching mechanical fury of your war machine. <br> Forward unto death Raider.",
+      "ranks": [
+          {
+              "name": "Blood in the Water",
+              "description": "1/round whenever a character in your Line of Sight is critically hit you may slide two spaces as a Reaction so long as this movement takes the closest route possible towards the character that was critically hit."
+          },
+          {
+              "name": "Henbane Eater",
+              "description": "Gain the Henbane eater Reaction:",
+              "actions": [
+                  {
+                      "name": "Henbane Eater",
+                      "activation": "Reaction",
+                      "frequency": "1/round",
+                      "trigger": "You make an attack, save, or check.",
+                      "detail": "You may make the triggering attack, save, or check with +2 accuracy but become slowed, impaired, and unable to take reactions until the beginning of your next turn."
+                  }
+              ]
+          },
+          {
+              "name": "Hamask",
+              "description": "As a Protocol you may whip yourself into a frenzy until the beginning of your next turn. Until the beginning of your next turn and the first time in a round you take damage from a source other than yourself you must make a melee attack against a random adjacent - hostile or allied - character. On hit you deal 1d3+1 AP Kinetic damage to your target.<br>You may Frenzy any number of times equal to your grit per scene.",
+              "actions": [
+                  {
+                      "name": "Hamask",
+                      "activation": "Protocol",
+                      "detail": "Whip yourself into a frenzy. While in a Frenzy, the first time in a round you take damage from a source other than yourself you must make a melee attack against a random adjacent - hostile or allied - character. On hit you deal 1d3+1 AP Kinetic damage to your target.<br>This Protocol may be taken any number of times equal to your Grit per Scene."
+                  }
+              ]
+          }
+      ]
+    },
+    {
+      "id": "fgto_performer",
+      "name": "PERFORMER",
+      "description": "There’s a galaxy full of pilots out there, but none of them make fighting in a mechanized chassis look as good as you do. Where others would dive out of the way, you dodge with a single step just to feel the pressure of ordnance harmlessly sailing by. Sure, all the galaxy may be a stage but you’re the one who makes sure that no one forgets it. Dancing through danger as you belt out power chords, you’re a force in combat that no one can keep their eyes off of.",
+      "ranks": [
+        {
+            "name": "Head Games",
+            "description": "Whenever you roll a 18 or higher when making a save the character that forced the save, or owns the system that forced the save, becomes Entranced and Slowed until the end of their next turn."
+        },
+        {
+            "name": "Presence",
+            "description": "Whenever you would trigger Head Games, you may impose Entranced and Slowed on any character within Line of Sight instead of the one that forced the Save."
+        },
+        {
+            "name": "Making this Look Easy",
+            "description": "Whenever you succeed on a Save or a Check, the next Save or Check you make is made at +1 Accuracy."
+        }
+      ]
+    }
+  ]

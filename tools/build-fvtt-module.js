@@ -77,7 +77,18 @@ function buildFrameArt(retroFile) {
 	const ctx = { window: {} };
 	vm.createContext(ctx);
 	vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/data.js"), "utf8"), ctx);
-	const map = readJson(path.join(ROOT, "source/fvtt/official-map.json"));
+	const tpCfgPath = path.join(ROOT, "source/fvtt/thirdparty-packs.json");
+	if (fs.existsSync(tpCfgPath)) {
+		const tpCfg = readJson(tpCfgPath);
+		for (const p of tpCfg.packs || []) {
+			if (!p.dataFile) continue;
+			vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js", p.dataFile), "utf8"), ctx);
+		}
+	}
+	const map = {
+		...readJson(path.join(ROOT, "source/fvtt/official-map.json")),
+		...(fs.existsSync(path.join(ROOT, "source/fvtt/thirdparty-map.json")) ? readJson(path.join(ROOT, "source/fvtt/thirdparty-map.json")) : {}),
+	};
 	for (const f of ctx.window.LANCER_DATA.frames.filter(x => x.ext)) {
 		const id = map[f.id] || f.id;
 		const base = f.variant_of && (map[f.variant_of] || f.variant_of);
@@ -151,11 +162,22 @@ function loadData() {
 	const ctx = { window: {} };
 	vm.createContext(ctx);
 	vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/data.js"), "utf8"), ctx);
+	const tpCfgPath = path.join(ROOT, "source/fvtt/thirdparty-packs.json");
+	if (fs.existsSync(tpCfgPath)) {
+		const tpCfg = readJson(tpCfgPath);
+		for (const p of tpCfg.packs || []) {
+			if (!p.dataFile) continue;
+			vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js", p.dataFile), "utf8"), ctx);
+		}
+	}
 	return ctx.window.LANCER_DATA;
 }
 function buildReference(D = loadData()) {
 	const problems = [];
-	const map = readJson(path.join(ROOT, "source/fvtt/official-map.json"));
+	const map = {
+		...readJson(path.join(ROOT, "source/fvtt/official-map.json")),
+		...(fs.existsSync(path.join(ROOT, "source/fvtt/thirdparty-map.json")) ? readJson(path.join(ROOT, "source/fvtt/thirdparty-map.json")) : {}),
+	};
 	const lidOf = x => map[x.id] || x.id; // 内容包中的 id（覆盖官方条目时为官方 id）
 	const nameOf = x => x.zh_name || x.name;
 	const gear = ["weapons", "systems", "mods", "pilot_gear"].flatMap(kind => D[kind].map(x => ({ kind, x })));

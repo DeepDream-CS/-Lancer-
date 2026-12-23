@@ -243,7 +243,7 @@ test("7 new companion exotics (Homesick 2 + Mfecane 5): dynamic Vehicle stats, C
 		// Foundry export round-trip without error
 		m.loadout.m0 = { slots: [{ w: 'mw_exo_mfc_iwisa' }], link: '' };
 		const exp = foundryPilotData(p);
-		const expOk = exp.mechs[0].frame === 'mf_mfc_cetshwayo' && exp.mechs[0].loadouts[0].systems.some(s => s.id === 'ms_exo_final_lesson');
+		const expOk = exp.mechs[0].frame === 'MFC_CETSHWAYO' && exp.mechs[0].loadouts[0].systems.some(s => s.id === 'ms_exo_final_lesson');
 		return packsOk && bikeOk && nadeUses === 5 && spOk && exoOk && expOk;
 	})()`), true);
 });

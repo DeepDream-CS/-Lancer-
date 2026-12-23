@@ -1,0 +1,195 @@
+[
+  {
+    "id": "569",
+    "name": "GreenLight Projection",
+    "source": "HA",
+    "license": "Leoleth",
+    "license_id": "501",
+    "license_level": 3,
+    "effect": "<div>Choose one MELEE weapon: 1/round, after you hit a character with this weapon, you take 1 Burn and the target takes 3 Burn.</div>",
+    "sp": "2",
+    "description": "<div>Split the sun with thy furious blows!</div>",
+    "allowed_types": [
+      "Melee"
+    ],
+    "allowed_sizes": [
+      "Main",
+      "Superheavy",
+      "Heavy",
+      "Auxiliary"
+    ],
+    "restricted_sizes": [],
+    "added_damage": [
+      {
+        "type": "Burn",
+        "val": 3
+      }
+    ],
+    "added_range": [],
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "215423bf-0bda-454a-a08b-b48eada4efc7",
+    "name": "RIPPER MOD",
+    "source": "IPS-N",
+    "license": "Fitzgerald ",
+    "license_id": "146",
+    "license_level": 2,
+    "effect": "<div>This weapon deals +1d6 bonus damage against targets with at least 1 Armor. Attacks made with this weapon lose AP and cannot gain AP by any means.</div>",
+    "sp": "2",
+    "description": "<div>A masterwork of design built to devastate any target with heavy armor. A solid tungsten shell is applied to all munitions and their inner casings are filled with a shaped warhead charge. Unfortunately, due to the specific conditions needed to trigger the activation of the warhead, RIPPER rounds provide no significant advantage against non-armored targets.</div>",
+    "allowed_types": [
+      "Cannon",
+      "Rifle",
+      "CQB"
+    ],
+    "allowed_sizes": [
+      "Heavy",
+      "Main",
+      "Auxiliary",
+      "Superheavy"
+    ],
+    "restricted_sizes": [],
+    "added_damage": [],
+    "added_range": []
+  },
+  {
+    "id": "147388907123489712890",
+    "name": "DDMR",
+    "source": "SSC",
+    "license": "Primrose",
+    "license_id": "3246012041247012",
+    "license_level": 2,
+    "effect": "<span>This weapon gains +1 Threat. 1/round, on a hit with the weapon this mod is applied to, the next attack against you has +1 Difficulty until the start of your next turn.</span>",
+    "sp": "3",
+    "description": "A specialty modification for melee combatants, the DDMR, or Debris Detachment Magnetic Aegis, adds some additional heft and reach its attached weapon. Its primary function however lies in its ferrofluid core, upon impact with a target, any debris are pulled back towards the user and suspended in the air around them. The field of particles are able to absorb stray blows and offer the user some additional safety while up close and personal. <br>[<span>&gt;</span>//:why is it called DDMR if the last letter stands for Aegis?<br>[&gt;//:shut up<br>//&lt;] ",
+    "allowed_types": [
+      "Melee"
+    ],
+    "allowed_sizes": [
+      "Heavy",
+      "Superheavy"
+    ],
+    "restricted_sizes": [],
+    "added_damage": [],
+    "added_range": [],
+    "added_tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "1123431252254",
+    "name": "Juxtaposition Augments",
+    "source": "HA",
+    "license": "Koremasa",
+    "license_id": "2045835702953",
+    "license_level": 3,
+    "effect": "<span>While you are in the Danger Zone, you may reroll the first attack made with this weapon each round, but must keep the second result.</span>",
+    "sp": "2",
+    "description": "Harrison Armories paracausal modifications were a fully robust system even before the Broadcasts, now with additional variable technology, they have been brought to the next level. By forcing direct chronological displacement under high pressure situations, the augments are able to provide optimal difference calculations to ensure the highest possible chance of landing a blow. Use of such technology is strictly regulated with only select pilots receiving fabrication codes, and regular temporal inspections to make sure causality problems are avoided.",
+    "allowed_types": [
+      "Melee"
+    ],
+    "allowed_sizes": [
+      "Auxiliary",
+      "Main",
+      "Heavy"
+    ],
+    "restricted_sizes": [],
+    "added_damage": [],
+    "added_range": [],
+    "added_tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "103948723042",
+    "name": "Statistical Compensator",
+    "source": "IPS-N",
+    "license": "Hazard",
+    "license_id": "1246781237234",
+    "license_level": 2,
+    "effect": "When you make an attack roll with the weapon this mod is applied to, you may expend a charge to gain +2 Reliable for that attack.",
+    "sp": "2",
+    "description": "The Statistical Compensator is the product of IPS-N's brief foray into paracausal technology. While any actually paracausal iterations were tested out, it operates on a similar fulcrum, unavoidable weight of fire. The compensator itself is a mixture of a small targeting computer and an ammo feed modifier, by shooting out additional timed shots, it is able to adjust for unexpected movements leading to much more consistent outcomes in the case of a missed shot. ",
+    "allowed_types": [
+      "Rifle",
+      "Cannon",
+      "Launcher",
+      "CQB",
+      "Nexus",
+      "Melee"
+    ],
+    "allowed_sizes": [
+      "Main",
+      "Heavy",
+      "Superheavy"
+    ],
+    "restricted_sizes": [],
+    "added_damage": [],
+    "added_range": [],
+    "added_tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "id": "23525723",
+    "name": "Bounded Automatic Targeting Systems",
+    "source": "HORUS",
+    "license": "Naga",
+    "license_id": "324032742",
+    "license_level": 3,
+    "effect": "1/round, when you hit with an attack that consumed Lock On you may expend a charge, if you do, <span>the hit is treated as a Critical Hit. Resulting damage is not rolled twice. If the hit was already Critical, you deal the maximum possible damage.</span>",
+    "sp": "2",
+    "description": "<span>(LRL.9d.GRL2) [Audio, Length: 2:04][Date null] (Teplog Room SPR)</span><br><span>\"He is like smoke, a shifting nefarious thing, the thief of thieves, the king of kings, right? so remember this, when it says he chose to die and leave and die again that MEANS something. Its gotta mean something because its all it keeps saying about him, and I've started to think about it more, in my sleep and my dreams even. I feel like I'm so close to cracking it, its on the TIP of my tongue, but it just isn't clicking. We got that dual nanite file from OCTP, those bullets remember? they had both types, but together as a whole, just like it says he was. We gotta go deeper, we are almost there, I can feel it. You just gotta trust me.\"</span><br>",
+    "allowed_types": [
+      "Melee",
+      "Rifle",
+      "Nexus"
+    ],
+    "allowed_sizes": [
+      "Auxiliary",
+      "Main",
+      "Heavy"
+    ],
+    "restricted_sizes": [
+      "Superheavy"
+    ],
+    "added_damage": [],
+    "added_range": [],
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      }
+    ]
+  }
+]

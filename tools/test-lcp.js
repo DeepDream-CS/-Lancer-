@@ -97,7 +97,7 @@ function checkPack(packId) {
 	}
 
 	// id
-	const overlaidTargets = new Set(audit.overlaid.map(o => o.target));
+	const overlaidTargets = new Set([...audit.overlaid.map(o => o.target), ...(audit.thirdpartyOverlaid || []).map(o => o.target)]);
 	const seen = new Set();
 	for (const k of kinds) for (const x of out[k]) {
 		ok(typeof x.id === "string" && x.id, `${label} ${k} 条目缺少 id`);
@@ -164,8 +164,8 @@ function checkPack(packId) {
 		ok(!json.includes('class=\\"blk'), `${x.id} 残留车卡器说明块（.blk）`);
 	}
 
-	// 覆盖的官方条目要换成车卡器的名称
-	for (const o of audit.overlaid) {
+	// 覆盖的官方与第三方条目要换成车卡器的名称
+	for (const o of [...audit.overlaid, ...(audit.thirdpartyOverlaid || [])]) {
 		const item = out[o.kind].find(x => x.id === o.target);
 		ok(item && item.name === o.name, `${o.target} 覆盖后名称应为「${o.name}」：${item && item.name}`);
 	}
@@ -273,6 +273,42 @@ function checkPack(packId) {
 	const plItem = out.weapons.find(w => w.id === "mw_pl_buckler");
 	ok(plItem && plItem.license_id === "pl_ips_vanguard" && /专业牌照/.test(plItem.effect + plItem.description), "专业牌照装备应注明专业牌照");
 	ok(audit.overlaid.length === 166, `扩展包应覆盖 166 个官方条目（含 56 项官方异域、ms_spaceborn_1 与 tg_efficient），实际 ${audit.overlaid.length}`);
+	ok(audit.thirdpartyOverlaid.length === 1178, `扩展包应映射 1178 个第一+二+三批第三方 LCP 条目，实际 ${audit.thirdpartyOverlaid.length}`);
+	// 第一批第三方扩展包关键条目与修正校验
+	ok(out.frames.find(f => f.id === "GMSC_frames_denali")?.license_id === "mf_standard_pattern_i_everest", "德纳利变体骨架牌照应指向 mf_standard_pattern_i_everest");
+	ok(out.frames.find(f => f.id === "ic_atalanta")?.core_system?.activation === "Full", "阿塔兰忒核心激活应归一化为 Full");
+	ok(out.frames.find(f => f.id === "ic_coronus")?.stats?.speed === 4 && out.frames.find(f => f.id === "ic_coronus")?.stats?.edef === 9, "科罗诺斯应保留 LCP 3.2 原值 speed=4 / edef=9");
+	ok(out.weapons.find(w => w.id === "interpoint_marker_spike")?.damage?.[0]?.type === "Kinetic", "标桩钉（interpoint_marker_spike）伤害类型应保持合法 Kinetic");
+	ok(out.core_bonuses.find(c => c.id === "wz_cb_depleted_uranium_components")?.actions?.[0]?.activation === "Protocol", "贫铀组件 Actions 应修正为小写 actions 且激活类型为 Protocol");
+	ok(out.frames.filter(f => f.source === "WAZAL").length === 0 && out.frames.filter(f => f.source === "WA.ZAL").length === 17, "扎莱夫斯基 17 台骨架厂商代号应统一为 WA.ZAL");
+	ok(out.tags.some(t => t.id === "tg_gs_exceed") && out.tags.some(t => t.id === "tg_gs_slide") && out.tags.some(t => t.id === "tg_gs_emplacement") && out.tags.some(t => t.id === "tg_heavyweight") && out.tags.some(t => t.id === "tg_spool"), "第一批自定义标签 tg_gs_exceed / tg_gs_slide / tg_gs_emplacement / tg_heavyweight / tg_spool 应全部导出");
+	ok(sysById("short-rim_ms_petardier-II") && sysById("short-rim_ms_petardier-III"), "榴弹兵天赋内建系统 short-rim_ms_petardier-II / III 应汉化导出");
+	ok(sysById("wz-golden-egg-subaltern-printer") && CJK.test(sysById("wz-golden-egg-subaltern-printer").name), "金蛋下级机体打印机应汉化导出");
+	for (const sfx of ["1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C"]) {
+		ok(sysById(`ms_weaponsmith_${sfx}`) && CJK.test(sysById(`ms_weaponsmith_${sfx}`).name), `武器匠记录系统 ms_weaponsmith_${sfx} 应汉化导出`);
+	}
+	ok(sysById("ms_exo_seventh_lesson") && sysById("ms_exo_final_lesson"), "思乡病 2 项异域系统应完整导出");
+	// 第二批第三方扩展包关键条目校验（姆费卡内 / 新狂野西部 / 死环）
+	ok(out.frames.find(f => f.id === "MFC_IBUTHO")?.source === "MFECANE" && out.frames.filter(f => f.source === "MFC").length === 0, "姆费卡内厂商代号应统一为 MFECANE");
+	ok(sysById("mfc_shaka_class_nhp") && sysById("mfc_shaka_class_nhp").name === "沙卡级 NHP", "沙卡级 NHP 应汉化导出");
+	ok(out.pilot_gear.some(g => g.id === "mfc_Umbumuluzo") && out.pilot_gear.some(g => g.id === "mfc_Isihlangu"), "姆费卡内补充包 4 项驾驶员装备应映射导出");
+	ok(out.frames.some(f => f.id === "NWW_frames_nickel") && out.talents.some(t => t.id === "NWW_talents_sacrifice"), "新狂野西部骨架与天赋应映射导出");
+	ok(sysById("DeadRings_systems_prototype_drone")?.deployables?.[0]?.name === "原型无人机（工匠）", "工匠天赋原型无人机应改名避免与 I/II/III 冲突");
+	for (const tier of ["1", "2", "3"]) {
+		const roman = { 1: "I", 2: "II", 3: "III" }[tier];
+		ok(sysById(`ms_dr_prototype_drone_${tier}`)?.deployables?.[0]?.name === `原型无人机 ${roman}`, `原型无人机 ${roman} 部署物名应区分`);
+	}
+	ok(out.tags.some(t => t.id === "tg_dr_keen") && out.tags.some(t => t.id === "tg_dr_exceed") && out.tags.some(t => t.id === "tg_dr_recoil") && !out.tags.some(t => t.id.startsWith("DeadRings_tags_")), "死环标签应统一归并为 tg_dr_keen / tg_dr_exceed / tg_dr_recoil");
+	const drSt = out.statuses || [];
+	ok(drSt.length === 4 && ["踉跄", "易伤", "剥甲", "入迷"].every(n => drSt.some(s => s.name === n)), "扩展包 statuses.json 应包含死环 3 项与奥德翁 1 项中文状况（踉跄 / 易伤 / 剥甲 / 入迷）");
+	const iwisa = out.weapons.find(w => w.id === "mfc_iwisa");
+	ok(iwisa && iwisa.source === "EXOTIC" && /【车卡器说明】/.test(iwisa.effect || ""), "伊维萨战锤映射第三方 LCP 后应保留 EXOTIC 来源与车卡器说明");
+	// 第三批第三方扩展包关键条目校验（特尔克机甲与科技 / 奥德翁 / 阈限空间）
+	ok(out.frames.some(f => f.id === "bnf_arthur") && out.frames.some(f => f.id === "bnf_subutai"), "特尔克机甲与科技骨架应映射导出");
+	ok(out.frames.some(f => f.id === "aza_clio") && out.tags.some(t => t.id === "tg_ode_rhythm") && !out.tags.some(t => t.id === "fgto_rhythm_tag"), "奥德翁骨架与归并后的节拍标签 tg_ode_rhythm 应正确导出");
+	ok(out.frames.filter(f => f.source === "DOWNFALL").length === 0 && out.frames.filter(f => f.source === "MO & S").length === 0, "阈限空间厂商代号应统一为 DFG / MO&S");
+	ok(out.weapons.some(w => w.id === "liminal_downfall_wrath_alltheguns") && out.weapons.some(w => w.id === "liminalspace_moi_solomon_infernalstrength"), "阈限空间内建武器 alltheguns / infernalstrength 应汉化导出");
+	ok(sysById("mos_frankenstein_personalizations") && sysById("liminalspace_flamel_personalizations"), "阈限空间内建个性化系统应汉化导出");
 	const chomoNote = out.frames.find(f => f.id === "mf_chomolungma")?.description || "";
 	ok(/GMS 变体骨架：牌照等级 0 起即可使用/.test(chomoNote) && !/牌照等级 2 可用/.test(chomoNote), "GMS 变体骨架（珠穆朗玛 / 萨加玛塔）不应误标牌照等级 2");
 	const atlas = out.frames.find(f => f.id === "mf_atlas");
@@ -303,7 +339,7 @@ function checkPack(packId) {
 		cometMoth && cometMoth.core_system?.active_name === "天眼" && /你所处高度高于他们的/.test(cometMoth.core_system?.active_effect || ""),
 		"彗尾蛾（mf_ext_comet_moth）核心主动「天眼」应校准为按相对高度与感应/视线判定的自由动作"
 	);
-	// 全部 120 项异域装备（56 官方覆盖 + 64 第三方新增）与自定义标签 tg_exo_heavy_weight 完整入包校验
+	// 全部 154 项异域装备（56 官方覆盖 + 98 第三方新增，含思乡病/姆费卡内/死环/奥德翁）与自定义标签 tg_exo_heavy_weight 完整入包校验
 	{
 		const vm = require("vm");
 		const exoCtx = { window: {} };
@@ -311,15 +347,18 @@ function checkPack(packId) {
 		const EXO = exoCtx.window.LANCER_EXOTICS;
 		const exoKinds = ["weapons", "systems", "mods", "pilot_gear"];
 		const exoTotal = exoKinds.reduce((n, k) => n + EXO[k].length, 0);
-		ok(exoTotal === 120, `异域数据应含 120 条（实际 ${exoTotal}）`);
+		ok(exoTotal === 154, `异域数据应含 154 条（实际 ${exoTotal}）`);
 		const overlaidSet = new Set(audit.overlaid.map(o => o.target));
+		const tpOverlaidSet = new Set(audit.thirdpartyOverlaid.map(o => o.id));
 		const addedSet = new Set(audit.added.map(a => a.id));
+		const tpMap = JSON.parse(fs.readFileSync(path.join(ROOT, "source/fvtt/thirdparty-map.json"), "utf8"));
 		for (const k of exoKinds) {
 			for (const e of EXO[k]) {
-				const got = out[k].find(x => x.id === e.id);
-				ok(got && CJK.test(got.name), `异域 ${k} ${e.id} 应以中文名导出到扩展 LCP（实际 ${got?.name}）`);
+				const mappedId = tpMap[e.id] || e.id;
+				const got = out[k].find(x => x.id === mappedId);
+				ok(got && CJK.test(got.name), `异域 ${k} ${e.id}（${mappedId}）应以中文名导出到扩展 LCP（实际 ${got?.name}）`);
 				if (e.official) ok(overlaidSet.has(e.id), `官方异域 ${e.id} 应计入覆盖官方条目`);
-				else ok(addedSet.has(e.id), `第三方异域 ${e.id} 应计入新增条目`);
+				else ok(addedSet.has(e.id) || tpOverlaidSet.has(e.id), `第三方异域 ${e.id} 应计入新增或第三方映射条目`);
 				if (k === "pilot_gear") ok(!got?.source, `异域驾驶员装备 ${e.id} 不应带 source 字段`);
 				else ok(got?.source === "EXOTIC", `异域 ${k} ${e.id} 的 source 应归一为 EXOTIC（实际 ${got?.source}）`);
 			}
@@ -415,8 +454,14 @@ function checkPack(packId) {
 	const addBase = dir => { for (const k of CORE_KINDS) { const f = path.join(dir, k + ".json"); if (fs.existsSync(f)) for (const x of readJson(f)) base[x.id] = x; } };
 	addBase(path.join(ROOT, "source/fvtt/core"));
 	for (const pack of fs.readdirSync(offDir)) addBase(path.join(offDir, pack));
+	const tpDir = path.join(ROOT, "source/fvtt/thirdparty");
+	if (fs.existsSync(tpDir)) for (const pack of fs.readdirSync(tpDir)) {
+		addBase(path.join(tpDir, pack));
+		const sf = path.join(tpDir, pack, "statuses.json");
+		if (fs.existsSync(sf)) for (const x of readJson(sf)) base[x.id || `st_${String(x.name || "").trim().toLowerCase().replace(/\s+/g, "_")}`] = x;
+	}
 	for (const pack of fs.readdirSync(offDir)) for (const k of ["npc_templates", "npc_features"]) { const f = path.join(offDir, pack, k + ".json"); if (fs.existsSync(f)) for (const x of readJson(f)) base[x.id] = x; }
-	for (const file of ["zh-overrides.json", "zh-overrides-core.json", "zh-npc.json"]) {
+	for (const file of ["zh-overrides.json", "zh-overrides-thirdparty.json", "zh-overrides-core.json", "zh-npc.json"]) {
 		const f = path.join(ROOT, "source/fvtt", file);
 		if (!fs.existsSync(f)) continue;
 		const ov = readJson(f);
@@ -425,7 +470,7 @@ function checkPack(packId) {
 			if (typeof zh !== "string") continue;
 			const where = `${file} ${id} ${p}`;
 			for (const [re, to] of TERMS) ok(!re.test(zh), `${where}：「${zh.match(re)?.[0]}」应写作「${to}」`);
-			const en = base[id] && getPath(base[id], p);
+			const en = base[id] && (getPath(base[id], p) ?? (p.startsWith("actions[") ? getPath(base[id], "A" + p.slice(1)) : undefined));
 			if (typeof en !== "string") continue;
 			if (!TAG_EXEMPT.has(`${id}|${p}`)) ok(tagsOf(en) === tagsOf(zh), `${where}：HTML 标签与英文原文不一致（原文 ${tagsOf(en) || "无"}，译文 ${tagsOf(zh) || "无"}）`);
 			const zhNums = new Set(numsOf(zh));
@@ -494,5 +539,5 @@ function checkPack(packId) {
 	ok(sap && sap.type === "Tech" && !("attack_bonus" in sap), "暗杀者「闷棍」是豁免类科技，不带攻击加值");
 }
 
-console.log(`test-lcp：${checks} 项检查，${failures ? failures + " 项失败" : "全部通过"}（扩展：覆盖 ${results.ext.audit.overlaid.length}、新增 ${results.ext.audit.added.length}；核心：覆盖 ${results.core.audit.overlaid.length}、新增标签 ${results.core.audit.added.length}）`);
+console.log(`test-lcp：${checks} 项检查，${failures ? failures + " 项失败" : "全部通过"}（扩展：覆盖官方 ${results.ext.audit.overlaid.length}、对接第三方 ${results.ext.audit.thirdpartyOverlaid.length}、新增 ${results.ext.audit.added.length}；核心：覆盖 ${results.core.audit.overlaid.length}、新增标签 ${results.core.audit.added.length}）`);
 process.exitCode = failures ? 1 : 0;

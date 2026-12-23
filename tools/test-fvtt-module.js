@@ -186,7 +186,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 	ok(!script.includes("/*REFERENCE*/"), "车卡器资料应已写入脚本");
 	ok(reference.professional.length === 21 && reference.professional.every(p => p.items.length === 2), "21 张专业牌照，各有两件装备");
 	ok(reference.professional.every(p => p.items.every(it => it.level === p.rank)), "专业牌照装备等级应等于牌照等级");
-	ok(reference.makers.map(m => m.id).sort().join() === "C&H,K/KCA,PI-OF" && reference.makers.every(m => m.description && m.frames.length), "扩展厂商：C&H、K/KCA、PI-OF，含说明与骨架");
+	ok(reference.makers.map(m => m.id).sort().join() === "AF,AZAI,C&H,DFG,FS,G&S,IC,K/KCA,MFECANE,MO&S,MOI,PI-OF,PPMC,SCRAPPER,WA.ZAL" && reference.makers.every(m => m.description && m.frames.length), "扩展厂商：15 家（含 AZAI / DFG / MO&S / MOI / PPMC），含说明与骨架");
 	ok(reference.rules.length >= 3 && reference.rules.every(r => CJK.test(r)), "专业牌照规则说明");
 	const log = { create: [], update: [], jcreate: [], jdelete: [], notes: [], menus: [], settings: {}, settingValues: {} };
 	const mkPack = (collection, index, extra = {}) => ({
@@ -237,7 +237,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 	const journals = log.jcreate[0]?.a || [];
 	const pro = journals.find(j => j.name === "专业牌照");
 	const makers = journals.find(j => j.name === "扩展厂商");
-	ok(pro?.pages.length === 22 && makers?.pages.length === 3, "日志：专业牌照（规则说明 + 21 页）、扩展厂商（3 页）");
+	ok(pro?.pages.length === 22 && makers?.pages.length === 15, "日志：专业牌照（规则说明 + 21 页）、扩展厂商（15 页）");
 	const vanguard = pro?.pages.find(p => p.name.startsWith("先遣兵"));
 	ok(vanguard?.text.content.includes("@UUID[Compendium.world.mech-items.Item.W1]{弹道臂盾}"), "牌照页的装备链接到合集包中的条目");
 	ok(vanguard?.text.content.includes("先遣兵 I") && /<b>厂商<\/b>：IPS-N/.test(vanguard?.text.content), "牌照页列出厂商与等级");
@@ -1050,7 +1050,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 	// ---- 战斗自动化（1.10.0）：自动挂异常与撤销、豁免检定与减半联动、非攻击掷伤害与模板、跨权限护甲抗性结算与预览、Flow 补完、回合结束清异常、抗性开关
 	{
 		const L = ctx.LancerCN;
-		ok(manifest.version === "1.34.1", "清单版本应为 1.34.1");
+		ok(manifest.version === "1.37.0", "清单版本应为 1.37.0");
 		for (const k of ["autoApplyStatus", "crossPermDamage", "autoDangerZone", "turnEndPrompt", "overwatchPrompt", "autoDeployableCover"]) {
 			const cfg = log.settings[`lancer-cn.${k}`];
 			ok(cfg && cfg.scope === "world" && cfg.config === true && cfg.default === true, `应注册世界设置 ${k}（默认开启）`);
@@ -4914,7 +4914,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 		// ---- v1.17.0 全项目交叉审计回归测试
 		{
 			const L = ctx.LancerCN;
-			ok(manifest.version === "1.34.1", `模组版本号应为 1.34.1（实际 ${manifest.version}）`);
+			ok(manifest.version === "1.37.0", `模组版本号应为 1.37.0（实际 ${manifest.version}）`);
 
 			// 1) UI/聊天词典与全大写/首字母大写匹配修复
 			ok(L.translate("// 埃弗勒斯 IS STARTING THEIR TURN //") === "// 埃弗勒斯开始回合 //", "全大写回合开始横幅正常汉化");

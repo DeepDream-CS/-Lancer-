@@ -346,7 +346,7 @@ const frames = [
 		source: "IC",
 		mechtype: ["Striker"],
 		mounts: ["Flex", "Main"],
-		stats: stats({ size: 1, armor: 0, hp: 12, repcap: 5, evasion: 9, speed: 9, edef: 0, tech_attack: 1, sp: 6, heatcap: 5, sensor_range: 10, save: 10 }),
+		stats: stats({ size: 1, armor: 0, hp: 12, repcap: 5, evasion: 9, speed: 4, edef: 9, tech_attack: 1, sp: 6, heatcap: 5, sensor_range: 10, save: 10 }),
 		description: p("基于安东工业“实验性非因果反概率矩阵”事故期间获取的数据打造而成，科罗诺斯是一台浮华而古怪的骨架。为了便于上手，科罗诺斯及其高度实验性的系统均以形形色色的赌博游戏为原型进行封装——毕竟普通枪骑兵对赌场玩法的熟悉程度，可比场论相干概率操纵高出太多。与星际公司实验材料部门出品的其他骨架一样，科罗诺斯目前仍停留在原型机阶段，定位是用于采集研究数据的概念验证机，而非主力制式机甲。最后一条须知：星际公司 06 型“科罗诺斯”严禁在任何博彩场所方圆 100 英里范围内运作——光是它的存在本身，就会将赌局的预期结果扭曲到令人无法接受的程度。"),
 		traits: [
 			{ name: "赌场骰子", description: "科罗诺斯不得重掷任何骰子；不得掷骰两次并任选结果；不得用预设数值替代任何骰子结果。" },
@@ -415,7 +415,7 @@ const frames = [
 		source: "IC",
 		mechtype: ["Striker"],
 		mounts: ["Flex", "Main", "Heavy"],
-		stats: stats({ size: 1, armor: 1, hp: 10, repcap: 5, evasion: 8, speed: 4, edef: 8, tech_attack: 0, sp: 6, heatcap: 5, sensor_range: 10, save: 10 }),
+		stats: stats({ size: 1, armor: 1, hp: 10, repcap: 5, evasion: 8, speed: 4, edef: 8, tech_attack: 0, sp: 6, heatcap: 6, sensor_range: 10, save: 10 }),
 		description: p("每家公司都需要一块招牌，每条产品线——尤其是机甲产品线——都需要一匹任劳任怨的主力战马。星际公司™ 03 型“涅斯托耳”正是这一理念的巅峰体现。涅斯托耳最初定位为一台可靠的前线机甲，并可选配指挥官构型，其设计初衷便是与 GMS 的埃弗勒斯或 HA 的谢尔曼分庭抗礼。") +
 			p("涅斯托耳主要被偏远小型星系采购，用于充实本土防卫力量；它是一座结实耐用的作战平台，能够胜任多种战场职责。虽说在名为自由市场的“战场”上，涅斯托耳至今未能击败埃弗勒斯与谢尔曼，但在真刀真枪的实际战场上与二者正面对决并笑到最后的事例，却也绝非罕见。"),
 		traits: [
@@ -622,9 +622,8 @@ const weapons = [
 		mount: "Auxiliary",
 		type: "Melee",
 		range: [{ type: "Threat", val: 1 }],
-		damage: [{ type: "伤害", val: "1d3+1" }],
+		damage: [{ type: "Kinetic", val: "1d3+1" }],
 		tags: [],
-		effect: "（原书未注明伤害类型，实团通常按动能结算。）",
 		on_crit: "你的目标获得<b>锁定</b>状况。",
 		description: "严格来说，标桩钉并非传统意义上的武器，而是一种地形测绘工具——一枚一旦钉入表面便会发出强烈归航信号的信标。只要将机甲火控校准为追踪该信标的归航信号，标桩钉在刺入目标体内后释放的强烈传感器耀斑，便能让后续攻击精准得多。",
 	},
@@ -776,7 +775,7 @@ const weapons = [
 		license: "Orpheus",
 		license_level: 1,
 		sp: 1,
-		mount: "Main",
+		mount: "Auxiliary",
 		type: "Melee",
 		range: [{ type: "Threat", val: 1 }],
 		damage: [{ type: "Kinetic", val: "1d3" }],

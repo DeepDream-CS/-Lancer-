@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "NWW_weapons_junk_launcher",
+    "name": "Junk Launcher",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 0,
+    "description": "",
+    "mount": "Superheavy",
+    "type": "Cannon",
+    "sp": 0,
+    "effect": "<div>1/mission you may fire an excessively overpowered payload at a single Prone target as a full action, instead of attacking normally. If you do, the target immediately takes 1 Structure. This still counts as barraging with this weapon and expends a limited charge, but does not roll to hit.</div>",
+    "barrage": true,
+    "cost": 1,
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": 8
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      },
+      {
+        "type": "Blast",
+        "val": 1
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_ap"
+      },
+      {
+        "id": "tg_ordnance",
+        "name": "ORDNANCE",
+        "description": "This weapon can only be fired before the user moves or takes any other actions on their turn, excepting Protocols. The user can still act and move normally after attacking. Additionally, because of its size, this weapon can’t be used against targets in engagement with the user’s mech, and cannot be used for Overwatch."
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_raven_nexus",
+    "name": "RAVEN NEXUS",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 0,
+    "description": "",
+    "effect": "This weapon can attack two targets at a time.",
+    "mount": "Main",
+    "type": "Nexus",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "cost": 1,
+    "on_hit": "",
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": 3
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_accurate"
+      },
+      {
+        "id": "tg_accurate"
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_brood_cannisters",
+    "name": "Brood Cannisters",
+    "source": "SCRAPPER",
+    "license": "Poe",
+    "license_id": "NWW_frames_poe",
+    "license_level": 3,
+    "description": "<div>A simple gun, with a slightly larger bore than is typical given its size, the Brood Canister Launcher fires single shots packed with wires, microdrones, and shrapnel. Any hole in the armour is exploited, and the drones waste no time sending charge into critical components of the frame. At the speeds required for the payload to effectively activate, in-flight guidance is useless.</div>",
+    "mount": "Heavy",
+    "type": "Nexus",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_accurate"
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "cost": 1,
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d3+5"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_jackhammer",
+    "name": "Jackhammer",
+    "source": "SCRAPPER",
+    "license": "Flies",
+    "license_id": "NWW_frames_flies",
+    "license_level": 3,
+    "description": "<div>Designed to break through nanocarbon-reinforced concrete in the blink of an eye, the Smartfire Double Action Jackhammer was a nightmare for civilian use. Civilian frames and construction autoloaders found themselves unable to handle the heavy recoil this jackhammer creates, leading to another commercial failure for Smartfire.</div>",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_inaccurate"
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "cost": 1,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6+4"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ],
+    "actions": [
+      {
+        "name": "Power Pistons",
+        "activation": "Quick",
+        "detail": "<div>On Hit: You may power the pistons as a quick action. If you do so, the attack's damage cannot be reduced in any way and the target is unable to benefit from armor until they stabilize.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_hunting_rifles",
+    "name": "Hunting Rifles",
+    "source": "SCRAPPER",
+    "license": "Nickel",
+    "license_id": "NWW_frames_nickel",
+    "license_level": 1,
+    "description": "A suite of Smartfire branded personal hunting rifles, these guns each do nearly nothing to armored frames. However, due to their cheap and plentiful supply, marksmen and engineers have devised a special hardpoint modification that mounts a slew of guns and mechanically aims them at the exact same spot. The first shot dents, the second warps, the third punches through. The rest take it all the way to the bank.",
+    "mount": "Auxiliary",
+    "type": "Rifle",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_reliable",
+        "val": 1
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "cost": 1,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "2"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 10
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_safety_shotgun",
+    "name": "Safety Shotgun",
+    "source": "SCRAPPER",
+    "license": "Nickel",
+    "license_id": "NWW_frames_nickel",
+    "license_level": 3,
+    "description": "Smartfire had one good shotgun and they still messed it all up. Seeingly a simple concept, but so technically demanding that it requires its own stable of processors and hard disks, the Penny Farthing features a reworked take on smart ammunition. Instead of using it to target specific opponents, the shell is loaded with the patented “Smart Shot” that calculates each pellet’s trajectory from moment to moment, and clusters within the shell to avoid catching characters with allied signatures in the firing. The result is cartoonish looking, a cloud of shot that has a mech shaped hole where your friends would be. Despite this, the marketing was a flop and they over-produced a material they were never destined to sell.",
+    "effect": "<div>This weapon does not target allies, even if they are in its area of effect.</div>",
+    "mount": "Main",
+    "type": "CQB",
+    "sp": 1,
+    "tags": [
+      {
+        "id": "tg_heat_self",
+        "name": "Heat {VAL} (Self)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 2
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "cost": 1,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": 4
+      }
+    ],
+    "range": [
+      {
+        "type": "Cone",
+        "val": 5
+      },
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_george's_gun",
+    "name": "George's Gun",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 0,
+    "description": "",
+    "effect": "<div>The Cloud is never a valid target of this weapon, even if it is inside the area of effect. After firing this weapon, the Cloud may fly up to 5 spaces in a direction of its choice, ignoring engagement and reactions. It must end this movement on solid ground or immediately begin falling.</div>",
+    "mount": "Main",
+    "type": "Cannon",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_knockback",
+        "val": 2
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "cost": 1,
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": "1d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 3
+      },
+      {
+        "type": "Blast",
+        "val": 2
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_undercut",
+    "name": "Undercut",
+    "source": "SCRAPPER",
+    "license": "Cloud",
+    "license_id": "NWW_frames_cloud",
+    "license_level": 1,
+    "description": "<div>A reshaped piece of malleable, ultra-lightweight metal has become an improvised melee instrument. Each is entirely bespoke and their shapes are determined by the whims and wants of the pilot. Typically, these are designed to sweep the feet and kick ‘em while they’re down.</div>",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_knockback",
+        "val": 2
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "cost": 1,
+    "on_hit": "<div>If the target is Prone, this weapon gains +2 Knockback.</div>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d3+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_uptick_knife",
+    "name": "Uptick Knife",
+    "source": "SCRAPPER",
+    "license": "Cloud",
+    "license_id": "NWW_frames_cloud",
+    "license_level": 1,
+    "description": "A hook-shaped knife allows you to wrench foes up and out of cover, digging into the frame in such a way that you pass all but the thickest armor plating, and then pulling them to the ground in a final hurrah.",
+    "mount": "Auxiliary",
+    "type": "Melee",
+    "sp": 1,
+    "tags": [
+      {
+        "id": "tg_thrown",
+        "val": 3
+      },
+      {
+        "id": "tg_knockback",
+        "name": "KNOCKBACK {VAL}",
+        "description": "On a hit, the user may choose to knock their target {VAL} spaces in a straight line directly away from the point of origin (e.g., the attacking mech or the center of a Blast). Multiple Knockback effects stack with each other. This means that an attack made with a Knockback 1 weapon and a talent that grants Knockback 1 counts as having Knockback 2.",
+        "val": 2
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "cost": 1,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_\"jackpot\"_pile_bunker",
+    "name": "\"Jackpot\" Pile Bunker",
+    "source": "SCRAPPER",
+    "license": "Spill",
+    "license_id": "NWW_frames_spill",
+    "license_level": 2,
+    "description": "<div>Sometimes you draw a good hand while playing to win, sometimes things just go your way. Sometimes you can’t get good luck to save your life. Sometimes the hit is too good to pass up.</div>",
+    "mount": "Heavy",
+    "type": "Melee",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "cost": 1,
+    "on_hit": "<div>If the target is grappled by you, this weapon gains AP and +1d6 Explosive base damage.</div>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6+3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_overkill"
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_bucket_arm",
+    "name": "Bucket Arm",
+    "source": "SCRAPPER",
+    "license": "Spill",
+    "license_id": "NWW_frames_spill",
+    "license_level": 1,
+    "description": "<div>Many pilots have learned that normal battlefield debris can be capitalized upon when littered about in large amounts. By collecting debris during and after combats, and by ripping apart detritus with your bare hands, you can tear a path through a ruin-strewn battlefield.</div>",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d3+2"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Dig Up Cover",
+        "activation": "Quick",
+        "detail": "<div>Dig up a piece of Size 1 cover within range 3. This cover has 10HP, 1 Armor, and 5 Evasion. If there is a Size 1 object or piece of cover in range, you can instead move it with this action; otherwise, your cover is ripped out of the ground or environment. If there's nothing to grab nearby or you're not on the ground you can't take this action.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_fledgling_nexus",
+    "name": "Fledgling Nexus",
+    "source": "SCRAPPER",
+    "license": "Poe",
+    "license_id": "NWW_frames_poe",
+    "license_level": 2,
+    "description": "<div>A small, unreliable Nexus, the Fledgelings are off-the-shelf paid modifications to more common Nexus weapons. Aiming for firepower and precision, the Fledgelings tend to have strange targeting parameters, often drawing far more power than necessary for their shots.</div>",
+    "effect": "<div><span>This weapon can attack two targets at a time (using the same damage roll), but they must be within </span><strong><span>Range 3</span></strong><span> of each other.</span></div>",
+    "mount": "Auxiliary",
+    "type": "Nexus",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_smart",
+        "name": "SMART",
+        "description": "This weapon has self-guidance systems, self-propelled projectiles, or even nanorobotic ammunition. These systems are effective enough that its attacks can’t simply be dodged – they must be scrambled or jammed. Because of this, all attacks with this weapon – including melee and ranged attacks – use the target’s E-Defense instead of Evasion. Targets with no E-Defense count as having 8 E-Defense."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 5
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_błyskawica-paixhans",
+    "name": "Błyskawica-Paixhans",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "description": "",
+    "mount": "Superheavy",
+    "type": "Cannon",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "on_attack": "<div>The Details may take any one Quick Action, so long as it is not a hostile action.</div>",
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": "2d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 15
+      },
+      {
+        "type": "Blast",
+        "val": 1
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_ordnance",
+        "name": "ORDNANCE",
+        "description": "This weapon can only be fired before the user moves or takes any other actions on their turn, excepting Protocols. The user can still act and move normally after attacking. Additionally, because of its size, this weapon can’t be used against targets in engagement with the user’s mech, and cannot be used for Overwatch."
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_straight-8_chaingun",
+    "name": "Straight-8 Chaingun",
+    "source": "SCRAPPER",
+    "license": "Details",
+    "license_id": "NWW_frames_details",
+    "license_level": 3,
+    "description": "<div>A gas-powered chaingun, a straight 8-cylinder engine placed along the length of the gun. An old-style racing engine setting the rate of fire. Unfortunately, both the internal combustion and the combustion of powder generate huge amounts of heat. This heat is unreliable, spiking and troughing at random, unable to be predicted due to a number of factors such as eddy currents and the degradation and replacements of barrels. Nevertheless, enterprising pilots know that this relatively lightweight gun is worth taking some heat, firing fast enough to cut down enemies where they stand, literally sawing through the frames while allowing the user to move unimpeded.&nbsp;</div>",
+    "mount": "Superheavy",
+    "type": "Cannon",
+    "sp": 0,
+    "profiles": [
+      {
+        "name": "First Gear",
+        "barrage": true,
+        "damage": [
+          {
+            "type": "Kinetic",
+            "val": "4d3"
+          }
+        ],
+        "range": [
+          {
+            "type": "Range",
+            "val": 10
+          }
+        ],
+        "tags": [
+          {
+            "id": "tg_overkill",
+            "name": "OVERKILL",
+            "description": "When rolling for damage with this weapon, any damage dice that land on a 1 cause the attacker to take 1 Heat, and are then rerolled. Additional 1s continue to trigger this effect."
+          },
+          {
+            "id": "tg_reliable",
+            "name": "RELIABLE {VAL}",
+            "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+            "val": 2
+          }
+        ],
+        "effect": "<div><span>This gas powered Chaingun is slow to spin up, and requires kinetic impulses to kick-start the back pistons. Each time this weapon is fired, its </span><strong><span>subsequent barrages</span></strong><span> gain </span><strong><span>2d3 </span></strong><span>additional base </span><strong><span>damage </span></strong><span>and </span><strong><span>reliable 2</span></strong><span>, to a maximum of 8d3 kinetic and reliable 6.</span></div>",
+        "on_crit": "<div>Take no Overkill Heat from this attack.</div>"
+      },
+      {
+        "name": "Third Gear",
+        "barrage": true,
+        "damage": [
+          {
+            "type": "Kinetic",
+            "val": "6d3"
+          }
+        ],
+        "range": [
+          {
+            "type": "Range",
+            "val": 10
+          }
+        ],
+        "tags": [
+          {
+            "id": "tg_overkill",
+            "name": "OVERKILL",
+            "description": "When rolling for damage with this weapon, any damage dice that land on a 1 cause the attacker to take 1 Heat, and are then rerolled. Additional 1s continue to trigger this effect."
+          },
+          {
+            "id": "tg_reliable",
+            "name": "RELIABLE {VAL}",
+            "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+            "val": 4
+          }
+        ],
+        "effect": "<div><span>This gas powered Chaingun is slow to spin up, and requires kinetic impulses to kick-start the back pistons. Each time this weapon is fired, its </span><strong><span>subsequent barrages</span></strong><span> gain </span><strong><span>2d3 </span></strong><span>additional base </span><strong><span>damage </span></strong><span>and </span><strong><span>reliable 2</span></strong><span>, to a maximum of 8d3 kinetic and reliable 6.</span></div>",
+        "on_crit": "<div>Take no Overkill Heat from this attack.</div>"
+      },
+      {
+        "name": "Sixth Gear",
+        "barrage": true,
+        "damage": [
+          {
+            "type": "Kinetic",
+            "val": "8d3"
+          }
+        ],
+        "range": [
+          {
+            "type": "Range",
+            "val": 10
+          }
+        ],
+        "tags": [
+          {
+            "id": "tg_overkill",
+            "name": "OVERKILL",
+            "description": "When rolling for damage with this weapon, any damage dice that land on a 1 cause the attacker to take 1 Heat, and are then rerolled. Additional 1s continue to trigger this effect."
+          },
+          {
+            "id": "tg_reliable",
+            "name": "RELIABLE {VAL}",
+            "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+            "val": 6
+          }
+        ],
+        "effect": "<div><span>This gas powered Chaingun is slow to spin up, and requires kinetic impulses to kick-start the back pistons. Each time this weapon is fired, its </span><strong><span>subsequent barrages</span></strong><span> gain </span><strong><span>2d3 </span></strong><span>additional base </span><strong><span>damage </span></strong><span>and </span><strong><span>reliable 2</span></strong><span>, to a maximum of 8d3 kinetic and reliable 6.</span></div>",
+        "on_crit": "<div>Take no Overkill Heat from this attack.</div>"
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_rc_bomber_racks",
+    "name": "RC BOMBER RACKS",
+    "source": "SCRAPPER",
+    "license": "Details",
+    "license_id": "NWW_frames_details",
+    "license_level": 2,
+    "description": "<div>An upgraded form of the remote-controlled spotters, able to carry small payloads as they black out the sky.</div>",
+    "effect": "<div>This weapon can make up to three attacks when fired, against the same or different characters. Only one attack may deal bonus damage.</div>",
+    "mount": "Superheavy",
+    "type": "Nexus",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_loading",
+        "name": "LOADING",
+        "description": "This weapon must be reloaded after each use. Mechs can reload with Stabilize and some systems."
+      },
+      {
+        "id": "tg_seeking",
+        "name": "SEEKING",
+        "description": "This weapon has a limited form of self-guidance and internal propulsion, allowing it to follow complicated paths to its targets. As long as it’s possible to draw a path to its target, this weapon ignores cover and doesn’t require line of sight."
+      },
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ],
+    "barrage": true,
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": "1d6+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_rocket_hammer",
+    "name": "Rocket Hammer",
+    "source": "SCRAPPER",
+    "license": "Details",
+    "license_id": "NWW_frames_details",
+    "license_level": 1,
+    "description": "<div>Hephestean in its function, this hammer is powered by a high powered rocket set into the back, which burns itself out after each use. The power of its swing, whether in a radius around&nbsp; the user or exploding the very ground upon which they walk, sends foes reeling.</div>",
+    "effect": "<div><span>Immediately before attacking with this weapon, you may move up to 3 spaces, ignoring engagement and reactions.</span></div>",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_loading"
+      },
+      {
+        "id": "tg_knockback",
+        "val": 1
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": "1d6+2"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_zf3_solidcore",
+    "name": "ZF3 Solidcore",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "description": "",
+    "mount": "Main",
+    "type": "Cannon",
+    "sp": 0,
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d6"
+      },
+      {
+        "type": "Burn",
+        "val": 1
+      }
+    ],
+    "range": [
+      {
+        "type": "Line",
+        "val": 10
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_heat_self",
+        "name": "HEAT {VAL} (SELF)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 2
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_\"fireball\"_cannon",
+    "name": "\"FIREBALL\" Cannon",
+    "source": "SCRAPPER",
+    "license": "Midnight",
+    "license_id": "NWW_frames_midnight",
+    "license_level": 1,
+    "description": "<div>A plasma peashooter, the Smartfire Plasma Pistol runs significantly hotter than most weapons of a similar caliber. In exchange, it has a significantly higher penetrating power, able to pierce most armored hulls at least slightly.</div>",
+    "mount": "Auxiliary",
+    "type": "Cannon",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d3+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 8
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_heat_self",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_impulse_cannon",
+    "name": "Impulse Cannon",
+    "source": "SCRAPPER",
+    "license": "Midnight",
+    "license_id": "NWW_frames_midnight",
+    "license_level": 2,
+    "description": "<div>A shot to the heart of a frame, this weapon launches a charged shell which lodges itself in the carriage, short circuiting the mech and causing a small explosive expulsion from the reactor. Collateral damage is high when using this gun, as it should be.</div>",
+    "mount": "Heavy",
+    "type": "Rifle",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_heat_self",
+        "name": "HEAT {VAL} (SELF)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 4
+      },
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>Your target and all characters adjacent to them take 1d6 AP explosive.</div>",
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d6+4"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 8
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_barrel-cycling_machine_laser",
+    "name": "Barrel-Cycling Machine Laser",
+    "source": "SCRAPPER",
+    "license": "Dime",
+    "license_id": "NWW_frames_dime",
+    "license_level": 1,
+    "description": "<div><em><span>An early Smartfire special, the B-C Machine Laser is a downsized Gatling Laser with a drum of highly reliable micro charge packs which are fed waste heat and electricity from normal reactor use. Unfortunately, the barrels of this weapon are a source of near constant maintenance; the heat of extended firing mangles and melts the barrel irreparably. At least they were a consistent revenue stream for Smartfire.</span></em></div>",
+    "mount": "Main",
+    "type": "Cannon",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_reliable",
+        "name": "Reliable {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 3
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      },
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d6+3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 8
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_modular_gun",
+    "name": "Modular Gun",
+    "source": "SCRAPPER",
+    "license": "Nickel",
+    "license_id": "NWW_frames_nickel",
+    "license_level": 1,
+    "description": "",
+    "effect": "<div><span>This weapon cannot take mods.</span></div>",
+    "mount": "Main",
+    "type": "Rifle",
+    "no_mods": true,
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_reliable",
+        "name": "Reliable {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 1
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_attack": "<div><span>On Attack: Decide which type (Cannon, CQB, Launcher, Nexus, Rifle) of ranged weapon this is.&nbsp;</span></div>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d3+2"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 8
+      },
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_slugger",
+    "name": "SLUGGER",
+    "source": "SCRAPPER",
+    "license": "Lorrain",
+    "license_id": "NWW_frames_lorrain",
+    "license_level": 2,
+    "description": "",
+    "mount": "Heavy",
+    "type": "Melee",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_knockback",
+        "name": "Knockback {VAL}",
+        "description": "On a hit, the user may choose to knock their target {VAL} spaces in a straight line directly away from the point of origin (e.g., the attacking mech or the center of a Blast). Multiple Knockback effects stack with each other. This means that an attack made with a Knockback 1 weapon and a talent that grants Knockback 1 counts as having Knockback 2.",
+        "val": 3
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "2d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 2
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_losat",
+    "name": "LOSAT",
+    "source": "SCRAPPER",
+    "license": "Zola",
+    "license_id": "NWW_frames_zola",
+    "license_level": 2,
+    "description": "<div>Line of sight Anti-Tank</div>",
+    "effect": "<div><span>Against targets at range 8 or further, this weapon gains 3 bonus damage.</span></div>",
+    "mount": "Main",
+    "type": "Launcher",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_ordnance",
+        "name": "Ordnance",
+        "description": "This weapon can only be fired before the user moves or takes any other actions on their turn, excepting Protocols. The user can still act and move normally after attacking. Additionally, because of its size, this weapon can’t be used against targets in engagement with the user’s mech, and cannot be used for Overwatch."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_starstream_lod",
+    "name": "Starstream LOD",
+    "source": "SCRAPPER",
+    "license": "Zola",
+    "license_id": "NWW_frames_zola",
+    "license_level": 3,
+    "description": "<div>The Starstream Low Orbiting Drone drops soda can sized tungsten shells onto enemies from orbit, but needs a clear target or advanced telemetry to hit their target.</div>",
+    "effect": "<div><span>This weapon can only target characters who are Prone or while consuming their lock on.</span></div>",
+    "mount": "Superheavy",
+    "type": "Nexus",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_seeking",
+        "name": "Seeking",
+        "description": "This weapon has a limited form of self-guidance and internal propulsion, allowing it to follow complicated paths to its targets. As long as it’s possible to draw a path to its target, this weapon ignores cover and doesn’t require line of sight."
+      },
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ],
+    "barrage": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "4d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 20
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_imrl_\"twister\"",
+    "name": "IMRL \"Twister\"",
+    "source": "SCRAPPER",
+    "license": "Cloud",
+    "license_id": "NWW_frames_cloud",
+    "license_level": 3,
+    "description": "",
+    "mount": "Main",
+    "type": "Launcher",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_reliable",
+        "name": "Reliable {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 3
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": "1d6+2"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_shiv",
+    "name": "Shiv",
+    "source": "SCRAPPER",
+    "license": "Flies",
+    "license_id": "NWW_frames_flies",
+    "license_level": 1,
+    "description": "<div><em><span>A well-aimed sharpened spike of rusted metal is all it takes to puncture a mission-critical component. Shivs are fabricated by installing a nanocarbon band saw into a constituent outer-body drone, allowing not only for precise strikes, but greater obstacle clearance.</span></em></div>",
+    "mount": "Auxiliary",
+    "type": "Melee",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": 2
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "NWW_weapons_crane_arm",
+    "name": "Crane Arm",
+    "source": "SCRAPPER",
+    "license": "Spill",
+    "license_id": "NWW_frames_spill",
+    "license_level": 3,
+    "description": "<div>The arm of a crane bought or stolen from a defunct construction site, this only barely qualifies as a weapon. The attached wrecking ball is too cumbersome to use consistently, but when unleashed it can do incalculable damage to person and property alike. Somehow, this improvised armament is more the sum of its parts.</div>",
+    "effect": "<div><span>Before making an attack, you may declare that you unload this weapon. If you do, the attack targets all characters in Burst 3 instead. Otherwise, this weapon does not unload.</span></div>",
+    "mount": "Superheavy",
+    "type": "Melee",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_loading",
+        "name": "Loading",
+        "description": "This weapon must be reloaded after each use. Mechs can reload with Stabilize and some systems."
+      },
+      {
+        "id": "tg_reliable",
+        "name": "Reliable {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 4
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div><strong><span>On Hit: </span></strong><span>If the target was an</span><strong><span> Object </span></strong><span>or piece of terrain, it takes </span><strong><span>30AP</span></strong><span> Kinetic instead of the usual damage.</span></div>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "2d6+4"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ]
+  }
+]

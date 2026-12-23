@@ -1,0 +1,842 @@
+[
+  {
+    "id": "016",
+    "name": "The Morrígan-class NHP",
+    "source": "HORUS",
+    "license": "Sluagh",
+    "license_id": "15",
+    "license_level": 3,
+    "effect": "<div>Your mech gains the AI tag and the In Triumvirate quick tech action.</div>",
+    "type": "AI",
+    "sp": "3",
+    "description": "<div>\"Worry not! All that hunger is gone for now<br>\"It was here a moment and then gone again with the dawning of the day<br>\"Back again into that bedeviled sward<br>\"Now it is only us who remain, <br>\"You,  and me, and RA!\"</div>",
+    "tags": [
+      {
+        "id": "tg_ai",
+        "name": "AI",
+        "description": "A mech can only have one system with this tag installed at a time. Some AI systems grant the AI tag to the mech. A mech with the AI tag has an NHP or COMP/CON unit installed that can act somewhat autonomously. A pilot can choose to hand over the controls to their AI or take control back as a protocol. Their mech gains its own set of actions and reactions when controlled by an AI, but the pilot can’t take actions or reactions with it until the start of their next turn. AIs can’t benefit from talents, and have a small chance of cascading when they take structure damage or stress damage."
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_heat_self",
+        "name": "Heat {VAL} (Self)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 2
+      }
+    ],
+    "actions": [
+      {
+        "name": "In Triumvirate",
+        "activation": "Quick Tech",
+        "detail": "<span>Choose an allied character within Sensors. Until the end of your next turn, your chosen ally is always treated as being adjacent to you, regardless of actual distance between you, and all attacks against them gain +2 difficulty.</span>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "020",
+    "name": "O' Trickery",
+    "source": "HORUS",
+    "license": "Sluagh",
+    "license_id": "15",
+    "license_level": 1,
+    "type": "Tech",
+    "sp": "3",
+    "description": "<div>\"And this HORUS system forces its way in, hijacking the targeting array, forcing focus onto the user's location and overriding decision points.\" <br>\"Fantastic.\"</div><div>\"Oh and this one brings them right next to the user.\"</div><div>\"Ah, surely nothing could go wrong with this.\"</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "The Flight of the Crescent of Grey Birds",
+        "activation": "Invade",
+        "detail": "<div><span>Until the end of the next round, if your target takes an action where you are a potential target, they must target you with that action.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "Hunt of the Vagrant Sowche ",
+        "activation": "Invade",
+        "detail": "Your target must succeed a Systems save or be teleported to a free space adjacent to the closest character. If there are multiple characters tied for closest, you choose. <span>This can only be used 1/scene on each character.</span>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "021",
+    "name": "Twilight Swarm",
+    "source": "HORUS",
+    "license": "Sluagh",
+    "license_id": "15",
+    "license_level": 2,
+    "type": "Tech",
+    "sp": "2",
+    "description": "<div>\"Oh APEP, I can see your hunger, your bloodlust, and your anger. You have no place here you bestial thing! Their souls are mine to hold and keep and love forever!</div>",
+    "tags": [
+      {
+        "id": "tg_overshield",
+        "name": "Overshield",
+        "description": "This system provides HP that disappears at the end of the scene or when a specified condition is met. The user only retains the highest value of Overshield applied – it does not stack. For example, if a system provides Overshield 5 and the user gains another effect that provides Overshield 7, they would gain Overshield 7. Damage is dealt to Overshield first, then HP. Overshield can push a character past their maximum HP. It can’t benefit from healing but otherwise benefits normally from anything that would affect HP and damage (i.e., reduction, armor, etc)."
+      },
+      {
+        "id": "tg_shield",
+        "name": "Shield",
+        "description": "This system is an energy shield of some kind."
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Damnation of the Host",
+        "activation": "Quick Tech",
+        "detail": "<div>You gain OVERSHIELD equal to 1d6+GRIT</div>",
+        "cost": "1",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "Crown of Restless Dead",
+        "activation": "Free",
+        "detail": "An allied character within sensors gains OVERSHIELD equal to your OVERSHIELD, then you take that much Energy damage. This damage cannot be prevented in any way. You may only take this action 1/round.",
+        "cost": "1",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "027",
+    "name": "Bleakshadow Gate",
+    "source": "HORUS",
+    "license": "Sluagh",
+    "license_id": "15",
+    "license_level": 3,
+    "type": "Tech",
+    "sp": "2",
+    "description": "<div>\"No creature nor sinner may hide from me.</div><div>\"For I do not seek them in the light, but rather where it dies</div><div>\"And from where it is found remember this</div><div>\"There is no RA</div><div><span class=\"horus--subtle\">\"There is only me\"</span></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "EYES OF NIGHT",
+        "activation": "Quick Tech",
+        "detail": "Until the end of your next turn, whenever you or an ally within Sensors hits an enemy benefiting from soft or hard cover for the first time each turn, they deal an additional + 3 bonus damage. Each time this triggers, you take 2 Energy damage. This damage cannot be reduced in any way.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "512",
+    "name": "Superpositonal Profile",
+    "source": "SSC",
+    "license": "Purple Thorn",
+    "license_id": "301",
+    "license_level": 3,
+    "type": "System",
+    "sp": "2",
+    "description": "<div>A modification upon the VIGIL-Type blink systems that leans more into the Slipstream capabilities of its predecessors. The Superpositional Profile creates a temporary \"blur\" hologram that shrouds the mech, confusing targeting systems and pilots alike.</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_shield",
+        "name": "Shield",
+        "description": "This system is an energy shield of some kind."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Shimmer",
+        "activation": "Reaction",
+        "detail": "Expend a charge, the attack gains +2 DIFFICULTY, if the attack misses you may immediately teleport to a space within range 3.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "1/round",
+        "init": "",
+        "trigger": "<div>You are targeted by a ranged attack.</div>"
+      }
+    ]
+  },
+  {
+    "id": "309",
+    "name": "Pinpoint Mark",
+    "source": "SSC",
+    "license": "Purple Thorn",
+    "license_id": "301",
+    "license_level": 2,
+    "type": "System",
+    "sp": "2",
+    "description": "<div>The Pinpoint systems on the TIAX-UYL line were designed to allow a pilot to focus down priority targets while shutting down any attempts at escape. By repurposing slipstream technology to apply localized holes on a marked target, it allows for the wielder to functionally teleport their strikes far beyond typical effective range.</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Hyperfocus",
+        "activation": "Quick",
+        "detail": "Expend a charge, choose a character within Sensors: <span>You have an additional +1 to attack rolls against them and they always count as within range of your ranged weapons</span>. This effect ends if you take any actions that affect a different hostile character. You cannot choose a new target unless the current target is destroyed or the scene ends.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "507",
+    "name": "W.I.N.G",
+    "source": "HA",
+    "license": "Leoleth",
+    "license_id": "501",
+    "license_level": 1,
+    "type": "System",
+    "sp": "2",
+    "description": "<div>The W.I.N.G movement suite was developed to counteract the various battlefield hazards particularly movement dependent mechs faced. The systems consist of many micro-boosters attached the legs and feet of the mech, allowing for rapid repositioning in treacherous terrain.</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      }
+    ],
+    "actions": [
+      {
+        "name": "Enhanced Movement Suite",
+        "activation": "Protocol",
+        "detail": "<div>You may spend a charge to clear the Prone, Slowed, and Immobilized conditions if they weren't self inflicted. For the rest of the turn, you ignore difficult terrain and may move over cover regardless of its size.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "596",
+    "name": "Jörmungandr-Class NHP",
+    "source": "HA",
+    "license": "Leoleth",
+    "license_id": "501",
+    "license_level": 3,
+    "type": "System",
+    "sp": "3",
+    "description": "<div><span>J</span>ÖRMUNGANDR began life as an industrial management NHP for the many forges of <span>Ras Shamra, but was rejected early into development due to its unpredictable and overly violent tendencies. It was only later when it was salvaged for combat simulation tests that engineers realized its true potential. By focusing on its proclivity towards reactive stimuli, it was slowly brought into the realm of viability through manufactured loyalty, heavy usage limiters, and fake memories adapted from the Broadcasts. With its Automatic Retaliation core, J</span>ÖRMUNGANDR serves as a violent, aggressive, and cruel tool of unparalleled violence that is mostly directed towards hostile targets. Pilots are still advised to cycle <span>J</span>ÖRMUNGANDR at least once a week, just in case.</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_ai",
+        "name": "AI",
+        "description": "A mech can only have one system with this tag installed at a time. Some AI systems grant the AI tag to the mech. A mech with the AI tag has an NHP or COMP/CON unit installed that can act somewhat autonomously. A pilot can choose to hand over the controls to their AI or take control back as a protocol. Their mech gains its own set of actions and reactions when controlled by an AI, but the pilot can’t take actions or reactions with it until the start of their next turn. AIs can’t benefit from talents, and have a small chance of cascading when they take structure damage or stress damage."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Automatic Retaliation Core",
+        "activation": "Protocol",
+        "detail": "While the A.R.C systems are active, you gain the following effects:<br><br/><ul><li>Whenever you take damage from a hostile character for the first time each turn, you automatically retaliate, and must immediately attack the closest character -hostile or allied- within Threat with a non-Superheavy melee attack as a reaction. If there are more than one characters tied for closest, you attack one at random.<br><br/></li><li>You <span>deal +1d6 bonus damage on a successful melee attack against Slowed or Impaired targets.</span><br><br/></li><li>You gain 1 heat every time you make an attack.<br><br/></li></ul>You can begin to deactivate this system as a protocol. At the start of your next turn it deactivates.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "580",
+    "name": "ZIP TYPE ENGINE",
+    "source": "HA",
+    "license": "Leoleth",
+    "license_id": "501",
+    "license_level": 2,
+    "effect": "<div>Whenever you would move from something that is not your standard movement or Boost, you may treat that movement as if it were teleportation. If you do, deal 1 AP Energy damage to yourself.</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div>Taken directly from the Broadcasts and slapped into the Leoleth license, the ZIP type engine allows for rapid if unreliable bursts of teleportation. While it was going to be integrated into the Sunzi license, it was deemed too dangerous and \"entirely unnecessary\". Harrison Armory also advises that you don't let it get wet under any circumstances.</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "638",
+    "name": "HYPER ENGINEERED MUNITIONS",
+    "source": "SSC",
+    "license": "Purple Thorn",
+    "license_id": "301",
+    "license_level": 3,
+    "type": "System",
+    "sp": "2",
+    "description": "<div>SSC has created the ultimate luxury: hand-made artisan munitions. Each craftsman trained their whole life to carve each armament by hand, microscopically folding and twisting metal into intricate fractals of impossibly powerful implements of war. Every piece a unique piece of art bent to the singular purpose of unmitigated violence.</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Load Munitions",
+        "activation": "Protocol",
+        "detail": "Choose a mount that contains only ranged weapons: until the start of your next turn, whenever you hit a hostile character with a weapon on this mount, the target takes 1 AP Kinetic damage and must succeed on a Hull save or become Impaired until the end of their next turn.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": ""
+      }
+    ]
+  },
+  {
+    "id": "354",
+    "name": "Trajectory Arc Mapper",
+    "source": "SSC",
+    "license": "Purple Thorn",
+    "license_id": "301",
+    "license_level": 1,
+    "effect": "When attacking a character whose distance from you is equal to the range of the weapon, you gain +1 accuracy.",
+    "type": "System",
+    "sp": "1",
+    "description": "One of the Broadcast's more versatile pieces of tech, the Trajectory Arc Mapper uses preset predictive algorithms to offload mathematical strain on targeting systems allowing for drastically increased precision.",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "17a5ccd2-48de-435b-a42e-9652e4e68ce8",
+    "name": "Grit Latch Magnets",
+    "source": "IPS-N",
+    "license": "Fitzgerald ",
+    "license_id": "146",
+    "license_level": 3,
+    "type": "System",
+    "sp": "2",
+    "description": "Originally meant to quickly patch hull breaches, the Grit Latch Magnets are a uniquely ISP-N innovation. Consisting of a fine metal grit packed tightly into a sphere, upon activation the grit explodes outwards into a cloud, where it magnetically attaches to all nearby metal. Tiny thermal charges bound to the granules then quickly burn, melting it into a slag almost instantaneously. The result is an effective, if temporary, layer of armature.",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Reinforcement Blast",
+        "activation": "Quick",
+        "detail": "<div>Spend a charge and choose a Blast 1 area within Sensors. All characters within the area gain 1 armor until the end of your next turn.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "31d03542-28ae-4221-a1df-58185ffa9d61",
+    "name": "HEAER",
+    "source": "IPS-N",
+    "license": "Fitzgerald ",
+    "license_id": "146",
+    "license_level": 1,
+    "effect": "Whenever you destroy a hostile character with a rifle, launcher, or cannon you may expend a charge to make them explode violently. All characters within burst 1 of the destroyed character must make an Agility save or take 1d6+1 AP kinetic damage.",
+    "type": "System",
+    "sp": "2",
+    "description": "<div>HIGH EXPLOSIVE ANTI EVERYTHING ROUNDS as they have been called, are crammed full of as much explosive power as possible, leading to devastating, if unreliable, results.</div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "69cb8b16-300f-43be-b539-2d42003447a0",
+    "name": "Hull-break Thrusters",
+    "source": "IPS-N",
+    "license": "Fitzgerald ",
+    "license_id": "146",
+    "license_level": 2,
+    "type": "System",
+    "sp": "2",
+    "description": "<div>Originally based on the Nelson's iconic Ramjet technology, the Hull-break Thrusters take it in a new direction. Control and survivability are thrown out the window to focus on pure power. Why go around someone when you can go straight through them?</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "FULL SPEED AHEAD",
+        "activation": "Quick",
+        "detail": "Expend a charge: you fly your speed in a straight line in any direction, moving through hostile characters. All hostile characters you pass through or become adjacent with during this movement, must make a Hull save or be knocked Prone and take 3 AP Kinetic damage. For each occupied space you pass through, you take 1 AP Kinetic damage. This movement ignores engagement and doesn’t provoke reactions.",
+        "cost": "0",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "02893472344",
+    "name": "Flourishing Twirl",
+    "source": "SSC",
+    "license": "Primrose",
+    "license_id": "3246012041247012",
+    "license_level": 3,
+    "type": "System",
+    "sp": "2",
+    "description": "Unlike some of its sister parts, the Flourishing Twirl subsystems are a very concise description of their function. By rapidly spinning a frame around its Y axis, any substantially sized weapon held can decimate nearby foes. However, those function are only half of the systems, the other half consist of gyroscopic balancers to keep the pilot inside from getting violently dizzy. ",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Spin",
+        "activation": "Quick",
+        "detail": "Choose a weapon you have mounted, all hostile characters within its threat and line of sight must make an Agility save or take 5 kinetic damage and become impaired until the end of their next turn. On a success, they take half damage.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "2302852093852",
+    "name": "Dazzling Wind",
+    "source": "SSC",
+    "license": "Primrose",
+    "license_id": "3246012041247012",
+    "license_level": 1,
+    "type": "System",
+    "sp": "2",
+    "description": "While its name does not bely its true purpose, the Dazzling Wind suite of systems is nevertheless a core part of SSC's LIM-AMOK line. Powerful hydraulic mobility augments allow for a pilot to leap across a battlefield, easily clearing any terrain or hostile forces. Unfortunately for its users however, each time it is recharged, it must be manually put back together in a painstakingly long process to achieve maximum combat efficiency. ",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Leap",
+        "activation": "Quick",
+        "detail": "Fly your speed in a straight line. At the end of your movement, you may choose a hostile character adjacent to you, they must make a Hull save or be knocked prone.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "3479255",
+    "name": "Makibishi Magnets",
+    "source": "HA",
+    "license": "Koremasa",
+    "license_id": "2045835702953",
+    "license_level": 1,
+    "effect": "On use, you may choose to expend a second charge, if you do, you may deploy a second mine in valid space.",
+    "type": "Deployable",
+    "sp": "2",
+    "description": "Built upon legacy caltrop technology, the Makibishi Magnets leverage their powerful ferromagnetic properties to stick into targets. Once embedded, any movement from the victim drives the spikes in deeper, necessitating their hasty removal.",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      }
+    ],
+    "deployables": [
+      {
+        "name": "Makibishi Magnets",
+        "type": "Mine",
+        "detail": "<span>When a character moves over or adjacent to this mine, they must make an Agility save or it attaches to them and deals 1d3 AP Kinetic damage. Characters to whom they are attached are impaired and take 1 AP Kinetic damage for each space they voluntarily move up to a maximum of 5. Characters can detach makibishi magnets from themselves by passing an Agility save as a quick action on their turn. All mines detach at the end of the scene.</span>",
+        "size": null,
+        "activation": "Quick",
+        "deactivation": "",
+        "recall": "",
+        "redeploy": "",
+        "instances": "2",
+        "cost": 1,
+        "armor": "",
+        "hp": "",
+        "evasion": "",
+        "edef": "",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "139248713204",
+    "name": "Blinkblade Slice",
+    "source": "HA",
+    "license": "Koremasa",
+    "license_id": "2045835702953",
+    "license_level": 2,
+    "type": "System",
+    "sp": "3",
+    "description": "A short blade with integrated blinkspace technology, it allows the user to rapidly dash forward while moving through enemy combatants. It has the added benefit that while channeled into the user, the blade switches into realspace while moving with its wielder. While technically a fully viable sword independent of these blink capabilities, its propensity to destabilize on repeated impacts has lead to the Blinkblade being relegated to an auxiliary option in place of more reliable mainline alternatives. ",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Slash",
+        "activation": "Quick",
+        "detail": "Expend a charge and move up to five spaces in a straight line, ignoring terrain penalties, passing through characters, and ignoring reactions and engagement. Any hostile character you moved through must make a Hull Save or take 3 Kinetic damage and become Locked On.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "10948234923",
+    "name": "Phase Cloud",
+    "source": "HA",
+    "license": "Koremasa",
+    "license_id": "2045835702953",
+    "license_level": 1,
+    "effect": "You gain the Vanish reaction.",
+    "type": "System",
+    "sp": "1",
+    "description": "A combination of <span>Harrison Armory proprietary technology, the Phase Cloud systems provide a reliable escape from dangerous situations. When each cell is used it bursts into a cloud of thick smoke, engineered to be as disorienting as possible to targeting systems. Additionally, it actives a short range blink charge that can propel the user into a more advantageous position.</span>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 1
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Vanish",
+        "activation": "Reaction",
+        "detail": "Expend a charge, a Blast one area centered on you is engulfed in smoke. All objects and characters within benefit from soft cover until the end of your next turn, at which point the smoke vanishes. You may teleport to a free space within range 5.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "1/round",
+        "init": "",
+        "trigger": "You take damage from a hostile character within sensors."
+      }
+    ]
+  },
+  {
+    "id": "3423423890423",
+    "name": "Brigid-Class NHP",
+    "source": "IPS-N",
+    "license": "Hazard",
+    "license_id": "1246781237234",
+    "license_level": 3,
+    "effect": "<span>Your mech gains the AI tag and the Rallying Cry quick action.</span>",
+    "type": "AI",
+    "sp": "2",
+    "description": "The Brigid-Class NHP was designed to be an all-purpose battlefield companion, integrating the latest in IPS-N's rapid adjustment goal oriented design. Able to be engaged as a continuous presence, Brigid serves as a comrade in arms that is able to provide moral support and tactical input both in and out of engagements. With a tendency for supportive, friendly, and highly protective personalities, plus their ability to turn the tide in sticky situations, many pilots consider them their guardian angels on the battlefield.<br>\"The cowards fears death<br>The courageous fear failure<br>[Fear neither] says Brigid,<br>[You shall face each when you are ready, and no sooner]\"",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 4
+      },
+      {
+        "id": "tg_ai",
+        "name": "AI",
+        "description": "A mech can only have one system with this tag installed at a time. Some AI systems grant the AI tag to the mech. A mech with the AI tag has an NHP or COMP/CON unit installed that can act somewhat autonomously. A pilot can choose to hand over the controls to their AI or take control back as a protocol. Their mech gains its own set of actions and reactions when controlled by an AI, but the pilot can’t take actions or reactions with it until the start of their next turn. AIs can’t benefit from talents, and have a small chance of cascading when they take structure damage or stress damage."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Rallying Cry",
+        "activation": "Quick",
+        "detail": "<span>1/scene, </span>expend a charge, target allied mech character within sensors clears Impaired, Shredded, and Slowed if they weren't self-inflicted. If they are prone, they stand up. They may clear 1d6+1 Heat.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "09187310",
+    "name": "Emergency Armature ",
+    "source": "IPS-N",
+    "license": "Hazard",
+    "license_id": "1246781237234",
+    "license_level": 1,
+    "effect": "You gain the Activate Emergency Armature reaction.",
+    "type": "System",
+    "sp": "2",
+    "description": "Consisting of flash printed armor plates, the Emergency Armature package is meant to be another set of redundancies to keep pilots alive. While originally developed to have repair functionalities, testing found that most pilots preferred its preventative features and as such, they were removed to keep the system as lightweight as possible.",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Activate Emergency Armature ",
+        "activation": "Reaction",
+        "detail": "Expend a charge, you <span>reduce the incoming damage by 1d6 </span>and may move two spaces. <span>This movement ignores engagement and doesn’t provoke reactions.</span>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "1/round",
+        "init": "",
+        "trigger": "You take damage from a hostile character."
+      }
+    ]
+  },
+  {
+    "id": "12474356534",
+    "name": "Wide Gaze Networks",
+    "source": "HORUS",
+    "license": "Naga",
+    "license_id": "324032742",
+    "license_level": 1,
+    "type": "Tech",
+    "sp": "2",
+    "description": "The system suite incorporated into Gaze Networks provides real time tracking of hostile forces and allows for a continuous broadcast of enemy locations. The repeated noise from generated target locks however are a continued complaint as many pilots report hearing the noise even in their dreams.",
+    "actions": [
+      {
+        "name": "Ping",
+        "activation": "Invade",
+        "detail": "Your target becomes Locked on.<span> Until the end of your next turn, if the target has Lock On, they are also Impaired.</span>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "Hypnotize",
+        "activation": "Invade",
+        "detail": "You may immediately scan the target. Allied characters attacks against the target may choose to target either Evasion or E-Defense regardless of if the weapon is smart. <span>This lasts until they succeed on a Systems check as a quick action.</span>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "759887587598",
+    "name": "Green Tide",
+    "source": "HORUS",
+    "license": "Naga",
+    "license_id": "324032742",
+    "license_level": 2,
+    "type": "Tech",
+    "sp": "2",
+    "description": "\"And nothing from you shall doth fade, for you are strange enough neath my hands in that callous foaming twirl\"",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Charging Swarm",
+        "activation": "Quick",
+        "detail": "Expend a charge. a Blast 1 area within sensors becomes coated in a greenwash swarm. Until the end of your next turn, allied <span>characters that start their turn at least partially within the area or move into it for the first time in a round, may immediately move up to their speed as a reaction. This movement is not effected by Slowed or Immobilized.</span>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  }
+]

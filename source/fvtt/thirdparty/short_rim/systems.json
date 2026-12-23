@@ -1,0 +1,898 @@
+[
+  {
+    "id": "short-rim_ms_petardier-II",
+    "name": "Grenade Toolkit I",
+    "talent_item": true,
+    "talent_id": "short-rim_t_petardier",
+    "talent_rank": 2,
+    "sp": 0,
+    "source": "",
+    "license": "GMS",
+    "license_level": 0,
+    "tags": [{
+        "id": "tg_limited",
+        "val": 6
+      },
+      {
+        "id": "tg_turn",
+        "val": 1
+      }
+    ],
+    "effect": "1/turn, when you throw a Grenade, you may expend charges to apply one of the following effects to the throw at the listed cost: <br><ul><li>THERMOBARIC (1 charge): If the grenade requires a save, it becomes an Engineering save, and characters who fail it gain 2 Heat.</li><li>CONCUSSIVE (1 charge): If the grenade requires a save, it becomes a Hull save,  and characters who fail it become Impaired until the end of their next turn.</li><li>REPULSIVE (1 charge): If the grenade requires a save, it becomes an Agility save, and characters who fail it are Knocked Back 2 spaces away from the center of the Blast.</li></ul>"
+  },
+  {
+    "id": "short-rim_ms_petardier-III",
+    "name": "Grenade Toolkit II",
+    "talent_item": true,
+    "talent_id": "short-rim_t_petardier",
+    "talent_rank": 3,
+    "sp": 0,
+    "source": "",
+    "license": "GMS",
+    "license_level": 0,
+    "tags": [{
+        "id": "tg_limited",
+        "val": 6
+      },
+      {
+        "id": "tg_turn",
+        "val": 1
+      }
+    ],
+    "effect": "1/turn, when you throw a Grenade, you may expend charges to apply one of the following effects to the throw at the listed cost: <br><ul><li>THERMOBARIC (1 charge): If the grenade requires a save, it becomes an Engineering save, and characters who fail it gain 2 Heat.</li><li>CONCUSSIVE (1 charge): If the grenade requires a save, it becomes a Hull save,  and characters who fail it become Impaired until the end of their next turn.</li><li>REPULSIVE (1 charge): If the grenade requires a save, it becomes an Agility save, and characters who fail it are Knocked Back 2 spaces away from the center of the Blast.</li><li>PROPELLED (2 charges): Throw the grenade as if it had +10 Range and Arcing.</li><li> DOUBLED (2 charges): Throw a second copy of the same grenade (expending no additional charges). The grenades cannot target the same character and their areas cannot overlap.</li><li> SENSITIVE (2 charges): Allied characters are not affected by the grenade this throw unless they choose to be.</li></ul>"
+  },
+  {
+    "id":"short-rim_ms_marshal-module",
+    "name": "Marshal Module",
+    "source" : "FS",
+    "license": "HEREWARD",
+    "license_level": 2,
+    "sp": 2,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "actions": [{
+      "name": "Rally Ping",
+      "activation": "Reaction",
+      "frequency": "1/round",
+      "trigger": "A hostile character within Range 3 of you is destroyed.",
+      "detail": "You and all allied mech characters within Range 3 of you gain Overshield equal to the destroyed character’s maximum Structure (minimum 1)."
+    }],
+    "description": "Commanders who use the Marshal Module like to extoll the value of its automatically opened channel for inspiring words when an enemy is destroyed, but the burst of shield-reinforcing frequencies helps too."
+  },
+  {
+    "id":"short-rim_ms_phalanx-auto-coordinator",
+    "name": "Phalanx Auto-Coordinator",
+    "source" : "FS",
+    "license": "HEREWARD",
+    "license_level": 3,
+    "sp": 3,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "effect": "When you Boost on your turn, you may choose any number of allied mech characters within Range 3. Each of those allies may move up to their Speed as a reaction. The number of spaces moved this way among all allies chosen this way may not exceed your Speed. Your allies’ movement this way ignores engagement and doesn’t provoke reactions.",
+    "description": "One of several systems in the Frontier Solutions catalogue that use automated pings to effect action in allied mechs, the Phalanx Auto-Coordinator sends the simplest, oldest military command: \"MOVE!\"",
+    "synergies":[{
+        "locations": "boost",
+        "detail": "When you Boost on your turn, you may choose any number of allied mech characters within Range 3. Each of those allies may move up to their Speed as a reaction. The number of spaces moved this way among all allies chosen this way may not exceed your Speed. Your allies’ movement this way ignores engagement and doesn’t provoke reactions."
+    }]
+  },
+  {
+    "id":"short-rim_ms_linebreaker-pulse",
+    "name": "Linebreaker Pulse",
+    "source" : "FS",
+    "license": "HEREWARD",
+    "license_level": 3,
+    "sp": 3,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"},
+      {"id": "tg_limited", "val": 3}
+    ],
+    "actions": [{
+      "activation": "Quick",
+      "detail": "Choose a hostile mech character within Range 3. All other characters within Burst 2 of the target are pushed to the nearest free, valid space outside of the burst."
+    }],      
+    "description": "Any half-decent Hereward pilot knows how to maintain a formation. It’s the best Hereward pilots who know how to shatter them, sending enemy mechs scattered like bowling pins."
+  },
+  {
+    "id":"short-rim_ms_pinata-drone",
+    "name": "Piñata Drone",
+    "source" : "FS",
+    "license": "HICKOK",
+    "license_level": 1,
+    "sp": 2,
+    "type": "Drone",
+    "tags": [
+      {"id": "tg_limited", "val": 3},
+      {"id": "tg_unique"}
+    ],
+    "effect": "Expend a charge to deploy a piñata drone to a space within line of sight and Sensors, where it hovers 5 spaces above the ground and arms at the end of your turn. When it is destroyed while armed, all characters in a Blast 2 area centered below the drone must pass an agility save or take 1d6 Explosive Damage. Characters in a Blast 1 area centered below the drone take 2d6 Explosive Damage instead. On a success, they take half damage. You may destroy the drone on your turn as a quick action.",
+    "deployables": [{
+      "type": "Drone",
+      "name": "Piñata Drone",
+      "activation": "Quick",
+      "size": 0.5,
+      "hp": 5,
+      "edef": 10,
+      "evasion": 10,
+      "detail": "When the piñata drone is destroyed while armed, all characters in a Blast 2 area centered below the drone must pass an agility save or take 1d6 Explosive Damage. Characters in a Blast 1 area centered below the drone take 2d6 Explosive Damage instead. On a success, they take half damage.",
+      "actions": [{
+        "name": "Remote Detonator",
+        "activation": "Quick",
+        "detail": "Destroy the piñata drone."
+      }]
+    }],
+    "description": "Usually jury-rigged systems popular among bandit groups, so-called pinata drones are typically little more than clusters of grenades which scatter each other to produce compounding explosions. The Frontier Solutions proprietary model, though more advanced and less prone to unintended activation, operates on fundamentally the same principle."
+  },
+  {
+    "id":"short-rim_ms_corrective-positioning-suite",
+    "name": "Corrective Positioning Suite",
+    "source" : "FS",
+    "license": "HICKOK",
+    "license_level": 2,
+    "sp": 2,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"},
+      {"id": "tg_heat_self", "val": 1}
+    ],
+    "actions": [
+      {
+        "name": "Reactive Reposition",
+        "activation": "Reaction",
+        "frequency": "1/round",
+        "trigger": "Another character’s turn starts.",
+        "detail": "You may move up to 2 spaces."
+      }
+    ],   
+    "description": "The Frontier Solutions Corrective Positioning Suite uses an autopilot subroutine (though well short of a full NHP) to correct small-scale pilot errors and ensure optimal battlefield placement to respond to hostile actors."
+  },
+  {
+    "id": "short-rim_ms_ullr-class-nhp",
+    "name": "ULLR-Class NHP",
+    "type": "AI",
+    "sp": 3,
+    "tags": [
+      {"id": "tg_ai"},
+      {"id": "tg_unique"},
+      {"id": "tg_limited", "val": 2}
+    ],
+    "source": "FS",
+    "license": "HICKOK",
+    "license_level": 3,
+      "actions": [
+        {
+        "name": "High Noon",
+        "activation": "Protocol",
+        "detail": "1/scene, expend a charge to designate a Blast 2 area within Sensors. Hostile characters within the affected area receive +1 Difficulty on attacks against characters other than you, but you receive +1 Difficulty on attacks against targets outside of the area while there is at least one hostile character within the area."
+        },
+        {
+        "name": "Draw!",
+        "activation": "Reaction",
+        "frequency": "1/round",
+        "trigger": "A character within your High Noon area attacks you or leaves the area.",
+        "detail": "Skirmish against them, before they attack you or leave the area."
+        }
+      ],
+    "description": "A major addition to the Hickok license after the Frontier Solutions acquisition, the ULLR class is the company’s first fully designed NHP. After the failure and subsequent leak of the HEPHAESTUS class, Director Yulovy was hesitant to authorize the creation of a new proprietary NHP, but was ultimately convinced by the head of the Hickok program via the argument that an NHP could elevate the license from a reasonably-effective colonial defense platform to a full mech combat chassis.<br><br>The clones themselves are less than palatable to many pilots. Frequently argumentative seemingly just for the fun of it, ULLR-class NHPs are seldom well-liked by their partners. They never let such conflict interrupt their battlefield role, however—indeed, many pilots report that their Ullr clones actually grow more cooperative when engaged in the precise, rapid duels that they were built for."
+  },
+  {
+    "id":"short-rim_ms_adaptive-shroud",
+    "name": "Adaptive Shroud",
+    "source" : "FS",
+    "license": "HONG",
+    "license_level": 1,
+    "sp": 2,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "effect": "While adjacent to terrain that is your size or larger, you benefit from soft cover.",
+    "description": "Although recent developments in mech-scale cloaking systems are promising, most current designs are plagued by overheating and massive power costs. Adaptive shrouds, simple camouflage systems that slowly modify themselves to reflect the user’s surroundings, are a far more efficient—if less dramatic—form of concealment."
+  },
+  {
+    "id": "short-rim_ms_nanite-charges",
+    "name": "Nanite Charges",
+    "type": "Deployable",
+    "sp": 2,
+    "tags": [{
+        "id": "tg_limited",
+        "val": 3
+      },
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "source": "FS",
+    "license": "HONG",
+    "license_level": 1,
+    "actions": [{
+        "name": "Nanite Grenade",
+        "activation": "Quick",
+        "range": [
+          {"type": "Range", "val":5},
+          {"type": "Blast", "val":1}
+        ],
+        "detail": "Throw a nanite grenade within Range 5. All enemies within a Blast 1 area must make an Agility save or gain Lock On. Each ally in the affected area benefits from soft cover until the end of their next turn."
+      }],
+    "deployables": [{
+        "name": "Nanite Mine",
+        "type": "Mine",
+        "detail": "The triggering character is coated with nanites. If they are hostile, attacks against them gain +1 Accuracy until they spend a quick action to remove the nanites with an Engineering check."
+      }],
+    "description": "Frontier Solutions’ \"Scan-in-a-Can\" nanite charges provide a potent, flexible tactical tool by releasing a swarm of short-term nanites able to either hinder or enhance incoming targeting signals."
+  },
+  {
+    "id":"short-rim_ms_seismic-sensors",
+    "name": "Seismic Sensors",
+    "source" : "FS",
+    "license": "HONG",
+    "license_level": 2,
+    "sp": 2,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "actions": [
+      {
+        "activation": "Quick",
+        "detail": "You become Immobilized until you end this effect as a Protocol, but gain the following benefits:<br><ul><li>You have full visibility within Range 10 but it doesn’t count as line of sight.</li><li>Enemy Mines and Deployables touching the ground within Range 10 cannot benefit from Hidden or Invisible.</li><li>You and your allies’ attacks made using reactions against enemies touching the ground within Range 10 ignore Hidden and Invisible.</li></ul>"
+      },{
+        "name": "Deactive Seismic Sensors",
+        "activation": "Protocol",
+        "detail": "You retract your Seismic Sensors, ceasing to be Immobilized but losing their benefits."
+      }
+    ],
+    "description": "An array of instruments capable of detecting nearby movement through solids from sediment to steel, the Frontier Solutions seismic scanner package is primarily used for peaceful exploration ventures, but has recently seen effective combat use against stealthy foes."
+  },
+  {
+    "id":"short-rim_ms_signal-scrambler-field",
+    "name": "Signal Scrambler Field",
+    "source" : "FS",
+    "license": "HONG",
+    "license_level": 3,
+    "sp": 3,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "actions": [{
+      "activation": "Protocol",
+      "detail": "When you activate this Protocol, choose to either gain 2 Heat or become Immobilized until the start of your next turn. You project a Burst 1, 2, or 3 (your choice) field around you that lasts until the start of your next turn and moves if you are moved. While completely within the field, you and your allies may attempt to HIDE even while within line of sight of enemies who are outside of the field, and being within line of sight of those enemies does not cause you or your allies to lose Hidden, as long as no enemies completely within the field have line of sight to you. In addition, while completely within the field, you and your allies gain the Mistaken Identity reaction."
+    },{
+      "name": "Mistaken Identity",
+      "activation": "Reaction",
+      "frequency": "1/round",
+      "trigger": "One of your allies completely within the Signal Scrambler Field would be hit by a ranged attack from a character outside of the field.",
+      "detail": "The attack hits you instead, even if it normally could not."
+    }],
+    "description": ">>> Scanning...<br>>>> Hostiles detected<br>>>> Pilot voice input registered: \"How many hostiles? Where are they?\"<br>>>> ...<br>>>> Hostiles detected"
+  },
+  {
+    "id":"short-rim_ms_recursive-thermoreceptive-ping",
+    "name": "Recursive Thermoreceptive Ping",
+    "source" : "FS",
+    "license": "HONG",
+    "license_level": 3,
+    "sp": 3,
+    "type": "Tech",
+    "actions": [{
+      "activation": "Full Tech",
+      "detail": "An enemy within line of sight and Sensors gains Lock On. If they already had Lock On, they gain 2 Heat instead. Repeat this process targeting a different enemy within Range 5 and line of sight of the first target with less Heat than the first target. You can continue repeating the process, using the most recently targeted enemy to determine Range and line of sight, as long as there are new, valid targets. Characters can’t be targeted more than once by the same use of this system."
+    }],
+    "description": "In space, it’s easy to identify targets from their thermal signatures—space is cold, and mechs are warm. On the surfaces of the Short Rim, mech heat is less noticeable, but the same principle applies: where it’s hot, there’s an enemy.In space, it’s easy to identify targets from their thermal signatures—space is cold, and mechs are warm. On the surfaces of the Short Rim, mech heat is less noticeable, but the same principle applies: where it’s hot, there’s an enemy."
+  },
+  {
+    "id":"short-rim_ms_fatigue-field",
+    "name": "Fatigue Field",
+    "source" : "FS",
+    "license": "KELLY",
+    "license_level": 2,
+    "sp": 2,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"},
+      {"id": "tg_heat_self", "val": 1}
+    ],
+    "actions": [{
+      "activation": "Protocol",
+      "detail": "While this system is active, you become Slowed and take 1 Heat (Self) at the start of each of your turns, but all characters within Burst 2 of you are also Slowed.<br><br>This system can be deactivated as a protocol."
+    },{
+      "name": "Deactivate Fatigue Field",
+      "activation": "Protocol",
+      "detail": "Deactivate your Fatigue Field, no longer causing characters within Burst 2 to be Slowed, but no longer gaining heat at the start of your turns or being Slowed yourself.",
+      "heat_cost": 0
+    }],      
+    "description": "\"Fatigue Field\" refers to a variety of designs of mech-scale projector fields, unified less in their particular method of disruption and more in their ultimate effect: the reduction of nearby movement to a grinding crawl."
+  },
+  {
+    "id":"short-rim_ms_unyielding-combat-sheathe",
+    "name": "\"Unyielding\" Combat Sheathe",
+    "source" : "FS",
+    "license": "KELLY",
+    "license_level": 3,
+    "sp": 3,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"},
+      {"id": "tg_shield"}
+    ],
+    "actions": [{
+      "activation": "Quick",
+      "detail": "While this system is active, you become Slowed, but gain Immunity to Knockback and Immobilized not caused by your own systems, talents, etc.<bg><bg>This system can be deactivated as a quick action."
+    },{
+      "name": "Deactivate \"Unyielding\" Combat Sheathe",
+      "activation": "Quick",
+      "detail": "Deactivate your \"Unyielding\" Combat Sheathe, losing Immunity to Knockback and Immobilized caused by other characters, but no longer being Slowed."
+    }],      
+    "description": "By rapidly reconfiguring a mech’s musculature for raw strength rather than agility, the \"Unyielding\" Full-Body Combat Sheathe enables a pilot to push their mech past nearly any physical inhibition—except, of course, its own sheer weight."
+  },
+  {
+  "id":"short-rim_ms_redistributable-plating",
+  "name": "Redistributable Plating",
+  "source" : "FS",
+  "license": "KELLY",
+  "license_level": 3,
+  "sp": 3,
+  "type": "System",
+  "tags": [
+    {"id": "tg_unique"},
+    {"id": "tg_heat_self", "val": 2}
+  ],
+  "actions": [{
+    "name": "Allocate Armor",
+    "activation": "Reaction",
+    "frequency": "1/round",
+    "trigger": "You are hit by a melee or ranged attack.",
+    "detail": "Your Armor counts double against the triggering attack (each point of Armor prevents 2 damage)."
+  }],      
+  "description": "Derived from a Kelly modification aimed at saving weight while maintaining defensive capability, redistributable plating rapidly reallocates a mech’s surface armor to dynamically respond to incoming attacks."
+  },
+  {
+    "id":"short-rim_ms_slide-hide-subroutines",
+    "name": "Slide/Hide Subroutines",
+    "source" : "FS",
+    "license": "MOREIRA",
+    "license_level": 1,
+    "sp": 1,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "effect": "When you Brace while adjacent to hard cover, you may still move normally on the following turn, but must remain adjacent to hard cover while you do so.",
+    "description": "The Frontier Solutions Corrective Positioning Suite uses an autopilot subroutine (though well short of a full NHP) to correct small-scale pilot errors and ensure optimal battlefield placement."
+  },
+  {
+    "id":"short-rim_ms_springboard-module",
+    "name": "Springboard Module",
+    "source" : "FS",
+    "license": "MOREIRA",
+    "license_level": 2,
+    "sp": 2,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"},
+      {"id": "tg_heat_self", "val": 2}
+    ],
+    "actions": [{
+      "activation": "Quick",
+      "detail": "While adjacent to hard cover that is your Size or larger, you may activate this system to fly up to 3 spaces. This movement ignores engagement and doesn’t provoke reactions. You must land at the end of this movement. If you land adjacent to another character, you may make a melee attack against them, knocking them Prone on a hit."
+    }],      
+    "description": "Springboard Modules are simple modifications to a mech’s ground-contact surfaces, featuring specialized quick-contraction musculature which enables rapid movement without the need for heavy fuel or unreliable boosters."
+  },
+  {
+    "id":"short-rim_ms_automatic-escape-subsystems",
+    "name": "Automatic Escape Subsystems",
+    "source" : "FS",
+    "license": "MOREIRA",
+    "license_level": 3,
+    "sp": 3,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "actions": [{
+      "name": "Go to Ground",
+      "activation": "Reaction",
+      "frequency": "1/round",
+      "trigger": "An enemy makes a ranged attack against you.",
+      "detail": "The attack receives +1 Difficulty. After it resolves, you may move a number of spaces up to half your Speed. You must end this movement in cover."
+    }],      
+    "description": "\"There are times when human reactions just aren’t good enough. Frontier Solutions is proud to present our Automatic Escape package, which will get your mech—and you—out of the line of fire, far faster than you ever could!\""
+  },
+  {
+    "id":"short-rim_ms_trickshot-suite",
+    "name": "Trickshot Suite",
+    "source" : "FS",
+    "license": "OAKLEY",
+    "license_level": 3,
+    "sp": 2,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "effect": "Your ranged attacks gain +1 Accuracy if there is another character between you and your target or your target is Engaged.",
+    "synergies":[{
+      "locations": "weapon",
+      "weapon_types": ["CQB", "Cannon", "Rifle", "Launcher", "Nexus"],
+      "detail": "Your ranged attacks gain +1 Accuracy if there is another character between you and your target or your target is Engaged."
+    }],
+    "description": "Many Oakley pilots take pride in their ability to hit difficult targets, weaving their shots through the chaos of battle to strike vital points. The latest Frontier Solutions targeting suite takes this principle to the extreme, using other mechs in the environment as reference points to make impossibly accurate shots."
+  },
+  {
+    "id":"short-rim_ms_lighthouse-drone",
+    "name": "Lighthouse Drone",
+    "source" : "FS",
+    "license": "OAKLEY",
+    "license_level": 2,
+    "sp": 2,
+    "type": "Drone",
+    "deployables": [{
+      "type": "Drone",
+      "name": "Lighthouse Drone",
+      "activation": "Quick",
+      "size": 0.5,
+      "hp": 5,
+      "edef": 10,
+      "evasion": 10,
+      "detail": "You may deploy the lighthouse drone to a free space within Sensors and line of sight, where it hovers in place. Ranged attacks made by you and allied characters against targets within Range 3 of the lighthouse drone gain Arcing as long as the target is within line of sight of the lighthouse drone.<br><br>You may recall or redeploy the lighthouse drone as a quick action. Unless recalled or redeployed, it remains deployed until the end of the scene.",
+      "redeploy": "quick"
+    }],
+    "description": "Using rapid-calculation COMP/CONS and electromagnetic flash-projectors, “lighthouse” drones take into account atmosphere, wind, projectile composition, and the shooter’s and target’s velocities to unerringly guide shots."
+  },
+  {
+    "id":"short-rim_ms_electrified-razorwire",
+    "name": "Electrified Razorwire",
+    "source" : "FS",
+    "license": "SARADIEL",
+    "license_level": 1,
+    "sp": 2,
+    "type": "Deployable",
+    "tags": [
+      {"id": "tg_limited", "val": 2}
+    ],
+    "effect": "Expend a charge to place electrified razorwire in 3 free spaces of your choice within Range 3, each of which must be adjacent to at least 1 other chosen space. Each section of razorwire is a Size 1/2 object with 5 Evasion and 5 HP that can be attacked and targeted individually. Razorwire does not act as an obstruction, nor can it provide cover. The first time each round each character enters or ends their turn in a space containing razorwire, they take 1 Kinetic Damage and 1 AP Energy Damage, then they become Immobilized until they make a Hull check to free themselves as a quick action.",
+    "deployables": [{
+      "type": "Deployable",
+      "name": "Electrified Razorwire",
+      "activation": "Quick",
+      "size": 0.5,
+      "hp": 5,
+      "edef": 5,
+      "evasion": 5,
+      "detail": "Razorwire does not act as an obstruction, nor can it provide cover. The first time each round each character enters or ends their turn in a space containing razorwire, they take 1 Kinetic Damage and 1 AP Energy Damage, then they become Immobilized until they make a Hull check to free themselves as a quick action."
+    }],
+    "description": "Warfare, be it in space or on the surface, has always been about denying the enemy ground. Originally designed by miners attempting to secure valuable deposits, electrified razorwire can easily entangle incoming mechs before delivering small but repeated electric shocks."
+  },
+  {
+    "id":"short-rim_ms_sympathetic-mag-lock",
+    "name": "Sympathetic Mag-Lock",
+    "source" : "FS",
+    "license": "SARADIEL",
+    "license_level": 2,
+    "sp": 1,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "effect": "While you are adjacent to an allied mech character, you both gain +1 Accuracy on CHECKS and SAVES to avoid being involuntarily moved away from each other.",
+    "description": "In older times, spacefarers would use tethers, tying themselves to their ships, stations, or compatriots to secure themselves against the void. Some of Merle’s asteroid miners prefer more modern magnetic methods, but the principle is the same: stay close, or risk never coming back."
+  },
+  {
+    "id":"short-rim_ms_emergency-shock",
+    "name": "Emergency Shock",
+    "source" : "FS",
+    "license": "SARADIEL",
+    "license_level": 2,
+    "sp": 2,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "actions":[{
+      "name": "Emergency Shock",
+      "activation": "Quick",
+      "detail": "An allied mech character within Range 3 clears all Slowed, Impaired, and Jammed that weren’t caused by one of their own systems, talents, etc. Both of you take 1 Heat plus 1 Heat for each condition cleared this way."
+    }],
+    "description": "\"Clear!\""
+  },
+  {
+    "id":"short-rim_ms_magnetic-fracture-induction",
+    "name": "Magnetic Fracture Induction",
+    "source" : "FS",
+    "license": "SARADIEL",
+    "license_level": 3,
+    "sp": 3,
+    "type": "Tech",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "actions":[{
+      "name": "Magnetic Fracture Induction",
+      "activation": "Quick Tech",
+      "detail": "A mech character within line of sight and Sensors must succeed on an Engineering save or be Shredded until the start of your next turn. Characters adjacent to your target take damage equal to the target’s Armor."
+    }],
+    "description": "\"All that fancy armor? Yeah, well, it’s still mostly metal. I mean, sure, maybe a little ceramic, some plastics, but really it’s just metal. And metal, if you try hard enough, is really just scrap.\"<br>- Muraty Yamash, on Crescent Extractions mercenaries"
+  },
+  {
+    "id": "short-rim_ms_HEPHAESTUS-class-nhp",
+    "name": "HEPHAESTUS-Class NHP",
+    "type": "AI",
+    "sp": 3,
+    "tags": [
+      {"id": "tg_ai"},
+      {"id": "tg_shield"},
+      {"id": "tg_unique"}
+    ],
+    "source": "FS",
+    "license": "SARADIEL",
+    "license_level": 3,
+      "actions": [
+        {
+        "name": "Mother of Invention",
+        "activation": "Reaction",
+        "frequency": "1/round",
+        "trigger": "You or an allied mech character within line of sight and Sensors takes structure damage.",
+        "detail": "The triggering character gains 1 Armor for the rest of the scene, to a maximum of 4."
+        }
+      ],
+    "description": "\"No, no, you’re okay. It happens. Sometimes we are hurt, and we cry, but that’s okay.\"<br><br>The origins of the HEPHAESTUS class, as with many parts of the Saradiel, are difficult to determine. Records indicate the existence of an early version as part of the prototype Saradiel, but also that the project was dropped early in development. Yet only years later, multiple contemporary sources point to the presence of HEPHAESTUS clones on Miners’ Assembly repair ships, many of them bearing the influence of some unknown secondary author. Despite expending substantial time and effort towards refining and understanding this modified HEPHAESTUS, Frontier Solutions experts seem no close to discovering its exact nature, although they have deemed it safe for field use.<br><br>HEPHAESTUS clones, for the most part, mirror their original personality, a steadfast, parental figure. Reports that they occasionally perform modifications to mechs without their pilots’ knowledge are strictly unconfirmed. The modifications were beneficial anyway.<br><br>\"But dry your tears. You are ready. Go forth, guarded by the earth and the cities and the fields, and you will not be hurt again.\""
+  },
+  {
+  "id":"short-rim_ms_rubblemaker-cannonade",
+  "name": "Rubblemaker Cannonade",
+  "source" : "IPS-N",
+  "license": "ROBERTS",
+  "license_level": 2,
+  "sp": 2,
+  "type": "System",
+  "tags": [
+    {"id": "tg_unique"}
+  ],
+  "actions":[
+    {
+      "name": "Rubblemaker Cannonade",
+      "activation": "Quick",
+      "detail": "Choose an object or section of terrain within line of sight and Range of at least one of your ranged weapons: it takes 10 AP Explosive Damage."
+    },
+    {
+      "name": "Rubblemaker Barrage",
+      "activation": "Free",
+      "frequency": "1/round",
+      "detail": "1/round as a free action when you would attack with a ranged weapon as part of a Barrage, you may instead choose an object or section of terrain within line of sight and Range of at least one of your ranged weapons: it takes 10 AP Explosive Damage."
+    }
+  ],
+  "description": "\"Rubblermaker cannonade\" refers to both a tactic and a set of systems designed to reduce enemy static defenses—whether a planetary bunker or a starship bulkhead—to smoldering ruins."
+  },
+  {
+    "id":"short-rim_ms_battery-configuration",
+    "name": "Battery Configuration",
+    "source" : "IPS-N",
+    "license": "ROBERTS",
+    "license_level": 3,
+    "sp": 3,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"},
+      {"id": "tg_heat_self", "val": 2}
+    ],
+    "actions":[{
+      "name": "Battery Configuration",
+      "activation": "Protocol",
+      "detail": "Choose a target within Sensors: until the start of your next turn, you gain +1 Accuracy on ranged attack rolls against that target, but are Immobilized and receive +1 Difficulty on attacks against other targets."
+    }],
+    "description": "Battery configuration, which locks a mech into place while overclocking its targeting processors, is a powerful tactical tool for destroying high-value targets—or just making sure that an enemy is really, definitely dead."
+  },
+  {
+    "id": "short-rim_ms_lightsout-suite",
+    "name": "Lightsout Suite",
+    "source": "SSC",
+    "license": "SULPHUR",
+    "license_level": 1,
+    "sp": 2,
+    "type": "Tech",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "actions": [
+      {
+        "name": "Isolate",
+        "activation": "Invade",
+        "detail": "The target cannot draw line of sight to its allies and its allies cannot draw line of sight to it until the end of its next turn."
+      },
+      {
+        "name": "Infiltrate",
+        "activation": "Invade",
+        "detail": "The target treats a character of your choice besides yourself as Invisble until the end of its next turn. If the chosen character is one of your Drones, the target also treats your other deployed Drones as Invisible until the end of its next turn. "
+      }
+    ],
+    "description": "\"I was the only one left. It was quiet, almost peaceful. I buried the bodies, cleaned up as best I could.\"<br><br>[We looked at the site and what he said checked out. The whole thing was still together, I’m talking tents still standing and everything, but there was blood everywhere.]"    
+  },
+  {
+    "id":"short-rim_ms_siren-drone",
+    "name": "Siren Drone",
+    "source" : "SSC",
+    "license": "SULPHUR",
+    "license_level": 2,
+    "sp": 2,
+    "type": "Drone",
+    "deployables": [{
+      "type": "Drone",
+      "name": "Siren Drone",
+      "activation": "Quick",
+      "size": 0.5,
+      "hp": 5,
+      "edef": 10,
+      "evasion": 10,
+      "detail": "You may deploy the Siren Drone to a free space within line of sight and Sensors, where it hovers in place. You gain the Song reaction.<br><br>You may recall or redeploy the siren drone as a quick action. Unless recalled or destroyed, it remains deployed until the end of the scene.",
+      "redeploy": "quick",
+      "actions": [{
+        "name": "Song",
+        "activation": "Reaction",
+        "frequency": "1/round",
+        "trigger": "A character with line of sight to the Siren drone starts to move voluntarily.",
+        "detail": "The triggering character must make a Systems save or be forced to move as close to the drone as possible by the most direct route, using the triggering movement to do so. This movement is involuntary, but provokes reactions and Engagement as normal and doesn’t count as Knockback, pushing, or pulling."
+      }]
+    }],
+    "description": "\"I remember the singing, too. That was the worst part, I think. I saw the drones flying back and forth, heard the screaming and the shooting and the dying and beneath it all was that damn song, just below the edge of being able to really make it out. Gods, I can still hear it.\""
+  },
+  {
+    "id":"short-rim_ms_blackout-drone",
+    "name": "BLACKOUT Drone",
+    "source" : "SSC",
+    "license": "SULPHUR",
+    "license_level": 3,
+    "sp": 2,
+    "type": "Drone",
+    "deployables": [{
+      "type": "Drone",
+      "name": "BLACKOUT Drone",
+      "activation": "Quick",
+      "size": 0.5,
+      "hp": 5,
+      "edef": 10,
+      "evasion": 10,
+      "detail": "You may deploy the BLACKOUT Drone to a free space within line of sight and Sensors, where it hovers in place and generates a Burst 2 field of darkness. Characters cannot trace line of sight into, out of, through, or within this field, unless they are tracing line of sight to the drone itself. You may recall or redeploy the Blackout drone as a quick action. Unless recalled or destroyed, it remains deployed until the end of the scene.",
+      "redeploy": "quick"
+    }],
+    "description": "\"The first thing I remember was the darkness. I was standing watch. I tried to light my cigarette and I couldn’t see my lighter go on, so I turned to ask Martin to borrow his and I realized I couldn’t see him either.\""
+  },
+  {
+    "id": "short-rim_ms_SELENE-class-nhp",
+    "source": "SSC",
+    "license": "SULPHUR",
+    "license_level": 3,
+    "name": "SELENE-Class NHP",
+    "type": "AI",
+    "sp": 3,
+    "tags": [
+      {"id": "tg_ai"},
+      {"id": "tg_unique"},
+      {"id": "tg_heat_self", "val": 2}
+    ],
+      "actions": [
+        {
+        "name": "Ontological Invasion",
+        "activation": "Quick Tech",
+        "detail": "Choose a character within line of sight and Sensors. They must make a Systems save or, for the rest of the scene, you know their full statistics and any hidden information about them or their mech and you always treat them as within Sensors. 1/round as a reaction when your target makes a hostile action targeting you or one of your allies, you may force them to pass a Systems save or lose the action.<br><br>This effect can only affect one character at a time and ends immediately if you successfully affect another character. Biological characters are not immune to this action."
+        },
+        {
+          "name": "Deny",
+          "activation": "Reaction",
+          "frequency": "1/round",
+          "trigger": "A character affected by your Ontological Invasion makes a hostile action targeting you or one of your allies.",
+          "detail": "The triggering character must make a Systems save or lose the action."
+        }
+      ],
+    "description": "\"GET OUT OF MY HEAD GET OUT OF MY HEAD GET OUT OF MY HEAD GET OUT OF MY HEAD GET OUT OF MY HEAD GET OUT OF MY HEAD GET OUT OF MY HEAD GET OUT OF MY HEAD GET OUT-\"<br<br>[Poor bastard snapped during questioning, started screaming and wouldn’t stop. We transferred him to medical, but he hasn’t woken up since he passed out. The doctors say it isn’t looking good.]"
+  },
+  {
+    "id":"short-rim_ms_ironseeker-armor",
+    "name": "Ironseeker Armor",
+    "source" : "HORUS",
+    "license": "RUST MONSTER",
+    "license_level": 1,
+    "sp": 2,
+    "type": "System",
+    "tags": [
+      {"id": "tg_unique"}
+    ],
+    "actions": [
+      {
+        "name": "Inseparable",
+        "activation": "Reaction",
+        "frequency": "1/round",
+        "trigger": "A character hits you with a melee attack.",
+        "detail": "Take the Grapple action against them as if they were adjacent to you, even if they are not. If you succeed and they are not adjacent to you, they are pulled to a free, valid space adjacent to you before they are Grappled. If they cannot be pulled or there is no space for them, they are not Grappled."
+      }
+    ],
+    "description": "Using powerful magnetic lining buried below armor plates, ironseeker armor is able to lock enemy weapons into place, creating a major tactical advantage—provided, of course, that the user’s mech survives the initial hit."
+  },
+  {
+    "id": "short-rim_ms_10destone-suite",
+    "name": "10destone Suite",
+    "source": "HORUS",
+    "license": "RUST MONSTER",
+    "license_level": 2,
+    "sp": 2,
+    "type": "Tech",
+    "actions": [
+      {
+        "name": "Iron Grip",
+        "activation": "Invade",
+        "detail": "For each space the target voluntarily moves away from you until the end of its next turn, it gains 1 Heat."
+      },
+      {
+        "name": "Inexorable Attraction",
+        "activation": "Invade",
+        "detail": "The next time the target attacks a character other than you before the end of its next turn it gains 3 Heat."
+      }
+    ],
+    "description": "The 10destone suite, designed and released by the Second Suns, projects a complex viral beacon able to create a perceived systemic link between two mechs, forcing components screaming against themselves in order to resist it."    
+  },
+  {
+    "id": "short-rim_ms_override-aura",
+    "name": "Override Aura",
+    "sp": 3,
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "source": "HORUS",
+    "license": "RUST MONSTER",
+    "license_level": 3,
+    "actions": [
+      {
+        "activation": "Protocol",
+        "detail": "Invade a character you’re Grappling."
+      }
+    ],
+    "description": "The destructive fields projected by most mechs in the Rust Monster PG aren’t merely physical, but accompanied by powerful if short-range passive hacking beacons able to cause repeated and devastating digital damage to nearby enemies."
+  },
+  {
+    "id": "short-rim_ms_ozymandias-class-nhp",
+    "name": "OZYMANDIAS-Class NHP",
+    "type": "AI",
+    "sp": 3,
+    "tags": [
+      {"id": "tg_ai"},
+      {"id": "tg_unique"}
+    ],
+    "source": "HORUS",
+    "license": "RUST MONSTER",
+    "license_level": 3,
+      "actions": [
+        {
+        "name": "King of Kings",
+        "activation": "Full",
+        "detail": "Make a tech attack against a target within line of sight and Sensors. On a success, for the rest of the scene, at the start of each of their turns they must choose one of their systems or traits with the Protocol, Free Action, Quick Action, or Full Action tags that is not destroyed and that they have not already chosen this way. The chosen system or trait cannot be used, and no Recharge rolls are made for it. This effect ends immediately if the target has already chosen all available options. Once you successfully affect a target with this action, you may not use it again for the rest of the scene."
+        }
+      ],
+    "description": "> Initialization complete<br>> OZYMANDIAS online<br>> Look on my Works, ye Mighty, and despair!<br><br>Even compared to other HORUS NHPs, the exact nature of the OZYMANDIAS class is an enigma to Union investigators. The few pilots who survive contact with one tend to return despondent, uninterested in answering questions or returning to duty. On the even rarer occasion that a pilot equipped with one is captured for questioning, they exhibit such depression to the extreme, sitting almost catatonic and neither resisting nor aiding attempts to uncover the truth of OZYMANDIAS.<br><br>What is known is this: OZYMANDIAS-class NHPs make use of one of the most powerful viral code suites in the HORUS arsenal. Its effects are unmistakable and unstoppable as every system in the targeted mech collapses simultaneously, slowly, and inevitably. There is no prevention. There is no solution. There is only sand and ruin."
+  },
+  {
+    "id": "short-rim_ms_coolant-shield-infusion",
+    "name": "Coolant-Shield Infusion",
+    "sp": 2,
+    "tags": [
+      {
+        "id": "tg_limited",
+        "val": 3
+      },
+      {
+        "id": "tg_unique"
+      },
+      {"id": "tg_shield"},
+      {
+        "id": "tg_overshield"
+      }
+    ],
+    "source": "HA",
+    "license": "HARUNOBU",
+    "license_level": 1,
+    "actions":[
+      {
+        "name": "Activate Coolant-Shield Infusion  ",
+        "activation": "Quick",
+        "detail": "You or an allied mech character within line of sight and Sensors gains Grit+1 Overshield. While they have this Overshield, they gain Immunity to heat not caused by their own systems, talents, etc., but they take all heat prevented this way as AP Energy Damage instead."
+      }
+    ],
+    "description": "Coolant-Shield systems combine traditional mech-scale shields with top-tier Armory heat management systems to create an effective and versatile design able to protect mechs from both conventional and thermal weaponry."
+  },
+  {
+    "id": "short-rim_ms_cooperative-shield",
+    "name": "Cooperative Shield",
+    "sp": 2,
+    "tags": [
+      {"id": "tg_shield"},
+      {
+        "id": "tg_overshield"
+      }
+    ],
+    "source": "HA",
+    "license": "HARUNOBU",
+    "license_level": 2,
+    "actions":[
+      {
+        "name": "Activate Cooperative Shield",
+        "activation": "Quick",
+        "detail": "Choose either two allied mech characters within Sensors or an allied mech character within Sensors and yourself: each target gains Grit+3 Overshield. While both targets have this Overshield, whenever one of them loses Overshield, the other loses the same amount of Overshield (this effect doesn’t trigger itself). This effect ends immediately and any remaining Overshield is lost if either target leaves your SENSORS or either target loses all Overshield."
+      }
+    ],
+    "description": "By linking together the shield batteries of two chassis, the Harrison Armory Cooperative Shield provides each of them with a boost of the other’s defensive power—but each also drains the other’s shields."
+  },
+  {
+    "id": "short-rim_ms_brilliant-aegis",
+    "name": "Brilliant Aegis",
+    "sp": 2,
+    "tags": [
+      {"id": "tg_shield"},
+      {
+        "id": "tg_overshield"
+      }
+    ],
+    "source": "HA",
+    "license": "HARUNOBU",
+    "license_level": 2,
+    "actions":[
+      {
+        "name": "Activate Brilliant Aegis",
+        "activation": "Quick",
+        "detail": "Choose an allied mech character within line of sight and Sensors. They gain Grit+2 Overshield. At the start of their next turn, if they have any Overshield, they release a Burst 1 pulse of energy and lose Grit+2 Overshield, or all of their Overshield if they have less than Grit+2. All hostile characters within the burst gain Heat equal to the Overshield lost this way."
+      }
+    ],
+    "description": "The Harunobu’s Aegis Hardlight Shield System is as much a psychological weapon as a physical one: when clad in armor of pure sunlight, even the humblest mech becomes an avenging angel, leading allies forward in a glorious charge to victory."
+  },
+  {
+    "id": "short-rim_ms_guardian-engagement-suite",
+    "name": "Guardian Engagement Suite",
+    "sp": 3,
+    "source": "HA",
+    "license": "HARUNOBU",
+    "license_level": 3,
+    "tags": [
+      {"id": "tg_heat_self", "val": 2}],
+    "actions":[
+      {
+        "name": "Activate Guardian Engagement Suite",
+        "activation": "Quick",
+        "detail": "Choose an allied character within line of sight and Sensors: you gain the One Set Of Footprints reaction until the start of your next turn."
+      },
+      {
+        "name": "One Set of Footprints",
+        "activation": "Reaction",
+        "frequency": "1/round",
+        "trigger": "A hostile action is taken against your target.",
+        "detail": "Take 2 Heat. You may immediately teleport to a free, valid space adjacent to your target. They gain +1 Accuracy on their next save this turn."
+      }
+    ],
+    "description": "The first recorded field modification to the Harunobu, the Guardian Engagement Suite was prototyped by husbands assigned to the same liberation team. Frustrated that the demands of the battle often separated them, one modified his mech so he could always respond quickly if his husband was in danger."
+  },
+  {
+    "id": "short-rim_ms_brynhildr-class-nhp",
+    "name": "BRYNHILDR-Class NHP",
+    "type": "AI",
+    "sp": 3,
+    "tags": [
+      {"id": "tg_ai"},
+      {"id": "tg_unique"}
+    ],
+    "source": "HA",
+    "license": "HARUNOBU",
+    "license_level": 3,
+      "actions": [
+        {
+        "name": "Divine Interposition",
+        "activation": "Reaction",
+        "frequency": "1/round",
+        "trigger": "An allied mech character adjacent to you would take structure or stress.",
+        "detail": "You take the structure or stress instead. The target resets their HP or clears all Heat as usual, then gains Immunity to any excess damage or Heat from the source that caused the structure or stress damage. You do not reset HP or clear Heat."
+        }
+      ],
+    "description": "The flagship of the Harunobu license, the BRYNHILDR class is among the Armory’s most recent NHP developments. Rumor holds that the original design derives from a badly corrupted SEKHMET clone, rehabilitated and reconfigured to direct its aggression into an almost suicidal desire to protect allies. Whether this is true or not, the sheer drive of the BRYNHILDR class won it outstanding success in Armory testing.<br><br>Pilots report that BRYNHILDR clones are a bit overprotective, but generally pleasant—many have likened their clones to particularly zealous older siblings."
+  }
+]

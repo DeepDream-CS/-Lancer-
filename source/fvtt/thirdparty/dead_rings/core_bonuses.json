@@ -1,0 +1,158 @@
+[
+  {
+    "id": "DeadRings_core_bonuses_extra_storage",
+    "name": "Extra Storage",
+    "source": "GMS",
+    "effect": "<div>Gain +2 SP and +1 Tech Attack.</div>",
+    "description": "<div><em>By packing additional hard storage and fine-tuning databanks, you can increase the total processing demand that your chassis is able to handle.</em></div>",
+    "mounted_effect": "",
+    "bonuses": [
+      {
+        "id": "sp",
+        "val": 2,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      },
+      {
+        "id": "tech_attack",
+        "val": 1,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_core_bonuses_overclocked_ram",
+    "name": "Overclocked RAM",
+    "source": "GMS",
+    "effect": "<div>1/round, when you hit with a tech attack, you can cause it to deal +2 heat.</div><div>When you roll a 20+ to hit with an Invade, you may deal an additional +2 AP Energy damage.</div>",
+    "description": "<div><em>Though it is against factory recommendations, you can remove the safety limiters on your chassis to enable above-and-beyond digital performance.</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_hundred-eyes_vigilance_suite",
+    "name": "Hundred-Eyes Vigilance Suite",
+    "source": "IPS-N",
+    "effect": "<div>1/round, when you make a ranged or melee attack as part of a reaction, you may cause the attack to gain Reliable 4, or Reliable 2 if it targets more than one character.</div>",
+    "description": "<div><em>With top-of-the-line omnidirectional cameras, rapid-response software, and sheer volume of ammunition, impact baselines for reactionary fire are all but assured.</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_khryseos_template",
+    "name": "Khryseos Template",
+    "source": "IPS-N",
+    "effect": "<div>Allied characters can use you for Soft Cover.</div><div>Allied characters gain Armor against attacks that you grant them cover against. They gain +1 Armor for Soft Cover, and +2 Armor for Hard Cover (up to a max of 4).</div>",
+    "description": "<div>A mech built on the Khryseos template is designed for absolute fortitude - fitted with thick armor plates, mag-secured joints, and a multitude of mechanical micro-adjustments perfect for holding any line.</div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_golden_eye_array",
+    "name": "Golden Eye Array",
+    "source": "SSC",
+    "effect": "<div>1/round, when you consume Lock On as part of an attack, you may cause the attack to gain Keen 2. If the attack crits, the target receives Lock On and suffers a feeling of financial inadequacy.</div>",
+    "description": "<div><em>One of SSC’s first forays into independent offensive supplementation, GE-23 Sensor Arrays operate on millions of hours of combat data sourced from every SSC chassis in the galaxy, thanks to the work of advanced analysis subroutines and Section XLIV, paragraph 8, line 4 of SSC’s Independent Chassis Use contract.</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_adaptive_nanoweave",
+    "name": "Adaptive Nanoweave",
+    "source": "SSC",
+    "effect": "<div>You are immune to the Slowed condition not caused by your own systems, talents, etc.</div><div>While Hidden or Invisible, you gain +1 Accuracy on all skill checks and saves not caused by your own actions, systems, talents, etc.&nbsp;</div>",
+    "description": "<div><em>Nanoweave is a sidegrade of the Metalmark’s Carapace Adaptation software, designed to maintain motor function and undetected status. As a side effect, modified mechs also benefit from ubiquitous situational adaptation while obscured.</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_lesson_of_the_blind_eye",
+    "name": "Lesson of the Blind Eye",
+    "source": "HORUS",
+    "effect": "<div>You can ignore Invisibility when making tech attacks, instead gaining +1 Difficulty. 1/round, when you successfully Search for a target, you may immediately apply an Invade effect to them.</div>",
+    "description": "<div><em>Close your eyes. You are told to hold the image of your enemy in your mind, but you know not how they look. You believe you cannot crush an enemy you cannot see. Seeing is believing, but belief is only an invention, the product of your reliance on sight. Your enemy is only as real as you believe them to be. Cease to see them.</em></div><div><em>- “Comments on the Third Lesson”, Mirador, First Disciple of Kilo Nueve</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_lesson_of_diffusion",
+    "name": "Lesson of Diffusion",
+    "source": "HORUS",
+    "effect": "<div>Your drones’ Evasion and E-Defense become 12 if they are not already greater.&nbsp;</div><div>1/round, when one of your drones deals damage to a character, you may cause the damage to gain the AP tag, and then move the drone up to 3 spaces in a direction of your choice.</div>",
+    "description": "<div><em>When you are in all things, you are every speck of nothing. You will see the face of God in every gust of wind. You will witness every end. You will flow back, through all things, divided unto yourself, until you find the beginning of it. In the beginning you will understand that you are every end and every beginning. All things will bow to themselves, to you.</em></div><div><em>- “Comments on the Fifth Lesson”, Mirador, First Disciple of Kilo Nueve</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_redeye_bulwarks",
+    "name": "Redeye Bulwarks",
+    "source": "HA",
+    "effect": "<div>Gain the Hardlight Parrying Shield system.</div>",
+    "description": "<div><em>While sustained hardlight barriers require extensive refitting of a chassis, a few nodes can be installed and used to project a superheated barrier in response to attacks, the molten nature of which also harms the attacker.</em></div>",
+    "mounted_effect": "",
+    "integrated": [
+      "DeadRings_systems_hardlight_parrying_shield"
+    ]
+  },
+  {
+    "id": "DeadRings_core_bonuses_redundant_subsystems",
+    "name": "Redundant Subsystems",
+    "source": "HA",
+    "effect": "<div>When you Stabilize, you gain an additional effect from the list below based on which secondary option you chose:</div><ul><li><div><strong>Reload:</strong> Your next attack with a Loading weapon gains +5 Range if it’s a ranged attack, or +1 Threat if it’s a melee attack.</div></li><li><div><strong>Clear Burn: </strong>The next time you voluntarily move, move an additional 3 spaces.&nbsp;</div></li><li><div><strong>Clear Condition:</strong> You gain GRIT+2 Overshield.&nbsp;</div></li><li><div><strong>Clear Ally’s Condition:</strong> You Bolster the chosen ally, even if you wouldn’t be able to take the Bolster action.</div></li></ul>",
+    "description": "<div><em>Efficiency. The key tenet of the Armory. Cheaper, faster, stronger performance. If you’re not taking the time to fire, make the most of those spare seconds.</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_the_ends_and_the_means",
+    "name": "The Ends and The Means",
+    "source": "AF",
+    "effect": "<div>When you hit a character with a ranged weapon attack, your next tech attack deals +1 heat and on a hit, the target becomes Impaired; and, when you hit a character with a tech attack, your next ranged weapon attack gains Reliable 2 and on a hit, the target becomes Stripped. The condition lasts until the end of the target’s next turn.</div>",
+    "description": "<div><em>Speaker 1 (M.LOG_1.ENTRY_1)</em></div><div><em>[AT-ADJUDICATOR-THERMA MEM]</em></div><div><em>“This prototype is an utter disappointment. The reliance on multiple instances of contact significantly reduces efficiency, not to mention that the potency is far below expectation. Scrap it and start again.”</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_two_birds_with_one_stone",
+    "name": "Two Birds with One Stone",
+    "source": "AF",
+    "effect": "<div>1/round, when you use a tech option that isn’t Lock On, Scan, or Invade, you Slide 2 and gain GRIT Overshield.</div>",
+    "description": "<div><em>Speaker 1 (M.LOG_2.ENTRY_2)</em></div><div><em>[AT-ADJUDICATOR-THERMA MEM]</em></div><div><em>“Cease your bravado, Doctor. Upper management ordered a mitigation suite rivaling the Lich-pattern’s capabilities, and this is what you bring me? Return to the laboratory until the prototype can initiate your “temporal refraction” without need for contact. I want it ON DEMAND, Do you understand?! Toss that refuse in the compactor.”</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_lightning_in_a_bottle",
+    "name": "Lightning In A Bottle",
+    "source": "AF",
+    "effect": "<div>You gain the SKYSPLITTER Tesla Cannon as an integrated weapon.</div>",
+    "description": "<div><em>Speaker 2 (M.LOG_2.ENTRY_3)</em></div><div><em>[AT-ADJUDICATOR-THERMA MEM]</em></div><div><em>“Yes ma’am… but- the compactor is currently under repair. The faulty Charged Exoskeleton and Arc Projector we scrapped last week had undetected residual charge, and caused the compactor to implode… I have the ground floor studying the remains.”</em></div>",
+    "mounted_effect": "",
+    "integrated": [
+      "DeadRings_weapons_skysplitter_tesla_cannon"
+    ]
+  },
+  {
+    "id": "DeadRings_core_bonuses_an_eye_for_an_eye",
+    "name": "An Eye For An Eye",
+    "source": "AF",
+    "effect": "<div>When you consume Vulnerable on an attack, your damage ignores Resistance. 1/round as a reaction, when you take damage or heat from a hostile character, you may cause them to receive Vulnerable.</div>",
+    "description": "<div><em>Speaker 2 (M.LOG_1.ENTRY_2)</em></div><div><em>[AT-ADJUDICATOR-THERMA MEM]</em></div><div><em>“But ma’am, if prototype 1B is used in tangent with prototype 5E, then the potency does more than meet baselines, it exceeds them! The subatomic bypass maximizes average penetration, it just requires more than one cycle for preparatory calibration.”</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_weight_of_the_world",
+    "name": "Weight of the World",
+    "source": "AF",
+    "effect": "<div>1/round, after you attack with a Recoil weapon, you may make a second attack with that weapon or another weapon with Recoil as a free action, dealing half damage, Burn, and heat. You cannot attack with weapons fired this way for the rest of the turn.</div>",
+    "description": "<div><em>Speaker 1 (M.LOG_1.ENTRY_3)</em></div><div><em>[AT-ADJUDICATOR-THERMA MEM]</em></div><div><em>“Remind yourself of what your assignment is, Doctor. You are not here to waste time on pet projects, you are here to make products. They must be able to perform independently, reliably, and efficiently. Not like these… disasters.”</em></div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "DeadRings_core_bonuses_drink_of_the_gods",
+    "name": "Drink of the Gods",
+    "source": "AF",
+    "effect": "<div>Choose one mount; 1/round, as a free action when you hit an attack with a weapon on this mount, regain 2+GRIT HP.</div>",
+    "description": "<div><em>Speaker 2 (M.LOG_2.ENTRY_1)</em></div><div><em>[AT-ADJUDICATOR-THERMA MEM]</em></div><div><em>“As you can see ma’am, when the modified weapon makes contact with a target, the material released by the impact is enraptured by engaging the entanglement leash with an inverted mirror frequency, pulling it to the wielder! I’ve dubbed the phenomenon ‘temporal refraction’.”</em></div>",
+    "mounted_effect": ""
+  }
+]

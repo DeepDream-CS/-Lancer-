@@ -359,7 +359,7 @@ module.exports = {
 				"sensor_range": 5,
 				"hp": 8,
 				"edef": 10,
-				"repcap": 6,
+				"repcap": 5,
 				"tech_attack": -1,
 				"evasion": 6,
 				"sp": 6,
@@ -1839,6 +1839,10 @@ module.exports = {
 				},
 				{
 					"id": "tg_unique"
+				},
+				{
+					"id": "tg_heat_self",
+					"val": 3
 				}
 			],
 			"effect": "你的机甲获得 <b>AI</b> 标签与<b>少女之声（Maiden's Voice）</b>协定：",

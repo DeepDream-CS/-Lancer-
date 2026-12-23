@@ -1,0 +1,1361 @@
+[
+  {
+    "id": "15",
+    "license_id": "15",
+    "source": "HORUS",
+    "license_level": 2,
+    "name": "Sluagh",
+    "mechtype": [
+      "Support",
+      "Defender"
+    ],
+    "variant": "",
+    "description": "<div>\"Here I am my beloved</div><div>I was brave once</div><div>and I shall be brave once more</div><div>I was strong once</div><div>and I shall be strong once more</div><div>I was a savior once</div><div>and I shall be a savior once more</div><div>I died once</div><div>and I shall die once more</div><div>Here I am my beloved</div><div>You are grand</div><div>You are bleak</div><div>Together we have no use for death\"</div><div>(not operational) \\\\ </div><div>- RA</div>",
+    "mounts": [
+      "Main/Aux"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 10,
+      "edef": 10,
+      "heatcap": 4,
+      "repcap": 4,
+      "sensor_range": 10,
+      "tech_attack": 1,
+      "save": 10,
+      "speed": 4,
+      "sp": 7
+    },
+    "traits": [
+      {
+        "name": "Wicked Host",
+        "use": "",
+        "description": "Whenever the Sluagh is hit by an attack made by a hostile character, the next attack against it has +1 difficulty. This effect ends at the end of the scene."
+      },
+      {
+        "name": "The Stealing of the Souls of the Dead",
+        "use": "",
+        "description": "Whenever a hostile character is destroyed within Sensors, the Sluagh gains OVERSHIELD equal to GRIT."
+      },
+      {
+        "name": "Inexorable Formation",
+        "use": "",
+        "description": "The Sluagh increases its Sensors equal to its OVERSHIELD."
+      }
+    ],
+    "core_system": {
+      "name": "Cry of the Hosted Dead",
+      "active_name": "Mark of the Dead and the Damned and the Lost",
+      "active_effect": "<span>A dome of bleak darkness envelops you, causing the following effects until the end of the scene:</span><br/><ul><li>You and adjacent allied characters gain soft cover.<br/></li><li>3/round as a reaction, when an attack misses you or an adjacent allied character, you may deal energy damage to the attacker equal to your OVERSHIELD.<br/></li></ul>",
+      "activation": "Protocol",
+      "description": "",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Astral Guardian",
+      "passive_effect": "2/round, when an adjacent allied character is hit by an attack made by a hostile character, they gain +1d6 OVERSHIELD. The OVERSHIELD is granted before damage is dealt.",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "specialty": false,
+    "image_url": "https://i.ibb.co/tPbvC3np/sluagh4.png",
+    "y_pos": 40
+  },
+  {
+    "id": "301",
+    "license_id": "301",
+    "source": "SSC",
+    "license_level": 2,
+    "name": "Purple Thorn",
+    "mechtype": [
+      "Artillery"
+    ],
+    "variant": "",
+    "description": "Smith-Shimano were slow to integrate the Broadcasts into their lines, preferring to extensively test and measure each aspect of the new technology before releasing it. The first several blinkform tests ended in abject failure and subsequent tests were canceled in favor of more promising technology. However, a small group of dedicated artisans kept working on prototypes as pure passion projects. Due to this the Purple Thorn incorporated a hodgepodge of many different leftover projects that clarified into very promising system package. Eventually, higher ups caught wind of the potential and gave the go-ahead to restart official development. Built upon legacy integration of the slipstream modules and nonexplosive Monarch test launchers, the Purple Thorn ended up having the strangest movement suite SSC has ever greenlit. By appending trackers and engaging short bursts of focused slipstream, the Purple Thorn is able to rapidly reposition in ways that few other mechs can. While its unconventional nature made it difficult to allow its inclusion in any of the iconic lines, it was soft launched under its own unique TIAX-UYL line to moderate success.",
+    "mounts": [
+      "Aux/Aux",
+      "Aux/Aux",
+      "Flex"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 10,
+      "edef": 8,
+      "heatcap": 5,
+      "repcap": 3,
+      "sensor_range": 15,
+      "tech_attack": 0,
+      "save": 10,
+      "speed": 3,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Vigil",
+        "use": "",
+        "description": "<div>2/round, whenever the Purple Thorn deals damage, it may immediately teleport to a free space within range 3. This teleport occurs before any other attacks are resolved.</div>"
+      },
+      {
+        "name": "Blessed Bolt System",
+        "use": "",
+        "description": "1/round, when Purple Thorn hits with an Auxiliary weapon each round, it may deal + 3<span> bonus damage.</span>"
+      }
+    ],
+    "core_system": {
+      "name": "LAV Tactical Engine",
+      "active_name": "Rend That which is Cruel and Unnatural",
+      "active_effect": "You may immediately Skirmish as a free action. Until the end of your next turn, whenever you deal damage to a hostile character, they must make a Systems save or be teleported to free space you choose within range 3 of their original position. ",
+      "activation": "Quick",
+      "description": "The Long-range Automatic Vigilance engine, or LAV for short, is one of the most individually powerful integrated systems SSC has ever put to manufacture. By constantly scanning the surrounding area it is able to lock down any moving targets with hair trigger strikes. ",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Stalk the Horizon",
+      "passive_effect": "2/round, when a hostile character in line of sight and range starts to move, you may make an attack against them with an Auxiliary weapon as a reaction.",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/TB5mWcfs/purplethorn-1.png",
+    "y_pos": 17
+  },
+  {
+    "id": "501",
+    "license_id": "501",
+    "source": "HA",
+    "license_level": 2,
+    "name": "Leoleth",
+    "mechtype": [
+      "Striker"
+    ],
+    "variant": "",
+    "description": "Originally meant to act as Harrison Armory's primary skirmisher unit, the Leoleth was archived late into testing due to a critical issue that led to continual interference when pilots tried to use ranged targeting systems. Due to this bug and a lack of supporting technology, the Leoleth project was scrapped and its resources were cannibalized to be used elsewhere. With the start of the Broadcasts, HA realized the opportunity revive previously retired projects and the Leoleth was the most promising candidate. While its hydraulic systems still had significant compatibility issues with targeting, new breakthroughs in perpetual momentum transference gave the mech alternative impact rate adjustments. Upon its release the Leoleth quickly became popular for its ability to turn potential energy into rapid kinetic movement at unprecedented speeds. The Boolean nature of its rerouting systems allow the Leoleth to swap between being hypermobile and a force of nature in a matter of mere seconds making it exceptionally useful for variable engagement zones and complex environments.",
+    "mounts": [
+      "Flex",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 8,
+      "evasion": 10,
+      "edef": 6,
+      "heatcap": 7,
+      "repcap": 3,
+      "sensor_range": 10,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 4,
+      "sp": 7
+    },
+    "traits": [
+      {
+        "name": "Toe To Toe",
+        "use": "",
+        "description": "<span>At the end of its turn, if the Leoleth has not spent any of its standard movement, it may Skirmish as a free action with a melee weapon that has not been used this turn.</span>"
+      },
+      {
+        "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "use": "",
+        "description": "The Leoleth makes all ranged attacks at +2 difficulty."
+      },
+      {
+        "name": "Fleet of Foot",
+        "use": "",
+        "description": "<div>The Leoleth does not lose any movement from becoming Engaged.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "Hydraulic Excess",
+      "active_name": "RAGE",
+      "active_effect": "At the start of each of your turns for the rest of the scene roll a d6 then gain the corresponding effect. The effects last until the start of your next turn:<br><strong>1 Decimate:</strong> A Burst 1 area around you becomes difficult terrain and your critical hits deal +3 bonus damage.<br><strong>2 Swift: </strong>You may immediately Boost as a free action and your Evasion increases by 2.<br><strong>3 Reach: </strong>Your<strong> </strong>melee weapons gain +1 Threat and Reliable 2.<br><strong>4 Combust: </strong>Choose a blast 1 area within line of sight and SENSORS. All characters at least partially within the area must succeed a Hull save or take 2d6 Kinetic damage and be knocked Prone.<br><strong>5 Bulwark: </strong>All hostile characters within line of sight have +1 Difficulty on attacks against characters other than you.<br><strong>6 Hatred: </strong>Whenever you take damage from a hostile character, they take 3 energy damage.",
+      "activation": "Protocol",
+      "description": "",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "ALL SYSTEMS RED",
+      "passive_effect": "When you would structure, you do not take any overflow damage and gain the benefits of hard cover until the end of the current turn.",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/8pTVw7P/LEOLETH-03-13-2.png",
+    "y_pos": 19
+  },
+  {
+    "id": "725",
+    "license_id": "mf_standard_pattern_i_everest",
+    "source": "GMS",
+    "license_level": 0,
+    "name": "M/K2",
+    "mechtype": [
+      "Artillery"
+    ],
+    "variant": "Everest",
+    "description": "<div>One of the earliest prototypes for mechanized combat the M/K2 heralds from a time before the integration of ammo feeds and every weapon needed to be manually reloaded. Because of this, the frame was entirely focused around trying to get around this major limitation through jury-rigged hybridized reloads or just straight up swapping to a new gun. This approach was ultimately a failure, however, as there was simply no way to deal with the high temperatures and the fragility of the O.R.S replenishment system. GMS scrapped the project entirely to focus on more reliable alternatives as was befitting their brand. The M/K2 was later rediscovered by janitorial staff during an archival purge and was spread on the Omninet among enthusiasts. Some brave pilots even choose to take updated versions into battle, trying to make use of its unique abilities with a modern arsenal.</div>",
+    "mounts": [
+      "Flex",
+      "Main",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 10,
+      "evasion": 8,
+      "edef": 8,
+      "heatcap": 6,
+      "repcap": 6,
+      "sensor_range": 10,
+      "tech_attack": 0,
+      "save": 10,
+      "speed": 4,
+      "sp": 4
+    },
+    "traits": [
+      {
+        "name": "Replaceable Parts",
+        "use": "",
+        "description": "<div>While resting, the M/K2 can be repaired at a rate of 1 Repair per 1 structure damage, instead of 2 Repairs.</div>"
+      },
+      {
+        "name": "Rapid Stabilization Jets",
+        "use": "",
+        "description": "<div>1/scene the M/K2 may ignore the Ordinance tag until the end of the current turn.</div>"
+      },
+      {
+        "name": "Hybridized Shot ",
+        "use": "",
+        "description": "<div>Gain +1 Accuracy and AP on the first attack roll you make with a non-SUPERHEAVY loading weapon on your turn.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "AUXILLARY POWER REROUTER",
+      "active_name": "O.R.S HYPERCHARGE",
+      "active_effect": "For the rest of the scene, you ignore the loading property of your weapons but gain 1d3 heat each time you fire a Loading weapon.",
+      "activation": "Protocol",
+      "description": "",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/Zz4bkjS0/yd5ceznmvz4.png",
+    "y_pos": 0
+  },
+  {
+    "id": "146",
+    "license_id": "146",
+    "source": "IPS-N",
+    "license_level": 2,
+    "name": "Fitzgerald ",
+    "mechtype": [
+      "Artillery",
+      "Striker"
+    ],
+    "variant": "",
+    "description": "<div>\"Some manufactures ask stupid questions such as \"how much heat can this frame take before permanent damage to the structural integrity of the chassis?\" or \"how do we make the invasive code properly avoid the countermeasures of a witch class mech?\". Well fuck them because we ask the real questions, like \"how many guns can we put on one guy?\" and \"how heavy of a tungsten ball can we shoot at high enough velocity to kill 10 men in a row?\". Then we take those answers, turn them into cannons, slap em' on a prototype and BAM! good to GO. Fuck you Harrison eat shit this is real science.\"</div><div>- recovered log from fired IPS-N R&amp;D worker<br><br>The Fitzgerald is not named for some daring brigand, terror of the high seas, or fearless rebel fighting against impossible odds. It is named after a tragedy, because for the longest time, that's all the Fitzgerald ever was. Originally a casualty of corporate reorganization and mismanagement, it bounced between team after team, each one being disbanded for one reason or another. Eventually, it was relegated to the lowest tier of development. Being sent to work on it was almost synonymous for being fired. And yet, after decades of rotting away as IPS-N's reject pile, the unthinkable happened. It was complete. To this day it stands as a testament to hard work, persevering and toiling away at thankless labor for the slightest chance at glory. Those who choose to pilot the Fitzgerald embody this, because it doesn't matter how many times you've been knocked down, how often you get turned into a heap of slag, or exploded into shrapnel. What matters is that you have a cannon nearly as big as you are, and there is nowhere for them to hide. </div>",
+    "mounts": [
+      "Main"
+    ],
+    "stats": {
+      "size": 0.5,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 6,
+      "evasion": 10,
+      "edef": 6,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 10,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 4,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Hole Puncher",
+        "use": "",
+        "description": "The Fitzgerald may ignore line of sight when attacking with Cannon or Line weapons. Targets attacked this way have soft cover."
+      },
+      {
+        "name": "Knock 'em down",
+        "use": "",
+        "description": "1/round, when the Fitzgerald critically hits a character with a Cannon, that character must make a Hull save or be knocked Prone."
+      },
+      {
+        "name": "Blasting Powder",
+        "use": "",
+        "description": "<div>1/round, when the Fitzgerald makes a successful ranged attack with a Line weapon, it may deal an additional +1 bonus damage to the next character hit within that line, increasing on consecutive hits to a maximum of +3.</div>"
+      },
+      {
+        "name": "Weak Computer",
+        "use": "",
+        "description": "<div>The Fitzgerald receives +1 Difficulty on all SYSTEMS saves and checks.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "Broadside",
+      "active_name": "MORE BLACK POWDER",
+      "active_effect": "For the rest of this scene, the BIZARRE CANNON gains the following profile:<br/>Heavy Cannon, AP, Heat 1 (Self)<br>[Line 15] [2d6 kinetic + 1d6 explosive damage]",
+      "activation": "Protocol",
+      "description": "Give 'em hell.",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [
+        "10000"
+      ],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/WpRkb3mp/Fitzgerald-1.png",
+    "y_pos": 15
+  },
+  {
+    "id": "74faf855-ed36-465e-85b8-7abb6b3f7bdd",
+    "license_id": "mf_goblin",
+    "source": "HORUS",
+    "license_level": 2,
+    "name": "Rakshasa",
+    "mechtype": [
+      "Controller"
+    ],
+    "variant": "Goblin",
+    "description": "<div>The Rakshasa was the first identifiable Horus pattern embedded within the 6th voice broadcasts. While still available under the Goblin pattern group it offers a more defensive version of its predecessor. The frame comes with integrated neuro-link systems allowing for the redirection of control in the case of insurmountable countermeasures. More interestingly included is the Rakshasa's unique \"Mask\" functions which serve to augment, rather than replace, the offensive capabilities of the base License. The Mask Code itself is a potent disrupter that is constantly changing in a way that has been described as \"pretty freaky\". Even stranger still are the short-wave disrupter fields that allow for direct interference with not just scanners and sensors, but the very brainwaves of enemy pilots. Surely nothing bad could come of this.</div>",
+    "mounts": [
+      "Flex",
+      "Main"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 6,
+      "edef": 11,
+      "heatcap": 5,
+      "repcap": 3,
+      "sensor_range": 20,
+      "tech_attack": 0,
+      "save": 12,
+      "speed": 4,
+      "sp": 7
+    },
+    "traits": [
+      {
+        "name": "Worm Code",
+        "use": "",
+        "description": "<div>1/round, when a hostile character fails a save the Rakshasa forced, it may have them take 2 heat.</div>"
+      },
+      {
+        "name": "Silver Tongue ",
+        "use": "",
+        "description": "<div>1/round, when the Rakshasa misses with a tech attack, it may take 2 heat to reroll the attack against a different target within Sensors and line of sight.</div>"
+      },
+      {
+        "name": "Fragile",
+        "use": "",
+        "description": "<span>The Rakshasa receives +1 difficulty on Hull checks and saves.</span>"
+      }
+    ],
+    "core_system": {
+      "name": "Short Wave Disruptors",
+      "active_name": "Neuro-Hijack ",
+      "active_effect": "You hijack the targeting and threat recognition systems of all nearby mechs. For the rest of the scene, whenever a hostile character within Sensors targets you with an attack and has another valid character to target, they must first pass a Systems save. On a failure, they cannot attack you and must choose a different target for that attack at +1 Difficulty. If a character succeeds their save they are unaffected by this ability for the rest of the turn.",
+      "activation": "Protocol",
+      "description": "<code class=\"horus\">//MOLD ME// BREAK THY WILL UPON THE ROCKS// WEAR MY FACE AND BRING DOOM TO THE DOUBTERS OF THE WORLD//CAST DOWN THY EGO AND UNHOLY FORM// BE MINE//BE MINE//BE MINE//BE MINE//BE MINE//BE MINE//BE MI</code>",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Mask of Many Faces",
+      "passive_effect": "At the start of each of your turns choose one of the following effects. These effects last until the start of your next turn and you cannot choose the same option two turns in a row:<br><strong>Drain</strong><br>Your invades always apply Impaired and +1 heat.<br><strong>Entrap</strong><br>As a free action, choose a character within sensors and line of sight. They must make a systems save or only be able to draw line of sight to adjacent spaces. Targets affected this way always consider you within range, threat, and line of sight.<br><strong>Stabilizer Override</strong><br>1/round, when you hit a character with a tech attack, they must make a Systems save or be knocked Prone.<br><strong>Soulbind</strong><br>Choose a character within Sensors. Whenever you gain heat from any other source, they immediately gain the same amount of heat. Whenever they gain heat from any other source, you immediately gain the same amount of heat.<br><strong>Ensorcel</strong><br>When you scan, you may take 2 heat to choose one of your Invade options and apply the effects instead of learning any information. This does not count as an attack and cannot apply any heat.",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/JwyNfyFk/Gobbo-Alt2-1.png",
+    "y_pos": 27
+  },
+  {
+    "id": "4bcf049f-edf1-43b5-b649-16abebfd2b73",
+    "license_id": "mf_mourning_cloak",
+    "source": "SSC",
+    "license_level": 2,
+    "name": "Maiden's Blush",
+    "mechtype": [
+      "Striker"
+    ],
+    "variant": "Mourning Cloak",
+    "description": "<div><span>The Mourning Cloak was a triumph of design, a masterpiece of ideas folded and sculpted together into a perfect gestalt. But even perfection can be improved at Smith-Shimano. Every piece can be broken down and improved, each moving part can become its own triumph. And when these parts are put together, you can get something even stranger and more beautiful than before. Or you could get the Maidens Blush, a bastardized, overly designed, paracausal patchwork of ideas. This is of course not to say that it is not an effective frame, or even a bad one, merely that it stands against the typical design philosophies of SSC. It reached licensing to push the boundaries of what SSC can make possible. It does not build upon the Firmament-manipulation groundwork laid by its predecessor, it eschewed years of work to rely upon strange technology. All to prove that even the strangest ideas can be made manifest. It stands as a reminder that there is no such thing as more perfect, it is all just different facets of the same idea, and one day, that SSC will see the whole for what it truly may be.</span></div>",
+    "mounts": [
+      "Aux/Aux",
+      "Main/Aux"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 10,
+      "edef": 8,
+      "heatcap": 5,
+      "repcap": 3,
+      "sensor_range": 10,
+      "tech_attack": 0,
+      "save": 12,
+      "speed": 4,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Rend",
+        "use": "",
+        "description": "1/round, whenever the Maiden's Blush critically hits with a melee weapon, the target must make a Hull save. On a failure, they become Impaired and Slowed until the end of their next turn."
+      },
+      {
+        "name": "Uncertainty Field",
+        "use": "",
+        "description": "1/round if the Maiden's Blush would teleport, it instead may become Invisible until the beginning of its next turn. It immediately looses Invisible if it takes damage."
+      },
+      {
+        "name": "Fade Strike",
+        "use": "",
+        "description": "If the Maiden's Blush begins its turn Invisible, it may reroll its first melee attack roll it makes on that turn . It must keep the second result."
+      }
+    ],
+    "core_system": {
+      "name": "C/A J OVERHAUL MODULES",
+      "active_name": "Step of Mist and Thunder ",
+      "active_effect": "<span>Roll 2d6. You teleport to a free space within a Range equal to what you rolled, without requiring line of sight.</span> Characters adjacent to the space you teleport to must make a Systems save or treat you as Invisible until the end of the scene. If you roll two 1s you teleport to a space of the GM's choice. This teleportation cannot be prevented. This ability is <strong>Efficient</strong> and will refund 1 Core Point at the end of any scene in which this ability was used.<br>",
+      "activation": "Quick",
+      "description": "",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Abjuration of Metal",
+      "passive_effect": "",
+      "passive_actions": [
+        {
+          "name": "Abjuration of Metal",
+          "activation": "Reaction",
+          "detail": "Roll 1d6: You may teleport up to that many spaces in the direction of the attacker. If this puts the attacker in Threat of one of your weapons, you may immediately use that weapon to Skirmish against them.<br>",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "1/round",
+          "init": "",
+          "trigger": "A hostile character within sensors misses you with an attack."
+        }
+      ],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/VpD9gHcQ/Maidn1-1.png",
+    "y_pos": 20
+  },
+  {
+    "id": "d28f957f-03b2-43c2-add5-efce3d331d35",
+    "license_id": "mf_emperor",
+    "source": "SSC",
+    "license_level": 2,
+    "name": "Black Mountain",
+    "mechtype": [
+      "Support",
+      "Controller"
+    ],
+    "variant": "Emperor",
+    "description": "<div>The Emperor speaks of progress, of solutions to doors and <span>breaking down the world atom by atom. The Black Mountain is the secondary approach, the soft key, the twisting of the locks and teasing apart of secrets. The Broadcasts provided the perfect set of doors for Smith Shimano to pick, and behind them lay secrets long left hidden. </span><br><span>Here! In this code, is the key to that which is truly immortal, the door whom has plagued all mankind for so long.</span><br><span>This is no fair task. The Emperor stood as the peak of accomplishment, an unimpeded leviathan of the sum total of all the greatest works. One can not reinvent the bow, it is the apex of its own form. And yet, there is always another peak to climb, another height to reach, another life to live, and another story to tell.</span></div><div><span>Here! Take up your arms, brace your spirit, take heart oh implement of violence, climb that Black Mountain, and </span><em><span class=\"horus--subtle\">write your name in fire across the sky!</span></em></div>",
+    "mounts": [
+      "Flex"
+    ],
+    "stats": {
+      "size": 0.5,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 6,
+      "evasion": 8,
+      "edef": 8,
+      "heatcap": 6,
+      "repcap": 3,
+      "sensor_range": 10,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 4,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "An End to All Things",
+        "use": "",
+        "description": "2/round, when an allied character with OVERSHIELD you granted makes a successful attack roll against a hostile character within sensors and line of sight, you may take 1 heat to have them deal +3 bonus damage."
+      },
+      {
+        "name": "Dread Harbinger",
+        "use": "",
+        "description": "1/round, whenever the Black Mountain or an allied character within Sensors and line of sight critically hits, the target <span>receives Lock On</span>. <span>Additionally, when this Lock On is consumed, the Black Mountain gains 1d6 Overshield.</span>"
+      },
+      {
+        "name": "Fragile",
+        "use": "",
+        "description": "<div>The Black Mountain receives +1 difficulty on Hull checks and saves.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "Blackstone Bell",
+      "active_name": "Fell the mighty",
+      "active_effect": "Choose a hostile character within sensors and line of sight, they are DOOMED for the rest of the scene. Allies attacks against a DOOMED character have +1 Accuracy and whenever an allied character deals damage to them, they increase their Overshield by 1. This ability is <strong>Efficient</strong> and will refund 1 Core Point at the end of any scene in which this ability was used.",
+      "activation": "Protocol",
+      "description": "",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Bringer of Glory",
+      "passive_effect": "Gain the Exalt reaction.",
+      "passive_actions": [
+        {
+          "name": "Exalt",
+          "activation": "Reaction",
+          "detail": "The triggering allied character gains Overshield equal to 1 + GRIT. If they already have Overshield it increases by that much instead. A character can only benefit from this effect 1/round.",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "3/round",
+          "init": "",
+          "trigger": "An allied character within Sensors and line of sight destroys or deals structure damage to a hostile mech character."
+        }
+      ],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/mCbZdw6b/Black-Mountain2-1.png",
+    "y_pos": 50
+  },
+  {
+    "id": "a9408053-bedd-41d7-9d89-3ab1953e8e10",
+    "license_id": "mf_tortuga",
+    "source": "IPS-N",
+    "license_level": 2,
+    "name": "Gloire",
+    "mechtype": [
+      "Striker",
+      "Defender"
+    ],
+    "variant": "Tortuga",
+    "description": "<div>The Gloire is IPS-N's alternative to the classic Tortuga. While still boasting the impressive durability and heft of the original, the Gloire embraces some of the Broadcast's new tech. The primary feature of the model is the high powered hydraulic arm and its tie-in Rushdown Systems that it uses to close the gap and keep its targets locked down. While it may not be able to punch mechs quite as far as the Zheng, its zone control adds a level of unrivaled utility without sacrificing the reliability of the Tortuga. It excels at quickly identifying threats, running them down, and stomping them flat. Its amplification systems turn it into a solid mass of angry steel and god help anyone trying to run away.</div>",
+    "mounts": [
+      "Main",
+      "Main",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 8,
+      "evasion": 6,
+      "edef": 8,
+      "heatcap": 6,
+      "repcap": 6,
+      "sensor_range": 8,
+      "tech_attack": 0,
+      "save": 11,
+      "speed": 3,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Guardian",
+        "use": "",
+        "description": "<div>Adjacent allied characters can use the Gloire for hard cover.</div>"
+      },
+      {
+        "name": "HYDRAULIC PUNISHER",
+        "use": "",
+        "description": "1/round, when the Gloire knocks a hostile character Prone, they become Impaired until they clear Prone."
+      },
+      {
+        "name": "Extended Zone Control",
+        "use": "",
+        "description": "<div>The Gloire can Ram targets within Range 3 and line of sight. Additionally, it has +2 Range with CQB weapons.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "Retaliation Protocol Amplification",
+      "active_name": "RPA Pullback",
+      "active_effect": "For the rest of the scene, your non-Superheavy weapons may be fired as if they had a line 5 pattern and targets hit are immediately pulled towards you by the most direct route possible. If this movement would cause a character to hit another mech or an obstruction, then they must succeed a Hull save or be knocked Prone.",
+      "activation": "Protocol",
+      "description": "The Retaliation Protocol allows for the Gloire to expand its occupational parameters by providing an efficient method of closing the distance and keeping any hostile actors within arms reach at all times.",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "RAPID RUSHDOWN",
+      "passive_effect": "",
+      "passive_actions": [
+        {
+          "name": "Rapid Rushdown",
+          "activation": "Quick",
+          "detail": "You take 2 heat and may move 5 spaces in any direction in a straight line. This movement ignores engagement and doesn’t provoke reactions. You may then ram as a free action. Until the start of your next turn, you gain +1 Armor.",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "1/round",
+          "init": ""
+        }
+      ],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/wh6mkkPb/Gloire.png",
+    "y_pos": 24
+  },
+  {
+    "id": "e21a55aa-addd-4d78-ba75-eda847bc6332",
+    "license_id": "mf_gorgon",
+    "source": "HORUS",
+    "license_level": 2,
+    "name": "Myconid",
+    "mechtype": [
+      "Defender"
+    ],
+    "variant": "Gorgon",
+    "description": "Horus pattern groups have always been a contentious subject, the lines between one group and another can be blurry and heated debates about them are a common sight on the omninet. Originally, the Myconid was thought to be an offshoot of the Balor, its form comprised of thousands of tiny nanites shifting and rippling like water. However, after the official designation of greenwash, the Myconid began to be more clearly differentiated due to its more benevolent properties. Unlike other types of nanites, greenwash is incapable of tearing apart material and can not replicate itself, working only to surround and protect its designated targets. These less aggressive properties have led many to misunderstand the Myconid, thinking it a kindness compared to its siblings. They could not be more wrong. It is myriad, a shambling mound of churning wash, an angel emitting halos of shimmering nanite spores, a machine of propagation and rot. To those who endanger the network, it is nightmare made material.",
+    "mounts": [
+      "Flex",
+      "Main"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 8,
+      "evasion": 6,
+      "edef": 10,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 8,
+      "tech_attack": 0,
+      "save": 10,
+      "speed": 3,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Symbiosis",
+        "use": "",
+        "description": "<div>1/round, the Myconid may use a reaction an additional time. This cannot be used on reactions that are 1/scene or 1/mission.</div>"
+      },
+      {
+        "name": "Halo",
+        "use": "",
+        "description": "<div>1/round, when the Myconid takes damage, an allied character within Range 3 gains OVERSHIELD equal to 2+GRIT.</div>"
+      },
+      {
+        "name": "Guardian ",
+        "use": "",
+        "description": "<div>Adjacent allied characters may use the Myconid for hard cover.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "QUIETUS MACHINES",
+      "active_name": "Fungal Network",
+      "active_effect": "The Myconid releases a cloud of nanite spores around itself. For the rest of the scene all adjacent allies gain immunity to Impaired and have +1 armor. Hostile characters within burst 2 of the Myconid are Slowed and Impaired.",
+      "activation": "Protocol",
+      "description": "",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [
+        "73bbbc6e-1059-4941-8a40-ce122ee90957"
+      ],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/pjHSP0zn/gorgonalt-1.png",
+    "y_pos": 46
+  },
+  {
+    "id": "9079a09c-b80d-4d7a-afb5-1ba7a0886db8",
+    "license_id": "mf_barbarossa",
+    "source": "HA",
+    "license_level": 2,
+    "name": "Subutai",
+    "mechtype": [
+      "Artillery",
+      "Defender"
+    ],
+    "variant": "Barbarossa",
+    "description": "The Barbarossa has offers a simple choice: you kill it and get swarmed by its friends, or you don't kill it and you get the business end of a ship-class spool weapon. With the start of the broadcasts, Harrison Armory decided to take this principle to the next level; why even let them have the choice? The Subutai is the next step, armed with the experimental diversion rail, it locks down the battlefield leaving a trail of destruction in its wake. Now sure, you can't annihilate a bunker from a ridge over, but it's the price you pay for unparalleled defensive artillery. At the end of the day, you are still a solid block of metal, and ain't nothing gonna stand in your way.",
+    "mounts": [
+      "Main",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 8,
+      "evasion": 6,
+      "edef": 8,
+      "heatcap": 7,
+      "repcap": 5,
+      "sensor_range": 15,
+      "tech_attack": 0,
+      "save": 10,
+      "speed": 3,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Juggernaut Drive",
+        "use": "",
+        "description": "1/round, as a free action at the end of its turn, the Subutai may move up to 3 spaces ignoring terrain and Immobilized. It must move in a straight line directly towards an allied character within light of sight. It may only take this action if it is Immobilized."
+      },
+      {
+        "name": "Reinforced Chassis ",
+        "use": "",
+        "description": "<div>The Subutai reduces all Kinetic and Explosive damage by 1 before Armor and Resistances are calculated.</div>"
+      },
+      {
+        "name": "Guardian ",
+        "use": "",
+        "description": "<div>Adjacent allied characters can use the Subutai for hard cover.</div>"
+      },
+      {
+        "name": "Slow",
+        "use": "",
+        "description": "<div>The Subutai receives +1 difficulty on Agility checks and saves.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "Siege Engine ",
+      "active_name": "GATHER ROUND",
+      "active_effect": "For the rest of the scene, you gain the Draw Fire reaction.",
+      "activation": "Protocol",
+      "description": "And God said, Let there be light: and there was light.<br/>And Harrison said, Let there be 73-pound hyperdense tungsten bars gravitationally launched at 128 meters per second that infect their target with forced system lock: and there was 73-pound hyperdense tungsten bars gravitationally launched at 128 meters per second that infect their target with forced system lock.<br/>God is dead and we have killed her!",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [
+        {
+          "name": "Draw Fire",
+          "activation": "Reaction",
+          "detail": "The attack is made against you instead. After the attack, you may make an attack against the hostile character with the Diversion Rail.",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "1/round",
+          "init": "",
+          "trigger": "A hostile character within Range of the Diversion Rail and line of sight makes a ranged attack against allied character within Sensors."
+        }
+      ],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [
+        "12be6215-8879-4655-9daa-7ebfcb3857d5"
+      ],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/35jgMfTr/Barb-Alt2-1.png",
+    "y_pos": 20
+  },
+  {
+    "id": "02908409-a115-4a5c-b7e2-3e8247b26ff4",
+    "license_id": "mf_drake",
+    "source": "IPS-N",
+    "license_level": 2,
+    "name": "Grutte Pier",
+    "mechtype": [
+      "Defender",
+      "Striker"
+    ],
+    "variant": "Drake",
+    "description": "<div>At first glance the Grutte Pier is IPS-N's idea of irony. Naming a small mech after one of the largest pirates to ever sail the seas, can seem like a joke to those not in on its true meaning. The Grutte Pier is not big in stature, no, but it is big in results. Every ounce of its design is condensed and boiled down to a singular point:</div><div>Patience.</div><div>Those infinitesimal seconds before the hail of gunfire, each one drawn out to its fullest potential, a seed of possibility encased within lead and brass. Those quiet moments in the lull of combat, the rhythm and sway of violence drawing ever closer to that inevitable end. It is here and now that the war will be won, inch by inch, mile by mile. You cannot rush perfection. You cannot rush the Grutte Pier.</div>",
+    "mounts": [
+      "Main",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 8,
+      "evasion": 8,
+      "edef": 6,
+      "heatcap": 4,
+      "repcap": 6,
+      "sensor_range": 5,
+      "tech_attack": -1,
+      "save": 10,
+      "speed": 3,
+      "sp": 5
+    },
+    "traits": [
+      {
+        "name": "Panoply Coat",
+        "use": "",
+        "description": "The Grutte Pier has Resistance to all damage and heat from attacks that originate from beyond Range 10."
+      },
+      {
+        "name": "BULWARK ",
+        "use": "",
+        "description": "At the start of each round, until the Grutte Pier takes its turn, all allied characters within Range 3 have soft cover."
+      }
+    ],
+    "core_system": {
+      "name": "Inevitability Core",
+      "active_name": "Patience in All Things.",
+      "active_effect": "At the start of your turn, Zwarte Hoop gains 3 additional charges, and you no longer lose charges at the end of your turn. 1/round, when a hostile character in Line of Sight has rolled an attack roll, you may spend any number of charges to reduce the number rolled by that much.",
+      "activation": "Protocol",
+      "description": "The Inevitability Core is the basis on which the entirety of the Grutte Pier operates. Upon its activation it records all ongoing stimuli for a short period, after which, it tailors its next actions to perfectly suit the situation at hand.",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Zwarte Hoop",
+      "passive_effect": "At the start of your turn, this system gains charges equal to the number of hostile activations that have already happened that round, to a maximum of 5. On your first attack each round, you may expend any number of charges. For each charge expended choose one of the following options:<br><br/><ul><li>Gain +1 Reliable for the attack.<br><br/></li><li>Gain +1 range on the attack.<br><br/></li><li>Gain +1 KNOCKBACK on the attack.<br><br/></li><li>Gain +1 to the attack roll.<br><br/></li><li>Increase your Overshield by +1 on hit.<br><br/></li><li>Clear +1 heat on hit.<br>You may choose the same option up to twice, and you lose all charges at the end of your turn.<br><br/></li></ul>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [
+        {
+          "id": "2b25b594-3781-4f2c-a89c-841be89044cd",
+          "default_value": "0",
+          "name": "Charges"
+        }
+      ],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/TD0Scynx/pierr-1.png",
+    "y_pos": 5
+  },
+  {
+    "id": "781d1701-2131-4d96-b40f-476f8bfc32c7",
+    "license_id": "mf_iskander",
+    "source": "HA",
+    "license_level": 2,
+    "name": "Vauban",
+    "mechtype": [
+      "Controller"
+    ],
+    "variant": "Iskander",
+    "description": "The earth was made to be shattered, metal was made to be heated and broken and battered. The world was made to be destroyed piece by piece. The Vauban stands as the Harrison's testament to dominion, each piece bent towards the singular point of progress and control. With the vast amount of data being spewed out of the Broadcasts it was only a matter of time until something truly devastating was unleashed that really ought to have stayed unknown. The Vauban was built upon that something. Gravity control is a tough nut to crack, and even now its secrets are not yet all teased out of its potential, but HA found enough to work with, and work with it they did. By leveraging hyper localized gravity pulses, the Vauban can sunder the ground, turning it into a mass of dangerous shards that can rend and drag down unwary opponents. No one can beat gravity forever.",
+    "mounts": [
+      "Flex",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 8,
+      "evasion": 6,
+      "edef": 8,
+      "heatcap": 7,
+      "repcap": 4,
+      "sensor_range": 8,
+      "tech_attack": -1,
+      "save": 12,
+      "speed": 4,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Solfataric Breach",
+        "use": "",
+        "description": "<div><span>Gain the Solfataric Breach reaction.</span></div>",
+        "actions": [
+          {
+            "name": "Solfataric Breach",
+            "activation": "Reaction",
+            "detail": "<div>They take 1d6 Kinetic damage and become impaired until the end of their next turn.</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "1/round",
+            "init": "",
+            "trigger": "A hostile character within Sensors and line of sight becomes Slowed or Immobilized."
+          }
+        ]
+      },
+      {
+        "name": "Sap",
+        "use": "",
+        "description": "When a hostile character within sensors and line of sight enters, or starts their turn, in an area of difficult terrain, they must make a Hull save or become Slowed until the end of their next turn. If a character succeeds their save they are unaffected by this ability until the end of their next turn."
+      },
+      {
+        "name": "Gravity Well",
+        "use": "",
+        "description": "<div>While the Vauban is in at least one space of difficult terrain, all ranged and melee attacks made against it have +1 difficulty. Any adjacent allied mechs also benefit from this ability.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "Earth shaker Grav-gen",
+      "active_name": "Grav-Amped Interference ",
+      "active_effect": "For the rest of the scene, you gain the following benefits:<br/><ul><li>Hostile Characters treat all spaces within Burst 1 of the Vauban as difficult terrain.<br/></li><li>Saves you force are made with +1 Difficultly.<br/></li><li>When a hostile character fails a save you forced, they take 3 AP Kinetic damage. Each character can be affected by this ability only once per round.<br/></li></ul>",
+      "activation": "Protocol",
+      "description": "",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "MASTICATION OF THE MAAR",
+      "passive_effect": "",
+      "passive_actions": [
+        {
+          "name": "MASTICATION OF THE MAAR",
+          "activation": "Quick",
+          "detail": "Choose a Blast 1 area within Sensors and line of sight that contains no hostile Characters. For the rest of the scene it becomes difficult terrain.",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "Unlimited",
+          "init": "",
+          "trigger": ""
+        }
+      ],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://i.ibb.co/xS09Y7LX/Vauban5-1.png",
+    "y_pos": 23
+  },
+  {
+    "id": "3246012041247012",
+    "license_id": "3246012041247012",
+    "source": "SSC",
+    "license_level": 2,
+    "name": "Primrose",
+    "mechtype": [
+      "Striker"
+    ],
+    "variant": "",
+    "description": "The Primrose is the flagship model of SSC's LIM-AMOK line, and the culmination of SSC's experimentations with Broadcast tech. Built to be a close range combatant, with significant evasive and diversion options, it excels with elegant melee combat while offering variable engagement distance options.<br>It marks SSC's first foray into large scale hand-to-hand options with rapid limb extension and magnetic attachment points allowing massive weapons to be hefted around with ease. Its ability to quickly close the distance, control a wide area around it, and evade any retaliation, has made it a popular option for many pilots who prefer direct and efficient solutions, immaculately done.",
+    "mounts": [
+      "Main",
+      "Main",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 8,
+      "evasion": 8,
+      "edef": 8,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 10,
+      "tech_attack": -1,
+      "save": 10,
+      "speed": 5,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Magnetic Weight Redistribution",
+        "use": "",
+        "description": "<span>1/round, when the Primrose critically hits with a Heavy or Superheavy melee weapon, the target must succeed a Hull save or be knocked Prone.</span>"
+      },
+      {
+        "name": "Artful Caress",
+        "use": "",
+        "description": "Heavy and Superheavy melee weapons on the Primrose gain +1 threat."
+      }
+    ],
+    "core_system": {
+      "name": "MÖBIAN RAINBOW ",
+      "active_name": "GLIMMERING ARMAMENTS ",
+      "active_effect": "For the rest of the scene you gain one of the following effects:<br><strong>Wormhole Grasp</strong><br>Your weapons gain +1 threat and you may Overwatch with Superheavy weapons. Attacks made this way deal half damage, Heat, and Burn. 1/round, when you damage a character with an Overwatch, they must succeed a Hull save or be Slowed until the end of their next turn.<br><strong>Shimmering Shield</strong><br>While you are in cover, melee attacks against you receive +1 Difficulty. Additionally,<span> when Effervescent Immunity resets you gain OVERSHIELD equal to 1d3 + GRIT</span>",
+      "activation": "Protocol",
+      "description": "",
+      "deactivation": "",
+      "use": null,
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Effervescent Immunity",
+      "passive_effect": "Each time a hostile character fails an attack against you, gain +1 EVASION for the rest of the scene up to a maximum of +3. If an attack would put this benefit beyond +3 it resets to +0.",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "specialty": false,
+    "image_url": "https://i.ibb.co/Kxd7LRdD/smallrose.png",
+    "y_pos": 42
+  },
+  {
+    "id": "1246781237234",
+    "license_id": "1246781237234",
+    "source": "IPS-N",
+    "license_level": 2,
+    "name": "Hazard",
+    "mechtype": [
+      "Striker",
+      "Support"
+    ],
+    "variant": "",
+    "description": "The Hazard is IPS-N's experimental attempt to create a mech that is able to operate at full efficiency in every possible situation. Incorporating many of the lessons learned from the Broadcasts, it utilizes a wide array of IPS-N technologies; self-shielding, multifaceted armature, redundant ammo feeds, and universal ammunition for all theater deployment.<br>Due to its heavily standardized nature as a infantry mech, many pilots opt to decorate their Hazard to fit their personality. IPS-N encourages this behavior and it is common to see them heavily modded, flying flags of every nationality, planet, or group imaginable, emblazoned with pride and glory.<br>At its core, the Hazard speaks to some irrepressible part of the human spirit. It does not stand for some warlord in a tower, or a king upon his throne. The Hazard is the common soldier, side by side, marching to war. The true bravery that comes with the storm of bullets and whizzing shrapnel. Those who win the day again and again, spending their blood, sweat, and tears for each mile of progress. Those who spend their lives so that others may see each new day upon the horizon.<br>The Hazard.<br>Dont give up the ship.",
+    "mounts": [
+      "Flex",
+      "Main",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 10,
+      "evasion": 8,
+      "edef": 8,
+      "heatcap": 5,
+      "repcap": 5,
+      "sensor_range": 10,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 4,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Weight of Fire",
+        "use": "",
+        "description": "All <span>non-Auxiliary</span> weapons mounted on the Hazard and adjacent allied mechs increase their Reliable by 1/2 Grit."
+      },
+      {
+        "name": "Shield Wall",
+        "use": "",
+        "description": "At the end of the Hazards turn, it may choose an adjacent allied character, they gain OVERSHIELD equal to 1+GRIT."
+      }
+    ],
+    "core_system": {
+      "name": "INT-Type Command Systems",
+      "active_name": "DONT GIVE UP THE MECH",
+      "active_effect": "All allied characters within SENSORS may move up to their speed as a reaction. For the rest of the scene, you and all adjacent allied characters can not be pushed, pulled, knocked back, or knocked Prone.",
+      "activation": "Quick",
+      "description": "",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Supporting Fire",
+      "passive_effect": "1/round, when an adjacent allied character starts their turn, you may choose to give the first attack they make +1 Accuracy. Until the end of your next turn, the next attack you make has +1 Difficulty.",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "specialty": false,
+    "image_url": "https://i.ibb.co/Ng8vNvL8/Horse-Denierest.png",
+    "y_pos": 30
+  },
+  {
+    "id": "2045835702953",
+    "license_id": "2045835702953",
+    "source": "HA",
+    "license_level": 2,
+    "name": "Koremasa",
+    "mechtype": [
+      "Striker",
+      "Controller"
+    ],
+    "variant": "",
+    "description": "Developed in several blacksites on Ras Shamra and various diasporan worlds, the Koremasa was Harrison Armories main foray into Broadcast technology. Meant to stand up to other manufactures reconnaissance, espionage, and dueling frames it eschews convention to push the boundaries of system/reactor targeting. <br>The Koremasa blends industry standard signal disruption with Harrison Armory exploitation sequences, to rapidly focus down problematic targets and evade oncoming fire. Its small size and relatively high mobility even allow it to be used outside of mechanized combat and it has become standard for many discrete operatives. So standardized in fact, that it has begun to double as ceremonial attire, with many pilots using it as a symbol of status and prestige.<br>As an additional utility for the more experienced pilots, the Koremasa comes with powerful magnetic grip adjustment and protocols for clambering up hostile mechs. While Harrison Armory does not condone the regular use of such systems, their inclusion remains as an option for the desperate, foolhardy, or courageous pilots who value results over continued survival.",
+    "mounts": [
+      "Flex",
+      "Main/Aux"
+    ],
+    "stats": {
+      "size": 0.5,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 6,
+      "evasion": 10,
+      "edef": 8,
+      "heatcap": 8,
+      "repcap": 4,
+      "sensor_range": 5,
+      "tech_attack": 1,
+      "save": 10,
+      "speed": 4,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Plasma Shimmer",
+        "use": "",
+        "description": "<span>While it’s in the DANGER ZONE, attacks against the Koremasa have +1 Difficulty.</span>"
+      },
+      {
+        "name": "Exploit Weakness",
+        "use": "",
+        "description": "<span>1/Round, while in the danger zone, </span>if the Koremasa causes a hostile character within sensors to become Slowed or Impaired, the hostile character also takes 1 heat."
+      },
+      {
+        "name": "Entrap",
+        "use": "",
+        "description": "Gain the Entrap reaction.",
+        "actions": [
+          {
+            "name": "Entrap",
+            "activation": "Reaction",
+            "detail": "That character takes 2 Heat.",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "1/round",
+            "init": "",
+            "trigger": "The Koremasa hits a hostile character with a melee attack that it has already successfully hit with tech attack that round."
+          }
+        ]
+      }
+    ],
+    "core_system": {
+      "name": "Overdrive Exploitation Sequences",
+      "active_name": "Lassissian Folly",
+      "active_effect": "Throwing caution to the wind, you clamber up on an enemy mech and wreak havoc upon it. Move up to your speed and choose an adjacent larger hostile mech character, you move into their space and you both become engaged as long as you remain there. You are considered attached to them, and if they move you always move with them. While on a mech, all of your attacks against them are considered critical hits.<span> Resulting damage is not rolled twice</span>. While mounted, mechs are Impaired and any attacks against you have +1 Difficulty. A mounted mech may attempt to throw you off with a contested Hull check as a Quick action. For the rest of the scene you can mount a larger adjacent hostile mech character as a quick action.",
+      "activation": "Quick",
+      "description": "",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Gut Reactor",
+      "passive_effect": "1/round, when you deal damage to an exposed character, they take 1d3+1 Energy damage and must succeed an Engineering save or else be knocked prone and become impaired until the end of their next turn.",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "specialty": false,
+    "image_url": "https://i.ibb.co/pBCmHWGT/auramasa.png",
+    "y_pos": 10
+  },
+  {
+    "id": "324032742",
+    "license_id": "324032742",
+    "source": "HORUS",
+    "license_level": 2,
+    "name": "Naga",
+    "mechtype": [
+      "Striker",
+      "Support"
+    ],
+    "variant": "",
+    "description": "The Broadcasts started small, a couple frequencies spewing numbers, sites on the omninet that spit out poems, half written books, or puzzles. As they ramped up and actual pieces of technology came through, most of the initial output was abandoned, cast by the wayside, and forgotten. <br>But not everyone forgot. A small group of devotees unearthed a complicated chain of puzzles, buried deep in the labyrinthine depths of forgotten chatrooms, articles, and servers. For years they toiled away, spending their lives in pursuit of whatever ultimate secret that was just beyond reach. At first they were almost all disappointed. At the end of it all was just another piece of hardware, just the fabrication for another machine of war. However, in the years since, they discovered something rather curious, every single person that had worked on that final puzzle, no matter how small a contribution, had all ceased to age.<br>Almost immediately, Union jumped to put as many as they could through an extensive battery of tests to find the cause of this newfound longevity. What they found were nanites, smaller than before, each one replicated from natural detritus and repurposed to support their charge. Unfortunately, their creation remained to be a secret that remained within whatever fabrications had been unearthed. <br>Thus was the Naga pattern group born, harnessing the power of these new nanites, it has established itself as a versatile option for those who want to protect their allies and wreak havoc upon those who think they can get away.",
+    "mounts": [
+      "Flex",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 8,
+      "evasion": 8,
+      "edef": 10,
+      "heatcap": 5,
+      "repcap": 5,
+      "sensor_range": 10,
+      "tech_attack": 1,
+      "save": 10,
+      "speed": 3,
+      "sp": 7
+    },
+    "traits": [
+      {
+        "name": "Wire Slither",
+        "use": "",
+        "description": "1/round, when the Naga takes a Tech Action, it may immediately move two spaces. <span>This movement ignores engagement and doesn’t provoke reactions.</span>"
+      },
+      {
+        "name": "Advanced Targeting Calculations",
+        "use": "",
+        "description": "The Naga's <span>Smart weapons Critically Hit on an attack roll of 18 or higher rather than 20.</span>"
+      },
+      {
+        "name": "Exposed Reactor",
+        "use": "",
+        "description": "<span>The Naga receives +1 Difficulty on ENGINEERING checks and saves.</span>"
+      }
+    ],
+    "core_system": {
+      "name": "Shimmering Veil",
+      "active_name": "SALVATION UPON THE WICKED",
+      "active_effect": "For the rest of the scene, whenever a hostile character would lose Lock On within sensors. They must succeed a Systems save or take 1 AP Kinetic damage and become Locked On.",
+      "activation": "Protocol",
+      "description": "",
+      "deactivation": "",
+      "use": "",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "THE BLOOD OF THE CREATURE THAT BRINGS ABOUT THE BEGINNING OF DAYS",
+      "passive_effect": "1/round, when you or allied character within sensors consumes Lock On, you may gain 1 heat to have them gain 1 OVERSHIELD and move 3 spaces. <span>This movement ignores engagement and doesn’t provoke reactions.</span>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "specialty": false,
+    "image_url": "https://i.ibb.co/TDtVv4Kp/nagatt.png",
+    "y_pos": 27
+  }
+]

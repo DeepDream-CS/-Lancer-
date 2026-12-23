@@ -177,7 +177,7 @@ const weapons = [
 		type: "Rifle",
 		sp: 0,
 		range: [{ type: "Range", val: 10 }],
-		damage: [{ type: "Explosive", val: "1d3" }],
+		damage: [{ type: "Kinetic", val: "1d3" }],
 		tags: [{ id: "tg_ap" }, { id: "tg_loading" }],
 	},
 	{

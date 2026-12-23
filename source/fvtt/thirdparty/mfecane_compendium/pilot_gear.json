@@ -1,0 +1,50 @@
+[{
+    "id": "mfc_Isihlangu",
+    "name": "Isihlangu",
+    "type": "Weapon",
+    "description": "The isihlangu is a standard among all Impi of the Chest, Horns and Loins Orders. Not only that, since its inception at the dawn of SHAKA’s creation it has become the symbol of Mfecane’s pride and strength and is almost always kept close to its owner in day to day life. Its design is tested by time and the modern isihlangu is capable of generating a hard light barrier ideal for protecting oneself on the battlefield in times of duress.",
+    "range" : [
+        {"type": "Threat", "val": 1}
+    ],
+    "damage": [
+        {"type": "Kinetic", "val": 1}
+    ],
+    "effect": "1/scene as a reaction when you are hit by an attack that would cause you to receive the down and out status you may use the isihlangu to protect yourself from the brunt of the damage reducing you to 1HP."
+},
+{
+    "id": "mfc_Iklwa",
+    "name": "Iklwa",
+    "type": "Weapon",
+    "description": "The iklwa, so named for the sound it makes when exiting the body of its target, is one of SHAKA’s greatest gifts to Mfecane. It symbolizes its hegemony and its wrath. Seen in many forms, the modern personal iklwa is a short spear tipped with a charged plasma blade. Its purpose is to burn away the fighting spirit of all those that find themselves before its edge. Much like the isihlangu, the iklwa is kept near all Mfecane and serves as the symbol of SHAKA’s will and their readiness to defend what is theirs. In everyday life the iklwa is a common sight and many Mfecane have taken to customizing it and naming it in an effort to extend their own history upon the weapon.", 
+    "tags": [
+        {"id": "tg_reliable", "val": 1}
+    ],
+    "range" : [
+        {"type": "Threat", "val": 1}
+    ],
+    "damage": [
+        {"type": "Burn", "val": 1}
+    ],
+    "effect": "When carried in narrative play the iklwa grants the user +2 to any trigger checks to intimidate a target at the GM’s discretion.  Additionally this weapon deals reliable damage as burn."
+},
+{
+    "id": "mfc_Umbumuluzo",
+    "name": "Umbumuluzo",
+    "type": "Armor",
+    "description": "(hard suit): Exclusively worn by active members of the Impi War Order the umbumbuluzo is a nano-ferrofluid hard-suit equipped with facsimile copies of the NHP SHAKA. Mostly unnoticeable when not activated the hard suit can be housed in many forms but upon activation will quickly cover the entire body in skin tight dermal binding that is akin to SSC’s sylph suits. The umbumbuluzo augments the wearer's senses and reactions, as well as creates a self-contained pressurized atmosphere allowing the user to breathe in hard vacuums. Highly coveted by adventure seekers and non-Mfecane, the umbumbuluzo is only granted to the Impi War Order and to have one in possession without SHAKA’s knowledge can invoke harsh punishment. Nonetheless, these tools of war have found themselves in the hands of opportunists seeking out a living in the Endle.",
+    "bonuses":[
+        {"id": "pilot_evasion", "val": 10, "replace": true},
+        {"id": "pilot_edef", "val": 8, "replace": true},
+        {"id": "pilot_speed", "val": 5, "replace": true},
+        {"id": "pilot_hp", "val": 3},
+        {"id": "pilot_armor", "val": 1}
+    ],
+    "effect": "When worn in narrative play the umbumuluzo grants the user +2 to any trigger checks to charm, impress or otherwise show off its intricate design. Additionally, 1/scene as a free action you may use the suit’s reserve systems to heal 1d6 HP."
+},
+{
+    "id": "mfc_Dlala_Beads",
+    "name": "Dlala Beads",
+    "type": "Gear",
+    "description": "Often worn in a clutch and cojoined by bracelet on the wrists, dlala beads serve as a supplemental communication tool many Mfecane use when conveying detail-oriented stories. Upon the stories telling, the dlala beads detach from their docking apparatus to suspend themselves in air and near by the teller. The kaleidoscope like beads then disperse into an unknowable number of fragments to form pictures and motions that mimic the teller’s words, filling in the gaps with pictures, scenery, motion and oftentimes unnoticed details. A creation of the Umethetho, Dlala Beads allow many Mfeacne to have a near perfect memory."
+  }
+]

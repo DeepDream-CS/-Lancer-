@@ -1,0 +1,7 @@
+[
+    {
+        "id": "fgto_rhythm_tag",
+        "name": "Rhythm",
+        "description": "You gain a Beat Die: 1d6 starting at 1. At the start of each round after the first in any scene, increase the value of your Beat Die by 1, resetting from 6 back to 1 if it would increase from 6. The Beat Die resets to 1 at the start of each scene. If you would gain Beat Dice from multiple sources, use one Beat Die to track all of them."
+    }
+]

@@ -1,0 +1,113 @@
+[
+    {
+        "id": "wz-shrapnel-shells",
+        "name": "SHRAPNEL SHELLS",
+        "sp": 2,
+        "source": "WAZAL",
+        "license": "KS-2 PINK DISK",
+        "license_level": 2,
+        "effect": "Choose one non-Auxiliary Cannon, Rifle or Launcher When you attack with this weapon, you may expend a charge to fire a Shrapnel Shell instead of attacking normally. When determining where the attack hits, it loses the Cone, Line or Blast tags, and gains Cone 5 in addition to its normal Range. Determine a point of impact in Range as normal, then resolve Cone 5 from that space; the cone may point in any direction except directly towards your Mech. This attack does half damage to Mechs but double damage to objects and characters with the Biological tag.",
+        "description": "<i>Airbursting shrapnel rounds rain solid metal down on the battlefield- weapons of little use against Mechs, but absolutely devastating in their impact.</i>",
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_limited", "val": 4 }],
+        "allowed_types": ["Cannon", "Rifle", "Launcher"],
+        "restricted_sizes":["Auxiliary"]
+    },
+    {
+        "id": "wz-multispectral-supps",
+        "name": "MULTISPECTRAL SUPPRESSOR",
+        "source": "WAZAL",
+        "license": "KS-7 ORANGE WORM",
+        "license_level": 2,
+        "sp": 2,
+        "effect": "This Mod can only be used when piloting a KS-7 Orange Worm frame, as part of the Hotswap core system passive.<br>Once per round, when you attack with this weapon, you may activate this Mod to cause it to not trigger enemy reactions on attack or on hit.",
+        "tags": [{"id":"tg_recharge","val":6}],
+        "allowed_types": ["Cannon", "Launcher", "Rifle"]
+    },
+    {
+        "id": "wz-paint-warheads",
+        "name": "PAINT WARHEADS",
+        "source": "WAZAL",
+        "license": "KS-7 ORANGE WORM",
+        "license_level": 2,
+        "sp": 3,
+        "effect": "This Mod can only be used when piloting a KS-7 Orange Worm frame, as part of the Hotswap core system passive.<br> <b>On Hit:</b>All characters gain a flat +1 bonus to hit your target with ranged attacks until the next time it moves. This effect stacks from multiple hits, up to a maximum of +3.",
+        "allowed_types": ["Cannon", "Launcher", "Rifle"]
+    },
+    {
+        "id": "wz-dual-charge-warheads",
+        "name": "DUAL-CHARGE WARHEADS",
+        "source": "WAZAL",
+        "license": "KS-7 ORANGE WORM",
+        "license_level": 1,
+        "sp": 2,
+        "effect": "Choose one Launcher, Rifle or Cannon: This weapon deals +1 bonus Explosive damage to targets with 1 or 2 Armour. <br><b>On Crit;</b>Every character adjacent to the target takes 1 Explosive damage.",
+        "description": "<i>“Yeah, a plasma charge or nanofilament bundle might hit harder or more reliably, sure. There’s still something to be said for two explosively-formed penetrators stacked on top of each other.”</i>",
+        "allowed_types": ["Cannon", "Launcher", "Rifle"]
+    },
+    {
+        "id": "wz-wire-guide-systems",
+        "name": "Wire-Guide Systems",
+        "source": "WAZAL",
+        "license": "KS-7 ORANGE WORM",
+        "license_level": 1,
+        "effect": "Choose one Launcher, Rifle or Cannon: It gains Ordnance, Seeking and may double its Range when you make an attack with it that consumes Lock-On.",
+        "sp": 2,
+        "description": "<i>Though this practically medieval manual targeting system is tricky to use and severely restricts the movement of its firing platform, it has the added advantage of being almost wholly un-jammable.</i>",
+        "allowed_types": ["Cannon", "Launcher", "Rifle"],
+        "added_tags": [{ "id": "tg_ordnance" }, { "id": "tg_seeking"}],
+        "tags": [{ "id": "tg_unique" }]
+    },
+    {
+        "id": "wz-top-attack-targeting",
+        "name": "TOP ATTACK TARGETING",
+        "source": "WAZAL",
+        "license": "KS-7 ORANGE WORM",
+        "license_level": 3,
+        "sp": 3,
+        "effect": "Choose one Launcher, Rifle or Cannon: This weapon ignores Hard Cover.<br><b>On Hit:</b>Once per round, up to three characters within Range 2 of the target must choose to either drop Prone or become Slowed until the end of their next turn.",
+        "description": "<i>Tactical necessity dictates that most mechs will be most heavily armoured on their front and sides, sacrificing top and rear armour in the process. The inclusion of a simple gyroscopic guidance system, even in a “dumb” weapon, can greatly increase the possibility of damaging this more vulnerable armour.</i>",
+        "tags": [{"id": "tg_unique"}],
+        "allowed_types": ["Cannon", "Launcher", "Rifle"]
+    },
+    {
+        "id": "wz-bb-rounds",
+        "name": "BASEBLEED ROUNDS",
+        "sp": 3,
+        "source": "WAZAL",
+        "license": "KS-7 ORANGE WORM",
+        "license_level": 3,
+        "effect": "Choose one Launcher, Rifle or Cannon. It gains Limited (1) for the following effect: <br> Once per round, on a hit, you may expend a charge to deal bonus Kinetic Damage based on the weapon’s size; Auxiliary (+2), Main (+3), Heavy/Superheavy (+4). If this weapon destroys a target after applying this bonus, draw an area of Line 3 extending from its space- this line can be in any direction so long as it is not pointed towards your Mech. Targets within that Line must pass a Hull save or take 2 Burn.",
+        "description": "<i>“Oh, yeah, just about everyone uses ramjet-assists on their artillery and such. Common as dirt- but what most realize is that you can scale that kind of tech down to fit almost any projectile, if you’re clever enough.”</i>",
+        "tags": [{ "id": "tg_unique"}],
+        "allowed_types": ["Cannon", "Launcher", "Rifle"],
+        "added_tags": [{"id": "tg_limited", "val": 1}]
+    },
+    {
+        "id": "wz-hesh",
+        "name": "HESH ROUNDS",
+        "source": "WAZAL",
+        "license": "TR-10 INDIGO DREAM",
+        "license_level": 3,
+        "sp": 2,
+        "effect": "Choose one ranged weapon that deals Kinetic damage. <br><b>On Hit:</b> This weapon deals bonus Heat equal to the target’s armour.",
+        "on_hit": "This weapon deals bonus Heat equal to the target’s armour.",
+        "description": "<i>“LEAD-CORE EXPLOSIVE SQUASH HEAD! NO WEAKNESSES!”</i>",
+        "tags": [{ "id": "tg_unique" }],
+        "restricted_types": ["Melee"]
+    },
+    {
+        "id": "wz-sawnoff",
+        "name": "SAWN-OFF",
+        "source": "WAZAL",
+        "license": "TR-11 JADE CLIPPER",
+        "license_level": 1,
+        "sp": 1,
+        "effect": "This weapon gains Threat 3, Overkill, and halves its range.",
+        "description": "<i>Removing most of the barrel elements of a weapon seldom increases its firepower, but it sure as hell looks cool.</i>",
+        "tags": [{ "id": "tg_unique" }],
+        "allowed_types": ["Cannon", "Launcher", "Rifle"],
+        "allowed_sizes": ["Main", "Auxiliary"],
+        "added_tags": [{ "id": "tg_overkill" }],
+        "added_range": [{ "type": "threat", "val": 3 }]
+    }
+]

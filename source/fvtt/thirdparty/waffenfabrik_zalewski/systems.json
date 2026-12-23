@@ -1,0 +1,895 @@
+[
+    {
+        "id": "wz-fireports",
+        "name": "FIREPORTS",
+        "type": "System",
+        "sp": 1,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-1 BROWN GOOSE",
+        "license_level": 1,
+        "actions": [
+            {
+                "activation": "Free",
+                "detail": "Once per round, as a Free Action, the pilot of your mech, or any one of the characters riding within it, can make a ranged attack with one of their personal ranged weapons against a target within range and line of sight. This attack gains +2 Difficulty if your Mech has already moved this round. If the attack is targeting a character currently Jockeying this Mech, attacks with personal weapons in this fashion also gain Knockback 1."
+            }
+        ],
+        "description": "<i>“Gasket-sealed self-stabilizing fireports, though more common on tracked or hover vehicles, are a simple and inexpensive solution to enhance a mech’s close-range defensive firepower.”</i>",
+        "synergies": [
+            {
+                "locations": ["active_effects"],
+                "detail": "Once per round, as a Free Action, the pilot of your mech, or any one of the characters riding within it, can make a ranged attack with one of their personal ranged weapons against a target within range and line of sight. This attack gains +2 Difficulty if your Mech has already moved this round. If the attack is targeting a character currently Jockeying this Mech, attacks with personal weapons in this fashion also gain Knockback 1."
+            }
+        ]
+    },
+    {
+        "id": "wz-deflection-plating",
+        "name": "DEFLECTION PLATING",
+        "type": "System",
+        "sp": 3,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_shield" }],
+        "source": "WAZAL",
+        "license": "KS-1 BROWN GOOSE",
+        "license_level": 1,
+        "effect": "Your mech reduces all incoming damage from attacks with the Cone and Blast tags by 2, to a minimum of 0. All allied Squads, characters and mechs of Size ½ within Burst 2 of your Mech gain Resistance to Cone and Blast weapons.",
+        "description": "<i>“Armour slope engineering is a somewhat forgotten art in the world of Mech design, which focuses more on agility and active protection than taking hits. Still, a little bit of basic geometry can boost the resilience of relatively thin armour against heavy impact.”</i>"
+    },
+    {
+        "id": "wz-schurzen",
+        "name": "SCHURZEN",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-1 BROWN GOOSE",
+        "license_level": 2,
+        "actions": [
+            {
+                "name": "ACTIVATE SCHURZEN",
+                "activation": "Protocol",
+                "detail": "While this Protocol is active, your Mech is Slowed, and all allied Squads, characters and mechs of Size ½ within Burst 2 of your Mech increase their Armour by 2, to a maximum of 4."
+            }
+        ],
+        "description": "<i>“When tha’ hatch opens, yer gonna want to tuck and roll- the skirts will keep you in one piece ‘til you hit the ground, but it’s up to you to fan out ‘round ‘em. Keep yer pattern tight, don’t bump in ta the guy ahead of you, and whatever y’do, don’t get yer fung ass stepped on, okay?”</i>"
+    },
+    {
+        "id": "wz-multispectral-iff-processors",
+        "name": "MULTISPECTRAL IFF PROCESSORS",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_heat_self", "val": 2 }],
+        "source": "WAZAL",
+        "license": "KS-1 BROWN GOOSE",
+        "license_level": 3,
+        "actions": [
+            {
+                "name": "Activate Multispectral IFF Processors",
+                "activation": "Protocol",
+                "detail": "Every ally within Sensor Range of your Mech gains a +1 bonus to all d20 rolls. Every enemy within the same range gains a -1 penalty to all d20 rolls. This effect lasts until the start of your next turn."
+            }
+        ],
+        "description": "<i>“It’s all well and good to be sitting in a Mech with a big fancy HUD and sensors and all, but when you’re down here in the dirt, knowing who’s on your side and who isn’t is a bigger deal than you’d think.”</i>"
+    },
+    {
+        "id": "wz-babka-compcon",
+        "name": "BABKA CLASS COMP/CON",
+        "sp": 3,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_ai" }],
+        "source": "WAZAL",
+        "license": "KS-1 BROWN GOOSE",
+        "license_level": 3,
+        "effect": "Your mech gains the AI tag and the Firing Solution Plotted Reaction. Babka isn’t an NHP, and cannot enter Cascade.",
+        "actions": [
+            {
+                "name": "FIRING SOLUTION PLOTTED",
+                "activation": "Reaction",
+                "frequency": "1/round",
+                "trigger": "An allied Squad, character or mech of Size ½ within Burst 3 of your mech inflicts damage on a target.",
+                "detail": "You may make an attack against their target with a single Main ranged weapon, provided the target is in range or threat. The attack gains +1 Accuracy, but cannot inflict critical hits."
+            }
+        ],
+        "description": "<i>Derived from elements of a variety of commercially licensed and open-source tactical assistant programs, the Babka is, characteristically of Zalewski military software, a bit of a kludge. It prioritizes battlespace coordination over mech operations, following several relatively basic algorithms for terrain movement and accompaniment while devoting most of its runtimes to force multiplication and target identification.<br><br>Though the system’s default personality package has been frequently described as “bizarrely elderly” and “irritatingly overprotective”, Babkas, and unlicensed Babka forks, are a popular option among many smaller Rim militaries.</i>"
+    },
+    {
+        "id": "wz-casing-thermal-sinks",
+        "name": "CASING THERMAL SINKS",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_limited", "val": 4 }],
+        "source": "WAZAL",
+        "license": "KS-2 PINK DISK",
+        "license_level": 1,
+        "effect": "Once per round, when you Skirmish with a Cannon, Rifle or Launcher that does not inflict self-heat, you may spend a charge to clear 2 Heat.",
+        "description": "<i>Though caseless ammunition is the norm in most contemporary projectile weapons, cased ammunition provides the added bonus of acting as an effective disposable heatsink.</i>",
+        "synergies": [{ "locations": ["weapon", "heat"], "weapon_type": ["cannon", "launcher", "rifle"], "detail": "Once per turn, when you Skirmish with a Cannon, Rifle or Launcher that does not inflict self-heat, you may clear 2 Heat." }]
+    },
+    {
+        "id": "wz-mewa-rangefinder-uplink",
+        "name": "MEWA RANGEFINDER UPLINK",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_reaction" }],
+        "source": "WAZAL",
+        "license": "KS-2 PINK DISK",
+        "license_level": 2,
+        "effect": "You gain the Corrected Fire Reaction.",
+        "actions": [
+            { "name": "Corrected Fire", "activation": "Reaction", "frequency": "1/round", "trigger": "An allied character misses an attack against an enemy character within Range 10 of you.", "detail": "You apply Lock-On to the Target." }
+        ],
+        "description": "<i>“See that little bird-looking thing circling up there? If it’s what I think it is, we have about three minutes before everything within a hundred, maybe two hundred-meter radius gets plastered.”</i>"
+    },
+    {
+        "id": "wz-brunchmuller-fire-control",
+        "name": "BRUCHMULLER FIRE CONTROL",
+        "type": "System",
+        "sp": 3,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-2 PINK DISK",
+        "license_level": 3,
+        "effect": "When you Barrage, allies caught in the Line, Cone, Blast or Burst values of your attacks take no damage, and are instead treated as being in Soft Cover until the end of their next turn. All the other effects of such attacks resolve as normal.",
+        "description": "<i>The BRUCHMULLER uses the KS-2’s rapid-fire capabilities to saturate the battlefield with semi-guided sub-calibre rounds, creating protective screens of shrapnel around friendly targets while suppressing threats.</i>",
+        "synergies": [
+            { "locations": ["weapon"], "detail": "When you Barrage, allies caught in the Line, Cone, Blast or Burst values of your attacks take no damage, and are instead treated as being in Soft Cover until the end of their next turn. All the other effects of such attacks resolve as normal." }
+        ]
+    },
+    {
+        "id": "wz-uc",
+        "name": "UPRISING CIRCUITS",
+        "type": "System",
+        "sp": 1,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-3 PURPLE FLYTRAP",
+        "license_level": 1,
+        "effect": "When you Bolster a character, they may move up to 4 spaces in a direction of their choice as a reaction. The movement ignores Engagement and Reactions.",
+        "description": "<i>Little more than a re-branded Zalewski Relay Server, the “Uprising Circuit” provides distributed processing support to allied systems, allowing them to devote more of their runtimes to combat processes.</i>",
+        "synergies": [{ "locations": ["tech"], "detail": "When you Bolster a character, they may move up to 4 spaces in a direction of their choice as a reaction. The movement ignores Engagement and Reactions." }]
+    },
+    {
+        "id": "wz-itegrated-ammo-printers",
+        "name": "INTEGRATED AMMO PRINTERS",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_limited", "val": 2 }, { "id": "tg_reaction" }],
+        "source": "WAZAL",
+        "license": "KS-3 PURPLE FLYTRAP",
+        "license_level": 2,
+        "effect": "Once per round, as a reaction to the start of an ally within sensor’s turn, you may expend a charge from this system to grant that ally one of the following bonuses to their next ranged attack:<ul> <li>The attack gains AP, Seeking, and Smart</li> <li>The attack gains Knockback 3, Reliable 4, and Loading</li><li>The attack gains +4 Burn and 2 Heat (Self)</li></ul>",
+        "description": "<i>[Indecipherable crowd noises]<br>“Incendiary ammunition… FOR EVERYONE!”<br>[Hysterical cheering, gunfire]</i>"
+    },
+    {
+        "id": "wz-integrated-weapon-printer",
+        "name": "INTEGRATED WEAPON PRINTER",
+        "type": "Deployable",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_limited", "val": 2 }],
+        "source": "WAZAL",
+        "license": "KS-3 PURPLE FLYTRAP",
+        "license_level": 3,
+        "actions": [
+            {
+                "name": "Deploy Weapon Printer",
+                "activation": "Full",
+                "detail": "Expend a charge to deploy a Size 1 weapon printer in a free space within Sensors. It begins with six charges, which can be tracked with a d6. As a protocol at the start of their turn, any allied character within Burst 2 of a Weapon Printer may expend one of its charges to gain a single use of the Republika Spar Torpedo. This weapon is expended and considered lost when fired.<br>The Weapon Printer lasts for the rest of the scene, or until its number of charges reaches zero. <br>Author Note: Ignore the drone type on the Republika Star torpedo. It is a weapon that was formatted as a drone for compatibility with Compcon.",
+                "cost": 1
+            }
+        ],
+        "deployables": [
+            {
+                "name": "REPUBLIKA SPAR TORPEDO",
+                "type": "Drone",
+                "activation": "Protocol",
+                "size": 0.5,
+                "hp": 5,
+                "edef": 10,
+                "evasion": 10,
+                "tags": [{ "id": "tg_overkill" }],
+                "detail": "This weapon has the following stats: Cone 3, Threat 3. Deals 1d6 Energy Damage and 3 Burn on hit",
+                "counters": [{ "id": "wz-weapon-printer-charges", "name": "REPUBLIKA CHARGES", "default_value": 6, "min": 1, "max": 6 }]
+            }
+        ],
+        "description": "<i>“A mob armed with hand weapons is just that, a mob. A mob armed with anti-materiel weapons, though…”</i>"
+    },
+    {
+        "id": "wz-mob-ruler",
+        "name": "MOB RULER",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-3 PURPLE FLYTRAP",
+        "license_level": 3,
+        "actions": [
+            {
+                "activation": "Full",
+                "detail": "You and one other ally within Sensors may each skirmish with a melee or CQB weapon, choosing the same target for all attacks. If at least two attacks hit, the target must pass an Engineering save or fall Prone."
+            }
+        ],
+        "description": "<i>This optional firmware update considerably twears the KS-3's distributed processing system, enabling it to better coordinate the frame's movements with other nearby systems.</i>"
+    },
+    {
+        "id": "wz-electrostatic-purge",
+        "name": "ELECTROSTATIC PURGE",
+        "type": "Tech",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-4 VIOLET COURAGE",
+        "license_level": 1,
+        "actions": [
+            {
+                "activation": "Quick Tech",
+                "detail": "Select a Blast 1 area in Sensors. Every character in that area that is also in Soft Cover must make an Engineering Save or gain 1 Heat, +1 Heat for every other character in soft cover in the area."
+            }
+        ],
+        "description": "<i>“See how the motes dance, seemingly random? Bring the contacts closer- there! A moment of stillness, of perfect order. Closer still, and… and it all vanishes. Chaos becomes order, becomes stillness.”</i>"
+    },
+    {
+        "id": "wz-electrostatic-inverter",
+        "name": "ELECTROSTATIC INVERTER",
+        "type": "Tech",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-4 VIOLET COURAGE",
+        "license_level": 2,
+        "actions": [
+            {
+                "activation": "Quick Tech",
+                "detail": "Choose a character within Sensors. They must pass a Systems save. If they fail, they must move their full speed in a straight line in the direction of the nearest area of Soft Cover. If they end the movement in the Soft Cover they are also knocked Prone. This movement ignores Engagement and Reactions. This ability may target a willing ally; they do not need to save and are not knocked Prone."
+            }
+        ],
+        "description": "<i>“Now, we agitate the motes, turn their stately waltz into a frantic tango. All that momentum, all that energy- well, it has to go somewhere, doesn’t it?”</i>"
+    },
+    {
+        "id": "wz-carbide-halny",
+        "name": "CARBINE HALNY",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-4 VIOLET COURAGE",
+        "license_level": 2,
+        "actions": [
+            {
+                "activation": "Full",
+                "detail": "When you activate this ability, all characters in Sensor range benefit from Soft Cover until the end of their next turn. As part of the Full Action, pick one of the following:<li>Pick a direction. All enemy characters within Sensor range are pushed three spaces in that direction. This movement does not trigger Engagement or Reactions.</li><li>All enemy characters within Sensor range must pass a Hull save or fall Prone.</li>"
+            }
+        ],
+        "description": "<i>“During the brief licensing run of the KS-4, Zalewski came under repeated threats of legal action for the system’s perceived environmental hazards, especially when operated within the confines or Orbitals or other closed ecosystems. On at least three separate occasions, major colonial crop failures were attributed to tungsten carbide dust emitted by KS-4 units.</i>"
+    },
+    {
+        "id": "wz-electrostatic-blitz",
+        "name": "ELECTROSTATIC BLITZ",
+        "type": "System",
+        "sp": 3,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_heat_self", "val": 2 }, { "id": "tg_blast", "val": 3 }],
+        "source": "WAZAL",
+        "license": "KS-4 VIOLET COURAGE",
+        "license_level": 3,
+        "actions": [
+            {
+                "activation": "Full Tech",
+                "detail": "Select an area of Soft Cover within Sensors, or a character currently counting as in Soft Cover. Every character in or adjacent to this area or character must pass an Engineering save or be Jammed until the end of their next turn. A character may only be Jammed by this system once per scene.<br>For every character Jammed by this ability after the first, you take 1 Heat. If this ability Jams more than 3 targets, they all take AP energy damage equal to the number of targets Jammed."
+            }
+        ],
+        "description": "<i>“These little flecks of sand and skin and hair and earth seem so light, so harmless- but they are the heart of the stormcloud, the whirling pulse that begets the lightning. Crack!”</i>"
+    },
+    {
+        "id": "wz-wurtzite-seeding-system",
+        "name": "WURTZITE SEEDING SYSTEM",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-4 VIOLET COURAGE",
+        "license_level": 3,
+        "actions": [
+            {
+                "activation": "Quick",
+                "detail": "This system gains two charges as a Full Action, or one charge as a Quick Action, readying canisters of wurtzite boron nitride. Charges last until expended, and you can store a maximum of two charges at a time. While it is charged, you gain the Abrade reaction, and must spend one charge to use it."
+            },
+            {
+                "name": "ABRADE",
+                "activation": "Reaction",
+                "frequency": "Unlimited",
+                "trigger": "An enemy within Sensors makes a non-standard movement or a successful Tech Attack.",
+                "detail": "The target must pass a Hull save or become Immobilized until the end of their next turn. They take 3 AP Explosive damage if they moved, or 3 Heat if they made a Tech Attack. You lose a charge from the Wurtzite Seeding System.",
+                "tags": [{ "id": "tg_ap" }],
+                "cost": 1
+            }
+        ],
+        "counters": [{ "id": "wz-seeding-charge", "name": "WURTZITE Charge", "default_value": 2, "min": 0, "max": 2 }],
+        "description": "<i>While most Mechs have elaborate air intake filters, few are designed to handle the sudden intake of several kilograms of a powdered crystalline substance that is substantially harder than diamond.</i>"
+    },
+    {
+        "id": "wz-blister-charges",
+        "name": "BLISTER CHARGES",
+        "type": "Deployable",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_limited", "val": 3 }],
+        "source": "WAZAL",
+        "license": "KS-5 BLUE LAKE",
+        "license_level": 1,
+        "actions": [
+            {
+                "name": "Blister Grenade",
+                "charge_type": "Grenade",
+                "range": [{ "type": "Range", "val": 5 }],
+                "detail": "If a character is targeted by this grenade, it must pass an Agility save or have the grenade attach to them, where it arms. Objects cannot be targeted by this grenade. When a target with a grenade attached makes an attack, you may detonate the grenade as a reaction. They must pass an Engineering save or the attack automatically fails and they are knocked Prone. A character can detach a grenade by successfully repeating this save as a quick action on their turn, else they detach it at the end of the scene."
+            }
+        ],
+        "deployables": [
+            {
+                "name": "Blister Mine",
+                "type": "Mine",
+                "range": [{ "type": "Burst", "val": 2 }],
+                "detail": "This Mine may be activated as a Reaction whenever an enemy would trace the range or AOE of an attack through its spaces. The Mine detonates, blocking the attack. Calculate the attack's damage- if its total damage, with bonuses, is below 12, it fails. If it is above 12, any target(s) take half damage."
+            }
+        ],
+        "description": "<i>Originally designed as a form of expandable “flexible” cover, these weapons were repurposed and fitted with motion-detection systems when it was realized that they deployed so aggressively that they tended to rip into a cloud of thick, fibrous chaff.</i>"
+    },
+    {
+        "id": "wz-extensible-armatures",
+        "name": "EXTENSIBLE ARMATURES",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-5 BLUE LAKE",
+        "license_level": 2,
+        "actions": [
+            {
+                "name": "Shot Trap",
+                "activation": "Reaction",
+                "frequency": "1/round",
+                "trigger": "An ally within range 3 of you is hit by a ranged or melee attack.",
+                "detail": "You may attempt a melee attack against a target number equal to 10 + the enemy's Tier. If you succeed, the damage and effects of the attack are completely negated, but your Mech takes 2 Kinetic damage and 1 Heat."
+            }
+        ],
+        "description": "<i>“That’s, uh… that’s right, command. It caught the cruise missile.”</i>"
+    },
+    {
+        "id": "wz-polewnik-shock-absorption-array",
+        "name": "POLEWNIK SHOCK ABSORPTION ARRAY",
+        "type": "System",
+        "sp": 3,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-5 BLUE LAKE",
+        "license_level": 2,
+        "actions": [
+            {
+                "activation": "Protocol",
+                "deactivation": "Quick",
+                "detail": "While this Protocol is active, your Mech becomes Slowed. Each time it takes damage from an enemy, any number of times per round, it may move two spaces towards the enemy that damaged it as a Reaction, ignoring Engagement and Reactions, regardless of it being Slowed. This Protocol may be deactivated as a Quick Action."
+            }
+        ],
+        "description": "<i>The advantage of a structural design composed entirely of discrete “cells” or “balloons” is that the sudden compression of one part of the structure results in the equal expansion of another part.</i>"
+    },
+    {
+        "id": "wz-polewnik-boost-launcher",
+        "name": "POLEWNIK BOOST LAUNCHER",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_limited", "val": 2 }],
+        "source": "WAZAL",
+        "license": "KS-5 BLUE LAKE",
+        "license_level": 3,
+        "effect": "Once per round when you Boost more than half your full speed, you may spend a charge from this System. Every enemy adjacent to you at the beginning of the Boost must pass a Hull save or be knocked Prone, and every enemy adjacent to you at the end of the Boost must pass an Agility save or be knocked back by 1 space and take 2 Explosive damage.",
+        "description": "<i>Instantly redirecting several tons of dense, non-compressible fluid into a frame’s leg actuators has the natural result of making concepts like “aerodynamics” relatively meaningless.</i>",
+        "data_type": "system"
+    },
+    {
+        "id": "wz-chamiec-ux-scrambler",
+        "name": "CHAMIEC UX SCRAMBLER",
+        "type": "Tech",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-6 RED YOKE",
+        "license_level": 1,
+        "actions": [
+            { "name": "Interface Screw", "activation": "Invade", "detail": "Your target reduces their Sensor range to 3 and becomes Slowed until the end of their next turn." },
+            {
+                "name": "Trip Fuses",
+                "activation": "Invade",
+                "detail": "Pick one weapon or System on your target. It ceases to function until the next time they Stabilize. This system cannot be used to disable more than one weapon or system on the same target, and can only be used once per enemy per scene."
+            }
+        ],
+        "description": "<i>“Christ, all my screens are on the fritz, motion feedback in the control rig is dead, and, uh- yup-something in the vents is burning. Why the fuck isn’t my firewall registering anything?”</i>"
+    },
+    {
+        "id": "wz-shos",
+        "name": "Sułowski Hardware Overload System",
+        "type": "Tech",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-6 RED YOKE",
+        "license_level": 2,
+        "actions": [
+            { "name": "Jam Loading Systems", "activation": "Invade", "detail": "Each time your target makes an attack before the end of their next turn, they take 1 AP Kinetic damage." },
+            { "name": "Jam Mechanicals", "activation": "Invade", "detail": "For each space your target voluntarily moves before the end of their next turn, they take 1 AP Kinetic damage, to a maximum of 5." }
+        ],
+        "description": "<i>“Uh, Rook 2, are you aware that your starboard bow knee servo is, um- should it be shooting off sparks like that?”</i>"
+    },
+    {
+        "id": "wz-distributed-processor-tap",
+        "name": "DISTRIBUTED PROCESSOR TAP",
+        "type": "Tech",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_heat_self", "val": 2 }],
+        "source": "WAZAL",
+        "license": "KS-6 RED YOKE",
+        "license_level": 2,
+        "actions": [
+            {
+                "activation": "Protocol",
+                "detail": "When you activate this Protocol, select up to three willing allied mechs within Sensor range. Each ally selected reduces their E-Defense by 2 and takes +1 Difficulty on Systems saves until the end of your next turn. You cannot use this Protocol again until this duration has expired.<br>Until the end of your current turn, your mech gains a flat +1 bonus to Tech Attacks or the Heat inflicted by the Invade action for each ally targeted, in any combination.<br>The bonus to Tech Attacks and/or Heat, but not the penalty on allied E-Defense and Systems saves, ends automatically if your Mech is ever Jammed or Impaired."
+            }
+        ],
+        "description": "<i>The KS-6 technical team realized that the vast majority of frontline combat mechs, especially in low-intensity conflicts, spent most combat time only using a small percentage of their theoretical processing power.</i>"
+    },
+    {
+        "id": "wz-cs-woodpecker-algorithms",
+        "name": "C-S “WOODPECKER” ALGORITHMS",
+        "type": "Tech",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "KS-6 RED YOKE",
+        "license_level": 3,
+        "actions": [
+            {
+                "name": "Overheat Sensors",
+                "activation": "Invade",
+                "detail": "Your target cannot make Tech Actions until the end of their next turn. On the turn after that, if they make a Tech Action, they take 3 Heat. This option may only be used once per enemy per scene."
+            },
+            {
+                "name": "Feedback Loop",
+                "activation": "Invade",
+                "detail": "Your target must pass a Systems save or it, plus one secondary target within Range 3, takes 1 AP Energy damage. The secondary target must then pass a Systems save or it, plus the original target, take another 1 AP Energy damage. The effect restarts and the original target must make another Systems save. Each time this effect requires the original target to make a Systems save, you may pick a new secondary target. This sequence of damage lasts until any one of the two targets passes their Systems save."
+            }
+        ],
+        "description": "<i>“Oh, shit! Turn it off, turn it off, turn it off! It’s gonna-!”</i>"
+    },
+    {
+        "id": "wz-collapsible-magazine",
+        "name": "COLLAPSIBLE MAGAZINE",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-8 BLACK AMBASSADOR",
+        "license_level": 1,
+        "effect": "Once per Scene, as a Full Action, you may grant one other Limited system or weapon on your Mech 1 extra charge, up to its maximum.<br> If this system is destroyed, roll 1d3. You gain that many charges to distribute among your Mech’s limited systems. This may not restore a system to more than its maximum charges.",
+        "description": "<i>“An empty cartridge box is baaaasically the same as spaced armour, right?”</i>",
+        "actions": [
+            { "name": "Collapse Magazines", "activation": "Full", "frequency": "1/scene", "detail": "Once per Scene, as a Full Action, you may grant one other Limited system or weapon on your Mech 1 extra charge, up to its maximum." }
+        ]
+    },
+    {
+        "id": "wz-ceramic-microcapacitor",
+        "name": "CERAMIC MICROCAPACITOR",
+        "type": "System",
+        "sp": 1,
+        "source": "WAZAL",
+        "license": "TR-8 BLACK AMBASSADOR",
+        "license_level": 1,
+        "effect": "At the start of each of your turns, choose one Limited system or weapon on your Mech and select either Energy or Heat. Until the end of your turn, any damage dealt by that system or weapon is increased by +1 of your initial choice of Heat or Energy damage. Each time you use a system or weapon which has been enhanced by this one to attempt to inflict damage, you gain 1 Heat.<br>If you have multiple of this system attached to your Mech, the damage bonus and self-heat it provides stacks. When this system is destroyed, you may select one enemy within Burst 3. They must pass a Hull save or take 2 Energy damage and 2 Heat.",
+        "description": "<i>SAFETY WARNING: Elevated clock speeds may cause concussive failure states. Protective eyewear recommended.</i>",
+        "synergies": [
+            {
+                "locations": ["active_effects"],
+                "detail": "At the start of each turn, choose one Limited system or weapon on your Mech and select either Energy or Heat. Until the end of your turn, any damage dealt by that system is increased by +1 of your initial choice of Heat or Energy damage. Each time you use a system which has been enhanced by this one, you gain 1 Heat.<br>If you have multiple of this system attached to your Mech, the damage bonus and self-heat it provides stacks.<br>When this system is destroyed, you may select one enemy within Burst 3. They must pass a Hull save or take 2 Energy damage and 2 Heat."
+            }
+        ]
+    },
+    {
+        "id": "wz-magnetic-arc-plating",
+        "name": "MAGNETIC ARC PLATING",
+        "type": "System",
+        "sp": 1,
+        "tags": [],
+        "source": "WAZAL",
+        "license": "TR-8 BLACK AMBASSADOR",
+        "license_level": 2,
+        "effect": "Choose one type of damage: you reduce all damage of that type by 1 until the end of your turn. <br>If you have multiple of this system attached to your Mech, the damage reduction they provide stacks.<br>When this system is destroyed, you gain Overshield 4 until the end of your next turn.",
+        "description": "<i>“At high enough amperages, the difference between force fields and electrically-activated reactive armour becomes purely academic.”</i>",
+        "synergies": [
+            {
+                "locations": ["active_effects"],
+                "detail": "Choose one type of damage: you reduce all damage of that type by 1 until the end of your turn.<br>If you have multiple of this system attached to your Mech, the damage reduction they provide stacks.<br>When this system is destroyed, you gain Overshield 4 until the end of your next turn."
+            }
+        ]
+    },
+    {
+        "id": "wz-vaporizer-engine",
+        "name": "VAPORIZER ENGINE",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_reaction" }],
+        "source": "WAZAL",
+        "license": "TR-8 BLACK AMBASSADOR",
+        "license_level": 3,
+        "effect": "Once per round, when you expend a charge from a Limited system or weapon, you may choose to take 1 irreducible Energy damage and 1 Heat to move up to your Speed as a Reaction, after resolving the effects of the Limited system. This movement ignores Reactions, but not Engagement.<br>When this system is destroyed, you may immediately Boost as a Reaction. You may Boost again as a Free Action on your next turn. This movement ignores Reactions, but not Engagement.</p>",
+        "description": "<i>“The Vaporizer is the tactical equivalent of detonating a hand grenade behind a moving car to make it move faster.”</i>"
+    },
+    {
+        "id": "wz-fence-drones",
+        "name": "FENCE DRONES",
+        "type": "Drone",
+        "sp": 2,
+        "source": "WAZAL",
+        "tags": [{ "id": "tg_unique" }],
+        "license": "TR-9 GREEN PRAISE",
+        "license_level": 1,
+        "deployables": [
+            {
+                "type": "Drone",
+                "name": "Fence Drone",
+                "size": 0.5,
+                "hp": 5,
+                "edef": 10,
+                "evasion": 10,
+                "detail": "As a Quick Action, deploy a laser fence drone that attaches to any object or surface within Sensors and line of sight. You may use this action twice in a turn. Each time you deploy any drone after the first, draw a line between it and all other Fence Drones on the field. You redraw these lines each time you move, redeploy or lose a Fence Drone.<br>Any enemy who ends their turn in a space along a line between two Fence Drones, or passes through such a space, takes 1 AP Energy damage. A character may only take a maximum of 5 hits from fences per round, and you may deploy a maximum of 4 Fence Drones in a scene at the same time."
+            }
+        ],
+        "description": "<i>“Oh, no, it’s not a literal fence. It’s not solid and coherent- unless you make the mistake of stepping between any of the posts.”</i>"
+    },
+    {
+        "id": "wz-heavy-drone-frames",
+        "name": "HEAVY DRONE FRAMES",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-9 GREEN PRAISE",
+        "license_level": 1,
+        "effect": "All Drones and Deployables this Mech creates gain 2 Armour and increase their Evasion by 1.",
+        "description": "The ubiquity of flash-printed drone weapons makes “disposable” support units the norm- but such platforms weren’t sufficiently robust to survive the environments the TR-9 can produce.",
+        "bonuses": [
+            { "id": "deployable_evasion", "val": 1 },
+            { "id": "deployable_armor", "val": 2 }
+        ],
+        "synergies": [{ "locations": ["drone", "deployable"], "system_type": ["drone, deployable"], "detail": "All Drones and Deployables this Mech creates gain 2 Armour and increase their Evasion by 1." }]
+    },
+    {
+        "id": "wz-beam-drones",
+        "name": "BEAM DRONES",
+        "type": "Drone",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-9 GREEN PRAISE",
+        "license_level": 2,
+        "deployables": [
+            {
+                "type": "Drone",
+                "name": "Beam Drone",
+                "size": 0.5,
+                "hp": 5,
+                "edef": 10,
+                "evasion": 10,
+                "recall": "Quick",
+                "redeploy": "Quick",
+                "detail": "This drone may be deployed to a free space within Sensors and line of sight as a Quick Action. At the end of each of your turns, as a Free Action, you may use each Beam Drone you currently have on the field to make an attack against any target in Range 6 and line of sight of the Drone. This attack gains a +1 bonus to hit, does 1 Energy damage, and has Knockback 3. <br>You may recall or redeploy the beam drone as a quick action. Until recalled or destroyed, it remains deployed until the end of the scene. You may deploy a maximum of 3 Beam Drones in a scene at the same time."
+            }
+        ],
+        "description": "<i>Continuous-beam chemical lasers are generally not suitable for anti-mech combat, as they cause excessive thermal blooming in their target.</i>"
+    },
+    {
+        "id": "wz-harmonic-inductor",
+        "name": "Harmonic Inductor",
+        "type": "Tech",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-9 GREEN PRAISE",
+        "license_level": 2,
+        "actions": [
+            {
+                "name": "OSCIL8.bat",
+                "activation": "Invade",
+                "detail": "Your target takes 2 Energy damage. All spaces they are currently occupying, plus one adjacent free space of your choice, become Difficult Terrain until the end of the scene."
+            },
+            { "name": "CAVIT8.bat", "activation": "Invade", "detail": "The next time your target would take damage due to a failed Dangerous Terrain check, they take an extra 5 Explosive damage." }
+        ],
+        "description": "<i>“All a mech is, really, is a giant tuning fork on legs.”</i>"
+    },
+    {
+        "id": "wz-mole-miner-turret",
+        "name": "MOLE MINER TURRET",
+        "type": "Deployable",
+        "sp": 1,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_limited", "val": 1 }],
+        "source": "WAZAL",
+        "license": "TR-9 GREEN PRAISE",
+        "license_level": 3,
+        "deployables": [
+            {
+                "type": "Deployable",
+                "name": "Mole Miner Turret",
+                "size": 1,
+                "hp": 10,
+                "edef": 10,
+                "evasion": 5,
+                "detail": "Expend a charge to deploy a Mole Miner Turret to a free, adjacent space, where it arms at the end of your turn. It does not obstruct movement, and all spaces within Burst 2 of it count as Difficult Terrain. So long as you have a Mole Miner Turret deployed, you gain the Subterrene Strike Reaction, which can be taken once per round for each deployed Mole Miner turret drone.",
+                "actions": [
+                    {
+                        "name": "Subterrene Strike",
+                        "activation": "Reaction",
+                        "frequency": "1/round",
+                        "trigger": "An enemy within Range 15 of one of your Mole Miner Turrets enters an area of Dangerous or Difficult Terrain.",
+                        "detail": "The target takes 4 Kinetic damage and must pass a Hull save or all spaces adjacent to them which are not Difficult or dangerous terrain become Difficult Terrain until the end of the Scene. You do not need to have line of sight to the target to trigger this Reaction."
+                    }
+                ]
+            }
+        ],
+        "description": "<i>“We can leap effortlessly between the stars, but so often ignore the ocean of earth and stone our weapons float upon.”</i>"
+    },
+    {
+        "id": "wz-seismic-microcharges",
+        "name": "SEISMIC MICROCHARGES",
+        "type": "Tech",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-9 GREEN PRAISE",
+        "license_level": 3,
+        "actions": [{ "activation": "Quick", "detail": "As a quick action, make all open spaces within Burst 1 of your Drones and Deployables Difficult Terrain until the end of the Scene." }],
+        "description": "<i>When detonated in the proper sequence, even tiny explosive charges can induce huge shifts in bedrock and soft terrain.</i>"
+    },
+    {
+        "id": "wz-shift-gears",
+        "name": "SHIFT GEARS",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-10 INDIGO DREAM",
+        "license_level": 1,
+        "effect": "Whenever you Brace or Stabilize, you may roll 1d6:<li>On a <b>5-6</b>, You and all adjacent allies count as being in Soft Cover until the end of your next turn.</li><li>On a <b>2-4</b>, You and all adjacent allies gain +1 armour until the end of your next turn. This effect can cause a mech to go above 4 Armour.</li><li>On a <b>1</b>, you take 1 AP Kinetic Damage and 2 Heat, after resolving the effects of the original action/reaction.",
+        "description": "<i>“Living here in Union/<br>Fighting MONISTS from afar/<br>You gotta find first gear/<br>in your giant robot car.”</i>",
+        "synergies": [
+            {
+                "locations": ["stabilize", "deployable"],
+                "detail": "Whenever you Brace or Stabilize, you may roll 1d6:<li>On a <b>5-6</b>, You and all adjacent allies count as being in Soft Cover until the end of your next turn.</li><li>On a <b>2-4</b>, You and all adjacent allies gain +1 armour until the end of your next turn.</li><li>On a <b>1</b>, you take 1 AP Kinetic Damage and 2 Heat, after resolving the effects of the original action/reaction.</li>"
+            }
+        ]
+    },
+    {
+        "id": "wz-road-warrior",
+        "name": "ROAD WARRIOR",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-10 INDIGO DREAM",
+        "license_level": 2,
+        "effect": "Gain the V8 Interceptor Reaction.",
+        "actions": [
+            {
+                "name": "V8 INTERCEPTOR",
+                "activation": "Reaction",
+                "frequency": "1/round",
+                "trigger": "An enemy within Burst 3 of your Mech makes an attack against an ally within Sensors.",
+                "detail": "You move to the closest space adjacent to the enemy, ignoring Engagement but not Reactions, and may immediately attempt to Ram them. If the Ram attempt succeeds, their attack fails."
+            }
+        ],
+        "description": "<i>The few TR-10 derivatives to hit the racing circuit gained a reputation for surprising bursts of speed, and spectacular crashes.</i>"
+    },
+    {
+        "id": "wz-torque-convertors",
+        "name": "TORQUE CONVERTORS",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-10 INDIGO DREAM",
+        "license_level": 2,
+        "effect": "When you successfully Ram a target, you deal 1 Explosive damage, plus bonus AP Kinetic damage equal to their Armour. You may then roll 1d6.<br>On a <b>5-6</b>, you may immediately Ram another target adjacent to you as a Free Action. You may trigger this ability a number of times equal to the number of valid targets, so long as you keep rolling 5 or 6.<br>On a <b>2-4</b>, you gain +2 Armour until the end of your next turn.<br>On a <b>1</b>, you take 2 Heat and become Immobilized until the end of your next turn.",
+        "description": "<i>“Damn the blackwash swarms! Full speed ahead!”</i>",
+        "synergies": [
+            {
+                "locations": ["ram"],
+                "detail": "When you successfully Ram a target, you deal 1 Explosive damage, plus bonus AP Kinetic damage equal to their Armour. You may then roll 1d6.<br>On a <b>5-6</b>, you may immediately Ram another target adjacent to you as a Free Action. You may trigger this ability a number of times equal to the number of valid targets, so long as you keep rolling 5 or 6.<br>On a <b>2-4</b>, you gain +2 Armour until the end of your next turn.<br>On a <b>1</b>, you take 2 Heat and become Immobilized until the end of your next turn."
+            }
+        ]
+    },
+    {
+        "id": "wz-stosstaktik",
+        "name": "STOSSTAKTIK",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-10 INDIGO DREAM",
+        "license_level": 3,
+        "effect": "When you Boost, you ignore Engagement and may move through, but not stop in, spaces occupied by other characters, dealing 2 AP Kinetic damage to them. You may only damage an enemy character once per turn with this ability.",
+        "synergies": [
+            {
+                "locations": ["boost"],
+                "detail": "When you Boost, you ignore Engagement and may move through, but not stop in, spaces occupied by other characters, dealing 2 AP Kinetic damage to them. You may only damage an enemy character once per turn with this ability."
+            }
+        ],
+        "description": "<i>One of the advantages of an all-analog frame is the absence of distracting and inconvenient collision-warning systems.</i>"
+    },
+    {
+        "id": "wz-spineless-construction",
+        "name": "SPINELESS CONSTRUCTION",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-11 JADE CLIPPER",
+        "license_level": 1,
+        "effect": "Once per round, when you Boost, you may pass through an enemy or enemies as if their spaces were unoccupied, ignoring Engagement and reactions. You cannot end this movement in the same space as an enemy.<br>Any enemies you pass through in this way must pass an Engineering save or be moved three spaces in the direction opposite to the one you moved in and fall Prone.",
+        "synergies": [
+            {
+                "locations": ["boost"],
+                "detail": "Once per round, when you Boost, you may pass through an enemy or enemies as if their spaces were unoccupied.<br>Any enemies you pass through in this way must pass an Engineering save or be moved three spaces in the direction opposite to the one you moved in and fall Prone."
+            }
+        ],
+        "description": "<i>Replacing major structural elements with a series of flexible members full of non-newtonian fluid enables even a heavy mech frame to bend, twist and move in unexpected ways.</i>"
+    },
+    {
+        "id": "wz-zischagge-plate",
+        "name": "Zischägge Plating",
+        "type": "Armor",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-11 JADE CLIPPER",
+        "license_level": 2,
+        "actions": [
+            {
+                "id": "wz-snap-shut",
+                "name": "Snap Shut",
+                "activation": "Reaction",
+                "frequency": "1/round",
+                "trigger": "An enemy successfully hits you with a melee attack.",
+                "detail": "The enemy must pass an Agility Save. If they fail, they become Immobilized and cannot use the attack they hit you with until the end of their next turn."
+            }
+        ],
+        "description": "<i>Overlapping scale-type armour blocks are a common feature on a huge range of frames, but the Zischägge uses microhydraulics to turn their joints and pivots into a weapon.</i>"
+    },
+    {
+        "id": "wz-countermeasure-analytics",
+        "name": "COUNTERMEASURE ANALYTICS",
+        "type": "System",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-11 JADE CLIPPER",
+        "license_level": 3,
+        "effect": "At the start of each round, pick a character within Burst 3 of your Mech. If they perform a Reaction before the start of your next turn, they must pass a Systems save or you gain an extra Reaction identical to theirs (if you can already perform this Reaction, this effect does not apply). You may copy any Reaction, even ones for which you do not have the prerequisite Talents, provided that the Reaction does not key off another ability or trait your Mech does not possess (for instance, you cannot copy the Valiant Aid Reaction from Exemplar 1, as it does not allow your mech to apply an Exemplar's Mark.)<br>You may reserve this copied Reaction for as long as you wish, but it is lost if you select a new target for this ability (and a new Reaction) or the scene ends.",
+        "description": "<i>The TR-11 team chose to devote much of the mech’s admittedly feeble processing power to a detailed and elaborate threat-analysis algorithm, capable of reliably mimicking enemy fire-evasion routines.</i>",
+        "synergies": [
+            {
+                "locations": ["active_effects"],
+                "detail": "At the start of each round, pick a character within Burst 3 of your Mech. If they perform a Reaction before the start of your next turn, they must pass a Systems save or you gain an extra Reaction identical to theirs (if you can already perform this Reaction, this effect does not apply). You may copy any Reaction, even ones for which you do not have the prerequisite Talents, provided that the Reaction does not key off another ability or trait your Mech does not possess (for instance, you cannot copy the Valiant Aid Reaction from Exemplar 1, as it does not allow your mech to apply an Exemplar's Mark.)<br>You may reserve this copied Reaction for as long as you wish, but it is lost if you select a new target for this ability (and a new Reaction) or the scene ends."
+            }
+        ]
+    },
+    {
+        "id": "wz-concussion-hydraulics",
+        "name": "Concussion Hydraulics",
+        "type": "System",
+        "sp": 1,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-11 JADE CLIPPER",
+        "license_level": 3,
+        "effect": "Whenever you terminate a Grapple, or are otherwise forced to terminate one by an outside effect, you, and the target you are grappling, move two spaces in opposite directions ignoring engagement and reactions. If this would cause your target to move into an occupied space, it must pass an Agility save or fall Prone and take 3 Kinetic Damage.",
+        "description": "<i>Reasoning that a held or grappled enemy frame is in and of itself an improvised weapon, the TR-11 was fitted with explosively-accelerated hydraulic rams enabling it to throw targets with surprising force.</i>",
+        "synergies": [
+            {
+                "locations": ["grapple"],
+                "detail": "Whenever you terminate a Grapple, or are otherwise forced to terminate one by an outside effect, you, and the target you are grappling, move two spaces in opposite directions ignoring engagement and reactions. If this would cause your target to move into an occupied space, it must pass an Agility save or fall Prone and take 3 Kinetic Damage."
+            }
+        ]
+    },
+    {
+        "id": "wz-ablative-teleporter",
+        "name": "ABLATIVE TELEPORTER",
+        "type": "System",
+        "sp": 3,
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_limited", "val": 2 }, { "id": "tg_heat_self", "val": 2 }],
+        "source": "WAZAL",
+        "license": "TR-12 YELLOW HYPOTHESIS",
+        "license_level": 1,
+        "actions": [
+            {
+                "activation": "Quick",
+                "detail": "As a quick action, instead of making your Move action on this turn, you may spend one charge from this System to teleport a number of spaces equal to your Speed plus your Grit.<br>All characters within Burst 1 of your arrival position must pass an Engineering check or become Impaired until the end of their next turn.<br>You cannot Boost on the same turn where you use this ability, and cannot use this ability two turns in a row."
+            }
+        ],
+        "description": "<i>Wa.Zal’s Applied Paratech Working Group achieved limited success in the field of combat teleportation. While the TR-12’s blink-fold system was reliable, its gargantuan power consumption, heat output and tendency to explosively remove the outer layer of the mech’s hull proved to be somewhat inconvenient.</i>"
+    },
+    {
+        "id": "wz-ideal-romantic-scrapcode",
+        "name": "IDEAL/ROMANTIC SCRAPCODE",
+        "type": "Tech",
+        "sp": 2,
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-12 YELLOW HYPOTHESIS",
+        "license_level": 2,
+        "actions": [
+            {
+                "name": "MONAD.exe",
+                "activation": "Invade",
+                "detail": "Roll 1d3:<li><b>On a 1:</b> The next time the target makes an attack they must choose to either take a -4 penalty to hit or 3 Heat.</li><li><b>On a 2:</b> The next time the target moves, they must choose to either halve their speed or take 3 Heat.</li><li><b>On a 3:</b> The next time the target activates a Protocol or a Reaction, they take 4 Heat."
+            },
+            {
+                "name": "SPOOK.exe",
+                "activation": "Invade",
+                "detail": "Roll 1d3:<li><b>On a 1:</b> The next time the target takes damage from you, they also gain 2 Heat.</li><li><b>On a 2:</b> The next time the target gains a Condition, they also gain 2 Heat.</li><li><b>On a 3:</b> When the target is destroyed, or the next time they take Structure damage, all allies within Burst 2 clear 4 Heat and all enemies within Burst 2 gain 4 Heat.</li>"
+            }
+        ],
+        "description": "<i>“All those failed NHP algorithms had to go somewhere.”</i>"
+    },
+    {
+        "id": "wz-svejk",
+        "name": "SVEJK-CLASS NHP",
+        "source": "WAZAL",
+        "license": "TR-12 YELLOW HYPOTHESIS",
+        "license_level": 3,
+        "effect": "Your Mech gains the AI tag and the Demented at Sunset Reaction.<br>When this NHP would become unshackled, roll 1d6: on a 4+, the NHP reveals that it has secretly been manipulating events behind the scenes this entire time, and that its slow-witted personality was only a clever ruse. The GM may use this to immediately deploy reserves of their choice for both the player and their enemies.<br>The SVEJK's sudden intelligence lasts for as long as the GM deems plot-appropriate; this NHP is exactly as idiotic or as brilliant as the story demands.</p>",
+        "type": "Tech",
+        "sp": 3,
+        "description": "<i>“We are so obsessed with the creation of brilliant intelligence that we sometimes forget that unintelligence has a brilliance all of its own.”</i>",
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_ai" }],
+        "actions": [
+            {
+                "name": "Demented at Sunset",
+                "activation": "Reaction",
+                "frequency": "1/round",
+                "trigger": "Your mech would take damage, Heat, or negative conditions/status effects as a result of an enemy attack or Tech Attack.",
+                "detail": "Your mech is knocked Prone but you take no damage, heat or other enemy imposed conditions/status effects. Your mech loses the AI tag from all sources until the end of your next turn."
+            }
+        ]
+    },
+    {
+		"__comment__": "As of CompCon v2, integrated systems are not fully supported. This is here for ease of updating when CompCon v3 releases. It should work as is, but no promises on that.",
+        "id": "wz-golden-egg-subaltern-printer",
+        "name": "GOLDEN EGG SUBALTERN PRINTER",
+        "type": "Drone",
+        "sp": 0,
+        "tags": [{ "id": "tg_unique" },{ "id": "tg_heat_self", "val": 2 }],
+        "license": "",
+        "license_level": 2,
+        "actions": [					
+			{
+				"name": "Designate Target",
+				"activation": "Quick",
+				"heat_cost": 0,
+				"type": "Tech",
+				"detail": "Choose a target within sensors. Until the beginning of your next turn, your GOSLINGs will (if possible) attack said target instead of attacking the nearest hostile character."
+			},
+			{
+				"name": "Marching Orders",
+				"activation": "Quick",
+				"heat_cost": 0,
+				"type": "Tech",
+				"detail": "Each of your GOSLINGs moves up to four spaces in any direction."
+			}			
+		],
+        "deployables": [
+            {                
+				"type": "Drone",
+                "name": "GOSLING Combat Subaltern",
+                "activation": "Quick",
+                "size": 0.5,
+                "hp": 1,
+                "edef": 10,
+                "evasion": 10,
+                "detail": "Deploy a GOSLING Combat Subaltern in a free space adjacent to your mech. At the end of your turn, all deployed GOSLINGs attack their nearest hostile character within line of sight. They attack at range 10, +GRIT, and deal 4 Kinetic damage on a hit. GOSLINGs cannot be recalled and expire at the end of the scene. You may have any number of GOSLINGs deployed at once.",
+				"actions":[
+				]
+            }
+        ],
+        "description": "<i>“They don’t talk back, they don’t complain, they don’t vomit all over the inside of my nice clean personnel compartment. Christ the Buddha, how did I ever live without these?”</i>"
+    }
+]

@@ -1,0 +1,131 @@
+[
+    {
+       "id":"PPMC_cb_Baleyg_Occular_Implant",
+       "name":"Baleyg Occular Implant",
+       "source":"PPMC",
+       "effect":"One of your pilot's eyes is replaced with a powerful microcomputer. Although the pilot no longer has binocular vision, you may Scan or Lock On to a target as a Protocol any number of times equal to half of your Grit/mission.",
+       "description":"\"Call us archaic if you will, but we believe that nothing should be without cost, knowledge most of all. So, let's see how long you can stand the burn of an unventilated microcomputer in your skull\"."
+    },
+    {
+       "id":"PPMC_cb_Advanced_Mechanized_Chasis_Squad_Training",
+       "name":"Advance Mechanized Chasis Squad Training",
+       "source":"PPMC",
+       "effect":"Gain Access to the A Leg Up Reaction.",
+       "description":"\"Hoptanti, how can you and your little axes hope to deal with those who can fly so high above you?\"</em></p><p><em>\"By not being alone\"",
+       "actions":[
+          {
+             "name":"A Leg Up",
+             "activation":"reaction",
+             "frequency":"1/round",
+             "trigger":"A willing, and ungrappled allied character of the same size or smaller becomes adjacent to you.",
+             "detail":"You may throw the triggering character 5 spaces in any direction provided it is in a straight line ignoring restrictions on lifting or dragging. This movement counts as jumping but does not trigger engagement or reactions. Your targeted ally character cannot take fall damage as a part of this movement unless they wish to do so."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_cb_pain_is_power",
+       "name":"Pain Is Power",
+       "source":"PPMC",
+       "effect":"Gain an Overrule Die, a d20 starting at 5. Whenever you take damage from an enemy, tick up the Overrule Die by the amount of damage incurred after reductions. When the die reaches 20 you may expend all of its charges as a Free Action or as a Reaction to gaining a condition, resetting it to 5 and clearing one condition from yourself so long as it wasn’t imposed by your talents, systems, or weapons. The charges within the Overrule Die remain between scenes but are reset on a Full Repair.",
+       "description":"\"It's a little volatile, but by interweaving specialized pressure plates beneath a frame's armor we could use the kinetic energy created following hits on plate to power secondary, repair-oriented processes. Although knowing you, you'll just ask me to turn this into something that lets our pilots fight longer anyway.\"",
+       "counters":[
+          {
+             "id":"counter_overrule_die",
+             "name":"Overule Die",
+             "default_value":5,
+             "min":5,
+             "max":20
+          }
+       ]
+    },
+    {
+       "id":"PPMC_cb_disposable_heat_sinks",
+       "name":"Disposable Heat Sinks",
+       "source":"PPMC",
+       "effect":"1/round whenever you would exceed your heat cap, you may instead convert any heat in excess of your heat cap to irreducible Kinetic damage and prevent your frame from taking stress damage.",
+       "description": ""
+    },
+    {
+       "id":"PPMC_cb_blinkspace_arsenal",
+       "name":"Blinkspace Arsenal",
+       "source":"PPMC",
+       "effect":"You gain access to a Flex and a Heavy mount. Weapons attached to these bonus mounts may not be used to make attacks in any way (including through reactions), are not valid targets for system trauma, do not interact with any frame traits or systems other than modifications, and you may not mount duplicates of Heavy weapons. Upon the destruction of one of your non-integrated weapons, you may swap it out for one of those mounted onto the mounts granted by this Core Bonus. This swap observes weapon mount rules and cannot be used to attach weapons to mounts that cannot accommodate them (e.g., attaching aux/aux on a main mount or a Heavy on a flex mount). If a mounted superheavy weapon is destroyed, you may swap out two weapons instead of one when using this Core Bonus. Additionally, when resting you may freely swap weapons between these bonus mounts and your regular ones.",
+       "description":"A product of Minleath \"appropriation\" and Conrubo R&D, the BlinkSpace arsenal is a two-way blink beacon able to ferry replacement weaponry to and from a mechanised chassis."
+    },
+    {
+       "id":"PPMC_cb_expeanded_sensory_suite",
+       "name":"Expanded Sensory Suite",
+       "source":"PPMC",
+       "effect":"1/round, when you are targeted by an attack you may choose whether it must match or exceed your evasion or e-defence to hit. Attacks impacted in this way are made with +1 Difficulty.",
+       "description":"\"I am not going to teach you how to see, for your eyes may be deceived. I will teach you to notice the displacement air and chaff that shrouds those invisible to the naked eye like a second skin, to hear the footfalls of those that think themselves imperceptible, to perceive the subtle shift of stone and cover that betrays those cowering behind it <br> I will teach you to feel the world anew\"."
+    },
+    {
+       "id":"azai_dncftr_coils",
+       "name":"DNCFTr Coils",
+       "source":"AZAI",
+       "effect":"Your Improvised Attacks gain the Rhythm tag.<br></br>When the Beat die is <strong>odd</strong>, once per round you may make an Improvised Attack as a Quick Action, and it gains Knockback 1. When the Beat Die is <strong>even</strong>, your Improvised Attacks do +3 bonus Energy damage.",
+       "description":"By using mood effectors to subtly tweak and respond to a pilot's natural instinctive reactions, the Directed Neural Control and Feedback Transmitter Coil allows even the largest and most ungainly Mechs to move with surprising grace."
+    },
+    {
+       "id":"azai_phononic_gain_nhancers",
+       "name":"Phononic Gain Enhancers",
+       "source":"AZAI",
+       "effect":"You gain a Crescendo Die, a d20 which begins at 1. Each time you or an ally within Range 50 destroys an enemy, increase it by 1. Each time you or an ally roll an unmodified (natural) 20 on any check or save, whether or not the squad is in combat, increase it by 2. Once per mission, when the Crescendo Die reaches 20, reset it to 1 and immediately perform the “Song that Saves the World” reaction, regardless of whether or not you are in combat. Your Crescendo Die resets to 1 at the beginning of each mission.",
+       "description":"Though the science is still poorly understood, at high enough energy levels phononic energized plasmas can have unusual and frankly uncanny effects on the fabric of space and time.",
+       "counters":[
+          {
+             "id":"aza_crescendo_die",
+             "name":"Crescendo Die",
+             "default_value":1,
+             "min":1,
+             "max":20
+          }
+       ],
+       "actions":[
+          {
+             "name":"Song That Saves the World",
+             "activation":"Reaction",
+             "trigger":"Your Crescendo Die hits 20.",
+             "detail":"Your mech and the mechs of all of your allies in the Squad are immediately restored to full HP and may choose to clear all Heat if they have any. Every character in the party has a sudden revelation about a new or unexpected way to overcome or resolve their current greatest obstacle in life."
+          }
+       ]
+    },
+    {
+       "id":"azai_entourage",
+       "name":"Entourage",
+       "source":"AZAI",
+       "effect":"Your Mech gains the Entourage Nexus Integrated Weapon.",
+       "description":"No Apsara mech goes into combat without being accompanied by a swarm of camera, speaker, special-effects and choreography-coordination drones which help them look their best on the stage, battlefield or both.",
+       "integrated":[
+          "cb_entourage_nexus"
+       ]
+    },
+    {
+       "id":"azai_dancing_queen",
+       "name":"Dancing Queen",
+       "source":"AZAI",
+       "effect":"Gain access to the Dancing Queen Protocol.",
+       "description":"“It's all about realizing that every manufacturer uses different balance algorithms for their frame's movement; so, for instance, if you can swing off an IPS-N frame hard enough here, and shift your weight juuuust… so, yeah, the frame's own systems will try to right it and boom, plunk you down just like that. Looks really fancy, too.”",
+       "actions":[
+          {
+             "name":"Dancing Queen",
+             "activation":"Protocol",
+             "detail":"1/Round you immediately switch places with an adjacent allied or enemy mech, drone or deployable, provided there is enough room to do so. This does not count as movement or trigger Reactions."
+          }
+       ]
+    },
+    {
+       "id":"azai_burning_soul_of_a_musician",
+       "name":"Burning Soul of a Musician",
+       "source":"AZAI",
+       "effect":"Once per round, when you Bolster an ally, your Mech gains the same effects as the Bolster until the end of your next turn.",
+       "description":"Every Apsara pilot, great or small, has their core of dedicated fans, who will cheer them on until the very end. Mood effector technology means that this willingness to cheer is, in fact, a harvestable resource, which can be fed into the pilot's psychic matrix to further enhance their engagement with the crowd."
+    },
+    {
+       "id":"azai_swan_song",
+       "name":"Swan Song",
+       "source":"AZAI",
+       "effect":"Increase your Save Target by +1. You gain a stacking +1 bonus to your Save Target for each point of Structure damage or reactor Stress your mech has taken, whichever is higher. Your Save Target cannot be raised higher than 18 by this ability. This bonus is lost as your repair Structure or Stress.",
+       "description":"One of the most peculiar quirks of the Mood Effector system is its harmonic resonance with negative emotions; savvy performers use this to their advantage, able to derive the most power from their mechs when the situation is the most desperate."
+    }
+]

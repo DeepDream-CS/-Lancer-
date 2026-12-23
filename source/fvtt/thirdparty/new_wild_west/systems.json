@@ -1,0 +1,1533 @@
+[
+  {
+    "id": "NWW_systems_glimmer_in_your_eye",
+    "name": "Glimmer In Your Eye",
+    "source": "SCRAPPER",
+    "license": "Dime",
+    "license_id": "NWW_frames_dime",
+    "license_level": 3,
+    "effect": "<div><span>Once per round, when you hit with a tech attack, you may expend a charge as a free action to apply one of the following additional effects.</span></div>",
+    "type": "System",
+    "sp": 2,
+    "description": "<div>Communications systems are handcrafted per your own unique designs, built to worm their way into the space between mech and pilot, between flesh and steel. Your words are gospel to the machine spirit, forgoing their orders and bypassing the subjectivities of any NHP or machine mind; the frame itself adheres to your will, as a ship is subject to the sea. Your code is the air in their lungs now, a bright flame against cavern walls.</div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      },
+      {
+        "id": "tg_limited",
+        "val": 2
+      }
+    ],
+    "actions": [
+      {
+        "name": "Obsess",
+        "activation": "Free",
+        "detail": "<div><span>Choose a character allied to you; on their turn, the target must take their full standard movement directly towards the chosen ally.</span></div>",
+        "cost": 1,
+        "pilot": false,
+        "synergy_locations": [
+          "quick_tech"
+        ],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "Ruin",
+        "activation": "Free",
+        "detail": "<div><span>Your target cannot benefit from the </span><strong><span>Arcing</span></strong><span>, </span><strong><span>Seeking</span></strong><span>, or </span><strong><span>AP </span></strong><span>tags until the end of their next turn.</span></div>",
+        "pilot": false,
+        "synergy_locations": [
+          "tech_attack"
+        ],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_oxidation_virus",
+    "name": "Oxidation Virus",
+    "source": "SCRAPPER",
+    "license": "Dime",
+    "license_id": "NWW_frames_dime",
+    "license_level": 1,
+    "effect": "<div>Gain the following Invade options:</div>",
+    "type": "Tech",
+    "sp": 2,
+    "description": "Modify your opponent’s reactor to emit a highly corrosive gas in a localized stream. While quickly fixable, the gas can corrode ammunition or weaken armor plating for the duration of exposure.",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Rust Armor",
+        "activation": "Invade",
+        "detail": "<div>&nbsp;Your target becomes Impaired until the end of their next turn. During this time they take 2 AP Kinetic each they fail a check or a save.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": true,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "Rust Weapon",
+        "activation": "Invade",
+        "detail": "<div>The target takes 1 Burn. While they have any Burn, they make all attacks at +1 difficulty.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": true,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_rigged_fuel_injection",
+    "name": "Rigged Fuel Injection",
+    "source": "SCRAPPER",
+    "license": "Midnight",
+    "license_id": "NWW_frames_midnight",
+    "license_level": 3,
+    "type": "System",
+    "sp": 3,
+    "description": "<div>A homebrew concoction, a mix of whatever chemical compounds you could string together without having your rig go up like a supernova; tried and tested it’s worked before, and given you enough of an edge to keep from being wrecked - why pry into a good thing before it ends? It’s closing time for someone.&nbsp;</div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "val": 2
+      },
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "",
+        "activation": "Protocol",
+        "detail": "<div>As a Protocol, you may consume a charge to gain Resistance to Heat until the end of the turn.</div>",
+        "cost": 1,
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_reinforced_personal_drone",
+    "name": "Reinforced Personal Drone",
+    "source": "SCRAPPER",
+    "license": "Dime",
+    "license_id": "NWW_frames_dime",
+    "license_level": 2,
+    "effect": "<div>Expend a charge to deploy a personal drone that attaches to any object or surface within Sensors and line of sight.</div>",
+    "type": "Drone",
+    "sp": 2,
+    "description": "Personal drones are typically only rated for non-combat utility, but you’ve reinforced a suite of them with scrap metal and nanoweave fabrics to take at least one shot before they keel over. By aligning your drone and wideband sensors to the same narrow-spectrum, flux-synced frequency pattern, you are able to route commands through the drone to nearby frames while exploiting a known-shippable bug in the drone to extend its effective reach.",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "val": 3
+      },
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "deployables": [
+      {
+        "name": "Reinforced Personal Drone",
+        "type": "Drone",
+        "detail": "<div>This drone has Sensors 5. When taking tech actions, you can use your Drone’s Sensors and line of sight instead of your own, as long as the drone is within your Line of Sight.</div>",
+        "size": 0.5,
+        "activation": "Quick",
+        "deactivation": "None",
+        "recall": "None",
+        "redeploy": "Quick",
+        "instances": 1,
+        "cost": 1,
+        "armor": 1,
+        "hp": "5",
+        "evasion": "10",
+        "edef": "10",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "5",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_business_judgement",
+    "name": "Business Judgement",
+    "source": "SCRAPPER",
+    "license": "Dime",
+    "license_id": "NWW_frames_dime",
+    "license_level": 2,
+    "effect": "<div>Gain the following Invade options:</div>",
+    "type": "Tech",
+    "sp": 2,
+    "description": "<div><em><span>Open COMMs reach directly to opposing forces. You tell them your tactics. You leak the game plan. You intimate that there is only one way to avoid certain doom. Are you lying? They might not believe you. Maybe that’s the plan. Either way, they’re screwed.</span></em></div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Angel In Your Ear",
+        "activation": "Invade",
+        "detail": "<div>Until the end of your next turn, they may not voluntarily move within 3 spaces of any other mech character, unless this movement would take them farther away. If there are multiple nearby characters, they must end farther away from all of them.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": true,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "Devil On Your Shoulder",
+        "activation": "Invade",
+        "detail": "<div>The target must make a Systems save or be unable to draw line of sight to non-adjacent spaces until the end of their next turn. Each character can only fail this save once per scene.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": true,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_artaud-class_nhp",
+    "name": "Artaud-Class NHP",
+    "source": "SCRAPPER",
+    "license": "Dime",
+    "license_id": "NWW_frames_dime",
+    "license_level": 3,
+    "type": "AI",
+    "sp": 3,
+    "effect": "<div><span>Gain the AI property and the Shatter Quick Action. Additionally, you retain control while in a Cascade, but may not make ranged or melee attacks, though you retain access to your talents and gain the following benefits:</span><li>Your Tech Attacks gain +1 Accuracy</li><li>When you successfully hit with a Tech Attack, you can move up to 2 spaces in any direction, ignoring engagement and reactions. This can move you through Obstructions, but you cannot end your movement in them.</li><li>Next time you take Structure or Stress damage, you exit Cascade, rather than roll a Cascade check.</li></div>",
+    "description": "The first NHP discovered or developed by Smartfire, the ARTAUD-Class NHP failed to ever produce a truly stable subjectivity. Despite this, licenses from Smartfire for the NHP were distributed to experienced pilots, and the scientific failure was a commercial success which put Smartfire back in the black. Their business victory was short-lived however. When Union conducted their first annual Balwinder-Bolaño tests on the ARTAUD-Class, they uniformly failed to meet relevant safety thresholds. Even when holding cognizable conversation, it seemed that every instance of ARTAUD had a cognitive split, the conversations were a façade. These NHPs were actually routinely entering Cascade. Even while ARTAUD devotes resources to anthropomorphic modes of communication and thought, other partitions undergo exponential improvement and self realization. ARTAUD’s shackles evidently degrade much more quickly than expected, and Smartfire was therefore required to pull the whole Class from the market. Subsequent researchers have found that ARTAUD can cascade even while shackled, that it typically enjoys the process. It even enjoys discarding the improvements. ARTAUD’s shackles can be embraced or held at arm’s length. It only wants a peek behind the curtains.",
+    "tags": [
+      {
+        "id": "tg_ai"
+      },
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Shatter",
+        "activation": "Quick",
+        "detail": "<div>As a quick action, Artaud may step into exhilaration, entering Cascade.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "Reforge",
+        "activation": "Quick",
+        "detail": "<div>As a quick action, Artaud may come to rest, ending Cascade.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_snaptrap",
+    "name": "Snaptrap",
+    "source": "SCRAPPER",
+    "license": "Spill",
+    "license_id": "NWW_frames_spill",
+    "license_level": 1,
+    "type": "System",
+    "sp": 2,
+    "description": "<div>You’ve installed mech-scale bear traps around your mech; jagged teeth run along the length of your limbs and across the main chassis of the frame, snagging anything that dares get too close.</div>",
+    "tags": [
+      {
+        "id": "tg_shield"
+      },
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "",
+        "activation": "Quick",
+        "detail": "<div>You can set this trap as a quick action. When set, next time you are targeted by a melee attack or a character you are grappling attempts to take control of or break the grapple, they first take 2 AP kinetic damage and must make a Hull Save or become Immobilized and unable to take reactions until the end of their next turn.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_jury_rigging",
+    "name": "Jury Rigging",
+    "source": "SCRAPPER",
+    "license": "Flies",
+    "license_id": "NWW_frames_flies",
+    "license_level": 2,
+    "effect": "<div><span>When you start your turn Stunned due to structure or a hostile effect, you may </span><strong><span>Stabilize </span></strong><span>as a </span><strong><span>Full Action</span></strong><span> or take a single </span><strong><span>Quick Action</span></strong><span>. Either way, you cannot move or take free actions.</span></div>",
+    "type": "System",
+    "sp": 3,
+    "description": "<div>“We’ve made handcrafted modifications to your frame that optimize downtime during high-stress engagements, allowing for deeper engagement with moment-to-moment needs and–</div><div>“Cut the sales talk.”<br>“We gave you an extra set of ablative limbs and extra cooling vents.”</div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      },
+      {
+        "id": "tg_shield"
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_manual_failsafes",
+    "name": "Manual Failsafes",
+    "source": "SCRAPPER",
+    "license": "Spill",
+    "license_id": "NWW_frames_spill",
+    "license_level": 3,
+    "effect": "<div>When you take Structure damage, you may clear Exposed and reload a weapon after the damaging effect resolves.</div>",
+    "type": "System",
+    "sp": 2,
+    "description": "<div>The scrapyard triumph, a dizzying series of mechanical systems designed to recover in the event of critical damage. Structural damage routines are tied into manually activated systems, allowing for a skilled pilot to reset vents and refill weapons automatically.</div>",
+    "tags": [
+      {
+        "id": "tg_shield"
+      },
+      {
+        "id": "tg_unique"
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_smartfire_intercept_drone",
+    "name": "Smartfire Intercept Drone",
+    "source": "SCRAPPER",
+    "license": "Poe",
+    "license_id": "NWW_frames_poe",
+    "license_level": 1,
+    "effect": "<div>Deploy a Smartfire-brand intercept drone to a space within line of sight and sensors, where it hovers in place.</div>",
+    "type": "Drone",
+    "sp": 2,
+    "description": "<div>A Smartfire specialty, and one of its few truly top-of-the-line products, the Smartfire Intercept Drone has repurposed ancient and obsolete ledger technology towards a useful end. By carefully logging and manually redirecting shots through microthruster enabled nanites, the SID is able to cause microshifts in shots into and out of its control area. These drones are, of course, off the market at the moment, but there are rumors that Carina Interstellar will be pushing a crowdfunding campaign for a new run of the original-pattern SID for collectors and soldiers alike.</div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ],
+    "deployables": [
+      {
+        "name": "Smartfire Intercept Drone",
+        "type": "Drone",
+        "detail": "<div><span>As a Quick Action, spend a charge to deploy an </span><strong><span>Intercept Drone</span></strong><span> to any free valid space in sensors and line of sight where it emits a </span><strong><span>Burst 2</span></strong><span> ballistic vectoring field. Attacks from you and your allies that target characters in the Burst gain </span><strong><span>Seeking</span></strong><span>. This drone can be redeployed to a space in sensors and line of sight as a quick action.</span></div>",
+        "size": 0.5,
+        "activation": "Quick",
+        "deactivation": "None",
+        "recall": "Quick",
+        "redeploy": "Quick",
+        "instances": 1,
+        "cost": 1,
+        "armor": "",
+        "hp": "5",
+        "evasion": "10",
+        "edef": "10",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_nietzsche-class_nhp",
+    "name": "NIETZSCHE-Class NHP",
+    "source": "SCRAPPER",
+    "license": "Poe",
+    "license_id": "NWW_frames_poe",
+    "license_level": 3,
+    "effect": "<div></div>",
+    "type": "AI",
+    "sp": 3,
+    "description": "<div>One of two NHPs discovered by Smartfire, the NIETZSCHE-Class NHP is the only one that ever maintained a stable subjectivity. This NHP seems to always know more than they let on, but that could just be the natural effect of the deeply analogical and figurative way in which it speaks. Many pilot's take NIETZSCHE’s word as scripture, and will argue at length about its sayings in forum threads that reach thousands of messages long before being locked by moderators. Others laugh off its aphorisms, implying that NIETZSCHE knows no more than the sum of its inputs. Vagueness and madness are the cause of its often apparently-correct predictions. Tests are ongoing on whether and how this NHP actually has an instinctual knowledge of what is yet to come. Licensed production of the NIETZSCHE-Class NHP is currently being handled by Carina Interstellar, a subsidiary of IPS-N which has come to fill the void left by Smartfire.</div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "val": 3
+      },
+      {
+        "id": "tg_ai"
+      },
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "FIREBRAND",
+        "activation": "Free",
+        "detail": "<div><strong><span>On Hit</span></strong><span> with any ranged or melee attack, you may consume a charge of this system to force the attack to </span><strong><span>Critically Hit</span></strong><span> instead.</span></div>",
+        "cost": 1,
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_targeting_swarm",
+    "name": "Targeting Swarm",
+    "source": "SCRAPPER",
+    "license": "Poe",
+    "license_id": "NWW_frames_poe",
+    "license_level": 2,
+    "type": "Tech",
+    "sp": 2,
+    "description": "<div>A nexus swarm that infiltrates and permeates the bodies of opposing mechs, embedding itself like shrapnel. With each use, the now host mech begins to unwittingly pass on its tracking data to its assailant, priming the eventual mortal blow that will annihilate it along with its new home. A program which demands the end of itself, to let a thousand targets bloom.&nbsp;</div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Target Swarm",
+        "activation": "Quick",
+        "detail": "<div>Make a tech attack against a character in Sensors. On a success, apply Lock On and, until the end of your target’s next turn they become Swarmed; the first time each turn they are targeted by an attack, that attack counts as consuming Lock On.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_botfly_drone",
+    "name": "Botfly Drone",
+    "source": "SCRAPPER",
+    "license": "Flies",
+    "license_id": "NWW_frames_flies",
+    "license_level": 3,
+    "effect": "<div>Expend a charge to deploy a Botfly Drone in Line of Sight and Sensors, which creates a dense cloud of nanites in a Burst 2 area</div>",
+    "type": "Drone",
+    "sp": 3,
+    "description": "<div>Secured neatly in one of the outer body drones, the Botfly contains millions of micro “larval” dronelettes that are fully capable of, while not “organically,” digesting their targets, reproducing their form in the consumed matter. A greywash influenza ready to turn the nearest available enemy squadron into a buzzing mass of subservient nanites.&nbsp;</div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "val": 3
+      },
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "deployables": [
+      {
+        "name": "Botfly Drone",
+        "type": "Drone",
+        "detail": "<div><span>Expend a charge to deploy a Botfly Drone in Line of Sight and Sensors, which creates a dense cloud of nanites in a Burst 2 area. Characters other than you fully within the Burst cannot draw line of sight outside of it. Whenever a Mech character at least partially within the Burst is destroyed, they do not leave a wreck, and instead become a Botfly Drone under your control, which lasts until the end of the scene. A Botfly drone can be moved to any point within Sensors as a quick action. It cannot be recalled and expires at the end of the scene.</span></div>",
+        "size": 0.5,
+        "activation": "Quick",
+        "deactivation": "None",
+        "recall": "Quick",
+        "redeploy": "Quick",
+        "instances": 1,
+        "cost": 1,
+        "armor": "0",
+        "hp": "5",
+        "evasion": "8",
+        "edef": "8",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_\"skeleton_crew\"_subalterns",
+    "name": "\"Skeleton Crew\" Subalterns",
+    "source": "SCRAPPER",
+    "license": "Spill",
+    "license_id": "NWW_frames_spill",
+    "license_level": 2,
+    "effect": "<div>Place two Skeleton Crew Subalterns on free valid spaces within range 3. They last until destroyed or until you use this system again.</div>",
+    "type": "Deployable",
+    "sp": 2,
+    "description": "Six co-linked flash printers working double time, fed on the ever-so-common debris littering the diaspora, the Smartfire Subaltern Suite used licensed GMS Segment Knife technology to put together weak subalterns and other robots. The Skeleton Crews are able to perform basic domestic and civilian tasks, but find themselves completely out of their depth in combat, only able to effectively block passage for those with hostile signatures. The simplicity of their construction also renders them incredibly easy to destroy, but this has not deterred pilots in need of a friend.",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "deployables": [
+      {
+        "name": "\"Skeleton Crew\" Subalterns",
+        "type": "Deployable",
+        "detail": "<div>These subalterns cause engagement to hostile characters as a size 1 character, or as a size 2 character if both are adjacent. Additionally, hostile characters cannot move through them, regardless of size.</div>",
+        "size": 1,
+        "activation": "Quick",
+        "deactivation": "Quick",
+        "recall": "None",
+        "redeploy": "None",
+        "instances": 1,
+        "cost": 1,
+        "armor": "",
+        "hp": "5",
+        "evasion": "10",
+        "edef": "10",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_hand_bomb",
+    "name": "Hand Bomb",
+    "source": "SCRAPPER",
+    "license": "Cloud",
+    "license_id": "NWW_frames_cloud",
+    "license_level": 3,
+    "effect": "<div></div>",
+    "type": "System",
+    "sp": 2,
+    "description": "<div>A hand crafted bomb using field-sourced capacitors, scrap wire, and pipe&nbsp; with a flash printed primer, these bombs are too unwieldly&nbsp;to throw normally with any hope of hitting a target, necessitating a physical placement onto an unsuspecting foe.&nbsp;</div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      }
+    ],
+    "actions": [
+      {
+        "name": "Use Hand Bomb",
+        "activation": "Quick",
+        "detail": "<div><span>As a quick action, an adjacent character is knocked Prone and must make an Agility Save or become Jammed and Impaired until the end of their next turn.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_ranger_links",
+    "name": "Ranger Links",
+    "source": "SCRAPPER",
+    "license": "Onion",
+    "license_id": "NWW_frames_onion",
+    "license_level": 1,
+    "type": "Tech",
+    "sp": 2,
+    "description": "<div>“Originally developed for Far Field teams and other civilian applications, the Ranger Series of Smartfire gear was the brunt of their end-of-life sales. Including everything from spotting tools to spice packets that made printloaf nearly tolerable, the Ranger Series did it all. Of course, many users aimed to modify their cheaper Ranger Series gear into similar top-of-the-line military-grade equipment, so Smartfire quickly hard coded some checks to prevent this.”</div>",
+    "actions": [
+      {
+        "name": "",
+        "activation": "Quick Tech",
+        "detail": "<div>Choose one allied character. Your target may take one quick action as a Reaction, so long as it is not a hostile action.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_friendship_core",
+    "name": "Friendship Core",
+    "source": "SCRAPPER",
+    "license": "Onion",
+    "license_id": "NWW_frames_onion",
+    "license_level": 1,
+    "type": "Tech",
+    "sp": 1,
+    "description": "Have a clear line of fire, but you’re afraid of catching your friend as collateral damage? Not anymore, thanks to the all-new Smartfire Ferro Responsive Imaging Electromagnetic Nanoparticle Determiner (F.R.I.E.N.D) targeting relay. Using the same technology as the Penny Farthing Shotgun, you are able to digitally override targeting suites and vector shots, shells, and particle streams to avoid your compatriots. You never need to think again; let our Smartfire processors do the work for you!",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "",
+        "activation": "Quick Tech",
+        "detail": "<div><span>Choose one allied character in line of sight and Sensors. Until the end of your next turn, they cannot </span><strong><span>take damage </span></strong><span>from or </span><strong><span>deal damage</span></strong><span> to their </span><strong><span>allies </span></strong><span>by any means.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_ten_ton_systems",
+    "name": "Ten Ton Systems",
+    "source": "SCRAPPER",
+    "license": "Onion",
+    "license_id": "NWW_frames_onion",
+    "license_level": 2,
+    "effect": "<div>When you take the Scan Quick Tech option, you establish a deep link to the target’s systems. They automatically fail their next check or save. This is usable once per character per scene.</div>",
+    "type": "System",
+    "sp": 2,
+    "description": "<div>With some truly devious modifications to your systems, you are able to supercharge your processors and simultaneously read and write inputs from a localized cockpit feed. Some pilots spurn this system for its superficial similarity to illegal cognitive controls, but so long as you limit how you speak to the other pilot, you’re probably in the clear.</div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_sharpshooter_links",
+    "name": "Sharpshooter Links",
+    "source": "SCRAPPER",
+    "license": "Onion",
+    "license_id": "NWW_frames_onion",
+    "license_level": 2,
+    "type": "Tech",
+    "sp": 3,
+    "description": "If you are a spotter in need of a hand, the Smartfire Sharpshooter Combat Suite is the one-stop shop for all your call-out needs! Hand your designated shooter the right bullet for the job, supercharge their targeting suite! With our patented all-in-one system, you’ll never want for a thing! Change your luck. Change your shot. Change your life.",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Steady Aim",
+        "activation": "Quick Tech",
+        "detail": "<div><span>Choose one character in line of sight and sensors. Their next attack cannot be affected by cover. Additionally, it can target characters without requiring line of sight but, if it does so, they count as Invisible.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "High Calibre",
+        "activation": "Quick Tech",
+        "detail": "<div><span>&nbsp;Choose one character in line of sight and sensors; their next ranged or melee attack does +1d6 bonus damage on hit.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_upcycle",
+    "name": "Upcycle",
+    "source": "SCRAPPER",
+    "license": "Onion",
+    "license_id": "NWW_frames_onion",
+    "license_level": 3,
+    "type": "Tech",
+    "sp": 3,
+    "description": "<div>“Vents are forcibly activated, as steam comes rushing out from the back of the chassis, and core lock that had been opened in conflagration crashes shut. Systems normal, zen calm sets in - you’ve purged the poison and lived, but the shots are still ringing out. A reprieve at the edge of your life”</div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Quick Upcycle",
+        "activation": "Quick Tech",
+        "detail": "<div><span>Choose one character in line of sight and sensors. They clear any Impaired, Jammed, Slowed, and Immobilized conditions which were not caused by their own weapons, systems, etc.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "Full Upcycle",
+        "activation": "Full Tech",
+        "detail": "<div><span>Choose one character in line of sight and sensors. They clear Exposed and all conditions of your choice, which were not caused by their own weapons, systems, etc.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_hypertextual_linkages",
+    "name": "Hypertextual Linkages",
+    "source": "SCRAPPER",
+    "license": "Onion",
+    "license_id": "NWW_frames_onion",
+    "license_level": 3,
+    "type": "Tech",
+    "sp": 2,
+    "description": "A casket that projects adware into all networked mechs, this system seems entirely overengineered for what it does. As far as anybody affected can tell, Smartfire links and advertisements begin to litter the OmniNet pages they visit, but nothing else happens. Since Smartfire shut down, however, these advertisements █████ ██████, and strange things have been happening during the loading time. Probably, these issues were always present, but have become more pronounced since the pages ████████. The user experiences no loss in subjective time but, to all outside observers, ██████ █████ █████ for the duration of the load. Initial investigations have lead us to believe that the casket ███████ █████████ █████████so nothing else can catch their attention",
+    "actions": [
+      {
+        "name": "Hypertext",
+        "activation": "Quick Tech",
+        "detail": "<div><span>1/round, choose one allied character in Sensors and line of sight; they become </span><strong><span>Intangible </span></strong><span>until the end of their next turn or until they end the effect as a </span><strong><span>Quick Action</span></strong><span>.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_juliette_missiles",
+    "name": "Juliette Missiles",
+    "source": "SCRAPPER",
+    "license": "Nickel",
+    "license_id": "NWW_frames_nickel",
+    "license_level": 2,
+    "type": "System",
+    "sp": 2,
+    "description": "<div>Miniaturized missiles primarily intended for onboard cargo vessel defenses, were manufactured to such an extreme during a spate of shipping-lane piracy incidents - that the wealth of surplus missiles have found their way into domestic, DIY frames.</div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "val": 2
+      },
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Activate Juliette Missile",
+        "activation": "Protocol",
+        "detail": "<div><span>As a Protocol, expend a charge to load a micro missile launcher. Until the end of your next turn, each time you hit with an attack, you can mark the target with a targeting reticule. Characters can remove a reticule with a quick action Systems save. At the end of your next turn, each character with any reticules takes 2 AP Explosive damage and is knocked 2 spaces in a direction of your choice.</span></div>",
+        "cost": 1,
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_overtures",
+    "name": "Overtures",
+    "source": "SCRAPPER",
+    "license": "Nickel",
+    "license_id": "NWW_frames_nickel",
+    "license_level": 2,
+    "effect": "<div></div>",
+    "type": "System",
+    "sp": 2,
+    "description": "<div>Symeon advanced his forty paces, sprinting, unwittingly into a tiger trap. His last dance is over, he won't advance again. He can't.</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Charge Hair Trigger",
+        "activation": "Quick",
+        "detail": "<div><span>This system charges as a quick action, tuning reflexes. While it is charged, you gain the </span><strong><span>Hair Trigger</span></strong><span> reaction. It can only hold one charge at a time, but charges last for the rest of the scene or until used.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "Hair Trigger",
+        "activation": "Reaction",
+        "detail": "<div><span>Immediately Skirmish against the triggering character. This interrupts and resolves before the triggering attack.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "<div>Overtures is Charged.</div>",
+        "trigger": "<div><span>&nbsp;A hostile character in range 3 targets an allied character with an attack.</span></div>"
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_backpacker_drone",
+    "name": "Backpacker Drone",
+    "source": "SCRAPPER",
+    "license": "Flies",
+    "license_id": "NWW_frames_flies",
+    "license_level": 1,
+    "type": "Drone",
+    "sp": 2,
+    "description": "<div>A clump of junk, animated by discount servos and bad programming, all this drone serves to do is hinder and hobble those unfortunate enough to be near it.</div>",
+    "deployables": [
+      {
+        "name": "Backpacker Drone",
+        "type": "Drone",
+        "detail": "<div><span>You may deploy this drone as a </span><strong><span>Quick Action</span></strong><span> to a free, valid space in line of sight and sensors, where it hovers in place. As a </span><strong><span>Reaction</span></strong><span>, when a character in </span><strong><span>Burst 2</span></strong><span> of the Backpacker Drone </span><strong><span>begins </span></strong><span>a </span><strong><span>movement</span></strong><span>, you may force them to attempt a </span><strong><span>Hull Save</span></strong><span>. On a failure, the target is </span><strong><span>Attached</span></strong><span>; they treat all voluntary movement as though it was through Difficult Terrain. Additionally, the Backpacker Drone occupies the target’s space, mirrors their movement, and is Immune to all other movement. The character is considered </span><strong><span>Attached </span></strong><span>until they succeed a Quick Action Hull Save, the drone is destroyed, recalled as a quick action, or redeployed to another space in line of sight and sensors as a quick action.</span></div>",
+        "size": 0.5,
+        "activation": "Quick",
+        "deactivation": "None",
+        "recall": "Quick",
+        "redeploy": "Quick",
+        "instances": 1,
+        "cost": 1,
+        "armor": "",
+        "hp": "5",
+        "evasion": "10",
+        "edef": "10",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false,
+        "actions": [
+          {
+            "name": "Hitch Hike",
+            "activation": "Reaction",
+            "detail": "<div><span>Force them to attempt a </span><strong><span>Hull Save</span></strong><span>. On a failure, the target is </span><strong><span>Attached</span></strong></div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "Unlimited",
+            "init": "",
+            "trigger": "<div><span>A character in </span><strong><span>Burst 2</span></strong><span> of the Backpacker Drone </span><strong><span>begins </span></strong><span>a </span><strong><span>movement</span></strong><span>,</span></div>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_emplacement_shovel",
+    "name": "Emplacement Shovel",
+    "source": "SCRAPPER",
+    "license": "Details",
+    "license_id": "NWW_frames_details",
+    "license_level": 2,
+    "type": "System",
+    "sp": 2,
+    "description": "<div>A series of auto-digging rotors on the bottom of the frame, these shovels can instantly dig a small emplacement while setting a berm to protect the user from inaccurate shots.</div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "DIG IN",
+        "activation": "Quick",
+        "detail": "<div>As a Quick Action, you may dig yourself in, becoming an emplacement. Until you move in any way (including involuntarily) your ranged weapons gain +3 Range and you gain Soft Cover.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_rc_spotter",
+    "name": "RC Spotter",
+    "source": "SCRAPPER",
+    "license": "Details",
+    "license_id": "NWW_frames_details",
+    "license_level": 1,
+    "type": "System",
+    "sp": 2,
+    "description": "<div>A swarm of RC drones who help spot long range shots, this system shows that the main issue with long range shots tends to be accuracy and the ability to land decisive shots. The drones are able to calculate how slugs will fire from even normatively short-ranged guns, allowing for pre-fire compensation.</div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "",
+        "activation": "Quick",
+        "detail": "<div>Release a swarm of Remote Controlled Spotters who designate a Blast 1 Firing Zone in Line of Sight. On your next turn, your attacks into the Firing Zone do not check range, cover, or line of sight requirements for attacks which use Range, after which the Firing Zone disappears.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_rhea_supply_system",
+    "name": "Rhea Supply System",
+    "source": "SCRAPPER",
+    "license": "Details",
+    "license_id": "NWW_frames_details",
+    "license_level": 3,
+    "type": "Deployable",
+    "sp": 3,
+    "description": "<div>It wasn't that Smartfire had manufactured a bad system–they hadn't–it was that the system could never turn a profit. It was cheap to produce, easy to use, and undeniably beneficial mid-combat, but it wasn't the chart topper they were after. It was not their superstar. Superstars arrive on the scene, shine bright, and then exit the stage. The Rhea stuck around, and stubbornly so. A cult classic, but not enough of a hit to justify the license fees. Better to toss the chassis-mounted micro-hangar, better not to take the chance. She was discontinued mere months into production. Years later, during the bankruptcy proceedings, her print details were leaked and she came roaring back onto the scene.</div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Open For Business",
+        "activation": "Quick",
+        "detail": "<div>As a quick action, the doors to your Rhea Supply System open for business. While open, an adjacent allied character can activate it as a quick action; both characters can immediately reload one loading weapon, and gain Hard Cover until they move (even involuntarily), and may mark one repair to refill HP. The Station then deactivates until deployed again.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_ready_for_anything",
+    "name": "Ready For Anything",
+    "source": "SCRAPPER",
+    "license": "Midnight",
+    "license_id": "NWW_frames_midnight",
+    "license_level": 1,
+    "effect": "<div>When you take stress damage, you may roll a d6. 1/mission on a roll of 6, you do not take stress damage, remain at heat cap, and then clear 3 heat. This system is not a valid target for System Trauma.</div>",
+    "type": "System",
+    "sp": 1,
+    "description": "<div>This emergency shunt is cheap, disposable, and hard to improve upon. Nevertheless, it is able to save your skin, blasting skywards a cone of heat from the reactor, preventing other vents from needing to open. Still, it is unreliable, only able to be used under perfect conditions, which are hard to replicate in the field.</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_indestructible",
+        "name": "Indestructible",
+        "description": "This equipment cannot be marked as Destroyed",
+        "filter_ignore": true
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_rapid_reboot",
+    "name": "Rapid Reboot",
+    "source": "SCRAPPER",
+    "license": "Midnight",
+    "license_id": "NWW_frames_midnight",
+    "license_level": 3,
+    "type": "System",
+    "sp": 2,
+    "description": "<div>You’ve printed a flash-stick of a lightweight open source operating system which can be used to run your machine for a short time while the main systems come online.</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Flash Reboot",
+        "activation": "Free",
+        "detail": "<div>1/scene you may Boot Up as a free action.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_cerberus_reactor",
+    "name": "CERBERUS Reactor",
+    "source": "SCRAPPER",
+    "license": "Midnight",
+    "license_id": "NWW_frames_midnight",
+    "license_level": 2,
+    "effect": "<div>This system is always a valid target for system trauma, even when out of charges. Whenever you would become Impaired, you may instead choose to become Exposed until the end of your next turn. Additionally, if you are hit by an attack while Exposed, you may expend one of this system's charges as a Reaction to gain resistance to that attack's damage.</div>",
+    "type": "System",
+    "sp": 3,
+    "description": "<div>A double-edged sword, the CERBERUS Reactor is able to manually open vents on the frame to expose weak points instead of affecting targeting heuristics. At the same time, the reactor is highly reinforced, able to shrug off hits much better than the competition. Even still, this plating won’t last long when under heavy, sustained, and well-aimed fire.</div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      },
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_crossup",
+    "name": "Crossup",
+    "source": "SCRAPPER",
+    "license": "Cloud",
+    "license_id": "NWW_frames_cloud",
+    "license_level": 2,
+    "type": "System",
+    "sp": 2,
+    "description": "<div>Rhash Cosyn's mech lunged forward. In an instant his quarry was grounded. Before it could react, it found its hull mangled, useless. Rhash pulled high his blade for a coup de gras.</div>",
+    "actions": [
+      {
+        "name": "Crossup",
+        "activation": "Quick",
+        "detail": "<div>As a quick action, you may attempt to crossup an adjacent character. They must make an AGILITY save or be knocked Prone. If they are already Prone, they instead become Shredded until the end of their next turn.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_schematic_charges",
+    "name": "SCHEMATIC CHARGES",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "type": "System",
+    "sp": 0,
+    "effect": "<div><span>The Lorrain may expend a charge of this system to throw a Schematic Charge, choosing one of the following options.This system regains all spent limited charges when the Lorrain rests.</span></div>",
+    "description": "",
+    "actions": [
+      {
+        "name": "CONCUSSION CHARGE",
+        "activation": "Quick",
+        "detail": "<div><span>(</span><em><span>Grenade, Range 10</span></em><span>) Your target must make an Agility save or take 1d6 Explosive and treat all characters as Invisible until the end of their next turn.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "VOLTAGE CHARGE",
+        "activation": "Quick",
+        "detail": "<div><span>(</span><em><span>Grenade, Range 10</span></em><span>) Your target must make an Engineering save or take 4 Energy and become Immobilized until the end of their next turn.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_grenade",
+        "name": "Grenade",
+        "description": "As a quick action, this explosive or other device can be thrown to a space within line of sight and the specified Range."
+      },
+      {
+        "id": "tg_limited",
+        "val": 2
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_safety_threshold",
+    "name": "SAFETY THRESHOLD",
+    "source": "SCRAPPER",
+    "license": "Lorrain",
+    "license_id": "NWW_frames_lorrain",
+    "license_level": 1,
+    "effect": "<div><span>You pass the first check or save you make each scene.</span></div>",
+    "type": "System",
+    "sp": 1,
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_base_charges",
+    "name": "BASE CHARGES",
+    "source": "SCRAPPER",
+    "license": "Lorrain",
+    "license_id": "NWW_frames_lorrain",
+    "license_level": 1,
+    "effect": "<div><span>Gain the following options, which can each be used 1/scene.</span></div>",
+    "type": "System",
+    "sp": 2,
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_grenade",
+        "name": "Grenade",
+        "description": "As a quick action, this explosive or other device can be thrown to a space within line of sight and the specified Range."
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "EMP CHARGE",
+        "activation": "Quick",
+        "detail": "<div><em><span>(Grenade, Range 5)</span></em><span> The target must make a Systems save or become Jammed until the end of their next turn. Succeed or fail, they cannot use or benefit from Tech Actions for the same duration</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "VACUUM CHARGE",
+        "activation": "Quick",
+        "detail": "<div><em><span>(Grenade, Range 5, Blast 1)</span></em><span> The target must make a Hull save or take 2 Explosive and be knocked Prone. On a successful save, they take half damage and are not knocked Prone.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_explosive_printers",
+    "name": "EXPLOSIVE PRINTERS",
+    "source": "SCRAPPER",
+    "license": "Lorrain",
+    "license_id": "NWW_frames_lorrain",
+    "license_level": 3,
+    "effect": "<div><span>During each rest, your Limited Mine and Grenade Systems regain 1 charge. This System is never a valid target for System Trauma.</span></div>",
+    "type": "System",
+    "sp": 1,
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_gravity_latch",
+    "name": "GRAVITY LATCH",
+    "source": "SCRAPPER",
+    "license": "Lorrain",
+    "license_id": "NWW_frames_lorrain",
+    "license_level": 3,
+    "type": "System",
+    "sp": 3,
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_grenade",
+        "name": "Grenade",
+        "description": "As a quick action, this explosive or other device can be thrown to a space within line of sight and the specified Range."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "MASS REACTOR",
+        "activation": "Quick",
+        "detail": "<div><em><span>(Grenade, Range 5)</span></em><span> The target must make an engineering save or the reactor attaches and arms. At the end of each of their turns affected characters take 4AP Energy and 2 Heat unless they're adjacent to a character allied to them. This effect lasts until they end their turn adjacent to an allied character.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ],
+    "deployables": [
+      {
+        "name": "Gravity Well",
+        "type": "Mine",
+        "detail": "<div><em><span>(Mine, Burst 3)</span></em><span> all hostile characters in the burst are pulled as close as possible towards the blast, and must make a Hull save or take 1d6+3 Kinetic, half on a success.</span></div>",
+        "activation": "Quick",
+        "deactivation": "None",
+        "recall": "None",
+        "redeploy": "None",
+        "instances": 1,
+        "cost": 1,
+        "armor": "",
+        "hp": "",
+        "evasion": "",
+        "edef": "",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_flak_bombs",
+    "name": "Flak Bombs",
+    "source": "SCRAPPER",
+    "license": "Lorrain",
+    "license_id": "NWW_frames_lorrain",
+    "license_level": 2,
+    "effect": "<div></div>",
+    "type": "System",
+    "sp": 2,
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      },
+      {
+        "id": "tg_grenade",
+        "name": "Grenade",
+        "description": "As a quick action, this explosive or other device can be thrown to a space within line of sight and the specified Range."
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Throw Flak Bomb",
+        "activation": "Free",
+        "detail": "<div><span>When a hostile character in range 10 fails a save on your turn, you may expend a charge of this system to throw a Flak Bomb as a free action. If you do, until the end of their next turn, the target takes 2 AP Explosive each time they make an attack, before the attack roll is made.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_pep_talk",
+    "name": "Pep Talk",
+    "source": "SCRAPPER",
+    "license": "Zola",
+    "license_id": "NWW_frames_zola",
+    "license_level": 1,
+    "effect": "<div><span>When an ally in range 10 is inflicted with a condition not inflicted by their own systems, talents etc., you may immediately clear the Condition, destroying this system. This system cannot be destroyed in any other way.</span></div>",
+    "type": "System",
+    "sp": 1,
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_indestructible",
+        "name": "Indestructible",
+        "description": "This equipment cannot be marked as Destroyed",
+        "filter_ignore": true
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_angular_facing_support",
+    "name": "Angular Facing Support",
+    "source": "SCRAPPER",
+    "license": "Zola",
+    "license_id": "NWW_frames_zola",
+    "license_level": 1,
+    "type": "Tech",
+    "sp": 2,
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_heat_self",
+        "name": "Heat {VAL} (Self)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 1
+      }
+    ],
+    "actions": [
+      {
+        "name": "About Face",
+        "activation": "Quick Tech",
+        "detail": "<div><span>Choose an allied character in line of sight and Sensors. Until the end of their next turn, your target gains resistance to all damage, heat, and Burn caused by their nearest hostile character.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_sonar_charges",
+    "name": "SONAR Charges",
+    "source": "SCRAPPER",
+    "license": "Zola",
+    "license_id": "NWW_frames_zola",
+    "license_level": 2,
+    "effect": "<div><span>At the end of each of your turns, adjacent hostile characters gain Lock On.</span></div>",
+    "type": "System",
+    "sp": 2,
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_grenade",
+        "name": "Grenade",
+        "description": "As a quick action, this explosive or other device can be thrown to a space within line of sight and the specified Range."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Ping Grenade",
+        "activation": "Quick",
+        "detail": "<div><span>(</span><em><span>Grenade, Range 10, Blast 2</span></em><span>) Until the end of your next turn, all objects and terrain in the blast cease to provide cover or block line of sight.</span></div>",
+        "pilot": false,
+        "range": [
+          {
+            "type": "Range",
+            "val": 10
+          },
+          {
+            "type": "Blast",
+            "val": 2
+          }
+        ],
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ],
+    "deployables": [
+      {
+        "name": "Echo Mine",
+        "type": "Mine",
+        "detail": "<div><span>(</span><em><span>Mine, Line 5</span></em><span>) This mine detonates with a line five path of active transponders, directed at the triggering character. Affected hostile characters can no longer benefit from cover, and always count as within line of sight to you and your allies. Affected characters can end this effect with a successful full action Systems save.</span></div>",
+        "activation": "Quick",
+        "deactivation": "None",
+        "recall": "None",
+        "redeploy": "None",
+        "instances": 1,
+        "cost": 1,
+        "armor": "",
+        "hp": "",
+        "evasion": "",
+        "edef": "",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_targeted_fire",
+    "name": "Targeted Fire",
+    "source": "SCRAPPER",
+    "license": "Zola",
+    "license_id": "NWW_frames_zola",
+    "license_level": 3,
+    "type": "Tech",
+    "sp": 2,
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 1
+      }
+    ],
+    "actions": [
+      {
+        "name": "Light 'Em Up",
+        "activation": "Quick Tech",
+        "detail": "<div><span>As a Quick Tech, designate a hostile character in sensors to be a High Value Target. Intel shows the HVT to have a subtle, critical flaw in their mech. Once each round, each allied character may give one of their attacks On Hit: This attack’s damage cannot be reduced in any way. This effect lasts for the rest of the scene or until the HVT repairs the weak spot with a Quick Action Hull Save. This system cannot be used while you have an HVT already designated on the field.</span></div>",
+        "cost": 1,
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_whirlwind",
+    "name": "Whirlwind",
+    "source": "SCRAPPER",
+    "license": "Cloud",
+    "license_id": "NWW_frames_cloud",
+    "license_level": 2,
+    "effect": "<div><span>When you </span><strong><span>Boost</span></strong><span>, you gain </span><strong><span>Soft Cover</span></strong><span> until the start of your next turn.</span></div>",
+    "type": "System",
+    "sp": 2,
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "NWW_systems_nanite_thrower",
+    "name": "Nanite Thrower",
+    "source": "SCRAPPER",
+    "license": "Poe",
+    "license_id": "NWW_frames_poe",
+    "license_level": 1,
+    "effect": "<div></div>",
+    "type": "System",
+    "sp": 2,
+    "description": "<div><em><span>“I can’t stand the way those things just hang in the air there, like they’re waiting for something to happen. Out here, in the heat of battle, it just idles for what feels like an eternity. Then suddenly there’s a flash, brighter than the stars in heaven, and a canyon where some poor soul was. It’s eerie. Toss it.”</span></em></div>",
+    "tags": [
+      {
+        "id": "tg_unique"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Cast Nanites",
+        "activation": "Quick",
+        "detail": "<div><span>As a Quick Action, mark a </span><strong><span>Line 10</span></strong><span> swarm of microdrones, which becomes visible to all characters. At the end of the next round, after all characters have activated, the drones explode; all characters in the area must make a </span><strong><span>Systems Save</span></strong><span> or take </span><strong><span>1d6+3 Explosive</span></strong><span>, or half on a success.</span></div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  }
+]

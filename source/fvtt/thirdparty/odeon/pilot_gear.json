@@ -1,0 +1,184 @@
+[{
+    "id": "fgto_swarm_limb",
+    "name": "Swarm Limb",
+    "type": "Gear",
+    "description": "An ingenious combination of gestalt drone networks and neural repeater-replicator complexes, the swarm limb essentially gives pilots a fluid limb able to contort and flex to their limb so long as the minimum density of drones is maintained. One of your pilot's limbs is replaced by a cybernetic that is composed entirely of a networked swarm of nano-drones. At will, the limb is able to change shape to whatever contiguous form you wish, extending up to 5 metres long or spreading out to cover a diameter of half a metre. Even when extended, the limb can bear weight, push, pull, grab or otherwise do what the replaced limb could normally do, but is not otherwise any stronger or more resilient than the original due to being composed of tens of thousands of small pieces. The limb can “fill out” traditional clothing but is immediately noticeable (and memorable) when unconcealed. This implant can be taken as many times as your pilot has limbs without counting towards the limit on Exotic equipment.",
+    "tags": [{"id": "tg_exotic"}]
+},
+{
+    "id": "ftgo_integrated_weapon",
+    "name": "Integrated Weapon",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "Choose one Pilot weapon. It becomes integrated into a cybernetic limb or section of your pilot's body. The weapon can be “unsheathed” reflexively for use and is fully concealed to all but specialised detection equipment or those with intimate knowledge of cybernetics. All actions or skill checks utilising the integrated weapon are made with +1 accuracy. If the limb or body section is damaged or badly injured the weapon also becomes nonfunctional. This implant can be taken as many times as your pilot has limbs without counting towards the limit on Exotic equipment."
+},
+{
+    "id": "ftgo_motuserpens",
+    "name": "Motuserpens",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "Your Pilot’s legs and hip are replaced by advanced cyberware that, with a thought, can transform into a single snake-like limb extending up to 2 meters at full length. The Motuserpens allow you to crawl, contort, and move through spaces not normally designed for the human body (e.g., ventilation ducts, crawl spaces, ceiling rafters, etc.) and at terrifying speed. Activating this cybernetic while wearing clothing, armour, space suits, etc. not specifically designed to accommodate this change in body plan is highly discouraged."
+},
+{
+    "id": "fgto_BEI",
+    "name": "Bileygr Engineering Implant",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "One of your pilot’s eyes is replaced by a compact multispectral imaging processor. Though your pilot no longer has binocular vision, by closing one eye to only look through the Bileygr your pilot can selectively view any band within the electromagnetic spectrum and magnify their vision by a factor of up to 40 times.<br></br> 1/session, your pilot can cause the Bileygr to run a full spectral scan, allowing them to see “inside” a human or piece of machinery, visualize the flows of heat and energy through their target, and detect structural flaws, damage, or chemical residues. Any skill triggers rolled when analyzing or making conclusions from this information gain +2 Accuracy. After the end of the scene, the Bileygr returns to normal function, and the pilot can only manage a hazy recollection of the extreme detail they experienced."
+},
+{
+    "id": "fgto_kamazotz_echolocator",
+    "name": "Kamazotz Echolocator",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "Your pilot’s ears and auditory cortex are modified such that they are fully capable of echolocation. While their hearing is not any more or less precise, they can easily navigate enclosed spaces in complete darkness and have a limited ability to “build” accurate three-dimensional maps of a space based on sound alone."
+},
+{
+    "id": "fgto_schrodinger_phasic_body",
+    "name": "Schrodinger Phasic Body",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "This dangerous and heavily-restricted metamaterial skin lining allows a human body to descend partially into blinkspace, though the physiological consequences are catastrophic. Once per session, your pilot may make their body intangible for up to an hour, allowing them to pass through walls and be wholly unaffected by any external actors. While intangible, their senses are heavily filtered and restricted to minimize the psychological impact of being able to perceive higher-dimensional space. Prolonged activation can damage clothing and worn gear, cause severe surface burns, and induce hallucinations and psychotic episodes."
+},
+{
+    "id": "fgto_ionthos_defence_system",
+    "name": "Ionthos Defence System",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "Several dozen of the sweat glands on your pilots’ face and lower arms have been replaced with compact micro-dart launchers, which externally resemble moles or acne scarring. At will, the pilot may activate these launchers to strike anything within a 2-meter radius with a microdart. These darts are powerful enough to pierce thin clothing, but not armour or solid objects. Though they can be fitted with any chemical payload, the most common is a powerful and fast-acting paralytic. The dart launchers can be manually reloaded, though the process is time-consuming and somewhat unpleasant to watch."
+},
+{
+    "id": "fgto_tanngrisnir_egress_device",
+    "name": "Tanngrisnir Egress Device",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "Your pilot’s jaw and lower skull have been heavily augmented, their teeth replaced by a series of powerful grinding plates and their facial musculature expanded with high-powered linear motors. At will, they can retract their cheeks and lips, then use their jaws as a cutting tool, capable of easily tearing through most common industrial metals and hull components. While this implant is active, the pilot cannot eat or speak, and they must wear eye protection or risk injury."
+},
+{
+    "id": "fgto_mellos_pilton_driver",
+    "name": "Mellos Piton Driver",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "One of the major bones of your pilot’s forearm has been replaced with a high-density molybdenum spike and a series of magnetic induction motors, while a self-sealing vent is installed at the base of their wrist. At will, they may violently project the spike, which is approximately the same length as their forearm, through their wrist. The spike is capable of punching through most common body armour and dense materials. Though not detachable, it is easily capable of bearing the entire weight of the pilot’s body. This implant can be taken as many times as your pilot has (unmodified) arms without counting towards the limit on Exotic equipment save for the first instance of it."
+},
+{
+    "id": "fgto_sinusoidal_shunts",
+    "name": "Sinusoidal Shunts",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "Your pilot’s circulatory system has been fitted with a series of taps and shunts which redirect the flow of oxygenated blood to the brain while under extreme accelerations. They can sustain accelerations of up to 12g without losing consciousness, delay the onset of bloodborne toxins, and resist exsanguination, but the sustainer fluid that prevents tissue damage to the extremities gives them unnaturally cold hands and feet and a distinct blue-grey skin colouration."
+},
+{
+    "id": "fgto_cerbral_ejection_system",
+    "name": "Cerebral Ejection System",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "Considered excessive by many Pallbearer pilots, the Cerebral Ejector is a set of reservoirs, shock plating and nerve disconnects installed around the brain and upper spinal column, as well as a set of compact monopropellant thrusters built around the base of the skull. If the system detects irreparable bodily trauma, it is capable of violently ejecting the brain and spinal column from the pilot’s body with enough force to breach an armoured suit, then navigate its way over considerable distances, especially in a vacuum, all the while keeping the brain and cerebellum intact. Certain high-end models incorporate sensor systems and high-level comp/conn units to allow the operator to remain conscious and in partial control of their Ejector."
+},
+{
+    "id": "fgto_heimdall_predictor",
+    "name": "Heimdall Predictor",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "At its heart a ballistics and environmental threat sensor system, the Heimdall is designed to predict dramatic temperature, pressure, vibration and EM changes in a pilot’s environment, allowing its user a limited form of “probabilistic precognition.” A Heimdall user cannot “see” the future, but they can make adequate guesses at it. Most Pallbearer pilots run their Heimdalls at high overclock, however, drowning themselves in a constant sensory overload of probabilistic data and possible future outcomes. Some more… intense pilots will combine the Heimdall, Bileygr and Kamazotz systems, depriving themselves of sight for access to a more “pure” sensorium.<br></br>Upon activation, your pilot is deluged with predictions of possible future threats, like incoming fire, explosions, decompressions, etc.; they gain +1 Accuracy on all skill rolls to avoid, mitigate, navigate, or otherwise interact with these threats, but may find the movement of crowds, chaotic environments, etc. to be overwhelming and unpleasant."
+},
+{
+    "id": "fgto_ostenflage_jacket",
+    "name": "Ostenflage Jacket",
+    "type": "Gear",
+    "description": "Available in any number of custom-tailored patterns and styles, and easily adapted to fit over hardsuits, these slick coats combine holo-projectors, multi-layer light-emitting flexible screen material, phononic plasma infrasound generators and, in high-end models, small-scale mood effectors. The result is a bespoke fashion item that literally lights up a room. It is difficult not to notice someone in Ostenflage, and that's exactly the way the Zaibatsu wants it."
+},
+{
+    "id": "fgto_bespoke_instrument",
+    "name": "Bespoke Instrument",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "AZAI has licensing deals with some of Union’s most exclusive instrument makers, and can provide customized instruments at very short notice. Whether acoustic, electronic, paracausal or somewhere in between, these works of fine musical craftsmanship are the envy of any performer. Any skill trigger made to perform while using a Bespoke Instrument gains +1 Accuracy. In addition, as a quick action in combat a pilot wielding a Bespoke Instrument may force an enemy with the Biological tag, or a human-piloted Mech, to make a Systems save. If the target fails, they are Entranced and Slowed until the end of their next turn.",
+    "actions":[
+        {
+           "activation":"Quick",
+           "name": "Battle Ballad",
+           "detail":"Select one enemy with the biological tag or a human-piloted mech within range 5. They must succeed on a systems save or become Entranced and Slowed until the end of their next turn"
+        }
+    ]
+},
+{
+    "id": "fgto_rapid_costume_deployer",
+    "name": "Rapid Costume Deployer “HENSHIN”",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "An RCD is a must-have for any performer wishing to attempt the “flash concerts” that have made so many of AZAI’s artists famous. This rapid-action flash printer fits into a chunky but stylish belt or wristband, and with the touch of a button, a set of specific gestures or the loud utterance of a codeword, allows the wearer to instantly and spectacularly change clothing. Subject to the performer’s specifications, this change can be accompanied by a custom soundscape, holographic effects or even concussive blasts of air. RCDs are frequently combined with Ostenflage clothing for maximum effect."
+},
+{
+    "id": "fgto_phononic_microphone",
+    "name": "Phononic Microphone",
+    "type": "Gear",
+    "description": "Available in dozens of different form factors, from throat mikes to handheld “wands”, phononic microphones use small-scale versions of the Zaibatsu’s phononic plasma speaker technology to accurately diffuse sound over long distances. A character speaking or singing into a Phononic Microphone suffers no penalties to their skill triggers from ambient noise or interference, and can project their voice to anyone in Range 50, even in a vacuum."
+},
+{
+    "id": "fgto_multiprojector",
+    "name": "Multiprojector “SPECTACLE”",
+    "type": "Gear",
+    "description": "A Multiprojector is simply a very high-powered holographic projection system, usually combined with a performance network hub linked to one or more fist-sized camera drones. When deployed, a Multiprojector will rapidly assess the environment and positioning of one or more target performers, capturing their images and displaying them at great size on the nearest flat surface, or in midair if need be."
+},
+{
+    "id": "fgto_glam",
+    "name": "Glam",
+    "type": "Gear",
+    "tags": [{"id": "tg_limited", "val": 3}],
+    "description": "A potent cocktail of mild stimulants, reflex boosters, mood stabilizers and artificial pheromones, Glam is a controversial but nonetheless useful drug often used to help Apsara performers through extended press interviews or gruelling concerts. A character injected with Glam exudes confidence, energy and youthful vigor for a period of approximately 8 hours, gaining +1 accuracy on any skill trigger used to charm or make a good impression during that time. When the drug wears off, the user experiences severe nausea, cluster headaches and hyperhidrosis, usually for a period of several hours."
+},
+{
+    "id": "fgto_chroia_neural_bypasses",
+    "name": "“CHROIA” Neural Bypasses",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "CHROIA was designed in response to the astronomical number of cases of mechanical hearing loss following AZAI-produced concerts. Rather than go through the long and expensive process of developing medical rehab facilities or, god forbid, playing quieter music, the Zaibatsu began marketing these external wearable synesthesia inducers. CHROIA lightly manipulates the sensory centres of the brain, allowing the wearer to see sound, taste colour, feel tastes, or cross any neurological boundary in order to best experience the spectacle of an AZAI performance."
+},
+{
+    "id": "fgto_apollo_glow_batton",
+    "name": "“APOLLO” Glow Baton",
+    "type": "Gear",
+    "tags": [{"id": "tg_limited", "val": 1}],
+    "description": "AZAI pyrotechnics are the Brightest in the Milky Way(tm)! That’s what the ad copy says, and it’s accurate. APOLLOs are military-grade hand charges designed to overload most conventional anti-flash or photon dampening systems. As a Quick Action, a pilot may deploy an APOLLO, which emits blindingly bright white-golden light for 12 hours, or until deactivated. In combat, the APOLLO emits a Burst 2 radius; characters within the radius cannot become Invisible, be Scanned, or gain Lock-On.",
+    "actions": [
+        {
+            "activation": "Quick",
+            "name": "Radiance",
+            "detail": "Characters within the Burst 2 cannot benfit from Invisible, be Scanned, or gain Lock-On.",
+            "range":[
+                {
+                   "type":"Burst",
+                   "val": 2
+                }
+            ]
+        }
+    ]
+},
+{
+    "id": "fgto_background_holorig",
+    "name": "“BACKGROUND” Holorig",
+    "type": "Gear",
+    "description": "A common modification to hardsuits or Ostenflage jackets, the BACKGROUND is able to generate a convincing holographic duplicate of its wearer. This image is identical to the wearer, and can be commanded to move, run, climb, dance or otherwise act as the pilot who generated it for up to twenty minutes. These holograms are detailed enough to fool casual inspection but are heavily disrupted when they make contact with any solid object. Due to system limitations each Holorig needs a one-hour recharge time between generating holograms."
+},
+{
+    "id": "fgto_audio_counterbatteries",
+    "name": "Audio/Counterbatteries",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "The raving cries of fans at major AZAI concerts are almost as deafening as the music. Concert noise is good for sales, but a nightmare for recording or streaming. As a result, AZAI has devoted considerable effort to constructing compact noise-cancelling devices which negate external noise in a constrained area. Personal-scale examples can induce quiet within a radius of a few meters, while industrial-scale stacks can nullify the roar of hundreds of thousands of fans. Unfortunately, A/Counters lack perfect latency, and are unable to fully silence abrupt or irregular noise like gunshots or explosions."
+},
+{
+    "id": "fgto_spectacle_skin_sigvaldi",
+    "name": "Spectacle Skin “SIGVALDI”",
+    "type": "Gear",
+    "description": "A licensed variation of the SSC Sylph Undersuit, the SIGVALDI is best described as an aesthetic assurance lifeform. A full-coverage transparent bodysuit, it prevents wearer exposure to dirt, debris, detritus, unpleasant variations in temperature, or any other factor that would blemish a pilot’s form from coming into contact with them; hazards are simply smoothed away by the suit before they can make skin contact. The Spectacle Skin also regulates body odour and constantly cleans and exfoliates the wearer’s skin and hair. Though their primary purpose is aesthetic, SIGVALDIs provide some protection from radiation and toxin exposure."
+},
+{
+    "id": "fgto_awe_effector",
+    "name": "Awe Effector",
+    "type": "Gear",
+    "tags": [{"id": "tg_exotic"}],
+    "description": "The Zaibatsu is extremely hesitant to distribute “pure” mood effectors except in the case of the most exclusive clientele. Awe Effectors are coded to a single purpose; inducing wonder and faintly religious awe in anyone who spends too long interacting with someone wearing one. An Awe Effector provides +1 Accuracy on any social test taking advantage of these feelings."
+}
+]

@@ -126,7 +126,7 @@ test("Odeon bundle: PPMC & AZAI makers, Rhythm tag, Entranced ext_rule, 7 std ge
 		frames: 19, stdLen: 18, varLen: 1,
 		weps: 40, sys: 69, mods: 3,
 		eachLic2: true, exoLen: 18, exemptLen: 3,
-		stetindFreeAtLL0: true, dropsDmg: "1d3+2", phlegethonSp: 2, frankieAi: true,
+		stetindFreeAtLL0: true, dropsDmg: "1d3+2", phlegethonSp: 3, frankieAi: true,
 	});
 });
 

@@ -1,0 +1,657 @@
+[
+    {
+        "id": "wz_ks-1",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "KS-1 BROWN GOOSE",
+        "mechtype": ["Defender"],
+        "description": "<i>“We cannot hope to compete with the Big Five in the realm of military production, that much is obvious- what is left is the cracks they have overlooked. Wa.Zal must by necessity exist in niche markets. We seek to build a market among the developing economies- among those who do not need top of the line, but something, anything to sustain their fledgling armies.”</i><br><br>The first frame produced by Waffenfabrik Zalewski, the KS-1, internal codename Brown Goose, is an evolutionary throwback, more reminiscent of an armoured personnel carrier with legs than a full-blown combat mech. Its thick, well-sloped armour and heavily protected passenger compartment emphasize crew survivability, and the combination of a low-power shield generator, deployable blast skirts and powerful Mother Goose Tactical Coordination Suite make it an inexpensive and reliable infantry support vehicle.<br><br> Alt Frame by ArachneInWeb",
+        "mounts": ["Main/Aux"],
+        "stats": { "size": 2, "structure": 4, "stress": 4, "armor": 2, "hp": 8, "evasion": 6, "edef": 8, "heatcap": 6, "repcap": 5, "sensor_range": 12, "tech_attack": 0, "save": 10, "speed": 4, "sp": 8 },
+        "traits": [
+            {
+                "name": "PASSENGER COMPARTMENT",
+                "description": "This vehicle may carry up to 10 passengers or objects of up to size 1/2 at a time, or one Squad, plus its Pilot. Entering the Passenger Compartment from outside the Mech is a Quick Action, but exiting it can be done as part of any Move Action. Any Characters inside the Passenger Compartment cannot suffer any effect from outside or be targeted by attacks, as if they were a pilot."
+            },
+            { "name": "WIDE STANCE", "description": "Dismounted Characters or Pilots adjacent to this Mech may always treat it as Hard Cover." }
+        ],
+        "core_system": {
+            "name": "MOTHER GOOSE",
+            "description": "<i>This mix of sensors, data relays, automated medical equipment and comp/conn systems interfaces readily with the vast majority of infantry combat systems. At full capacity, it is capable of distributing targeting, positional and tactical data to all nearby allied ground forces and generating a series of coherent, low- power personal electromagnetic shielding domes that greatly increase ground force survivability.</i>",
+            "active_name": "MoGo Tactical Coordination Suite",
+            "active_effect": "When you activate this Core Power, all allies within Burst 2 of your Mech gain Overshield 6 and your mech begins to radiate a Burst 2 aura. This ability lasts for the remainder of the combat; every allied Squad, character and mech of Size 1/2 who begins their turn within your aura gains a flat +2 bonus on their ranged attacks for the remainder of their turn. At the start of each round, you may additionally take 2 Heat to select one of the following bonuses, which lasts until the end of the round:<li><b>Volley Fire:</b> Allies within your aura gain Knockback 1 and inflict 1 Heat on their first ranged attack of the round.</li><li><b>Enfilade:</b> Allies within your aura gain Arcing and Reliable 2 on their first ranged attack of the round.</li><li><b>Battlespace Management:</b> Allies within your aura clear 2 Heat at the start of each turn, and if they begin their turn with no Overshield they gain 2 Overshield.",
+            "use": "Encounter",
+            "activation": "Protocol",
+            "deactivation": "Protocol"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_ks01.png",
+        "y_pos": "50"
+    },
+    
+        {
+          "id": "wz_ks-1-variant",
+          "license_id": "wz_ks-1",
+          "source": "WAZAL",
+          "license_level": 2,
+          "name": "KS-1S GREY GOOSE",
+          "mechtype": [
+            "Striker",
+            "Defender"
+          ],
+          "variant": "KS-1 BROWN GOOSE",
+          "description": "The KS-1 Brown Goose occupies a strange place in the mechanised chassis market. Most mechs are tightly engineered affairs, system dense and built to seat a single pilot. The KS-1 however is first and foremost an armoured personnel carrier, capable of carrying an entire squads worth of soldiers and equipment. As a result, the KS-1 contains something that very few other mechs have: An abundance of empty space.<br><br>This, combined with the frame's affordable price tag and durable construction, makes the Brown Goose a popular target for aftermarket and field modification. Brown Geese often find their passenger compartments retrofitted with spare reactors, mobile command centres, and occasionally entire low-schedule armament printers.<br><br>The Grey Goose is one such modification. Pioneered by a particularly misanthropic pilot who <i>“Wouldn’t trust those jarhead dipshit stim-junkies as far as [she] could punt them”</i>, the Grey Goose foregoes it’s carrying capacity and organic squad support capabilities in favour of a subaltern flash-printer and enhanced drone targeting systems.",
+          "mounts": [
+            "Main/Aux"
+          ],
+          "stats": {
+            "size": 2,
+            "structure": 4,
+            "stress": 4,
+            "armor": 2,
+            "hp": 8,
+            "evasion": 6,
+            "edef": 8,
+            "heatcap": 6,
+            "repcap": 5,
+            "sensor_range": 12,
+            "tech_attack": 0,
+            "save": 10,
+            "speed": 4,
+            "sp": 8
+          },
+          "traits": [
+            {
+              "name": "FLASH-PRINT RETROFIT",
+              "description": "<div>Charges for Limited Drone systems mounted to the Grey Goose can be spent on any other Limited Drone system attached to the Grey Goose.</div>"
+            },
+            {
+              "name": "WIDE STANCE",
+              "description": "<div>Dismounted characters and Pilots adjacent to this Mech may always treat it as Hard Cover.</div>"
+            },
+                {
+              "name": "OVERSTUFFED COMPARTMENTS",
+              "description": "<div>Only one Limited weapon or system on the Grey Goose may benefit from additional charges granted by points in Engineering.</div>"
+            }
+          ],
+          "core_system": {
+            "name": "EHB TARGETING OVERCLOCK",
+            "active_name": "EHB Targeting Overclock",
+            "active_effect": "The Grey Goose deploys two additional GOSLING Combat Subalterns. Until the end of the scene, the Grey Goose can react twice per turn instead of once.",
+            "activation": "Protocol",
+            "description": "<p>The EHB - or Evil Honking Bastard - is an aftermarket modification for the Mother Goose Tactical Coordination Suite. This deeply selfish modification diverts processing power from the MoGo’s shielding and squad support systems and dedicates it entirely towards augmenting the production and targeting capabilities of its drone and subaltern squads.</p>",
+            "deactivation": "",
+            "use": "Encounter",
+            "deployables": [
+                  {                
+                      "type": "Drone",
+                      "name": "GOLDEN EGG SUBALTERN PRINTER",
+                      "activation": "Quick",
+                      "heat_cost": 2,
+                      "size": 0.5,
+                      "hp": 1,
+                      "edef": 10,
+                      "evasion": 10,
+                      "detail": "In addition to a quick action, this system costs 2 heat to activate. <br><br> Deploy a GOSLING Combat Subaltern in a free space adjacent to your mech. At the end of your turn, all deployed GOSLINGs attack their nearest hostile character within line of sight. They attack at range 10, +GRIT, and deal 4 Kinetic damage on a hit. GOSLINGs cannot be recalled and expire at the end of the scene. You may have any number of GOSLINGs deployed at once. <hr></hr><br><i>They don’t talk back, they don’t complain, they don’t vomit all over the inside of my nice clean personnel compartment. Christ the Buddha, how did I ever live without these?</i>",
+                      "actions":[
+                          {
+                              "name": "Designate Target",
+                              "activation": "Quick",
+                              "type": "Tech",
+                              "heat_cost": 0,
+                              "detail": "Choose a target within sensors. Until the beginning of your next turn, your GOSLINGs will (if possible) attack said target instead of attacking the nearest hostile character."
+                          },
+                          {
+                              "name": "Marching Orders",
+                              "activation": "Quick",
+                              "heat_cost": 0,
+                              "type": "Tech",
+                              "detail": "Each of your GOSLINGs moves up to four spaces in any direction."
+                          }
+                      ]
+                  }
+            ]
+          },
+          "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/Grey_Goose_Transparent.png",
+          "y_pos": 0
+        },
+    {
+        "id": "wz_ks-2",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "KS-2 PINK DISK",
+        "mechtype": ["Artillery", "Support"],
+        "description": "<i>“Oh, I’m sorry. Precision bombardment? You want your guns registered? You want clearly defined fire-lanes? Bugger off. This unit sure as hell doesn’t have the cash for that kind of fancy crap, and neither do you.”</i><br>Based off the same chassis as the KS-1, the bizarrely-codenamed PINK DISK began life as a prototype Wa.Zal anti-aircraft cannon. While the original project was a failure, the potential of its heavily overengineered drum autoloading system was recognized. This system allows it to load and handle a huge variety of heavy projectile weapons without the need for dismounted assistance or even auto-stabilization. That being said, the resultant platform is notoriously inaccurate and prone to overheating during sustained fire, despite repeated system firmware updates.<br>Surviving KS-2s have found their niche in any number of Rim dictatorships and PMCs, institutions who value its brutal capacity for saturation fire and indiscriminate rolling barrages.",
+        "mounts": ["Main", "Heavy"],
+        "stats": { "size": 2, "structure": 4, "stress": 4, "armor": 1, "hp": 6, "evasion": 7, "edef": 8, "heatcap": 7, "repcap": 5, "sensor_range": 10, "tech_attack": 0, "save": 10, "speed": 3, "sp": 5 },
+        "traits": [
+            { "name": "Counterbattery Countermeasures", "description": "Attacks against the PINK DISK or characters Bolstered by it with Seeking or Arcing weapons take +1 Difficulty to hit." },
+            { "name": "Recoil Spade", "description": "When the PINK DISK barrages, the area it occupies becomes a firing pit until the end of the scene. Mechs of Size 1 or smaller in a firing pit gain Resistance to Explosive damage." },
+            {
+                "name": "Drum Autoloader",
+                "description": "At the end of any round in which the PINK DISK did not fire its Vistula Volley Howitzer or the weapon on its Heavy mount, it may reload its Loading weapons as a Reaction. This effect persists even if the Heavy mount is replaced by another type of mount.",
+                "synergies": [
+                    {
+                        "locations": ["weapon"],
+                        "weapon_types": ["ranged"],
+                        "weapon_sizes": ["heavy"],
+                        "detail": "At the end of any turn in which the PINK DISK did not fire its Vistula Volley Howitzer or the weapon on its Heavy mount, it may reload its Loading weapons as a Free Action."
+                    }
+                ]
+            },
+            { "name": "Inefficient Gyroscope", "description": "After making a Barrage, the Pink Disk becomes Impaired until the start of its next turn." }
+        ],
+        "core_system": {
+            "name": "Bruchmuller Autoloader",
+            "description": "<i>This bulky, all-analogue autoloading system is better suited for a fixed emplacement than a Mech, but its robust components allow it to load even the heaviest of weapons with relatively little difficulty.</i>",
+            "active_name": "Overclock Autoloader",
+            "active_effect": "Your Mech’s autoloader systems rumble to their maximum rate of speed, loading ammunition into its weapons as fast as you can discharge them.<br>Until the end of your next turn, all weapons on your Mech gain a Heat (Self) cost, if they did not already have one; 1 if they are Main or Aux, 2 if they are Heavy or Superheavy. All weapons on your Mech also lose the Loading and Ordnance tags. You may Barrage with your mech as a Quick Action, and may Barrage twice per turn, ignoring the duplicate action rule, but all attacks in the second Barrage cannot inflict Critical Hits. You cannot use Overcharge to Skirmish or Barrage while this ability is active.",
+            "activation": "Protocol",
+            "use": "Encounter",
+            "integrated": ["wz-vistula-volley-howitzer"]
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_ks02.png",
+        "y_pos": "52"
+    },
+    {
+        "id": "wz_ks-3",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "KS-3 PURPLE FLYTRAP",
+        "mechtype": ["Striker", "Support"],
+        "description": "<i>“Being a niche licensor inevitably entails a certain moral flexibility: we cannot accept a reputation as a supplier for banana republics, any more than we can accept one as an arms dealer for terrorists and revolutionaries. However, if both groups choose to use our products, well… it’s no concern of ours.”</i><br>The market for low-cost police mechs is heavily oversaturated, especially in systems undergoing cultural and social upheavals as they prepare for integration into Union. Waffenfabrik Zalewski had originally advertised that their third frame design would be one such police concept, before abruptly switching tracks and releasing a compact, CQB-oriented frame with a loadout designed to rapidly arm and motivate an asymmetrical combat force.<br>Of all the discontinued Wa.Zal frames, the KS-3 remains one of the most common; PURPLE FLYTRAPs can be found stirring up brushfire wars and leading colonial militias wherever there is societal instability.",
+        "mounts": ["Main/Aux"],
+        "stats": { "size": 0.5, "structure": 4, "stress": 4, "armor": 1, "hp": 8, "evasion": 9, "edef": 8, "heatcap": 6, "repcap": 5, "sensor_range": 6, "tech_attack": 0, "save": 10, "speed": 6, "sp": 6 },
+        "traits": [
+            { "name": "Arm the Mob", "description": "As a protocol, select one friendly Character within Sensors. They gain +1d6 bonus Energy damage on their next attack.", "activation": "Protocol" },
+            { "name": "Demagogue", "description": "The PURPLE FLYTRAP cannot become Hidden or Invisible, and all attacks against it with Smart weapons gain +1 Accuracy." },
+            {
+                "name": "Righteous Fury",
+                "description": "Whenever this Mech makes a melee attack, as a Free Action before rolling, you may gain 1 Heat to gain +1 Accuracy on the attack. This Heat cost increases by 1 for each time you use it in a turn after the first.",
+                "activation": "Free"
+            }
+        ],
+        "core_system": {
+            "name": "Ikonoklasta Revolt Processor",
+            "description": "The REVOLT system uses a mix of high-quality public address and Omninet broadcasting equipment and repurposed riot-control subliminal dispersion software to create a suite of tools designed to attack enemy Characters psychologically, stirring up resentment, discontent and disunity through well-chosen oratory and symbolic imagery. When applied to allied forces, the system excels at inducing a certain degree of controlled savagery.",
+            "passive_name": "Peace_Through_Power.exe",
+            "passive_effect": "1/round, when you perform a Critical Hit, one ally within Sensors becomes Bolstered at the start of their next turn.",
+            "active_name": "Wacht_Auf.exe",
+            "active_effect": "Choose an enemy within line of sight: you may move towards them a number of spaces equal to double your Speed. This movement ignores Engagement and Reactions, and you are immune to Immobilized for the duration. Your next melee attack against that target gains +1 Accuracy to hit and +4 Burn.<br>You may select any number of friendly Characters within Sensors: They may immediately also move up to double their Speed towards the enemy as a Reaction, ignoring Engagement and Reactions.",
+            "activation": "Protocol"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_ks03.png",
+        "y_pos": "35"
+    },
+    {
+        "id": "wz_ks-4",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "KS-4 VIOLET COURAGE",
+        "mechtype": ["Controller"],
+        "description": "<i>“We have extensive experience in constructing some of the most rugged communications and processing systems commercially available in Union- and we have even more experience maintaining those systems. In nearly 200 years of operations, Zalewski’s technicians and engineers have learned that, above all else,  friction is the Universe’s most frightful weapon.”</i><br><br> Intended to fill the same niche as SSC or Harrison area-denial and control mechs, the KS-4’s frame relies around the weaponization of industrial polishing agents and electrostatic dedusting equipment. A well-operated KS-4 can turn an organized enemy combat formation into a whirling mess of debris and impenetrable cloud, using its abrasion systems to literally wear enemy equipment to the point of failure. Since the shuttering of Wa.Zal, KS-4s have become increasingly rare, largely because manufacturing the industrial particulates they depend on is hardly cost-effective; the series is known for its painstaking maintenance requirements.",
+        "mounts": ["Flex", "Main"],
+        "stats": { "size": 1, "structure": 4, "stress": 4, "armor": 1, "hp": 6, "evasion": 8, "edef": 10, "heatcap": 6, "repcap": 3, "sensor_range": 7, "tech_attack": 1, "save": 12, "speed": 4, "sp": 7 },
+        "traits": [
+            {
+                "name": "Lonsdaleite Haze",
+                "description": "When the VIOLET COURAGE boosts its full Speed in a straight line, you may choose to create a Cone 3 area of Soft Cover emanating from the hex you occupy at the end of the movement. This Soft Cover lasts until the end of your next turn.",
+                "synergies": [
+                    {
+                        "locations": ["boost", "active_effects"],
+                        "detail": "When the VIOLET COURAGE boosts its full Speed in a straight line, you may choose to create a Cone 3 area of Soft Cover emanating from the hex you occupy at the end of the movement. This Soft Cover lasts until the end of your next turn."
+                    }
+                ]
+            },
+            { "name": "Sonar Array", "description": "When the VIOLET COURAGE succeeds on a Search action to locate a target, it may also apply Lock-On to that target as a Free Action." },
+            {
+                "name": "Grounding Rods",
+                "description": "The VIOLET COURAGE has Resistance to Energy Damage. Once per round, when your Mech or an ally within Burst 2 of your Mech takes Energy damage as the result of an attack, you may force an enemy in Soft Cover within Sensors to become Impaired until the end of their next turn."
+            },
+            { "name": "Hangar Queen", "description": "When resting, it costs 2 Repair Cap to repair a damaged Weapon or System on the VIOLET COURAGE." }
+        ],
+        "core_system": {
+            "name": "Electrostatic Abrasion Turbine",
+            "description": "<i>The KS-4’s top-heavy bulk is occupied by a series of gigantic electrostatic generators and hoppers containing dozens of different powdered abrasives, which it can project over great distances and with considerable force, even in a vacuum. The effect in-atmosphere is deafeningly loud and prone to causing violent electrical discharges.</i>",
+            "passive_name": "Static Cling",
+            "passive_effect": "Any enemy within your Sensor range which is Impaired cannot take the Hide action until they clear Impaired. Your mech ignores the Invisible status on enemies which are in Soft Cover.",
+            "active_name": "Friction Gale",
+            "active_effect": "Your Mech’s turbines project a storm of dust that tears at everything it touches.<br>Trace a Cone 7 area from the edge of a hex your Mech is occupying. Every enemy character in this area must pass an Engineering save or become Shredded until the next time they Stabilize, and a Systems save or become Jammed until the end of their next turn.<br>The area affected becomes Difficult Terrain that provides Soft Cover until the end of the scene.</p>",
+            "activation": "Full",
+            "use": "Encounter"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_ks04.png",
+        "y_pos": "39"
+    },
+    {
+        "id": "wz_ks-5",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "KS-5 BLUE LAKE",
+        "mechtype": ["Striker", "Defender"],
+        "description": "<i>“We laughed at it, at first. It was just so… so stupid. This lumpy, squishy thing bouncing across the ridgeline towards us. Someone hit it with a burst to get range and it- it swatted the shells out of the air, and before we could react, boom, it was in our line and it was huge suddenly, and through it all the pilot’s channel was open and they were, uh, giggling. Hysterically.”</i><br>The KS-5 began its development cycle not as a mech, but as a GMS-compatible spare part system, inflatable components that could be used for hasty field repairs. Zalewski Telecomms’ experience with rapid-assembly inflatable and flexible structures led instead to a frame composed almost entirely of flexible, extensible components. Though incapable of hitting particularly hard due to its unusual density profile, its extreme reach and remarkable capacity to absorb incoming fire made the KS-5 surprisingly effective in combat.<br>The initial KS-5 license received an extremely limited release run, and this bizarre mech has taken on memetic status in some parts of the Rim.",
+        "mounts": ["Main", "Heavy"],
+        "stats": { "size": 1, "structure": 4, "stress": 4, "armor": 0, "hp": 14, "evasion": 6, "edef": 8, "heatcap": 6, "repcap": 3, "sensor_range": 8, "tech_attack": 0, "save": 10, "speed": 4, "sp": 6 },
+        "traits": [
+            {
+                "name": "Stretchy",
+                "description": "All of the Blue Lake's melee weapons count as having +1 Threat. Additionally, it can choose to have its ranged attacks originate from any open space within Burst 2 of itself.",
+                "synergies": [{ "locations": ["weapon"], "weapon_types": ["Melee"], "weapon_sizes": ["any"], "detail": "All of the Blue Lake's melee weapons count as having +1 Threat." }]
+            },
+            {
+                "name": "Rebound",
+                "description": "The BLUE LAKE has immunity to being knocked Prone, except when it is self-imposed.",
+                "synergies": [{ "locations": ["skill_check"], "detail": "Whenever the Blue Lake makes a save to avoid falling Prone, it may roll twice and take the higher result." }]
+            },
+            {
+                "name": "Flexible Hull",
+                "description": "The Blue Lake always treats its Armour level as 0, and cannot gain Armour from any source. Any time this Mech takes damage with the AP tag, or while Shredded, it takes 1d3 bonus Kinetic damage in addition to the attack's regular effects.",
+                "synergies": [
+                    {
+                        "locations": ["armor"],
+                        "detail": "The Blue Lake always treats its Armour level as 0, and cannot gain Armour from any source. Any time this Mech would become Shredded or take damage with the AP tag, it takes 1d3 bonus Kinetic damage in addition to the attack’s regular effects."
+                    }
+                ]
+            }
+        ],
+        "core_system": {
+            "name": "LUFTBALLON Tactical Reconfiguration",
+            "description": "<i>The vast majority of the KS-5’s structure is composed of densely nanofolded high-resistance carbon fibre composite sheeting. By releasing a mix of stable chemicals into the structure at extreme pressures, the entire frame inflates, becoming a flexibly but highly resilient structure that is still entirely mobile.</i>",
+            "active_name": "BECOME_LARGE.exe",
+            "active_effect": "As a Quick Action, the flexible baffles of your mech explosively fill with nitrogen and flame-retardant chemicals. It immediately grows to Size 3 and gains Overshield (8). Any characters that would occupy the same space(s) as the Blue Lake at Size 3 are pushed back a number of spaces sufficient to not overlap with the Blue Lake, plus 1. Characters adjacent to the Blue Lake when it has changed size are knocked back 1 space. All characters moved by the activation of this Core Power must then pass a Hull save or fall Prone.<br> While this ability is active, your Mech gains Resistance to Blast, Line and Cone attacks, and may be used as Hard Cover by all adjacent characters. Adjacent allies become Immune to Blast, Line and Cone attacks, but any hits against them with such weapons automatically resolve against you.<br>Deactivating this ability requires a Quick Action, but it may be re-activated as another Quick Action on the next turn. You may activate or deactivate this ability as many times as you wish until the end of the scene- only its first activation costs Core Power. Only the first activation of this ability in a combat grants you Overshield.",
+            "activation": "Quick",
+            "deactivation": "Quick"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_ks05.png",
+        "y_pos": "25"
+    },
+    {
+        "id": "wz_ks-6",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "KS-6 RED YOKE",
+        "mechtype": ["Controller"],
+        "description": "<i>“So much snow- can we clear this signal? Damn. If you’re getting this at all- shut off all your unshielded systems now, go full passive, or- awww, shit. Someone get a fire extinguisher! And kill those smoke alarms!”</i><br>Another Wa.Zal offshoot from the Telecomms Division, the KS-6 is derived largely from the core systems of the Zalewski Telestar multipurpose colony radar, a simple, robust and extremely powerful civilian-spec array. By overclocking many of its electronic components and tightening its focusing abilities, it becomes a powerful ECM weapon. The KS-6 is nominally a “hacking” platform, but the simplicity of its hacking suite means it focuses on physically damaging enemy materiel with electromagnetic radiation.<br>Since Wa.Zal’s untimely closure, few KS-6 frames remain in combat use, and their licenses are hoarded zealously, though not for combat use- the fact is that with a little elbow grease a KS-6 can be modified into an extremely powerful and compact, not to mention untraceable, military radar.",
+        "mounts": ["Main", "Heavy"],
+        "stats": { "size": 2, "structure": 4, "stress": 4, "armor": 0, "hp": 8, "evasion": 8, "edef": 11, "heatcap": 7, "repcap": 3, "sensor_range": 15, "tech_attack": 2, "save": 11, "speed": 3, "sp": 6 },
+        "traits": [
+            {
+                "name": "Crude Hardware",
+                "description": "The Red Yoke can never gain more than 1 Accuracy on its Invade attempts, but enemies take +1 Difficulty while trying to Invade it.",
+                "synergies": [{ "locations": ["tech_attack"], "detail": "The Red Yoke can never gain more than 1 Accuracy on its Invade attempts, but enemies take +1 Difficulty while trying to Invade it." }]
+            },
+            {
+                "name": "Integrated Triangulation",
+                "description": "Whenever a Hidden or Invisible enemy within Sensors makes a Quick Tech action, the Red Yoke ignores its Hidden or Invisible status until they Hide or become Invisible again."
+            },
+            {
+                "name": "EM Frequency Sweep",
+                "description": "Once per round, when an enemy within Sensors makes an attack with a weapon that does Energy damage, the Red Yoke may automatically Lock On to that enemy as a Reaction.",
+                "activation": "Reaction",
+                "use": "Round",
+                "synergies": [{ "locations": ["lock_on"], "detail": "Once per round, when an enemy within Sensors makes an attack with a weapon that does Energy damage, the Red Yoke may automatically Lock On to that enemy as a Reaction." }]
+            }
+        ],
+        "core_system": {
+            "name": "Chamiec-Sułowski Broadcast Array",
+            "description": "<i>A heavy overhaul to the original Telestar system, the CSBA is characterized by its heavy construction and gigantic power output- it is theoretically capable of handling dozens of times more power than the KS-6 is capable of producing. When the reactor core is properly charged, it can emit a jamming field of surprising intensity.</i>",
+            "active_name": "Broadband Flood",
+            "active_effect": "Your Mech dumps all available power into its broadcast systems, flooding the battlefield with interference. For the next three rounds, all characters within Range 50 become Impaired and must pass a Systems Save to use comms or Tech Actions. Characters that would become Impaired by any other action instead become Jammed. Once per character per scene, characters that would be Jammed must pass a Systems save or become Stunned.<br>While this ability is active, your mech is Invisible against Smart or Seeking attacks. Any attacks with the Smart or Seeking tags made during these rounds automatically target your mech, regardless of range.<br>As long as this ability is active your Mech is Slowed and cannot use Tech Actions or weapons with the Smart or Seeking tags.",
+            "activation": "Full"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_ks06.png",
+        "y_pos": "62"
+    },
+    {
+        "id": "wz_ks-6-variant",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "KS-6.V Basalt Tower",
+        "mechtype": ["Defender","Controller"],
+        "variant": "KS-6 RED YOKE",
+        "description": "<i>“Following WaZal’s closure, the rarity of the KS-6 license led to a number of ‘Lookalikes’, mechs which didn’t use the print data as their base, but all the same were hobbyist reinventions attempting to replicate the niche but novel design.<br>Of those designs, a hobbyist mech designer posted the print files for a new variant called ‘Basalt Tower’ on a WaZal fan forum with the note ‘If this works and somebody prints this, let me know.’ In the time since, the designated KS-6.V has become a tested and fan favorite custom mech for those looking for a unique spin on the Red Yoke’s design.”</i>",
+        "mounts": ["Main", "Heavy"],
+        "stats": { "size": 3, "structure": 4, "stress": 4, "armor": 3, "hp": 8, "evasion": 6, "edef": 10, "heatcap": 8, "repcap": 3, "sensor_range": 6, "tech_attack": 2, "save": 10, "speed": 2, "sp": 5 },
+        "traits": [
+            {
+                "name": "Sensory Shielding",
+                "description": "Once per round, when an enemy within sensor range makes an attack against an ally, the Basalt Tower may immediately gain 2 Heat, and automatically Invade the attacker, as a Reaction."
+            },
+            {
+                "name": "Rattling Plates",
+                "description": "Whenever the Basalt Tower takes Energy damage, it loses the benefits from Armor until the start of its next turn."
+            },
+            {
+                "name": "Kinetic Deadlock",
+                "description": "When an enemy makes an attack against the Basalt Tower that does Kinetic damage, the Basalt Tower may automatically Lock On to that enemy as a Reaction.",
+                "activation": "Reaction",
+                "synergies": [{ "locations": ["lock_on"], "detail": "When an enemy makes an attack against the Basalt Tower that does Kinetic damage, the Basalt Tower may automatically Lock On to that enemy as a Reaction."}]
+            }
+        ],
+        "core_system": {
+            "name": "The 16th Reading",
+            "description": "<i>The Sixteenth Reading started out as a counter-surveillance device, finding scanning equipment and targeting it to eliminate enemy observation. Its use as a guidance computer for small nexus weapons only came after the development of the KS-6.V was mostly completed.",
+            "passive_name": "The Sixteenth Reading",
+            "passive_effect": "Once per turn, when an enemy within sensor range has Lock On applied, the Basalt Tower may automatically make an attack against it with a Main or Aux nexus as a Reaction. <br><b>On Hit:</b>The target is treated as being within Sensor Range until the start of your mech’s next turn",
+            "active_name":"BURNING EYES OF THE GODS",
+            "active_effect":"Until the end of your mech’s next turn, The Sixteenth Reading doesn’t require a reaction.<br>This action is Efficient: at the end of any scene in which this system is used, you regain 1 Core Power.",
+            "activation": "Protocol"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/Basalt_Tower_Transparent.png",
+        "y_pos": "62"
+    },
+    {
+        "id": "wz_ks-7",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "KS-7 ORANGE WORM",
+        "mechtype": ["Artillery", "Striker"],
+        "description": "<i>“Electronic warfare has, increasingly, come to dominate the modern battlefield. Too often, the assumption is that a war can be won only with computing power, disregarding the very real tactical considerations on the ground itself. But wars are not won information control or hacking systems- they are won with boots on the ground.”</i><br>The frontline “infantry” mech of the Wa.Zal production run, the KS-7’s design philosophy, even compared to its sister frames, was simplicity. The Mech’s systems, weaponry, and overall construction emphasize modularity, robustness, and minimal computer power, making it an excellent “blank slate” for further upgrading and customization. Its simple brute-force rocket and missile loadout was designed for an effective combination of mid-range precision fire and area saturation.<br>Many KS-7s are still operational as combat vehicles across the Rim, though frequently modified to the point of being almost unrecognizable. Though none of Zalewski’s promised upgrade packages ever materialized, dozens of aftermarket modders have continued support of the discontinued frame.",
+        "mounts": ["Aux/Aux", "Main/Aux", "Flex"],
+        "stats": { "size": 1, "structure": 4, "stress": 4, "armor": 1, "hp": 8, "evasion": 8, "edef": 8, "heatcap": 5, "repcap": 5, "sensor_range": 8, "tech_attack": 0, "save": 10, "speed": 4, "sp": 6 },
+        "traits": [
+            {
+                "name": "Modular Armaments",
+                "description": "When you apply a Mod to a weapon on the ORANGE WORM, its effects apply to all valid weapons on the same Mount. You may only have one Mod applied per Mount. All Mods on the ORANGE WORM lose the Unique tag. Mods with Limited lose that tag and instead gain Recharge (6)"
+            },
+            {
+                "name": "Integrated Boosters",
+                "description": "The ORANGE WORM may Hover when it Boosts. When the Boost ends, the ORANGE WORM settles to the ground, but does not take fall damage.",
+                "synergies": [{ "locations": ["boost"], "detail": "The ORANGE WORM may Hover when it Boosts. When the Boost ends, the ORANGE WORM settles to the ground, but does not take fall damage."}]
+            },
+            {
+                "name": "Simple Processors",
+                "description": "The ORANGE WORM takes +1 Difficulty to Systems checks and saves. Any system it mounts with the AI tag costs +1 SP.",
+                "synergies": [{ "locations": ["systems", "skill_check"], "detail": "The Orange Worm takes +1 Difficulty to Systems checks."}]
+            }
+        ],
+        "core_system": {
+            "name": "Bergmann Armament Adjuster",
+            "description": "<i>The large amount of free space in the KS-7’s hull permits the integration of an integrated flash-printer, allowing its pilot to modify its weapon systems on the fly. The extreme mechanical simplicity of the mech’s base loadout means that wildly different technologies, often from different manufacturers, can be integrated with relatively little conflict or instability.<i>",
+            "passive_name": "Hotswap",
+            "passive_effect": "Once per round as a protocol, you may swap one Mod from one of your weapons to any other Mod you have the license for and sufficient System Points to support, regardless of whether or not it is currently equipped on your Mech.<br>If you swap off a Mod that needs to be Recharged, the next Mod you swap in with the Recharge tag also needs to be Recharged.<br>Your mech also gains access to the following Mods, both of which apply to Launchers, Rifles or Cannons: Multispectral Suppressor, Paint Warheads.",
+            "active_name": "Maximize Firepower",
+            "active_effect": "For the remainder of the scene, you may use the Hotswap protocol as a Free Action at any time, and any number of times per round. When making an attack with a weapon, you may ignore the effects of the Ordnance, Loading and Inaccurate tags imposed by Mods on the weapon, and any Mod effect that would reduce the weapon’s damage or impose Difficulty on its rolls to hit. Mods that can only be activated once per round or turn can still only be activated once per round or turn, even if they are swapped.",
+            "activation": "Protocol"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_ks07.png",
+        "y_pos": "23"
+    },
+    {
+        "id": "wz_tr-8",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "TR-8 BLACK AMBASSADOR",
+        "mechtype": ["Striker"],
+        "description": "<i>“Your armour is slowing you down. Your limbs are unnecessary drag. Your sensors are distracting you. Your power conduits are snaring you. Burn them all, and fuel your tactical revolution.”</i><br>The first of the Zalewski TR line of limited-release proof of concept frames, the BLACK AMBASSADOR is a distributed and nanotech systems testbed. Lacking conventional power routing, motive controls, or even a coherent outer hull, the TR-8 is capable of functioning when almost entirely destroyed, and its heavily overclocked integrated nanoassembly can reassemble most of its compact, simple components in a matter of seconds.<br>Less than 20 TR-8 licenses were ever released, and the system’s bizarre architecture and unusual power grid has made it unpopular in Wa.Zal’s expansive aftermarket fanbase.",
+        "mounts": ["Aux/Aux", "Main", "Heavy"],
+        "stats": { "size": 1, "structure": 4, "stress": 4, "armor": 1, "hp": 7, "evasion": 10, "edef": 8, "heatcap": 4, "repcap": 4, "sensor_range": 6, "tech_attack": -1, "save": 10, "speed": 6, "sp": 8 },
+        "traits": [
+            { "name": "Distributed Grid", "description": "This Mech may not mount any System that costs more than 2 SP." },
+            {
+                "name": "Integrated Hardpoints",
+                "description": "During a Full Repair, choose one system that has grenades and/or mines; until your next Full Repair, that system costs 1 less SP and has +1 charge when mounted on this mech.",
+                "synergies": [
+                    {
+                        "locations": ["rest", "repair"],
+                        "detail": "During a Full Repair, choose one system that has grenades and/or mines; until your next Full Repair, that system costs 1 less SP and has +1 charge when mounted on this mech."
+                    }
+                ]
+            },
+            { "name": "Ablative Radiators", "description": "At the end of any turn in which this Mech used a Limited system, it clears 1 Heat." }
+        ],
+        "core_system": {
+            "name": "High-Clock Nanoassembler",
+            "description": "<i>Generally speaking, nanoassemblers have a hard limit on their operating speed- they can generally produce far more heat than the structures they build can tolerate. The TR-8’s distributed systems can deal with this strain, for small amounts of time.</i>",
+            "passive_name": "Selective Overload",
+            "passive_effect": "Once per round, as a Reaction when you would take damage from an enemy attack or lose Structure, you may choose to instead destroy one of your Mech's Systems. You ignore any damage the attack would have dealt, but not other effects. Limited systems that have no remaining charges are not a valid target for this ability.<br>Each time you perform this ability, you clear 1 Heat, after resolving any heat from the triggering attack.",
+            "active_name": "Explosive Overhaul",
+            "active_effect": "Your mech’s repair nanobots activate as one, rebuilding its damaged components and replacing them so rapidly an entire outer hull layer sloughs off.<br>As a Full Action, you may repair every destroyed System on your mech. Limited systems repaired in this way keep the same number of charges that had when they were destroyed. You then do an amount of Heat and Energy damage equal to the number of systems repaired to all characters within Burst 2 of your Mech. They may pass a Hull save to take half Heat and half damage.",
+            "activation": "Full"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_tr08.png",
+        "y_pos": "20"
+    },
+    {
+        "id": "wz_tr-8-variant",
+        "variant": "TR-8 BLACK AMBASSADOR",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "TR-8A BLACK SUN",
+        "mechtype": ["Striker"],
+        "description": "The TR-8A is a prototype alternative model of the TR-8, seemingly made either right after or right before the original TR-8 licenses were first distributed. What is concerning about this frame is that it exhibits similarities to HORUS paratech, which has led the UIB to tentatively label the affectionately named “Black Sun” as a Pattern Group, although not a highly worrisome one. However, unsettlingly, pilots have reported a little voice in their heads telling them where to shoot, or a compulsive urge to get rid of unnecessary drag and add thrust by expending the charges of certain systems. Even more concerning is a persistent, almost imperceptible buzzing behind the ears reported by pilots...",
+        "mounts": ["Heavy"],
+        "stats": { "size": 0.5, "structure": 4, "stress": 4, "armor": 1, "hp": 6, "evasion": 12, "edef": 6, "heatcap": 7, "repcap": 3, "sensor_range": 8, "tech_attack": 0, "save": 10, "speed": 6, "sp": 6 },
+        "traits": [
+            { "name": "EXPLOSIVE ARMAMENT REPOSITION", "description": "1/round, When you boost, You may expend any number of limited charges to move 1 additional space per limited charge to a maximum of your Grit." },
+            {
+                "name": "NANOBURST ROUNDS",
+                "description": "1/round, when you make an attack with an equipped weapon, you may spend 2 limited charges from any weapon or system to add 1d6 bonus damage to the attack."
+            },
+            { "name": "UNSTABLE POWER OUTPUT", "description": "This frame gains +1 difficulty to Hull checks & saves, and cannot use actions gained from overcharge to make tech actions.", "synergies": [
+                {
+                    "locations": ["hull", "skill_check"],
+                    "detail": "This frame gains +1 difficulty to Hull checks & saves, and cannot use actions gained from overcharge to make tech actions."
+                }
+            ]}
+        ],
+        "core_system": {
+            "name": "SUNSET-CLASS NANOCORE",
+            "description": "<i>The Sunset-Class Nanocore was found deep within the junk code of the TR-8, uncovered as a seemingly prototype variant of the “Black Ambassador” frame, utilizing code from the Goblin and Balor P-Gs in order to streamline the act of literally exploding the frame and reassembling in incredibly short order. This thing somehow manages to repair everything with an almost human level intellect, additionally empowering a special weapon unique to this frame that seems to use the spare nanomass from destroyed or empty systems in order to increase its efficacy. Investigations into where Waffenfabrik-Zalewski’s Applied Paratech division obtained such technology are ongoing, but until such investigations are concluded, this is the only frame that had never been officially released, and was released on the aftermarket forums as printfiles.</i>",
+            "integrated":["wz-TR8A_BS-INTEGRATED"],
+            "passive_name": "DYING STAR",
+            "passive_effect": "Once per round, when you would gain heat from an enemy source or lose reactor stress, you may instead choose to destroy one of your mech’s systems, ignoring all heat from the triggering action or overcharge, but not other effects. <br>Limited systems with no charges remaining are not valid targets for this ability. <br> Each time you perform this ability, your mech gains 1 limited charge for a system, but not weapon, of your choice.",
+            "active_name": "Last Testament Of The Dead Star",
+            "active_effect": "Until the end of the scene, Limited systems with no charges are eligible for destruction by Dying Star, and the Pulsar gains its bonus damage for each Limited system on your mech. Additionally, you may fire the Pulsar–Class Energy Projector as a free action 1/round, but doing so now causes you to gain 3 heat each time you fire this weapon in this manner.",
+            "activation": "Protocol"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/refs/heads/main/TR-8A_Black_Sun_Transparent.png",
+        "y_pos": "34"
+    },
+    {
+        "id": "wz_tr-9",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "TR-9 GREEN PRAISE",
+        "mechtype": ["Controller", "Artillery"],
+        "description": "<i>“Your opponents think they have the home field advantage. Maybe they have the high ground. What they don’t realize is that they’re in the middle of no man’s land.”</i><br>The GREEN PRAISE combat engineering and interdiction platform is barely a mech. With its low profile, heavy tracked “legs” and turret-mounted main weapon, it more resembles a conventional tank. Somewhat less conventional is its cable-laying system, which coats the battlefield in superconductive wiring, and a mix of laser weaponry, combat drones and subterrene technology that can turn even well-prepared enemy positions into nightmarish deathtraps.<br>The GREEN PRAISE saw the largest release of the TR series, estimated at 700 unique licenses. While the base frame never achieved widespread popularity in the pirate scene, its laser fence license remains ubiquitous among a wide range of criminal groups and police forces.",
+        "mounts": ["Main"],
+        "stats": { "size": 1, "structure": 4, "stress": 4, "armor": 1, "hp": 8, "evasion": 8, "edef": 8, "heatcap": 6, "repcap": 7, "sensor_range": 10, "tech_attack": 1, "save": 12, "speed": 5, "sp": 8 },
+        "traits": [
+            {
+                "name": "Tracked Suspension",
+                "description": "The GREEN PRAISE ignores Difficult Terrain. Any time you would take damage from Dangerous Terrain, you may choose to instead take 1 Heat.",
+                "synergies": [{ "locations": ["move"], "detail": "The GREEN PRAISE ignores Difficult Terrain. Any time you would take damage from Dangerous Terrain, you may choose to instead take 1 Heat." }]
+            },
+            { "name": "Subterranean Disrupt Line", "description": "You may choose to have each piece of open terrain you pass through or occupy while not Hovering or Flying to become Difficult Terrain until the end of the Scene." },
+            {
+                "name": "Slow",
+                "description": "The GREEN PRAISE receives +1 Difficulty on Agility checks and saves.",
+                "synergies": [{ "locations": ["agility", "skill_check"], "detail": "The GREEN PRAISE receives +1 Difficulty on Agility checks and saves." }]
+            }
+        ],
+        "core_system": {
+            "name": "Subterranean Disruption Generator",
+            "description": "The SDG is simply an independent fusion reactor tied to a kilometers-long spool of superconducting monofilament cable, which dumps a vast amount of heat and electricity into the ground.",
+            "active_name": "Charge Disrupt Line",
+            "active_effect": "All Difficult Terrain you have created during this combat, plus all terrain spaces adjacent to that Difficult Terrain, becomes Dangerous Terrain, dealing Energy Damage, for the next three rounds. Any Difficult Terrain you create during these three rounds instead becomes Dangerous Terrain.<br><br>Your Mech is immune to Dangerous Terrain for the duration of this ability. When it ends, all terrain altered by this ability becomes Difficult Terrain until the end of the scene.",
+            "activation": "Full"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_tr09.png",
+        "y_pos": "60"
+    },
+    {
+        "id": "wz_tr-10",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "TR-10 INDIGO DREAM",
+        "mechtype": ["Defender"],
+        "description": "<i>''In this epoch of cold fusion and nanoassembly, it’s all too easy to lose touch of the simple things; the smell of machine oil, the purr of a well-treated engine, grease under your fingernails at the end of a hard days’ work.''<br><br>More of a concept mech than a finished product, the TR-10 was a demonstrator for the idea of an “all-analogue frame”, inspired by the annual “paleotech” competitions of the Union Historical Technologies Society. Though fitted with a small cold fusion reactor, the TR-10’s primary control systems are entirely mechanically operated, making the frame almost totally resistant to electronic attacks, though also fiendishly complicated to operate.<br><br> A grand total of four TR-10s were officially released; the few aftermarket knockoffs and pirated forks that saw the light of day were used more as art pieces or racing frames than actual combat units.",
+        "mounts": ["Flex", "Main"],
+        "stats": { "size": 2, "structure": 4, "stress": 4, "armor": 3, "hp": 8, "evasion": 6, "edef": 16, "heatcap": 6, "repcap": 3, "sensor_range": 6, "tech_attack": -5, "save": 10, "speed": 2, "sp": 5 },
+        "traits": [
+            { "name": "Guardian", "description": "Adjacent allies can use the INDIGO DREAM as Hard Cover." },
+            {
+                "name": "Lightning Rod",
+                "description": "Whenever an enemy makes a Tech Attack or an attack with the Smart tag against a Character within Burst 2 of the INDIGO DREAM, they must roll 1d6: on a 3+ the attack resolves against the INDIGO DREAM instead."
+            },
+            { "name": "Flywheels", "description": "On any turn in which the INDIGO DREAM is Braced, you may move up to half your Speed as a Free Action at the start of your turn. This supersedes the normal restrictions on Free Actions from Bracing." },
+            {
+                "name": "Analogue Core",
+                "description": "The INDIGO DREAM can make attacks and take Reactions while Jammed, but cannot benefit from or use Bolster, Lock-On, and Scan, and cannot mount systems with the AI tag.",
+                "synergies": [{ "locations": ["weapon", "overwatch"], "detail": "The INDIGO DREAM can make attacks and take Reactions while Jammed, but cannot benefit from or use Bolster, Lock-On, and Scan." }]
+            }
+        ],
+        "core_system": {
+            "name": "Eberman-Variorex Gearbox",
+            "description": "<i>The control systems of the TR-10 are a nightmare of tabs, levers and toggles, operating a fiendishly complicated gear-based power control system which, in the hands of a skilled pilot, makes the mech remarkably maneuverable.</i>",
+            "passive_name": "Manual Transmission",
+            "passive_effect": "Each time you move for any reason other than falling, including knockback, you may choose to roll 1d6.<br>On a <b>5-6</b>, you increase your Movement for that roll by an amount equal to your Grit.<br>On a <b>2-4</b>, you increase your Movement for that roll by 1.<br>On a <b>1</b>, the movement is lost and you fall Prone.",
+            "active_name": "Notleistung",
+            "active_effect": "While this ability is active, your Mech throws off a thick cloud of sparks, oil and smoke. All allied characters within Burst 2 of you count as being Invisible when resolving attacks from more than 5 spaces away from you, and in Soft Cover when resolving attacks from closer than 2 spaces away from you.<br>Any time you use a System or Core Passive which would give you a non-damaging option or bonus which is rolled using a d6, you may roll 2d6 instead of 1d6 and choose whichever result you prefer. You may deactivate this Protocol as a Free Action. It requires a Quick Action to re-activate.",
+            "activation": "Protocol"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_tr10.png",
+        "y_pos": "34"
+    },
+    {
+        "id": "wz_tr-10-variant",
+        "variant":"TR-10 INDIGO DREAM",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "TR-10S NAVY PROJECTION",
+        "mechtype": ["Defender"],
+        "description": "<i>“When Zalewski was developing the Indigo Dream, the aim was to build an ‘all analogue’ frame. What I received, frankly, was a disgrace to that goal. It was powered by new-age future-tech and that part of it was still computer controlled. Communication and coordination are important, I know that, but when I purchased an ‘all analogue’ frame, I expected to receive an all analogue frame. That’s why I made the modifications I did.”</i><br>-Zeager “Sandman” Coehlo, Mercenary, Mechanic, and reported luddite.<br><br>One of the extremely few combat focused forks of the TR-10, the TR-10S was the crackpot design of a man who thought that Zalewski’s definition of analogue didn’t go far enough. The creator aimed to modify the entire frame to be devoid of anything that wasn’t directed by the pilot’s own two hands. From a somehow even more complex set of controls to requiring combustion engines in each of the main joints to be started with a rip cord, the TR-10S is a frame that somehow works with extremely minimal electrical components.<br><br>In spite of this and the creator’s complaints about “new-age future-tech,” the TR-10S is equipped with an impressive removable computer system derived from an uplifted variation of the KS-3. Equipped with its own small reactor intended to be carried by the pilot, this system is what many consider the only good use of the frame. It is reported that 95% of printings of this fork only print the mobile computer, leaving the rest of the model completely unused.<br><br>Concept and Design by Candy Kid",
+        "mounts": ["Flex", "Main/Aux"],
+        "stats": { "size": 2, "structure": 4, "stress": 4, "armor": 2, "hp": 10, "evasion": 6, "edef": 13, "heatcap": 8, "repcap": 4, "sensor_range": 6, "tech_attack": -3, "save": 10, "speed": 3, "sp": 6 },
+        "traits": [
+            { "name": "Guardian", "description": "Adjacent allies can use the NAVY PROJECTION as Hard Cover." },
+            {
+                "name": "REDLINE Exhaust",
+                "description": "When the NAVY PROJECTION takes stress, it also takes half its health in explosive damage."
+            },
+            {"name":"Armored Viewpower Shutters","description":"While there is nobody inside the NAVY PROJECTION, its base Armor becomes 5."},
+            {
+                "name": "Analogue Core",
+                "description": "The NAVY PROJECTION can make attacks and take Reactions while Jammed, but cannot benefit from or use Bolster, Lock-On, and Scan, and cannot mount systems with the AI tag.",
+                "synergies": [{ "locations": ["weapon", "overwatch"], "detail": "The NAVY DREAM can make attacks and take Reactions while Jammed, but cannot benefit from or use Bolster, Lock-On, and Scan." }]
+            }
+        ],
+        "core_system": {
+            "name": "ASTRAL Off-Board Computer",
+            "description": "<i>“I get it, you need to give your squad orders. Some of them don’t understand semaphore. With Astral, you’ll still be able to do that, but you won’t have some random glitch from a CompCon or some NHP freaking out jamming your guns. Before you complain that carrying a whole rig is hard to do, this work ain’t cut out for those who can’t. And hell, if you need something that can call up Command, a big hunk-a metal makes a good antenna.”</i>",
+            "passive_name": "Project",
+            "passive_effect": "While the pilot is outside of the mech, all tech attacks performed by the NAVY PROJECTION draw range and line of sight from the pilot, and all tech actions that target the pilot are instead treated as if they're targeting the NAVY PROJECTION, regardless of distance and Line of Sight.<br>Additionally, while the pilot is outside of the mech, the ANALOGUE CORE trait is disabled, the NAVY PROJECTION has Base E-Defense and Sensor Range 10, and a Base Tech Attack of +2",
+            "active_name": "Cruise Control",
+            "active_effect": "By dropping a heavy weight on the accelerator controls, you set the NAVY PROJECTION on a non-stop course into danger. As part of this Protocol, your mech immediately moves its Speed +1 in a straight line, and then makes one Quick Action of your choice that is not a Tech Action. You must then immediately Dismount from the NAVY PROJECTION using whatever options are available to you.<br>Until you re-mount your mech, as a Protocol at the start of each of your turns the NAVY PROJECTION repeats the same movement and Quick Action, independent of your actions. If the movement were to go over an occupied space, the NAVY PROJECTION ends its movement adjacent to the occupying target and immediately attempts to Ram them instead of performing the set Quick Action. If the Quick Action requires a target, it is repeated against the same target(s) if they are in range; otherwise the closest available target.",
+            "activation": "Quick"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/refs/heads/main/WaZal_TR-10S_Transparent.png",
+        "y_pos": "34"
+    },
+    {
+        "id": "wz_tr-11",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "TR-11 JADE CLIPPER",
+        "mechtype": ["Striker"],
+        "description": "<i>“Engagement times measured in milliseconds. Kiloton-per-second weapon power output. Nanoswarm armour systems. These are the threats you face. In a TR-11, you’ll be ready for them.”</i><br><br>The result of heavy investment by anonymous donors to Waffenfabrik Zalewski, the TR-11 began as an upgrade package for the KS-5 “BLUE LAKE” before scope creep slowly turned it into a separate frame. While it shared the same close-quarters focus and flexible hull concept as the KS-5, the TR-11 was based largely around non-newtonian fluids and exotic polymer technology. A fast, powerfully-built and aggressive combat package, it proved to be the most “conventional” of the TR series, and certainly the most commercially successful.<br><br>The TR-11 is the only frame to not have received a pirate release after the collapse of Waffenfabrik Zalewski. In fact, it has become increasingly clear that whoever funded the project still owns the rights to the frame, as substantial numbers of them have been observed participating in pirate actions against IPS-Northstar military facilities across the Rim.",
+        "mounts": ["Flex", "Flex", "Heavy"],
+        "stats": { "size": 1, "structure": 4, "stress": 4, "armor": 2, "hp": 6, "evasion": 10, "edef": 8, "heatcap": 5, "repcap": 3, "sensor_range": 6, "tech_attack": -2, "save": 10, "speed": 5, "sp": 5 },
+        "traits": [
+            {
+                "name": "Narrow-Spectrum Scanners",
+                "description": "This Mech gains a +1 flat bonus to attacks against Characters within 3, and a further +1 bonus to all damage or heat inflicted. It takes a -2 flat penalty to attacks against Characters further away than 5 spaces, as well as a -2 penalty to all damage or heat inflicted.",
+                "synergies": [
+                    {
+                        "locations": ["weapon"],
+                        "detail": "This Mech gains a +1 flat bonus to attacks against Characters within 3, and a further +1 bonus to all damage or heat inflicted. It takes a -2 flat penalty to attacks against Characters further away than 5 spaces, as well as a -2 penalty to all damage or heat inflicted."
+                    }
+                ]
+            },
+            {
+                "name": "Droplet Cooling",
+                "description": "Each time this Mech makes a Reaction, it may immediately clear 1 Heat.",
+                "synergies": [{ "locations": ["overwatch"], "detail": "Each time this Mech makes a Reaction, it may immediately clear 1 Heat." }]
+            }
+        ],
+        "core_system": {
+            "name": "Doppelsoldner Deploy",
+            "description": "<i>Based roughly on the Waveguide system invented for the KS-6, the Doppelsoldner package compensates for the relatively mediocre computing power of the TR-11 by allowing it to effectively be in two places at once.</i>",
+            "active_name": "Extend Drone Cloud",
+            "active_effect": "Your mech deploys a Size 1 cloud of power relay and sensor drones to an open space within line of sight and sensors. For the remainder of the scene, you may either draw Line of Sight, Sensors and weapon Threat and Range from your space or the one occupied by the drones. You also count as occupying the same location as your drones for the purposes of the Narrow-Spectrum Scanners trait. Each time your Mech succeeds in a Reaction, you may have the drones automatically deal 4 AP Energy damage to one enemy character within Range 3 and line of sight. If this Reaction originates from the Line of Sight, Sensors or Threat traced from the drones, the attack originates from your Mech instead. Characters struck by this damaging effect must pass a Hull save or fall Prone.<br><br>Each time you move, you may also move the drones to any open space within Sensors as a Free Action. If you are ever forcibly moved out of Sensor range of the drones, they are deactivated and must be redeployed as a Protocol at the start of your next turn for no CP cost.",
+            "activation": "Protocol"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_tr11.png",
+        "y_pos": "30"
+    },
+    {
+        "id": "wz_tr-12",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "TR-12 YELLOW HYPOTHESIS",
+        "mechtype": ["Artillery", "Controller"],
+        "description": "<i>“It worked! IT ACTUALLY WORKED! Are we recording? We’re- we are? And we got it? It’s stable? Well, well- FUCK YOU, DAD! I’M A GENIUS AND IT WO-”</i><br>Exactly why Zalewski invested so heavily in founding a paracausal technology research branch is unknown. What is clear is that the Applied Paratech Working Group never released any finished products, and was responsible for more than 40% of Wa.Zal’s operational budget over the company’s 11-year run.<br>The leak of the so-called TR-12/13 prototype frame decades after Wa.Zal’s collapse was a shock to Zalewski shareholders, who rightly demanded to know why the telecomms company had been hiding blinkspace research of questionable legality. The frame itself, or rather its paratech designs, instantly became heavily-proscribed must-haves among amateur paratech enthusiasts and conspiracy theorists across the galaxy. Thankfully for the sake of the fabric of reality, the design has proven remarkably difficult to copy and put in working order.",
+        "mounts": ["Heavy", "Main/Aux"],
+        "stats": { "size": 1, "structure": 4, "stress": 4, "armor": 0, "hp": 8, "evasion": 7, "edef": 11, "heatcap": 6, "repcap": 2, "sensor_range": 15, "tech_attack": 2, "save": 12, "speed": 3, "sp": 5 },
+        "traits": [
+            {
+                "name": "Spatial Anchor",
+                "description": "The YELLOW HYPOTHESIS always deploys adjacent to a fixed spatial anchor, which has Size 1, an Evasion of 5, 4 Armour and 25 HP. If you end your turn more than 6 spaces away from the Anchor, or at the end of any turn in which the Anchor is destroyed or not present on the battlefield, the following effects occur, if applicable, in the following order, all of which last until the end of the scene:<li>Choose two empty spaces of within Burst 2 of your Mech; they become Difficult Terrain.</li><li>Choose two empty spaces of Difficult Terrain within Burst 2 of your Mech; they become Size 1 hard cover.</li><li>Choose two pieces of size 1 hard cover within Burst 2 of your Mech; they become open spaces of Dangerous Terrain dealing Energy damage.</li>"
+            },
+            {
+                "name": "Distortion Stabilizers",
+                "description": "When you Stabilize, all Dangerous Terrain within Burst 3 of your Mech becomes Difficult Terrain, and all Difficult Terrain becomes regular terrain.",
+                "synergies": [{ "locations": ["stabilize"], "detail": "When you Stabilize, all Dangerous Terrain within Burst 3 of your Mech becomes Difficult Terrain, and all Difficult Terrain becomes regular terrain." }]
+            }
+        ],
+        "core_system": {
+            "name": "TR-13 “GOLDEN AXIOM”",
+            "description": "<i>Rumor has it that Wa.Zal Paratech developed some kind of perfected superframe, a paracausal weapon of such power and controllability that it would put the Big 4 to shame. It’s also so unstable it doesn’t properly exist in three dimensions.</i>",
+            "active_name": "Axiomatic Fold",
+            "active_effect": "Your mech folds two-dimensionally, becoming GOLDEN AXIOM. While this ability is active, your Mech is Invisible and can only draw Line of Sight to targets within Burst 2 of itself. All of its weapons gain AP. Your Mech’s Speed increases to 6 and it may Fly when it Boosts. <br>While the GOLDEN AXIOM is active, your mech may treat all spaces on the map as valid for movement, including ones filled by objects or mechs. Any object or character it passes through or ends its turn in takes 6 AP Explosive damage. You cannot damage the same object or character more than once per turn.<br> At the end of each round this ability is active, roll 2d6: if you roll two 1s, the ability deactivates. Your Mech ceases to properly interact with whatever surface it is standing on and falls through the ground. You are Impaired until the end of your next turn, and all terrain within Burst 3 of you becomes Difficult Terrain until the end of the scene. For each round this ability remains active after the first, you roll one additional d6 at the end of each round.",
+            "activation": "Protocol"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/wazal_tr12.png",
+        "y_pos": "42"
+    },
+    {
+        "id": "wz_tr-12-variant",
+        "source": "WAZAL",
+        "license_level": 2,
+        "name": "SS-12 SEAFOAM PRINTER",
+        "mechtype": ["Striker", "Controller"],
+        "variant": "TR-12 YELLOW HYPOTHESIS",
+        "description": "The Seafoam Painter has a strange history, with its only real connection to Wa.Zal being the reason why it was created. Many other manufacturers have at least dabbled in paracausal tech. but few have actually investigated metavaults.<br>The discovery of the TR-12/13 model solved the main issue that exosuits rated for metavault expeditions faced, that being the ability to stabilize the environment around themselves. The SS-12 achieves this through the use of TURF (Transpatial Ultrafine Rift Finders) Nanites that act more as a fluid then a swarm. These nanite swarms are housed in a large transparent tank on the back of the suit, with the lack of gravity (or any other natural forces) in metavaults removing the need to properly stabilize the mech. Despite this, the whole tank can be carried in normal pressurized environments with only slightly more difficulty, giving the frame a hunched-over appearance, and the nickname “Gramps”.<br>To outside observers, the pilot should be in pain, if not liquified, by most of the functions of the frame, but pilots reported no injury to themselves, psychological or physical. One similar condition is shared among them though, a faint song echoing in their heads with lyrics that sounds garbled and distorted, but are clearly discernible as music.",
+        "mounts": ["Heavy", "Main/Aux"],
+        "stats": { "size": 0.5, "structure": 4, "stress": 4, "armor": 3, "hp": 6, "evasion": 8, "edef": 10, "heatcap": 5, "repcap": 3, "sensor_range": 7, "tech_attack": 2, "save": 12, "speed": 5, "sp": 6 },
+        "traits": [
+            {
+                "name": "WE GET IN, GET OUT, HOME BEFORE SUNDOWN",
+                "use":"Round",
+                "description": "Once per round as a Quick Action, if you are standing in a space covered by TURF nanites, the SEAFOAM PAINTER can instead move to an unoccupied space within Sensors that is covered by TURF nanites. This spends all of your movement regardless of the distance travelled, and can even be used if you are Immobilized."
+                
+            },
+            {
+                "name": "WAIT WHERE DID THE DOOR GO",
+                "description": "As a Quick Action while standing in a space covered by TURF nanites, the SEAFOAM PAINTER can meld into it, gaining the following effects until the end of your next turn: <li>You become Jammed and Immobilized</li><li>You become Invisible</li><li>Choose one unloaded weapon you have equipped. You may immediately reload it.</li><br>You may use a Quick Action to clear these conditions early."
+            }
+        ],
+        "core_system": {
+            "name": "T.U.R.F NANITE TANK”",
+            "description": ">//COMMS ACCESSED<br>//CONNECTION WITH “bigstickwizard83”, “filled_purple”, “honeybee”: TERMINATED <br><span class='horus--subtle'>Alright listen up and listen good kid, we don't have much time.<br>You have no clue what you’re getting into here, and I can assure you, neither do I. These things show you places that you cant even call a location.<br>I can’t stop you from makin em, but what I can do is discourage investigation.<br>That heavenly melody... do not look inside, its not worth the risk</span><br>>//CONNECTION RESTORED<br>- BIGSTICKWIZARD83: ...absolutely fucking massive dong dudes, im telling you guys that shit was SWANGIN.<br>- Honeybee: This is why we don’t invite you to drinks anymore Locke.",
+            "passive_name":"T.U.R.F Nanite Rift",
+            "passive_effect":"Gain the T.U.R.F Nanite Rift Quick Action",
+            "passive_actions": [{
+                "name":"T.U.R.F Nanite Rift",
+                "activation":"Quick",
+                "detail":"Once per round as a quick action, you may choose a space within sensors, covering a Blast 1 area in TURF nanites. Choose a damage type when creating this area. Characters that are moved into the area for the first time in a round or start their turn in the area must make a save of the following type.<li><b>Kinetic:</b> The character takes 4 AP kinetic damage and becomes Shredded on a failed Hull save.</li> <li><b>Explosive:</b> The character takes 4 explosive damage and is knocked Impaired on a failed</li><li><b>Energy:</b>The character takes 4 energy damage and is Slowed on a failed Engineering save</li><li><b>Heat:</b>The character takes 2 heat and must involuntarily move  3 spaces in a direction of your choice on a failed Systems save</li><br>If the character succeeds a save of the type listed in the effect, they take half heat/damage/burn, and don't suffer the secondary effect.<br>TURF rifts cannot overlap, and last until the end of the scene. You are immune to all effects of TURF rifts, but take 1 heat at the end of your turn if you are standing in one."
+            }],
+            "active_name": ">///WHO CUT THE FUCKING TETHERS?!?",
+            "active_effect": "They're all connected...<br>Immediately move to any unoccupied space covered by TURF nanites.<br> This core is <b>Efficient<b> and regains 1 Core Power at the end of each scene that it is used.",
+            "activation": "Protocol",
+            "use":"Round"
+        },
+        "image_url": "https://raw.githubusercontent.com/Duvalasur/lancer-wazal/main/Seafoam_Painter_Transparent.png",
+        "y_pos": "25"
+    }
+]

@@ -1,0 +1,714 @@
+[
+  {
+    "id": "short-rim_mf_hereward",
+    "license_level": 2,
+    "source": "FS",
+    "name": "HEREWARD",
+    "mechtype": [
+      "Support",
+      "Striker"
+    ],
+    "description": "If the older Kelly is the support on which a Frontier Solutions team can fall back, the recently released Hereward is the leader of the charge. With their heavily customized Banner-Pikes in hand, Hereward pilots hurl themselves fearlessly forward into battle, using an array of simple but effective communication and control systems to propel their allies alongside them. <br><br> A more astute observer would note that the Hereward’s systems and weapons seem designed for mech-versus-mech combat, rather than the colonial missions which Frontier Solutions typically advertises to. This is by design: the success of the Moreira redesign saw the creation of a new line of frame aimed at bridging the gap between frontier colonial combat and full-scale mechanized warfare. The first result was the Hereward, a frame still capable of operating within the traditional Frontier Solutions small-squad doctrine, but also very explicitly created to battle other mechs. This place as a pioneer chassis has made the Hereward the object of intense focus from Frontier Solutions executives—its success or failure will likely determine the company’s long-term direction in its mech designs.",
+    "mounts": [
+      "Main", "Flex"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 10,
+      "edef": 8,
+      "heatcap": 5,
+      "repcap": 6,
+      "sensor_range": 5,
+      "tech_attack": 0,
+      "save": 10,
+      "speed": 5,
+      "sp": 6
+    },
+    "traits": [
+    {
+      "name": "The Wake",
+      "description": "Attacks made as reactions against the Hereward or allied characters within Range 3 of the Hereward gain +1 Difficulty."
+    },
+    {
+      "name": "Also, He Fought a Bear",
+      "description": "The Hereward receives +1 Accuracy on checks and saves to avoid or escape being grappled, and attacks made against the Hereward that would cause it to be grappled receive +1 Difficulty."
+    }],
+    "core_system": {
+      "name": "OS-7 Electronic Banner-Pike",
+      "active_name": "Plant the Flag",
+      "active_effect": "For the rest of the scene, you can retrieve the Banner-Pike from any distance as a protocol, and while the Banner-Pike is impaled in a target, they are Immobilized and can only remove the Banner-Pike by passing a Hull  save as a quick action.",
+      "active_synergies":[{
+        "locations":["active_effects"],
+        "detail": "you can retrieve the Banner-Pike from any distance as a protocol, and while the Banner-Pike is impaled in a target, they are Immobilized and can only remove the Banner-Pike by passing a Hull save as a quick action."
+      }],
+      "activation": "Protocol",
+      "description": "To be the standard-bearer is an honor as old as war. The officer orders and the soldier shoots, but it is the banner that inspires them both. Technically, the intricately designed flags with which Hereward pilots adorn their signature spears aren’t necessary—the significant guidance systems are all stored within the weapon’s haft—but a Banner-Pike without one is a rare sight indeed.",
+      "integrated": [
+        "short-rim_mw_hereward-integrated"
+      ],
+      "use": "Scene"
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25 
+  },
+  {
+    "id": "short-rim_mf_hickok",
+    "license_level": 2,
+    "source": "FS",
+    "name": "HICKOK",
+    "mechtype": [
+      "Striker"
+    ],
+    "description": "Like the Saradiel, the Hickok is notable in that its original designer was not affiliated with Frontier Solutions. Instead, the design originated with a small colony on Thuwei and a GMS civilian-pattern hauler chassis. The colony faced frequent pirate incursions, so local engineers modified their GMS chassis—which, though not military-grade, still had substantial bulk and durability—to fight off the attackers. As early battles were won, scavenged equipment was added, and cycles of repair and redesign eventually produced an efficient tactical combat mech, armed with basic but powerful kinetics and an overclocked movement suite. Eventually, Frontier Solutions executives heard of the remarkable design, and moved quickly to acquire it, expand it, and release it as a commercial license. <br><br>Unlike in the case of the Saradiel, however, Frontier Solutions did compensate the original Hickok designers for their work, as well as publicly commending both the engineers and the original pilot and continuing to consult with them throughout the continuation of the program. Such public cooperation with small-scale colonists was rewarding for the company as well, as it served to cement their reputation as invested in the people of Thuwei and the Short Rim while largely putting to rest any unsavory rumors about the Saradiel’s origins.",
+    "mounts": [
+      "Flex", "Flex"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 10,
+      "edef": 8,
+      "heatcap": 6,
+      "repcap": 6,
+      "sensor_range": 10,
+      "tech_attack": -1,
+      "save": 10,
+      "speed": 5,
+      "sp": 5
+    },
+    "traits": [
+    {
+      "name": "Fastest Hand in the Rim",
+      "description": "1/scene when another character would take their turn in a round where the Hickok has not yet acted, the Hickok may immediately take its turn instead, interrupting and ignoring the normal initiative order. Turns then alternate as usual, i.e. a hostile character acts next if there are any remaining."
+    },
+    {
+      "name": "At Ten Paces",
+      "description": "1/round the Hickok may deal +1d6 bonus damage on hit with a ranged attack if it is exactly 5 spaces away from the target."
+    }],
+    "core_system": {
+      "name": "VK1 Vajra",
+      "active_name": "Shooting Gallery",
+      "active_effect": "Make six attacks with the VK1 Vajra, targeting the same enemy or different ones. At Ten Paces may trigger on any number of these attacks, but only once against each target.",
+      "activation": "Full",
+      "description": "A hard-mounted revolving cannon combined with a powerful auto-targeting computer, the VK1 is the core of the Hickok license, the result of dozens of cycles of iteration on the original civilian mech’s only weapon, a low-power point-defense turret. The overpowered computer enables the Vajra to respond with impressive precision to hostile movement, or, in emergencies, fire a volley of astonishingly rapid shots.",
+      "integrated": [
+        "short-rim_mw_hickok-integrated"
+      ]
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25
+  },
+  {
+    "id": "short-rim_mf_hong",
+    "license_level": 2,
+    "source": "FS",
+    "name": "HONG",
+    "mechtype": [
+      "Support"
+    ],
+    "description": "Even among Frontier Solutions mechs—which, reflecting their primary status as an exploration company, tend towards simple, lightweight designs—the Hong appears to stand out as never intended for the battlefield. Packed not with weapons or armor but a sensor suite on a scale typically found only on satellites, the Hong is a simple, unassuming mech, an impression only furthered by its squat, industrial silhouette<br><br>Appearances, however, can be deceiving. Although it was originally conceived and marketed as an exploration and scanning platform, Frontier Solutions representatives selling the Hong to governments, mercenaries, or corpro-states will typically present it as the premier stealthy espionage mech. Its powerful scanners are able to gather intel at long ranges, and recent models include a variety of systems designed to ensure that the Hong can remain undetected and unidentified. Should worst come to worst, the Hong is also surprisingly effective in combat—its sensors are capable of identifying weaknesses in almost any mech, allowing allies to exploit them with ruthless precision.",
+    "mounts": [
+      "Main", "Flex"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 6,
+      "evasion": 8,
+      "edef": 10,
+      "heatcap": 4,
+      "repcap": 6,
+      "sensor_range": 20,
+      "tech_attack": 0,
+      "save": 11,
+      "speed": 5,
+      "sp": 6
+    },
+    "traits": [
+    {
+      "name": "Munitions Identification Module",
+      "description": "1/round when the Hong Scans an enemy, an ally of your choice within line of sight and Sensors gains Resistance to all damage, heat, and burn from the next melee or ranged attack made against them by that enemy this scene.",
+      "synergies": [{
+        "locations": ["tech"],
+        "detail": "1/round when you Scan an enemy, an ally of your choice within line of sight and Sensors gains Resistance to all damage, Heat, and Burn from the next melee or ranged attack made against them by that enemy this scene."
+      }]
+    },
+    {
+      "name": "Hide/Seek Algorithms",
+      "description": "Enemies gain +1 Difficulty on checks to Search for the Hong. The Hong has +1 Accuracy on checks to locate Hidden characters."
+    }],
+    "core_system": {
+      "name": "Omnispectrum Scanners",
+      "active_name": "Comprehensive Scanner Suite",
+      "active_effect": "For the rest of the scene, whenever you Scan an enemy, you may choose one of the following additional effects:<br><ul><li>Your target can’t benefit from Hidden or Invisible until the start of your next turn.</li><li>Your target gains Lock On.</li><li>The next damage dealt to that target by an ally can’t be reduced in any way.</li></ul>",
+      "activation": "Protocol",
+      "description": "The Hong’s scanners operating at normal capacity are powerful enough, capable of identifying, cataloguing, and exploiting the vulnerabilities of enemy mechs. But by draining the Hong’s battery and overclocking the scanner suite, skilled Hong pilots can go even further, performing overlapping deep scans that can negate enemy cloaking systems, guide projectiles to the target, or find near-invisible gaps in an enemy’s defenses.",
+      "use": "Scene",
+      "active_synergies": [{
+        "locations": ["tech", "active_effects"],
+        "detail": "Whenever you Scan an enemy, you may choose one of the following additional effects:<br><ul><li>Your target can’t benefit from Hidden or Invisible until the start of your next turn.</li><li>Your target gains Lock On.</li><li>The next damage dealt to that target by an ally can’t be reduced in any way.</li></ul>"
+      }]
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25
+  },
+  {
+    "id": "short-rim_mf_kelly",
+    "license_level": 2,
+    "source": "FS",
+    "name": "KELLY",
+    "mechtype": [
+      "Defender",
+      "Striker"
+    ],
+    "description": "The oldest and most common Frontier Solutions mech, the Kelly was originally designed for internal use on exploratory teams scouting potential settlement locations. On occasion, such teams would face conflict with other companies, pirate forces, or aggressive wildlife, leading to the development of the Kelly.<br><br>The results were outstanding. A besieged landing site fortified by a Kelly would become a foothold overnight. A foothold would become a base, a base a settlement, a settlement a staging point for future operations. The chassis’s sheer exoskeletal bulk made it capable of altogether ignoring many foes, while its short-range but potent weapon systems made quick work of larger or more numerous targets. A single Kelly could end a grinding stalemate in a hostile wilderness, saving millions of manna in time, supplies, and personnel.<br><br>This efficacy did not go unnoticed. As offers flowed in to purchase the Kelly design, Frontier Solutions instead invested in a new mech development department and began selling individual Kelly licenses directly to pilots and organizations. Today, the frame’s durability and ease of use—along with its spacious cockpit and hybrid bed/pilot’s seat—make it a popular choice for pilots deploying for long periods or in dangerous environments.",
+    "mounts": [
+      "Main", "Main", "Heavy"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 3,
+      "hp": 8,
+      "evasion": 6,
+      "edef": 8,
+      "heatcap": 6,
+      "repcap": 6,
+      "sensor_range": 10,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 3,
+      "sp": 5
+    },
+    "traits": [
+    {
+      "name": "Exoskeletal Armor",
+      "description": "The Kelly loses 1 Armor for each structure  it is missing, to a minimum of 0.",
+      "synergies": [{
+        "locations": ["armor"],
+        "detail": "The Kelly loses 1 Armor for each structure  it is missing, to a minimum of 0."
+      }]
+    },
+    {
+      "name": "Imposing",
+      "description": "While the Kelly is within Range 3 of a hostile character, that character receives +1 Difficulty on attacks against targets besides the Kelly."
+    },
+    {
+      "name": "Slow",
+      "description": "The Kelly receives +1 Difficulty on Agility checks and saves.",
+      "synergies": [{
+        "locations": ["agility"],
+        "detail": "The Kelly receives +1 Difficulty on Agility checks and saves."
+      }]
+    }],
+    "core_system": {
+      "name": "LYLAC Orbital Bombardment",
+      "active_name": "Establish Foothold",
+      "active_effect": "Designate a foothold, a Blast 2 area within Sensors. All characters know what area has been chosen. While you have this foothold, you gain the Initiate Bombardment protocol. Your foothold is removed at the end of the scene.",
+      "activation": "Quick",
+      "description": "The The Low-Yield Low-Atmosphere Concussive Orbital Bombardment is the ultimate area-securing tool for a Frontier Solutions planetary expedition. Composed of a flash-shield generator coupled with a wide-area concussive strike, the LYLAC system can devastate either local wildlife or hostile combatants while keeping the surrounding area largely intact for future settlement.",
+      "use": "Scene",
+      "active_actions": [{
+        "name": "Initiate Bombardment",
+        "activation": "Protocol",
+        "detail": "1/scene, each character within Range 50 who is not you, an allied character adjacent to you, or completely within your foothold must succeed on an Hull save or be Slowed and Impaired until the end of their next turn, unable to take reactions until the end of their next turn, and knocked Prone. On a success, they are not knocked Prone and can take reactions as normal, but are still Slowed and Impaired. After this protocol resolves, remove your foothold."
+      }]
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25 
+  },
+  {
+    "id": "short-rim_mf_moreira",
+    "license_level": 2,
+    "source": "FS",
+    "name": "MOREIRA",
+    "mechtype": [
+      "Striker"
+    ],
+    "description": "One of Frontier Solutions’ older designs, the Moreira was originally released as the Sardetti, envisioned as a light scout frame that could effectively go toe-to-toe with local megafauna or hostile mechs. A limited number of models were produced and sold, mostly outside of the Short Rim, but were generally considered inferior to other options, incapable of delivering the rapid mobility and first-strike capacity pilots sought.<br><br>That criticism disappeared, however, with the release of the remodeled and rechristened Moreira, which came packaged with a revolutionary, if slightly unstable, blinkspace carver. Information on the redesign project is tightly controlled by Frontier Solutions, but speculation runs rampant on the omninet as to where the company obtained such powerful blinkspace tech, especially given their lack of any sort of cutting-edge research division.<br><br>Whatever its origins, the redesign has revitalized the Moreira license, making it a popular scout and combat frame both within and outside of the Short Rim. While its primary users are still the original market—explorers and settlers looking for a quick, close-up force multiplier—it also has growing popularity on the black market, where criminal organizations favor it for its rapid insertion and retreat capabilities. Although Director Yulovy has publicly disavowed this use, the widened market and frequently romantic publicity certainly haven’t hurt the Moreira’s sales.",
+    "mounts": [
+      "Aux/Aux", "Main", "Flex"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 12,
+      "edef": 6,
+      "heatcap": 5,
+      "repcap": 5,
+      "sensor_range": 10,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 5,
+      "sp": 6
+    },
+    "traits": [
+    {
+      "name": "Tumble/Scramble Musculature",
+      "description": "The Moreira can Boost while Prone, and melee attacks against the Moreira do not gain Accuracy because it is Prone.",
+      "synergies": [{
+        "locations": ["boost"],
+        "detail": "The Moreira can Boost while Prone."
+      }]
+    },
+    {
+      "name": "Blindspot Positioning",
+      "description": "The Moreira can use adjacent enemy mechs as hard cover (they don’t act as cover against themselves)."
+    },
+    {
+      "name": "Unstable Carver",
+      "description": "The Moreira receives +1 Difficulty on Engineering checks and saves.",
+      "synergies": [{
+        "locations": ["engineering"],
+        "detail": "The Moreira receives +1 Difficulty on Engineering checks and saves."
+      }]
+    }],
+    "core_system": {
+      "name": "Auto-Anchored Carver",
+      "passive_name": "Actor-Anchored Blink",
+      "passive_effect": "1/round, when you hit an enemy with a melee attack, after that attack resolves, you may immediately teleport to a free, valid space adjacent to that enemy.",     
+      "passive_synergies":[{
+        "locations": ["weapon"],
+        "weapon_types": ["Melee"],
+        "detail": "1/round, when you hit an enemy with a melee attack, after that attack resolves, you may immediately teleport to a free, valid space adjacent to that enemy."
+      }],
+      "active_synergies":[{
+        "locations": ["weapon"],
+        "weapon_types": ["Melee"],
+        "detail": "For the rest of the scene, Actor-Anchored Blink can be used any number of times per round and can be used to teleport to any free, valid space that is adjacent to an enemy within Sensors."
+      }],
+      "active_name": "Engage Omni-Anchor",
+      "active_effect": "For the rest of the scene, Actor-Anchored Blink can be used any number of times per round and can be used to teleport to any free, valid space that is adjacent to an enemy within Sensors.",
+      "activation": "Protocol",
+      "description": "A top-secret Frontier Solutions research project. An elite mech squad dropped to an undisclosed location on Thuwei. A rumored censure from los Voladores. Six months later, the release of the Facón-Class Auto-Anchored Blinkspace Carver, easily Frontier Solutions’ most advanced development to date.<br><br>A leap ahead of existing mech-scale blinkspace tech, the Anchored Carver uses nearby hostile actors as reference points to make incredibly precise short-range jumps, although at the expense of the freedom of positioning unanchored systems allow.",
+      "use": "Scene"
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25 
+  },
+  {
+    "id": "short-rim_mf_oakley",
+    "license_level": 2,
+    "source": "FS",
+    "name": "OAKLEY",
+    "mechtype": [
+      "Artillery"
+    ],
+    "description": "One of Frontier Solutions’ newer proprietary designs, the Oakley excels at long-range mech combat. Capable of outputting consistent, precise fire that can wear down large targets or decimate entire squads, the Oakley is a dependable choice for Short Rim pilots looking for a powerful, no-nonsense rifle platform.<br><br>The Oakley’s combat efficacy has already been proven outside of the Short Rim, where it sees semi-frequent use as a fire-support platform capable of operating at a variety of ranges. Although on the whole the platform is not too common, it is growing more and more popular among those who need to take down large targets, be they hunters seeking massive trophies or warriors with more sinister ends in mind.",
+    "mounts": [
+      "Flex", "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 12,
+      "edef": 6,
+      "heatcap": 5,
+      "repcap": 5,
+      "sensor_range": 10,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 5,
+      "sp": 6
+    },
+    "traits": [
+    {
+      "name": "Sharpshooter",
+      "description": "The Oakley’s critical hits with Rifles always deal the maximum possible damage (bonus damage is calculated normally).",
+      "synergies": [{
+        "locations": ["weapon"],
+        "weapon_types": ["Rifle"],
+        "detail": "The Oakley’s critical hits with Rifles always deal the maximum possible damage (bonus damage is calculated normally)."
+      }]
+    },
+    {
+      "name": "Curve the Bullet",
+      "description": "1/round when making a ranged attack with Difficulty, the Oakley may gain 1 Heat to ignore 1 Difficulty.",
+      "synergies": [{
+        "locations": ["weapon"],
+        "weapon_types": ["Rifle", "Cannon", "Launcher", "CQB", "Nexus"],
+        "detail": "1/round when making a ranged attack with Difficulty, the Oakley may gain 1 Heat to ignore 1 Difficulty."
+      }]
+    }
+    ],
+    "core_system": {
+      "name": "Crowdpleaser Override",
+      "active_name": "Bullseye",
+      "active_effect": "Make a ranged attack against a hostile character within line of sight and Sensors. On a hit, the target takes 1 structure damage. If they roll on the structure damage table and the result is a Glancing Blow or System Trauma, choose and destroy one of their weapons or systems instead of the normal outcome. On a miss or if the target does not suffer structure damage, choose and destroy one of their weapons or systems.",
+      "activation": "Full",
+      "description": "A flash-execution targeting override, the CrowdPleaser system momentarily devotes a mech’s entire computational power—even that typically reserved for maintaining other functions, thereby briefly locking the user’s mech into place—to lining up a single, perfect shot."
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25 
+  },
+  {
+    "id": "short-rim_mf_saradiel",
+    "license_level": 2,
+    "source": "FS",
+    "name": "SARADIEL",
+    "mechtype": [
+      "Support"
+    ],
+    "description": "Unlike most of Frontier Solutions’ purpose-built exploration mechs, the Saradiel has had a rocky development. Originally conceived as a small spaceship designed to assist in mining operations by detecting and removing ferrous impurities, the Saradiel saw little use until it gained traction among the Merle miners as a salvaging and repair craft, repurposing its high-powered magnetic manipulators to perform mechanical operations in the void of space.<br><br>Identifying this potential market, Director Yulovy, recently assigned to her position in the Short Rim, ordered the creation of a new version of the Saradiel. The Saradiel v2, redesigned as a mech and built from the ground up for salvage and repair operations, quickly outpaced the old model across the Rim and saw use not just by individual asteroid operations, but by a variety of mining companies both groundside and starside.<br><br>Yulovy and her engineers, however, are not the sole creators of the modern Saradiel. While the ship-strength reactor and mag-ripper arms are Frontier Solutions proprietary systems, many subsidiary portions of the Saradiel license were the informal creations of independent Merle asteroid miners, now compiled, repackaged, and sold—without compensation or acknowledgement to their original designers—by Frontier Solutions.",
+    "mounts": [
+      "Flex"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 8,
+      "edef": 6,
+      "heatcap": 6,
+      "repcap": 8,
+      "sensor_range": 10,
+      "tech_attack": -1,
+      "save": 10,
+      "speed": 4,
+      "sp": 6
+    },
+    "traits": [
+    {
+      "name": "Blast Plating",
+      "description": "The Saradiel has Resistance to damage, Heat, and Burn from Blast, Burst, Line, and Cone attacks."
+    },
+    {
+      "name": "Scuttling Reposition",
+      "description": "At the end of its turn, if the Saradiel hasn’t made any attacks or forced any saves, it may move up to 3 spaces as a free action. This movement ignores engagement and doesn’t provoke reactions.",
+      "actions":[{
+        "name": "Scuttling Reposition",
+        "activation": "Free",
+        "detail": "At the end of its turn, if the Saradiel hasn’t made any attacks or forced any saves, it may move up to 3 spaces as a free action. This movement ignores engagement and doesn’t provoke reactions."
+      }]
+    }
+    ],
+    "core_system": {
+      "name": "SK-31 Mag-Rippers",
+      "passive_name": "Rapid Salvage Operations",
+      "passive_effect": "The Saradiel can store up to 6 salvage (you can use a die to track this). The Saradiel can use a quick action while adjacent to a wreck to destroy the wreck and add 1 salvage. Stored salvage persists between scenes but resets to 0 after a full repair.<br><br>The Saradiel may do any one of the following as a quick action, spending salvage at the listed cost:<br><ul><li>SCRAP REPAIR (2): You or an adjacent allied mech character may spend a Repair to restore all of that ally’s HP.</li><li>JUNK HEAP (3): Deploy a piece of Size 1 hard cover in a free space adjacent to you. It is an object with 5 Evasion and 5 HP.</li><li>JURY-RIGGED REPLACEMENT (4): Spend 1 Repair to repair one of your or one of an adjacent allied mech character’s destroyed systems or mounts.</li><li>MAKESHIFT ARMOR (5): An adjacent ally gains 1 Armor, to a maximum of 4, until the end of the current scene.</li><li>FRANKENSTEIN (6): Spend 4 Repairs to repair a destroyed adjacent mech, returning it to 1 Structure, 1 Stress, and 1 HP.</li></ul>",
+      "passive_actions":[
+        {
+          "name": "Salvage Wreck",
+          "activation": "Quick",
+          "detail": "While adjacent to a wreck, destroy the wreck and add 1 salvage."
+        },
+        {
+          "name": "Scrap Repair",
+          "activation": "Quick",
+          "detail": "Spend 2 salvage. You or an adjacent allied mech character may spend a Repair to restore all of that ally’s HP."
+        },
+        {
+          "name": "Junk Heap",
+          "activation": "Quick",
+          "detail": "Spend 3 salvage. Deploy a piece of Size 1 hard cover in a free space adjacent to you. It is an object with 5 Evasion and 5 HP."
+        },
+        {
+          "name": "Jury-Rigged Replacement",
+          "activation": "Quick",
+          "detail": "Spend 4 salvage. Spend 1 Repair to repair one of your or one of an adjacent allied mech character’s destroyed systems or mounts."
+        },
+        {
+          "name": "Makeshift Armor",
+          "activation": "Quick",
+          "detail": "Spend 5 salvage. An adjacent ally gains 1 Armor, to a maximum of 4, until the end of the current scene."
+        },
+        {
+          "name": "Frankenstein",
+          "activation": "Quick",
+          "detail": "Spend 6 salvage. Spend 4 Repairs to repair a destroyed adjacent mech, returning it to 1 Structure, 1 Stress, and 1 HP."
+        }
+      ],
+      "active_name": "Extend Mag-Rippers",
+      "active_effect": "For the rest of the scene, destroying a wreck gives you 1d3 salvage instead of 1 and your Rapid Salvage Operations options that target adjacent allied characters may instead target allied characters within Range 3. 1/round immediately after salvaging a wreck, you may use one of your Rapid Salvage Operations options as a free action.",
+      "active_synergies":[{
+        "location": "active_effects",
+        "detail": "Destroying a wreck gives you 1d3 salvage instead of 1 and your Rapid Salvage Operations options that target adjacent allied characters may instead target allied characters within Range 3. 1/round immediately after salvaging a wreck, you may use one of your Rapid Salvage Operations options as a free action."
+      }],
+      "activation": "Protocol",
+      "description": "One of the few parts of the Saradiel that has remained relatively unchanged throughout its development, the SK-31 Mag-Rippers are simple yet effective: a pair of long, articulated arm bars lined with electromagnets, hooked up to the Saradiel’s core battery. The Mag-Rippers can strip a wreck down in seconds before storing the remaining scrap for slapdash reuse.",
+      "use": "Scene",
+      "counters":{
+        "id": "short-rim_ctr-salvage",
+        "name": "Salvage",
+        "default_value": 0,
+        "min": 0,
+        "max": 6
+      }
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25 
+  },
+  {
+    "id": "short-rim_mf_roberts",
+    "license_level": 2,
+    "source": "IPS-N",
+    "name": "ROBERTS",
+    "mechtype": [
+      "Artillery"
+    ],
+    "description": "The IPS-N Roberts is the product of a long, involved problem-solving process that ultimately produced a very simple solution: more guns is usually better.<br><br>As demand for IPS-N combat chassis grew, the absence of a dedicated artillery frame—the result of the initial primary combat theater being cramped starship hulls—became more and more conspicuous. IPS-N frames saw increasing planetside use, but designing a frame that would be useless in a starship interior was still straying too far for IPS-N executives to sign off on. They needed a frame that could function as artillery support on the ground, but still remain useful in space combat.<br><br>Countless concepts were submitted and rejected. Designers tinkered with ideas ranging from hybrid cannon/shotguns to long-spool starship weapons. The ultimate solution, however, was far less involved: attach a lot of guns to a mech, and stick it on the outside of a spaceship rather than the inside. The resulting IPS-N Roberts is a versatile combat frame able to operate in a spectacular variety of theaters. A far cry from the precise railgun or missile strikes of typical artillery frames, the Roberts uses sheer volume of fire to both shoot down boarding chassis before they can land and provide fire-support for planetside operations. This fluidity of operation has made the Roberts a popular choice for smaller enterprises seeking cost-effective weaponry—like those of the Short Rim—and it is well on its way to becoming one of IPS-N’s most popular models.",
+    "mounts": [
+      "Main", "Main", "Main"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 8,
+      "evasion": 6,
+      "edef": 8,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 15,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 3,
+      "sp": 5
+    },
+    "traits": [
+    {
+      "name": "Fusillade",
+      "description": "When the Roberts Barrages, it may attack with three ranged weapons instead of two. If it does, all attacks made as part of the Barrage receive +1 Difficulty.",
+      "synergies": [{
+        "locations": ["weapon"],
+        "weapon_types": ["Rifle", "Cannon", "Launcher", "CQB", "Nexus"],
+        "detail": "When the Roberts Barrages, it may attack with three ranged weapons instead of two. If it does, all attacks made as part of the Barrage receive +1 Difficulty."
+      }]
+    },
+    {
+      "name": "Slow",
+      "description": "The Roberts receives +1 Difficulty on Agility checks and saves.",
+      "synergies": [{
+        "locations": ["agility"],
+        "detail": "The Roberts receives +1 Difficulty on Agility checks and saves."
+      }]
+    }
+    ],
+    "core_system": {
+      "name": "Bombardment Bracing",
+      "active_name": "Fire for Effect",
+      "active_effect": "For the rest of the scene, Fusillade does not cause Difficulty, and whenever you hit a character with two ranged attacks in the same turn they become Slowed and Impaired until the end of their next turn.",
+      "activation": "Protocol",
+      "active_synergies":[{
+        "locations": ["weapon"],
+        "weapon_types": ["Rifle", "Cannon", "Launcher", "CQB", "Nexus"],
+        "detail": "For the rest of the scene, Fusillade does not cause Difficulty, and whenever you hit a character with two ranged attacks in the same turn they become Slowed and Impaired until the end of their next turn."
+      }],
+      "use": "Scene",
+      "description": "The Roberts’s quadrupedal design and kinetic absorbers enable it to maintain stability while firing massive volleys, but even then the recoil is a challenge to manage. By pushing the mech’s servos and stabilizers to their limits, Roberts pilots can briefly output a merciless salvo of precise, percussive, unrelenting fire."
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25 
+  },
+  {
+    "id": "short-rim_mf_sulphur",
+    "license_level": 2,
+    "source": "SSC",
+    "name": "SULPHUR",
+    "mechtype": [
+      "Controller"
+    ],
+    "description": "A whispered weapon of SSC’s shadowy security teams, the Sulphur is, to most, more bogeyman than reality. Tales abound from grizzled soldiers and spacers who’ve had a few drinks too many: a figure, silent and hovering, hand outstretched as unnatural darkness falls; no mech at all, only a swarm of drones that answer uncannily to a pilot’s command; death itself, given form and set loose on SSC’s enemies.<br><br>To the UIB investigators trying frantically to identify it, the Sulphur is little less of a mystery. The few confirmed reports of Sulphur deployments yield sparse clues beyond a pattern of eerily intact defenses and gaunt corpses. The search for any scrap of information continues, and hints that the Sulphur’s deadly drone systems are only a single part of an even more terrifying suite of weaponry—one which may violate the First Contact Accords.<br><br>Sulphur licenses are the stuff of legend. Rumor holds that they are never merely given, but instead that each license is sent alongside the name of a target SSC wants eliminated, or that the only non-SSC pilots who have them stole them and have to hide from Constellar security teams. The stories likely won’t be put to rest any time soon: the pilots who have the licenses certainly aren’t the type who are likely to talk much about them.<br><br>[Transcriber’s note: this is the only eyewitness account we have. The subject, Gordon Mayne, was a two-bit pirate off AR-RC-14, says their camp got attacked after they took a haul off an SSC ship. See UIB Report BROKEN FIST for the full details.]",
+    "mounts": [
+      "Main", "Flex"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 10,
+      "evasion": 6,
+      "edef": 10,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 15,
+      "tech_attack": 1,
+      "save": 12,
+      "speed": 3,
+      "sp": 6
+    },
+    "traits": [
+    {
+      "name": "Overseer Engines",
+      "description": "The Sulphur can hover when it moves.",
+      "synergies": [{
+        "locations": ["move"],
+        "detail": "The Sulphur can hover when it moves."
+      }]
+    },
+    {
+      "name": "Command/Control Network",
+      "description": "The E-Defenses and Evasions of the Sulphur’s deployed Drones benefit from the Sulphur’s Systems score (+1 Drone E-Defense and Evasion for each point of Systems).",
+      "synergies": [{
+        "locations": ["drone"],
+        "detail": "The E-Defenses and Evasions of the Sulphur’s deployed Drones benefit from the Sulphur’s Systems score (+1 Drone E-Defense and Evasion for each point of Systems)."
+      }]
+    },
+    {
+      "name": "Infosec Detonation",
+      "description": "1/round as a reaction when one of its deployed Drones is destroyed, the Sulphur may have the Drone detonate, forcing all characters within Burst 1 of the Drone to make an Agility save or take 1d6 Explosive Damage.",
+      "actions": [{
+        "name": "Infosec Detonation",
+        "activation": "Reaction",
+        "frequency": "1/round",
+        "trigger": "One of your deployed Drones is destroyed.",
+        "detail": "You may have the Drone detonate, forcing all characters within Burst 1 of the Drone to make an Agility save or take 1d6 Explosive Damage."
+      }],
+      "synergies": [{
+        "locations": ["drone"],
+        "detail": "1/round as a reaction when one of its deployed Drones is destroyed, the Sulphur may have the Drone detonate, forcing all characters within Burst 1 of the Drone to make an Agility save or take 1d6 Explosive Damage."
+      }]
+    }
+    ],
+    "core_system": {
+      "name": "Subjective-Control Subnetworks",
+      "active_name": "Full Network Activation",
+      "active_effect": "You may immediately repair up to two of your destroyed Drone systems without spending repairs, then deploy or redeploy up to two of your equipped Drones.<br><br>For the rest of the scene, your Drones project Burst 3 fields. Your and your allies’ tech attacks against targets in these fields gain +1 Accuracy, and hostile characters’ tech attacks against targets in these fields receive +1 Difficulty.",
+      "activation": "Protocol",
+      "active_synergies":[{
+        "locations": ["drone"],
+        "detail": "Your Drones project Burst 3 fields. Your and your allies’ tech attacks against targets in these fields gain +1 Accuracy, and hostile characters’ tech attacks against targets in these fields receive +1 Difficulty."
+      }],
+      "use": "Scene",
+      "description": "\"I never saw the commander, only the drones. It was like a flock of birds, or a school of fish. Everywhere I looked something was swooping, striking, cutting us down in perfect sync. No machine could do that. Whatever pilot there was  was piloting every drone, I’m sure of it.\""
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25 
+  },
+  {
+    "id": "short-rim_mf_rustmonster",
+    "license_level": 2,
+    "source": "HORUS",
+    "name": "RUST MONSTER",
+    "mechtype": [
+      "Defender",
+      "Controller"
+    ],
+    "description": "Designed, built, and first deployed by Second Suns chapters against GG_uncle’s incursions on Augrel, Rust Monsters are the substance of a mech engineer’s nightmares. Mechs of the Rust Monster pattern-group are in a constant state of accelerated decay as their own Failure Engines tear them apart, protected from themselves by liturgicode dogma as much as physical components. Repairing a Rust Monster is a frustrating process that involves less actual replacement of damaged machinery than it does tinkering with the paracausal parameters of the Failure Engine in the hopes that it will reverse some of the damage, all while praying—literally, in the case of the Suns—that the mech does not disintegrate completely.<br><br>Yet Rust Monsters, even as they fall apart themselves, are undeniably effective. Enemy chassis wither away, weapons spontaneously jam, and computers succumb to gibberish errors in a Rust Monster’s vicinity. The pattern-group’s potential to wreak havoc on a battlefield makes it, for all of its drawbacks, a terrifying foe.<br><br>Although the Rust Monster was built for war, its pilots hold no illusions about honor or glory. It is a weapon of desperation, the instrument of those with nothing to lose and no fear left. New Rust Monster pilots—the Suns have released the printcodes to the omninet—are often partisans or Ungratefuls, martyrs with neither recourse nor goal save the destruction of their oppressors. These damned warriors have no misgivings about engaging foes far more powerful than themselves: they can only fight, and they will fight on until they have won or until all is dust around them.",
+    "mounts": [
+      "Flex", "Main"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 10,
+      "evasion": 6,
+      "edef": 10,
+      "heatcap": 6,
+      "repcap": 4,
+      "sensor_range": 5,
+      "tech_attack": 1,
+      "save": 11,
+      "speed": 4,
+      "sp": 7
+    },
+    "traits": [
+    {
+      "name": "Corrosive Grasp",
+      "description": "Characters Grappled by the Rust Monster are Shredded, and tech attacks against those characters receive +1 Accuracy.",
+      "synergies": [{
+        "locations": ["grapple"],
+        "detail": "Characters Grappled by the Rust Monster are Shredded, and tech attacks against those characters receive +1 Accuracy."
+      }]
+    },
+    {
+      "name": "Actively Malfunctioning",
+      "description": "The Rust Monster receives +1 Difficulty on Engineering checks and saves.",
+      "synergies": [{
+        "locations": ["engineering"],
+        "detail": "The Rust Monster receives +1 Difficulty on Engineering checks and saves."
+      }]
+    }
+    ],
+    "core_system": {
+      "name": "Failure Engine",
+      "active_name": "Dust to Dust",
+      "active_effect": "For the rest of the scene, characters cannot make attacks with Rusted weapons.",
+      "activation": "Protocol",
+      "passive_name": "Wear and Tear",
+      "passive_effect": "Gain the Wear and Tear reaction.",
+      "passive_actions": [
+        {
+          "name": "Wear and Tear",
+          "frequency": "1/round",
+          "trigger": "You are hit by a melee or ranged attack made with a weapon by a hostile character within Range 3.",
+          "detail": "The weapon used in the attack become Rusted. Attacks made with Rusted weapons receive +1 Difficulty. Rusted weapons remain Rusted until their user Stabilizes. Rusted can’t stack."
+        }],
+      "use": "Scene",
+      "description": "A horrifying black box of paracausal time manipulation, the Failure Engine causes the rapid decay of weapons systems in close proximity to the Rust Monster, rendering them unstable or even completely inoperable."
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25 
+  },
+  {
+    "id": "short-rim_mf_harunobu",
+    "license_level": 2,
+    "source": "HA",
+    "name": "HARUNOBU",
+    "mechtype": [
+      "Support"
+    ],
+    "description": "Harrison Armory’s Harunobu is the realization of the terror-induced hallucinations of lancers across the galaxy: an angel, as those who guard Christ the Buddha, pulling them from burning cockpits or blocking the killing blow from destroying their mechs. The Harunobu’s deployment alongside the Saladin on DoJ/HR liberator teams as well as its use by independent aid groups have earned it a reputation as a symbol of hope, justice, and perseverance, particularly among the many lancers who owe their lives to Harunobu pilots.<br><br>The reality, of course, is far less immaculate. The Harunobu’s radiant weapons are as capable of causing damage as conventional kinetics are, and its more common supportive use by no means precludes aggression. But ask any lancer who’s been saved from certain death by the Harunobu’s systems; any lancer who’s waded into battle unafraid, certain in their protection; any lancer who’s stood alone with a Harunobu, back to back in a sea of foes. They will all tell you the same thing: an ally in a Harunobu will be there for you, no matter the odds and no matter the cost.",
+    "mounts": [
+      "Flex"
+    ],
+    "stats": {
+      "size": 0.5,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 8,
+      "evasion": 10,
+      "edef": 8,
+      "heatcap": 6,
+      "repcap": 4,
+      "sensor_range": 10,
+      "tech_attack": 0,
+      "save": 11,
+      "speed": 5,
+      "sp": 6
+    },
+    "traits": [
+    {
+      "name": "Nimble Protector",
+      "description": "The Harunobu may use adjacent allied mechs for hard cover."
+    },
+    {
+      "name": "Hardlight Wing Projectors",
+      "description": "The Harunobu may fly when it moves or Boosts, gaining 2 Heat when it does so."
+    }
+    ],
+    "core_system": {
+      "name": "Archangel Protocols",
+      "active_name": "Guardian Angel",
+      "active_effect": "You and all characters of your choice within Range 5 of you immediately gain 8 Overshield.<br><br>For the rest of the scene, Hardlight Wing Projectors allows you to hover and does not cause you to gain Heat, and while your allies have Overshield they gain +1 Accuracy on all saves. Additionally, whenever an allied mech character starts their turn adjacent to you, they may gain 2 Overshield as a protocol.",
+      "activation": "Quick",
+      "use": "Scene",
+      "description": "The defining image of the Harunobu, the Archangel Protocol represents the full power of the mech’s hardlight shield systems. Nearby mechs are covered in a protective hardlight shield—designed, in true Armory fashion to look like stylized ancient armor—as the Harunobu soars into the air, inspiring and leading its compatriots into battle."
+    },
+    "image_url": "https://compcon.app/static/img/mech/mf_standard_pattern_i_everest.png",
+    "y_pos": 25 
+  }
+]

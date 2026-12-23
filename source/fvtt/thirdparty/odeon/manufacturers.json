@@ -1,0 +1,20 @@
+[
+    {
+        "id": "PPMC",
+        "name": "Pallbearers PMC & Licensing",
+        "light": "#5C5C5C",
+        "dark": "#A4A4A4",
+        "description": "The galactic core, held up by the three Utopian Pillars is a system that lives up to the namesake of its foundation. But this is not a story of hands held in comfort and safety, this is a story of those trying to survive their independence in the periphery of the milky way, this is the story of the Pallbearers.<p></p>In 5016u colonized galactic space is dominated by the influence of the Big 4. From the technological marvels housed solely on Ras Shamra to the seemingly ever present simple comforts of General Massive Systems. This influence, however opulent, can be smothering. Smaller non-state actors looking to establish themselves on the galactic scale either perish from attrition or are bought out or “acquired” by larger Coporos. In the realm of private military the Mirrorsmoke Mercenary Company presents a similar situation. For MSMC, there is no contract too small or large, no client, whether a baron of the Karakonies or guerilla fighters of the Ungrateful whose Mana will not be turned down. This holistic approach to contracting often bars smaller PMCs from developing a niche through simple occlusion. In the face of these titans of industry and war long-term establishment of a private corporation in either domain is tenuous at best.<p></p>This was the situation three militaristic peoples found themselves in. The Hoptanti, Conrubo and Minleath. Each was an independent society making their way through mixed mercenary work and licensing and each was on the verge of being consolidated into larger corporations. In the face of this overwhelming competition these three turned to the only thing that could keep them separate from a larger coporo: each other. So it passed that through desperation and necessity, the Pallbearers, Private Military Contracting & Licensing was formed and another player looking to prove themselves in a Galaxy of goliaths entered the game.",
+        "quote": "<i>Through Flesh and Steel We Prove Ourselves.</i>",
+        "logo_url": "https://www.dropbox.com/s/rf12oui54dsefru/pb.svg?raw=1"
+    },
+    {
+        "id": "AZAI",
+        "name": "Apsara Zaibatsu",
+        "light": "#643296",
+        "dark": "#FF00FF",
+        "quote": "<i>Our Song is In Your Heart</i>",
+        "description": "Apsara is everywhere; they are Union's third-largest media conglomerate, owning a network of Omninet production companies, distributors, entertainment venues and booking agencies that is almost incalculably vast. The Zaibatsu funnels the proceeds from these ventures into the development of a small but highly-polished range of combat/performance mechs. Aptly demonstrated on the battlefield and stage by such groups as Lovely Lightning, The Hellshakers and the dreaded Karrakin Amateur Theatrical Society, AZAI frames are fast, showy, flexible, and fitted with a wide array of phononic plasma weaponry.<p></p>The company is, more infamously, known for its development of mood effector technology, the notorious “mind-control rays” which the Union has unsuccessfully been trying to litigate into illegality for nearly half a century.",
+        "logo_url": "https://i.imgur.com/kQ3ZfB4.png"
+    }
+]

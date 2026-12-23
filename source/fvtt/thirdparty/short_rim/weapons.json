@@ -1,0 +1,480 @@
+[
+  {
+    "id": "short-rim_mw_hereward-integrated",
+    "name": "Banner-Pike",
+    "mount": "Main",
+    "type": "Melee",
+    "damage": [
+      {"type": "Kinetic", "val": "3"}
+    ],
+    "range": [
+      {"type": "Threat", "val": 3}
+    ],
+    "on_hit": "You may leave the Banner-Pike impaled in the target. If you do, all attacks against the target gain +1 Accuracy until you retrieve the Banner-Pike or they remove it as a quick action, leaving it in an adjacent space. If the target is destroyed while impaled, the Banner-Pike is left in an adjacent space.<br><br>You can’t use the Banner-Pike again until you retrieve it as a free action while adjacent to it or the character it’s impaled in."
+  },
+  {
+    "id": "short-rim_mw_hickok-integrated",
+    "name": "VK1 Vajra",
+    "mount": "Main",
+    "type": "CQB",
+    "damage": [
+      {"type": "Kinetic", "val": "1d6"}
+    ],
+    "range": [
+      {"type": "Range", "val": 5},
+      {"type": "Threat", "val": 5}
+    ]
+  },
+  {
+    "id": "short-rim_mw_ripper-pistol",
+    "name": "Ripper Pistol",
+    "source": "FS",
+    "license": "HEREWARD",
+    "license_level": 1,
+    "mount": "Auxiliary",
+    "type": "CQB",
+    "damage": [
+      {"type": "Kinetic", "val": "3"}
+    ],
+    "range": [
+      {"type": "Range","val": 5},
+      {"type": "Threat","val": 3}
+    ],
+    "on_hit": "If the target has any Armor, reduce this weapon's damage to 0.",
+    "description": "A particularly popular choice against wildlife—and, more sinisterly, lightly- or unarmored infantry—Frontier Solutions Ripper Pistols release an extremely rapid burst of comparatively tiny projectiles capable of disintegrating soft targets on a hit."
+  },
+  {
+    "id": "short-rim_mw_shillelagh-cannon",
+    "name": "Shillelagh Cannon",
+    "source": "FS",
+    "license": "HEREWARD",
+    "license_level": 2,
+    "mount": "Main",
+    "type": "Melee",
+    "damage": [
+      {"type": "Kinetic", "val": "1d6"}
+    ],
+    "range": [
+      {"type": "Range","val": 5},
+      {"type": "Threat", "val": 3}
+    ],
+    "effect": "This weapon may also be used as a CQB weapon. When used this way it does not benefit from or activate Mods, talents, or core bonuses that affect CQB weapons, but does 2d6 Kinetic Damage on a hit. Once used this way, it must be Reloaded before it can be used this way again, but you may continue to use it as a Melee weapon normally.",
+    "description": "With its reinforced barrel acting as the haft and its oversized stock serving as a surprisingly effective club, the Shillelagh Cannon is a fluid weapon popular among Hereward pilots for its utility during both an organized charge and the ensuing chaotic melee."
+  },
+  {
+    "id": "short-rim_mw_pop-out-cannons",
+    "name": "Pop-Out Cannons",
+    "source": "FS",
+    "license": "HICKOK",
+    "license_level": 1,
+    "mount": "Auxiliary",
+    "type": "CQB",
+    "damage": [
+      {"type": "Kinetic", "val": "1d3"}
+    ],
+    "range": [
+      {"type": "Range","val": 5},
+      {"type": "Threat", "val": 3}
+    ],
+    "effect": "At the start of each scene and whenever you Stabilize, the next attack you make with this weapon gains +1 Accuracy. This effect can’t stack.",
+    "description": "Decried as \"unsporting\" by more pretentious pilots and often regulated by local governments, various models of short-range repeaters concealed within a mech’s chassis when not active nonetheless see use on a variety of mechs both within and beyond the Short Rim."
+  },
+  {
+    "id": "short-rim_mw_heavy-revolver",
+    "name": "Heavy Revolver",
+    "source": "FS",
+    "license": "HICKOK",
+    "license_level": 2,
+    "mount": "Main",
+    "type": "CQB",
+    "damage": [
+      {"type": "Kinetic", "val": "1d3+1"}
+    ],
+    "range": [
+      {"type": "Range","val": 8},
+      {"type": "Threat", "val": 3}
+    ],
+    "tags":[{
+      "id": "tg_ap"
+    }],
+    "description": "The various models of Frontier Solutions heavy revolver fire depleted uranium rounds chambered in some of the largest mech-scale calibers. The resulting weapon can pierce through almost any armor—if the wielder can manage the devastating recoil and tendency towards overpenetration."
+  },
+  {
+  "id": "short-rim_mw_coachgun",
+  "name": "Coachgun",
+  "source": "FS",
+  "license": "HICKOK",
+  "license_level": 3,
+  "mount": "Main",
+  "type": "CQB",
+  "damage": [
+    {"type": "Kinetic", "val": "1d3+1"}
+  ],
+  "range": [
+    {"type": "Range","val": 3},
+    {"type": "Threat", "val": 3}
+  ],
+  "tags":[
+    {"id": "tg_loading"},
+    {"id": "tg_knockback", "val": 1}
+  ],
+  "effect": "You can fire this double-barreled shotgun twice before it needs to be reloaded. Alternatively, you may fire with both barrels at once, receiving +1 Difficulty, increasing its damage to 2d6 Kinetic, increasing its Knockback to Knockback 2, and pushing you 2 spaces instead of 1, but requiring it to be reloaded as usual.",
+  "on_attack": "You are pushed 1 space directly away from the target.",
+  "description": "While lacking in raw power compared to the competing IPS-N Cannibal, the Frontier Solutions coachgun is nonetheless an effective weapon for close-quarters combat, especially in the hands of clever pilots who can effectively use its massive recoil as an asset rather than a hindrance."
+  },
+  {
+    "id": "short-rim_mw_marker-nexus",
+    "name": "Marker Nexus",
+    "source": "FS",
+    "license": "HONG",
+    "license_level": 2,
+    "mount": "Main",
+    "type": "Nexus",
+    "damage": [
+      {"type": "Energy", "val": "1d3"}
+    ],
+    "range": [
+      {"type": "Range","val": 10}
+    ],
+    "tags": [
+      {"id": "tg_smart"},
+      {"id": "tg_ap"}
+    ],
+    "effect": "When attacking a character with full HP, this weapon gains Seeking and Accurate.",
+    "description": "Originally custom-designed for biologists tagging and tracking fauna, the Marker Nexus has been repurposed by resourceful pilots seeking consistent first-strike capabilities."
+  },
+  {
+    "id": "short-rim_mw_swarmer-missiles",
+    "name": "Swarmer Missiles",
+    "source": "FS",
+    "license": "KELLY",
+    "license_level": 1,
+    "mount": "Main",
+    "type": "Launcher",
+    "damage": [
+      {"type": "Explosive", "val": "1d3"}
+    ],
+    "range": [
+      {"type": "Burst","val": 3}
+    ],
+    "tags":[
+      {"id": "tg_loading"},
+      {"id": "tg_smart"}
+    ],
+    "sp": 1,
+    "description": "Micro-missile launch tubes, typically packed into a mech’s shoulders or back, provide an emergency option for Kelly pilots overwhelmed in hostile terrain. The weapons are slow to restock and relatively low-power, but unparalleled in their potential for wide-area explosive saturation."
+  },
+  {
+    "id": "short-rim_mw_knuckle-repulsors",
+    "name": "Knuckle Repulsors",
+    "source": "FS",
+    "license": "KELLY",
+    "license_level": 1,
+    "mount": "Main",
+    "type": "Melee",
+    "damage": [
+      {"type": "Kinetic", "val": "1d6"}
+    ],
+    "range": [
+      {"type": "Threat","val": 1}
+    ],
+    "tags": [
+      {"id": "tg_knockback", "val": 2}
+    ],
+    "effect": "This weapon can be used even while Jammed, but does not cause Knockback when used this way.",
+    "description": "A combination of a rapidly-projected directed force field and sheer mass, knuckle repulsors are a simple but effective close-combat modification to a mech’s manipulators."
+  },
+  {
+    "id": "short-rim_mw_bushranger-shotgun",
+    "name": "Bushranger Shotgun",
+    "source": "FS",
+    "license": "KELLY",
+    "license_level": 2,
+    "mount": "Heavy",
+    "type": "CQB",
+    "damage": [
+      {"type": "Kinetic", "val": "2d6+2"}
+    ],
+    "range": [
+      {"type": "Range","val": 3},
+      {"type": "Threat","val": 3}
+    ],
+    "tags": [
+      {"id": "tg_inaccurate"},
+      {"id": "tg_reliable", "val": 3}
+    ],
+    "description": "The FS Base-Pattern “Bushranger” Shotgun is the primary close-combat tool of EMC team frontliners, capable of tearing through nearby targets in environmental conditions ranging from the dust storms of Brissen to Augrel’s blinding blizzards."
+  },
+  {
+    "id": "short-rim_mw_retractable-urumi",
+    "name": "Retractable Urumi",
+    "source": "FS",
+    "license": "MOREIRA",
+    "license_level": 1,
+    "mount": "Main",
+    "type": "Melee",
+    "damage": [
+      {"type": "Kinetic", "val": "1d3+1"}
+    ],
+    "range": [
+      {"type": "Threat","val": 3}
+    ],
+    "on_hit": "Characters besides your target within line of sight who are the same distance from you as your target is must make an Agility save or take 1d3 Kinetic.",
+    "description": "A simpler, more reliable version of a variable sword, the retractable urumi is nonetheless a far more graceful weapon than much of the Frontier Solutions catalogue, slicing ribbonlike at multiple targets as its user spins and dodges in an intricate dance."
+  },
+  {
+    "id": "short-rim_mw_guided-kukri",
+    "name": "Guided Kukri",
+    "source": "FS",
+    "license": "MOREIRA",
+    "license_level": 2,
+    "mount": "Auxiliary",
+    "type": "Melee",
+    "damage": [
+      {"type": "Kinetic", "val": "1d3"}
+    ],
+    "range": [
+      {"type": "Threat","val": 1}
+    ],
+    "tags":[
+      {"id": "tg_thrown", "val": 3}
+    ],
+    "effect": "When thrown, treat this weapon as if it had Seeking.",
+    "description": "Although not particularly more effective in close combat than other knives, the Moreira’s signature Guided Kukri features a set of small-scale corrective boosters in the hilt that let it reach farther targets with shocking accuracy."
+  },
+  {
+    "id": "short-rim_mw_v21-derringer",
+    "name": "V21 Derringer",
+    "source": "FS",
+    "license": "OAKLEY",
+    "license_level": 1,
+    "mount": "Auxiliary",
+    "type": "CQB",
+    "damage": [
+      {"type": "Kinetic", "val": "1d3"}
+    ],
+    "range": [
+      {"type": "Range","val": 3},
+      {"type": "Threat","val": 3}
+    ],
+    "tags":[
+      {"id": "tg_loading"},
+      {"id": "tg_knockback", "val": 3},
+      {"id": "tg_reliable", "val": 1}
+    ],
+    "description": "Somewhere between a shotgun and a pistol, the V21 Derringer is a primary tool of Short Rim pilots seeking to avoid close-in combat. While the pellets released from its snub-nosed barrel cannot pierce the armor of many mechs, they are very effective at their primary purpose of opening up space on the battlefield."
+  },
+  {
+    "id": "short-rim_mw_trapper-dmr",
+    "name": "Trapper DMR",
+    "source": "FS",
+    "license": "OAKLEY",
+    "license_level": 2,
+    "mount": "Heavy",
+    "type": "Rifle",
+    "damage": [
+      {"type": "Variable", "val": "1d6+2"}
+    ],
+    "range": [
+      {"type": "Range","val": 15}
+    ],
+    "tags":[
+      {"id": "tg_accurate"},
+      {"id": "tg_ap"}
+    ],
+    "on_attack": "Choose this weapon’s damage type.",
+    "description": "The base of the Trapper Designated Marksman Rifle is little more than a scaled-up version of the standard Frontier Solutions civilian-pattern hunting rifle, but also features a rapid-replacement system which allows the weapon to function with a wide variety of exotic ammunition."
+  },
+  {
+    "id": "short-rim_mw_rebound-rifle",
+    "name": "Rebound Rifle",
+    "source": "FS",
+    "license": "OAKLEY",
+    "license_level": 3,
+    "mount": "Superheavy",
+    "type": "Rifle",
+    "damage": [
+      {"type": "Kinetic", "val": "3d6"}
+    ],
+    "tags":[
+      {"id": "tg_heat_self", "val": 3},
+      {"id": "tg_ap"}
+    ],
+    "range": [
+      {"type": "Range","val": 10}
+    ],
+    "on_attack": "Create a Line between yourself and the target. You may create a second Line between the first target and a second, different target within Range 10 of the first. You may create a Line between the second target and a third, different target within Range 10 of the second. You attack all targets and all characters in any of the lines. The lines can overlap, but characters in multiple lines are only attacked once.",
+    "description": "The specially cast exotic projectiles fired from the Frontier Solutions Rebound Rifle—one of the company’s most advanced designs to date—can either pierce targets or reflect off of them, enabling savvy pilots to fire seemingly magical shots."
+  },
+  {
+    "id": "short-rim_mw_weaponized-jumpers",
+    "name": "Weaponized Jumpers",
+    "source": "FS",
+    "license": "SARADIEL",
+    "license_level": 1,
+    "mount": "Main",
+    "type": "Melee",
+    "damage": [
+      {"type": "Energy", "val": "1d6"}
+    ],
+    "range": [
+      {"type": "Threat","val": 1}
+    ],
+    "tags":[
+      {"id": "tg_overshield"}
+    ],
+    "on_hit": "You or an allied mech character of your choice within Range 3 gains 2 Overshield.",
+    "description": "Weaponized jumpers are a simple, inelegant weapon, but undeniably effective. Little more than a pair of cables powered by mech-scale batteries, they are notable not just for their electric damage potential but for their ability to redirect energy to recharge allies’ shield batteries."
+  },
+  {
+    "id": "short-rim_mw_battery-cannon",
+    "name": "Battery Cannon",
+    "source": "IPS-N",
+    "license": "ROBERTS",
+    "license_level": 1,
+    "mount": "Main",
+    "type": "Cannon",
+    "damage": [
+      {"type": "Explosive", "val": "3"}
+    ],
+    "range": [
+      {"type": "Range","val": 15}
+    ],
+    "tags": [
+      {"id": "tg_accurate"},
+      {"id": "tg_arcing"}
+    ],
+    "description": "Adapted from the turrets of IPS-N escort frigates, the battery cannon is a precise, consistent weapon that can continue firing long after most comparable options would have succumbed to overheating or malfunction."
+  },
+  {
+    "id": "short-rim_mw_marker-mortar",
+    "name": "Marker Mortar",
+    "source": "IPS-N",
+    "license": "ROBERTS",
+    "license_level": 2,
+    "mount": "Main",
+    "type": "Cannon",
+    "damage": [
+      {"type": "Burn", "val": "2"}
+    ],
+    "range": [
+      {"type": "Range","val": 15}
+    ],
+    "tags": [
+      {"id": "tg_arcing"}
+    ],
+    "on_hit": "If the target has 3 or more Burn, it gains Lock On.",
+    "description": "IPS-N Marker Mortars, one of the only completely new designs for the Roberts license, use a unique incendiary chemical composition capable of releasing a plume of brightly colored smoke in order to pinpoint the target for subsequent strikes."
+  },
+  {
+    "id": "short-rim_mw_detonator-spike",
+    "name": "Detonator Spike",
+    "source": "IPS-N",
+    "license": "ROBERTS",
+    "license_level": 3,
+    "mount": "Main",
+    "type": "Launcher",
+    "damage": [
+      {"type": "Kinetic", "val": "1d3+1"}
+    ],
+    "range": [
+      {"type": "Range","val": 15}
+    ],
+    "tags": [
+      {"id": "tg_ap"},
+      {"id": "tg_limited","val": 3}
+    ],
+    "effect": "Attacking with this weapon does not consume Limited charges, and this weapon may be used even while it has no charges remaining. On a hit with this weapon, instead of dealing damage as usual, you may consume a charge to have the target become Shredded until the start of its next turn.",
+    "description": "Detonator spikes are massive tungsten carbide rods with substantial internal space for secondary explosives. Though originally designed for blasting on mining operations, they are excellent for shattering enemy armor from the inside out."
+  },
+  {
+    "id": "short-rim_mw_piercer_nexus",
+    "name": "Piercer Nexus",
+    "source": "SSC",
+    "license": "SULPHUR",
+    "license_level": 1,
+    "mount": "Main",
+    "type": "Nexus",
+    "damage": [
+      {"type": "Kinetic", "val": "1d3+1"}
+    ],
+    "range": [
+      {"type": "Range","val": 10},
+      {"type": "Line", "val": 3}
+    ],
+    "description": "\"All I heard was a whistling, almost like a birdsong. I was fumbling around trying to figure out what was going on and then there was this kind of sudden shriek and then the screaming started.\""
+  },
+  {
+    "id": "short-rim_mw_repulsor-nexus",
+    "name": "Repulsor Nexus",
+    "source": "SSC",
+    "license": "SULPHUR",
+    "license_level": 2,
+    "mount": "Auxiliary",
+    "type": "Nexus",
+    "damage": [
+      {"type": "Kinetic", "val": "1"}
+    ],
+    "range": [
+      {"type": "Range","val": 5}
+    ],
+    "tags": [
+      {"id": "tg_smart"},
+      {"id": "tg_knockback","val": 1}
+    ],
+    "effect": "You may make this weapon’s attack as if it originated from any of your Drones within Sensors.",
+    "description": "\"I was trying to fight back. I didn’t even have my rifle up before I was flat on my back, ears ringing something awful. The drone flew over me and on into the camp. I suppose it figured me dead.\"<br><br>[We actually know this one, because we’ve seen it on a few other SSC frames. Miniaturized concussion weapons, not too scary to a mech, but they’ll mess a man up good. Small enough to pack into a drone, too.]"
+  },
+  {
+    "id": "short-rim_mw_corrosive-panels",
+    "name": "Corrosion Panels",
+    "source": "HORUS",
+    "license": "RUST MONSTER",
+    "license_level": 1,
+    "mount": "Auxiliary",
+    "type": "Melee",
+    "damage": [
+      {"type": "Energy", "val": "1d3"}
+    ],
+    "range": [
+      {"type": "Threat","val": 1}
+    ],
+    "on_hit": "If the target is Shredded, this weapon’s damage becomes Burn.",
+    "description": "Most reputable repair bays won’t touch a mech that has corrosion panels installed—the jury-rigged systems that direct volatile engine fluids directly to a mech’s outer surfaces are widely regarded as finicky, prone to malfunction, and a danger to mechanics."
+  },
+  {
+    "id": "short-rim_mw_grasper-tendrils",
+    "name": "Grasper Tendrils",
+    "source": "HORUS",
+    "license": "RUST MONSTER",
+    "license_level": 2,
+    "mount": "Main",
+    "type": "Melee",
+    "damage": [
+      {"type": "Kinetic", "val": "1d6+1"}
+    ],
+    "range": [
+      {"type": "Threat","val": 3}
+    ],
+    "sp": 1,
+    "effect": "When you Overwatch with this weapon and hit, you may pull the target to the nearest free, valid space adjacent to you and automatically Grapple them instead of dealing damage. If they cannot be pulled or there is no space for them, they are not Grappled.",
+    "description": "Grasper tendrils are a deadly threat to smaller mechs, reaching and dragging enemies into a Rust Monster’s corrosive clutches. A low-level intelligence, rumored to be a fork of INSTINCT, is embedded not in the grasper tendril system as a whole, but in each individual mechanical tentacle, enabling them to react with startling and deadly autonomy to nearby hostile actors."
+  },
+  {
+    "id": "short-rim_mw_aura-projector",
+    "name": "Aura Projector",
+    "source": "HA",
+    "license": "HARUNOBU",
+    "license_level": 1,
+    "mount": "Main",
+    "type": "CQB",
+    "damage": [
+      {"type": "Energy", "val": "1d6"}
+    ],
+    "range": [
+      {"type": "Burst","val": 1}
+    ],
+    "effect": "You may center this weapon’s attack on either yourself or an allied mech character within line of sight and Sensors. Allies caught in its area of effect are not attacked.",
+    "description": "The effects of the “Sunbeam” Aura Projector can be hard to spot under some conditions—a simple momentary brightening at most. At night or in space, however, the signature of the weapon is unmistakable, a searing wave of light pouring from the chinks and ports of a mech’s armor to envelop all who surround it.]"
+  }
+]

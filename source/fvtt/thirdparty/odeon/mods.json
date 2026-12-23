@@ -1,0 +1,61 @@
+[
+  {
+    "id": "fgto_can_opener_concussive_rounds",
+    "name": "“Can Opener” Concussive Rounds",
+    "source": "IPS-N",
+    "license": "CALAIS",
+    "license_level": 2,
+    "sp": 1,
+    "description": "The Can Opener is more accurately a beanbag round, though on a scale that dwarfs the conventional notion of less-lethal ammunition. CO shots reconfigure as they are fired, assuming an impactor shape that distributes the maximum force over the maximum surface area of a target.",
+    "effect": "When using a weapon with this modification you may declare that you are using Can Opener Rounds prior to your attack roll. While doing so, on hit your attack deals - 3 damage to a minimum of 1 but gains the AP tag. Furthermore, upon declaration of the use of Can Opener Rounds, your attack gains the following effect:<br><stong>On Crit:</strong></br>Your target becomes Impaired until the end of their next turn.<br></br>Targets that would be destroyed while using Can Opener Rounds are instead Shut Down and their Pilot (if applicable) is Down and Out until the end of the Scene. In the event that your target is a Squad or a Biological, reducing their HP to zero while using Can Opener rounds renders them Down and Out until the end of the Scene.",
+    "tags": [
+        {"id": "tg_unique"}
+    ],
+    "allowed_types": [
+        "Rifle",
+        "CQB",
+        "Cannon"
+    ]
+  },
+  {
+    "id": "fgto_beauty_of_function",
+    "name": "Beauty of Function",
+    "source": "SSC",
+    "license": "ADONIS",
+    "license_level": 2,
+    "sp": 2,
+    "description": "“The loading system has been calibrated so that its servos will vibrate in tune with your sound system. We’ve balanced the barrel so that shots will deliver exactly the right range of bass harmonics. If that’s not beauty, I don’t know what is.”",
+    "effect": "When you attack with this weapon and consume Lock On, you may choose to gain an additional +1 Accuracy. If you do, your mech gains the Lock On condition.",
+    "allowed_sizes": [
+      "Aux", "Main", "Heavy", "Superheavy"
+    ]
+  },
+  {
+    "id": "PPMC_prometheus_sheath",
+    "name": "Prometheus Sheath",
+    "source": "PPMC",
+    "license": "OSEBERG",
+    "license_level": 3,
+    "sp": 2,
+    "description": "Built by the Hoptanti following their escape from their home system, The Prometheus Sheath serves as a symbol of both their exodus and of the first lesson taught to new pilots of the Hoptanti: \"To inflict pain one must know it first\".",
+    "effect": "As a Protocol, a pilot may draw their modified weapon from the Prometheus sheath and ignite it. Until the begining of your next turn the weapon this mod is applied to now does Energy damage and +3 bonus Burn damage on its first successful hit. However, the act of drawing this weapon deals 1 Burn to the mech frame itself. If you are immune to burn when taking this Protocol you take 1 AP Energy damage instead.",
+    "tags": [
+        {"id": "tg_unique"}
+    ],
+    "allowed_types": [
+        "Melee"
+    ],
+    "allowed_sizes": [
+        "Aux",
+        "Main",
+        "Heavy",
+        "Superheavy"
+    ],
+    "actions": [
+        {
+            "activation": "Protocol",
+            "detail": "Your weapon now does Energy damage and +3 bonus burn on a hit until the start of your next turn. However, the act of drawing this weapon from the Prometheus Sheath deals 1 burn to the mech frame itself. If you are immune to burn when taking this Protocol you take 1 AP Energy damage instead."
+        }
+    ]
+  }
+]

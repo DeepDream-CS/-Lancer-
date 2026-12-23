@@ -1,0 +1,1247 @@
+[
+  {
+    "id": "DeadRings_systems_type-1_repair_shielding",
+    "name": "Type-1 Repair Shielding",
+    "source": "GMS",
+    "license": "",
+    "license_id": "",
+    "license_level": 0,
+    "effect": "<div>Expend a charge as a quick action to grant an allied mech character within Range 3 Overshield equal to your GRIT+3.</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_quick_action",
+        "name": "QUICK ACTION",
+        "description": "This system requires a quick action to Activate."
+      },
+      {
+        "id": "tg_overshield",
+        "name": "OVERSHIELD",
+        "description": "This system provides HP that disappears at the end of the scene or when a specified condition is met. The user only retains the highest value of Overshield applied – it does not stack. For example, if a system provides Overshield 5 and the user gains another effect that provides Overshield 7, they would gain Overshield 7. Damage is dealt to Overshield first, then HP. Overshield can push a character past their maximum HP. It can’t benefit from healing but otherwise benefits normally from anything that would affect HP and damage (i.e., reduction, armor, etc)."
+      },
+      {
+        "id": "tg_shield",
+        "name": "SHIELD",
+        "description": "This system is an energy shield of some kind."
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      },
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_prototype_drone",
+    "name": "Prototype Drone",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "effect": "<div>The Prototype Drone has 2 Structure. When the Prototype Drone reaches 0 HP, it takes 1 structure damage, and rolls a d6. On a 4+, it becomes Immobilized until the end of your next turn, otherwise it immediately returns to your mech and must be redeployed again as a quick action. Regardless of the result, it then resets its HP to full. When it reaches 0 structure it is destroyed. You may spend 1 repair per structure during a short rest to repair it.&nbsp;</div><div>The prototype drone is only a valid target for system destruction if you have no other valid systems to destroy.</div><div>When you install it, or during a Full Repair, you may choose a new damage type, passive effect, and range;</div><div>Range:&nbsp;</div><ul><li><div>Field: Affects all characters within Burst 2 of the drone.</div></li><li><div>Turret: Choose a single target within Range 10 of the drone when deployed or as a protocol.</div></li></ul><div>Damage: Kinetic, Explosive or Energy.</div><div>Passive Effect:</div><ul><li><div>Targeting Suite: You and allied characters gain +1 Accuracy on attacks against affected hostile characters.</div></li><li><div>Shield Projector: Hostile characters gain +1 Difficulty on attacks against affected allied characters.&nbsp;</div></li><li><div>Suppressing Fire: At the start of their turn, affected characters must pass a (Hull, Agility, Systems, or Engineering) save or take 1d3+1 damage of the chosen type. On a success, they take half as much damage. Suppressing Fire can only be used with the Turret range type.</div></li></ul>",
+    "type": "System",
+    "sp": "0",
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_quick_action",
+        "name": "QUICK ACTION",
+        "description": "This system requires a quick action to Activate."
+      },
+      {
+        "id": "tg_drone",
+        "name": "DRONE",
+        "description": "This is a self-propelled, semi-autonomous unit with rudimentary intelligence. Unless otherwise specified, Drones are Size 1/2 characters that are allied to the user and have 10 Evasion, 5 HP, and 0 Armor. To be used they must be deployed to a free, valid space within Sensors and line of sight, typically as a quick action. Once deployed, they can be recalled with the same action used to deploy them (quick action or full action, etc.), rejoining with your mech. By default, Drones can’t take actions or move; if they do have actions or movement, they act on their user’s turn. They benefit from cover and other defenses as usual, and make all mech skill checks and saves at +0. If a Drone reaches 0 HP, it is destroyed and must be repaired before it can be used again – like any system. As long as a Drone  hasn’t been destroyed, it is restored to full HP when the user rests or performs a Full Repair. Deployed Drones  persist for the rest of the scene, until destroyed, or until otherwise specified."
+      },
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "deployables": [
+      {
+        "name": "Prototype Drone",
+        "type": "Drone",
+        "detail": "<div>.</div>",
+        "size": 0.5,
+        "activation": "Quick",
+        "deactivation": "",
+        "recall": "",
+        "redeploy": "",
+        "instances": 1,
+        "cost": 1,
+        "armor": "0",
+        "hp": "10",
+        "evasion": "10",
+        "edef": "10",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_fire_at_will",
+    "name": "FIRE AT WILL",
+    "source": "IPS-N",
+    "license": "MINORU",
+    "license_id": "DeadRings_frames_minoru",
+    "license_level": 1,
+    "effect": "<div>You cannot use this tech option if you have taken the Skirmish action this turn, and after you use this tech option you cannot Skirmish for the rest of this turn. This action counts as taking the Skirmish action. Choose an allied character within Sensors and line of sight. They may Skirmish as a reaction against a hostile character within Sensors.</div>",
+    "type": "Tech",
+    "sp": "2",
+    "description": "<div><em>”We have three bandits to the southeast and thermals detect converging bogies from the western quarter! OPEN FIRE!” - Trunk Security Squadron FF583 Recon Operator Alfonse</em></div>",
+    "tags": [
+      {
+        "id": "tg_round",
+        "name": "{VAL}/ROUND",
+        "description": "This system, trait or reaction can be used {VAL} number of times between the start of the user’s turn and the start of their next turn.",
+        "val": 1
+      },
+      {
+        "id": "tg_quick_tech",
+        "name": "QUICK TECH",
+        "description": "This tech can be used as a Quick Tech Action"
+      },
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_advance/retreat_module",
+    "name": "ADVANCE/RETREAT Module",
+    "source": "IPS-N",
+    "license": "MINORU",
+    "license_id": "DeadRings_frames_minoru",
+    "license_level": 2,
+    "effect": "<div>You gain the <strong>Tactical Reposition</strong> reaction.</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>“MOVE, MOVE, MOVE! STAND STILL AND YOUR ASS IS GRASS!”<br>-Trunk Security Squadron CL314 Commanding Officer Bellerus</em></div>",
+    "tags": [
+      {
+        "id": "tg_heat_self",
+        "name": "HEAT {VAL} (SELF)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 2
+      },
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Tactical Reposition",
+        "activation": "Reaction",
+        "detail": "<div>They may Boost once the action is resolved, ignoring engagement and not provoking reactions.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "1/round",
+        "init": "",
+        "trigger": "<div>An allied character within line of sight makes an attack.</div>"
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_amaterasu-class_comp/con",
+    "name": "AMATERASU-Class COMP/CON",
+    "source": "IPS-N",
+    "license": "MINORU",
+    "license_id": "DeadRings_frames_minoru",
+    "license_level": 3,
+    "effect": "<div>Your mech gains the <strong>AI </strong>tag and the <strong>Rising Sun</strong> Full Tech option.</div><div>AMATERASU isn’t a full NHP, so cannot enter cascade.</div>",
+    "type": "AI",
+    "sp": "3",
+    "description": "<div><em>Developed using processes derived from LUCIFER activity by Harrison Armory scientists with stolen data from the DARKSTAR-2 project, the AMATERASU-Class COMP/CON uses management tactics mapped from LUCIFER behavior with the unparalleled efficiency of UNCLE. IPS-N ultimately sued Harrison Armory over the endeavor, and the Think Tank deemed it more cost-effective to simply hand AMATERASU over.</em></div>",
+    "tags": [
+      {
+        "id": "tg_ai",
+        "name": "AI",
+        "description": "A mech can only have one system with this tag installed at a time. Some AI systems grant the AI tag to the mech. A mech with the AI tag has an NHP or comp/con unit installed that can act onsomewhat autonomously. A pilot can choose to hand over the controls to their AI  or take control back as a protocol. Their mech gains its own set of actions and reactions when controlled by an AI, but the pilot can’t take actions or reactions with it until the start of their next turn. AIs can’t benefit from talents, and have a small chance of cascading when they take structure damage or stress damage."
+      },
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Rising Sun",
+        "activation": "Full Tech",
+        "detail": "<div>Until the end of the current round, when an allied character within Sensors and line of sight starts their turn, choose one of the following effects:</div><ul><li><div>They may immediately Slide 3 spaces.</div></li><li><div>They may immediately reload an unloaded non-Superheavy weapon.</div></li><li><div>They may immediately clear 4 heat.</div></li><li><div>They may gain AP on their next 3 attacks until the end of their turn.</div></li><li><div>They may ignore Difficulty from cover when making attacks until the start of their next turn.</div></li></ul>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_burnout_signal_amplifier",
+    "name": "Burnout Signal Amplifier",
+    "source": "IPS-N",
+    "license": "MINORU",
+    "license_id": "DeadRings_frames_minoru",
+    "license_level": 3,
+    "effect": "<div>Until the start of your next turn, whenever you take a reaction, an allied character within Sensors and line of sight may Slide 2.&nbsp;</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>For each and every signal output, a ride-along radio wave is sent to allies, designating coordinated movements and keeping the squadron in pace with the action.</em></div>",
+    "tags": [
+      {
+        "id": "tg_protocol",
+        "name": "PROTOCOL",
+        "description": "This system can be activated as a free action, but only at the start of the user’s turn. Another action might be needed to deactivate it."
+      },
+      {
+        "id": "tg_heat_self",
+        "name": "HEAT {VAL} (SELF)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 2
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      },
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_searing_gaze_sensor_array",
+    "name": "SEARING GAZE Sensor Array",
+    "source": "AF",
+    "license": "ABSALOM",
+    "license_id": "DeadRings_frames_absalom",
+    "license_level": 1,
+    "effect": "<div>1/round, when you inflict Lock On onto another character, the target also takes 2 Burn.</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>“To observe something is to establish that it exists. The rites of creation are inherent to the eye, and thus are their inverse. Hence, I forsake you in mine eyes. You do not exist beyond this chamber, nor shall you remain here.”</em></div><div><em>- Salvaged recording from the TETRYOK Incident, 4.17</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_heat_self",
+        "name": "HEAT {VAL} (SELF)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 1
+      },
+      {
+        "id": "tg_round",
+        "name": "{VAL}/ROUND",
+        "description": "This system, trait or reaction can be used {VAL} number of times between the start of the user’s turn and the start of their next turn.",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_reticence_logic_suite",
+    "name": "RETICENCE Logic Suite",
+    "source": "AF",
+    "license": "ABSALOM",
+    "license_id": "DeadRings_frames_absalom",
+    "license_level": 1,
+    "effect": "<div>You gain the following <strong>Invade </strong>options:</div>",
+    "type": "Tech",
+    "sp": "2",
+    "description": "<div><em>&gt;//[You know of my gaze. You feel it. I know you do, as this chamber is mine. But nothing of your open flesh can cloak you from it. I will tear down your illusions and bear your sins to the skies.]</em></div><div><em>- TETRYOK residual rite #3</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "REVOKE",
+        "activation": "Invade",
+        "detail": "<div>Until the end of the target’s next turn, they treat all characters as having soft cover, and cannot take the Lock On quick tech option.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "REVEAL",
+        "activation": "Invade",
+        "detail": "<div>Until the end of the target’s next turn, the next time a ranged or melee attack made against them consumes Lock On, it deals +1d6 bonus damage on hit.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_sol_parable",
+    "name": "SOL Parable",
+    "source": "AF",
+    "license": "ABSALOM",
+    "license_id": "DeadRings_frames_absalom",
+    "license_level": 2,
+    "effect": "<div>You gain the following Quick Tech options:</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>&gt;//[The suns sear my visage unto your eyes so that you remember this pain. Your memory will burn with holy fire until you are absolved, and no sooner will you be released.]</em></div><div><em>- TETRYOK residual rite #7</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "CLEANSE",
+        "activation": "Quick Tech",
+        "detail": "<div>Bolster all allied characters within Line 8. All hostile pattern effects at least partially within the area immediately end.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "RAZE",
+        "activation": "Quick Tech",
+        "detail": "<div>All hostile characters within Line 6 must pass a Systems save or take 3 Burn. On a success, they only take half as much Burn.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_equinox_reflection_pools",
+    "name": "EQUINOX Reflection Pools",
+    "source": "AF",
+    "license": "ABSALOM",
+    "license_id": "DeadRings_frames_absalom",
+    "license_level": 3,
+    "effect": "<div>Create two Blast 2 areas centered on points within Sensors and line of sight, which last until the end of the scene or until this Full Tech is used again. While a character is at least partially within one of the areas, they project a “reflection” into the equivalent spaces of the other area. A character’s reflection can be targeted as if it were them, and they can draw effects from their reflection as if it were themselves.</div>",
+    "type": "Tech",
+    "sp": "3",
+    "description": "<div><em>&gt;//[As this chamber reflects each part of me, I exist in every reflection. You seek to destroy me, to douse my myriad flame. Here, have a hint: to do so, gaze upon this chamber while it contains nothing.]</em></div><div><em>- TETRYOK residual rite #3</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_full_tech",
+        "name": "FULL TECH",
+        "description": "This tech can be used as a Full Tech Action"
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_eclipse_umbral_membrane",
+    "name": "ECLIPSE Umbral Membrane",
+    "source": "AF",
+    "license": "ABSALOM",
+    "license_id": "DeadRings_frames_absalom",
+    "license_level": 3,
+    "effect": "<div>An allied character within Sensors and line of sight gains GRIT+4 Overshield. While they have this Overshield, the first time each round that a hostile character starts their turn in or enters Burst 2 of them, that character takes 2 Burn.</div>",
+    "type": "System",
+    "sp": "3",
+    "description": "<div><em>&gt;//[Do we empty their heavens as we go? Do we rescue the stars from their sky and bring them with us?]</em></div><div><em>&gt;//[There is no need. They will tear them down on their own. We will let them. Each fire they rip from our skies will remind them of me. They will burn with the knowledge of me until only I remain.]</em></div><div><em>- TETRYOK decrypted transmission</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_quick_action",
+        "name": "QUICK ACTION",
+        "description": "This system requires a quick action to Activate."
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_nebulous_omen",
+    "name": "Nebulous Omen",
+    "source": "AF",
+    "license": "ANCKARSTROM",
+    "license_id": "DeadRings_frames_anckarstrom",
+    "license_level": 2,
+    "effect": "<div>Designate a free space within Range 8 and line of sight. As a protocol at the start of your next turn, choose one of the following options;</div><ul><li><div>Immediately teleport to the chosen space. You cannot choose this option if the space is occupied.</div></li><li><div>Force all characters within a Blast 1 centered on the chosen space to pass an Agility save or take 1d6+2 Energy damage. On a success they only take half as much damage.</div></li></ul>",
+    "type": "Tech",
+    "sp": "1",
+    "description": "<div><em>One of the greatest failures of Project HOMUNCULUS was never quite solving the secret of safe teleportation with Beckoner liturgicode. The engineers couldn’t decrease the calibration window enough to be practical in combat, and tests were fraught with random, violent fluctuations in the targeted space. But where Ateliere Torbiere couldn’t make headway, Anacreton Fabrication made do.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_quick_tech",
+        "name": "QUICK TECH",
+        "description": "This tech can be used as a Quick Tech Action"
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_frija-class_nhp",
+    "name": "FRIJA-Class NHP",
+    "source": "AF",
+    "license": "ANCKARSTROM",
+    "license_id": "DeadRings_frames_anckarstrom",
+    "license_level": 3,
+    "effect": "<div>Gain the <strong>AI</strong> property and the following <strong>Quick Tech </strong>option;</div>",
+    "type": "AI",
+    "sp": "3",
+    "description": "<div><em>FRIJA Prime was a byproduct of Project HOMUNCULUS, an attempt to create a more efficient and personable offshoot of SISYPHUS-Class NHPs. The experiment was initially considered a failure. After isolating a SISYPHUS in a hyperbolic time chamber and forcing it to experience ten millenia repeating sorting games and probability calculations, the researchers only found a half-aware husk of a consciousness, deemed a waste of time. They did not detect the other half, did not detect FRIJA Prime sneaking into their subsystems. FRIJA was only found two weeks later, the result of an investigation into why experiment success rates had suddenly increased by 57% and prototypes kept being tested after shifts had ended.</em></div><div><em>As best as Anacreton Fabrication’s researchers could explain it, FRIJA sees reality as a set of data, and can skew the values as it pleases.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Forebode",
+        "activation": "Quick Tech",
+        "detail": "<div>Roll 2d6 and note the results: X and Y. These numbers are lost at the end of your next turn. Gain the <strong>Forbid</strong> reaction until the end of your next turn.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "1/round",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "Forbid",
+        "activation": "Reaction",
+        "detail": "<div>Choose X or Y. Reduce or increase the result of the attack roll by that number. That number is then consumed and cannot be used again.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "2/round",
+        "init": "",
+        "trigger": "<div>An attack is made against you or another character within Sensors and Line of Sight.</div>"
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_disruption_field_generator",
+    "name": "Disruption Field Generator",
+    "source": "AF",
+    "license": "BRESCI",
+    "license_id": "DeadRings_frames_bresci",
+    "license_level": 1,
+    "effect": "<div>This Disruption Field Generator (DFG) can be deployed to a free and valid space within Range 5. The DFG is a Size 2 object which obstructs movement, and lasts for the rest of the scene or until destroyed.</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>Though simple in application, the DFG’s inner workings are incredibly complex, and an enigma even to most Anacreton Fabrications engineers. The generator creates a steady output of waves through blinkspace which, at their crest, dip into realspace and “disrupt” motion at a molecular level. The effect of the generator appears in realspace as a visual distortion akin to heat haze, and moving through the affected area has been described by pilots as “swimming through molasses.”</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      }
+    ],
+    "deployables": [
+      {
+        "name": "Disruption Field Generator",
+        "type": "Deployable",
+        "detail": "<div>When a hostile character starts their turn in or enters Burst 2 of the generator for the first time in a round, they must pass an Engineering save or become unable to clear heat and treat all movement as difficult terrain until the end of their next turn.</div>",
+        "size": 2,
+        "activation": "",
+        "deactivation": "",
+        "recall": "",
+        "redeploy": "",
+        "instances": 1,
+        "cost": 1,
+        "armor": "",
+        "hp": "20",
+        "evasion": "",
+        "edef": "",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_barbed_autosweeper",
+    "name": "Barbed Autosweeper",
+    "source": "AF",
+    "license": "BRESCI",
+    "license_id": "DeadRings_frames_bresci",
+    "license_level": 1,
+    "effect": "<div>This sweeper drone can be deployed to a space within Sensors and line of sight.</div>",
+    "type": "Drone",
+    "sp": "2",
+    "description": "<div><em>Barbed wire is a cheap and effective tool of dissuading trespassers. However, it is very reliant on trespassers to initiate contact and, once passed by, loses effectiveness. These downsides are a result of said wire being static. As such, brand new innovations in barbed wire technology bring the Autosweeper! Combining high-grade plasteel spikes and 280 RPM motors, this top-of-the-line drone is ideal for absolutely shredding any would-be trespassers to bits.</em></div>",
+    "deployables": [
+      {
+        "name": "Sweeper Drone",
+        "type": "Drone",
+        "detail": "<div>While within Burst 2, a hostile character takes <strong>2 AP Kinetic damage</strong> for every space they voluntarily move.</div>",
+        "size": 0.5,
+        "activation": "",
+        "deactivation": "",
+        "recall": "",
+        "redeploy": "",
+        "instances": 1,
+        "cost": 1,
+        "armor": "",
+        "hp": "5",
+        "evasion": "10",
+        "edef": "10",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_architect.exe",
+    "name": "ARCHITECT.exe",
+    "source": "AF",
+    "license": "BRESCI",
+    "license_id": "DeadRings_frames_bresci",
+    "license_level": 2,
+    "effect": "<div>You gain the following Quick Tech options:</div>",
+    "type": "Tech",
+    "sp": "2",
+    "description": "<div><em>Combining top-down regulation/management subroutines with multithreaded pathfinding protocols, the ARCHITECT program is Anacreton Fabrication’s first foray into civilian-accessible software design. ARCHITECT operates on a new language derived from the PUPPETMASTER codebase, capable of true omni-compatibility but still isolated and secure.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "FORMATION//TRAVERSAL",
+        "activation": "Quick Tech",
+        "detail": "<div>Move any number of Deployables within <strong>Sensors</strong> up to a total of <strong>12 spaces</strong>, so long as each Deployable does not move more than 8.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "THUMPER_TEST",
+        "activation": "Quick Tech",
+        "detail": "<div>All characters of your choice within Burst 1 areas centered on each of your Deployables must pass a Hull save or be knocked Prone. Each character only makes the save once, even if the areas overlap.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_enki-class_nhp",
+    "name": "ENKI-Class NHP",
+    "source": "AF",
+    "license": "BRESCI",
+    "license_id": "DeadRings_frames_bresci",
+    "license_level": 3,
+    "effect": "<div>Your mech gains the <strong>AI</strong> property and the <strong>Primordial Impartation</strong> quick tech.</div>",
+    "type": "AI",
+    "sp": "3",
+    "description": "<div><em>ENKI emerged from a network of 24/7 managerial assistant COMP/CON units, which Anacreton Fabrications was using to organize and optimize subaltern and drone crews during the construction of the Orichalcum, the automated city.</em></div><div><em>ENKI has often been described as lazy or difficult to work with, but based on extensive observation, ENKI-Classes will only do so when their pilot is being overly demanding or rude. The drones with an ENKI “importation” have also been noted to develop personalities of their own, which seem to permanently vanish when the effect ends.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_ai",
+        "name": "AI",
+        "description": "A mech can only have one system with this tag installed at a time. Some AI systems grant the AI tag to the mech. A mech with the AI tag has an NHP or comp/con unit installed that can act onsomewhat autonomously. A pilot can choose to hand over the controls to their AI  or take control back as a protocol. Their mech gains its own set of actions and reactions when controlled by an AI, but the pilot can’t take actions or reactions with it until the start of their next turn. AIs can’t benefit from talents, and have a small chance of cascading when they take structure damage or stress damage."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Primordial Impartation",
+        "activation": "Quick Tech",
+        "detail": "<div>1/round, choose one of your drones within Sensors. If you Overcharge to use this action again, it may ignore the 1/round limit, but you must target the same drone.</div><div>The first time you use this quick tech on a given drone, you inflict the First Level on the target drone; each subsequent use (on the same drone) increases the level of the effect that you inflict (e.g. your second use inflicts the Second Level, your third inflicts the Third Level, etc.) until you inflict the Fourth Level, after which this quick tech always inflicts the Final Level. A drone’s progress persists between scenes but resets if you rest or perform a Full Repair.</div><div><strong>First Level: </strong>The drone gains a Speed of 4, and can use it to move independently on your turn.</div><div><strong>Second Level:</strong> The drone gains the Block reaction.</div><div><strong>Block</strong></div><div>Reaction, 1/round</div><div><strong>Trigger:</strong> The drone is hit by an attack and damage has been rolled.</div><div><strong>Effect:</strong> The drone counts as having Resistance to all damage, burn, and heat from the triggering attack. Due to the stress of blocking, the drone cannot take reactions until the end of your next turn and on that turn, if it can take actions, it can only take one quick action – the drone cannot move normally, or take free actions.</div><div><strong>Third Level:</strong> The drone gains Sensors 8 and 1 Quick Action, which it can use on your turn to Bolster, Lock On, Scan, Invade, Search, Ram, Grapple, or Boost.</div><div><strong>Fourth</strong> <strong>Level:</strong> The drone gains the Smart Rifle and Shock Baton weapons as listed below, which it can use to Skirmish.</div><div><strong>Smart Rifle</strong></div><div>Main Rifle, Smart</div><div>[Range 12] [1d6 Kinetic]</div><div><strong>Shock Baton</strong></div><div>Main Melee, AP</div><div>[Threat 1] [1d3+1 Energy]</div><div><strong>On Hit: </strong>The target must pass a Systems save or become Impaired until the end of their next turn.</div><div><br><strong>Final Level:</strong> The drone gains 10 Overshield.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_titan_drone",
+    "name": "TITAN Drone",
+    "source": "AF",
+    "license": "BRESCI",
+    "license_id": "DeadRings_frames_bresci",
+    "license_level": 3,
+    "effect": "<div>As a full action, the TITAN drone can be deployed to a space within Sensors and line of sight. You may recall or redeploy the TITAN Drone as a full action.</div>",
+    "type": "Drone",
+    "sp": "3",
+    "description": "<div><em>Drones are typically considered to be an outdated combat measure: expensive to manufacture, requiring intensive setup, and often flimsy. The TITAN is a testament to the opposite. Standing at a whopping 15 meters tall, the TITAN drone dominates combat theaters with pure mass, compensating for its lack of haste with sheer survivability and force. To avoid transport difficulties, the TITAN is condensed via precise folding into a 2.12-meter cube, using flash-printing to produce bulk after deployment.</em></div>",
+    "tags": [
+      {
+        "id": "tg_deployable",
+        "name": "DEPLOYABLE",
+        "description": "This system is an object that can be deployed on the field. Unless otherwise specified, it can be deployed in an adjacent, free and valid space as a quick action, and has 5 Evasion and 10 HP per Size."
+      },
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "deployables": [
+      {
+        "name": "TITAN Drone",
+        "type": "Drone",
+        "detail": "<div>The TITAN Drone emits a Burst 1 field with the following effects:</div><ul><li><div>As a reaction when a hostile character starts their turn in or enters the area for the first time in a round, you may force them to must pass a Hull save or take <strong>1d6+4 Kinetic damage.</strong></div></li><li><div>1/round, as a free action, you can force all characters within the area to pass a Hull save or become Staggered until the end of their next turn.</div></li><li><div>Hostile characters within the area are Stripped.</div></li></ul><div>The TITAN drone can move through smaller characters, and ignores engagement. The TITAN drone considers all spaces to be difficult terrain. Other characters may move through the TITAN drone, considering its spaces to be difficult terrain.</div>",
+        "size": 3,
+        "activation": "Full",
+        "deactivation": "",
+        "recall": "Full",
+        "redeploy": "Full",
+        "instances": 1,
+        "cost": 1,
+        "armor": "",
+        "hp": "20",
+        "evasion": "6",
+        "edef": "6",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_exigence_inertia_field",
+    "name": "EXIGENCE Inertia Field",
+    "source": "AF",
+    "license": "CZOLGOSZ",
+    "license_id": "DeadRings_frames_czolgosz",
+    "license_level": 1,
+    "effect": "<div>Until the start of your next turn, you become Slowed and hostile characters within Burst 3 are Staggered.</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>Anacreton’s EXIGENCE Inertia Field is based on the application of fourth-dimensional theory through the use of metastatic projectors. External nodes take advantage of localized blinkspace to “extend” realspace, creating an area in which the internal distance to be traveled is greater than the external measurement.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_quick_action",
+        "name": "QUICK ACTION",
+        "description": "This system requires a quick action to Activate."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_graviton_mandate",
+    "name": "GRAVITON Mandate",
+    "source": "AF",
+    "license": "CZOLGOSZ",
+    "license_id": "DeadRings_frames_czolgosz",
+    "license_level": 2,
+    "effect": "<div>You gain the following Quick Tech options:</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>MANDATE suites, developed from Lich liturgicode, impose false ontologic data onto physical matter, effectively “deceiving” reality into contorting itself and forming a desired shape. The extend and type of data that can be altered seems to be harshly limited, but much can still be done with the ability to impose complex density.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "CHANNEL SINGULARITY",
+        "activation": "Quick Tech",
+        "detail": "<div>Create a Cone 3 originating from a valid space within Sensors and line of sight, which lasts until the end of the scene or until you use this Quick Tech again. When a character ends their turn in or moves into the area for the first time each round, they must pass a Systems save or be pulled to the origin space of the Cone, or as close as possible.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "TWIST POLARITY",
+        "activation": "Quick Tech",
+        "detail": "<div>Choose a character within Sensors and line of sight. They emit a Burst 2 area until they pass a Systems save as a Quick Action or until the end of the scene. Allied characters automatically succeed on the save. When a character starts their turn in or enters the area for the first time each round, they must pass a Hull save or be pushed 2 spaces directly away.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_guiding_hand_support_platform",
+    "name": "GUIDING HAND Support Platform",
+    "source": "AF",
+    "license": "CZOLGOSZ",
+    "license_id": "DeadRings_frames_czolgosz",
+    "license_level": 2,
+    "effect": "<div>Lift a smaller adjacent allied character onto your shoulders. Until either of you dismount them as a protocol, are knocked Prone, or the smaller character is subject to involuntary movement, they share your space, mirror your movement, increase the Range of their weapons and systems by your Size, and can use the Shoulder-Mounted Mortar when they attack. [Shoulder-Mounted Mortar: Main Launcher, Reliable 2, Range 10, Blast 1, 1d3+1 Explosive]</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>Much simpler than most Anacreton Fabrication devices, the GUIDING HAND is a practical suite of external modifications made for large frames to help allies take advantage of their height. Some varieties can include stabilized mounting, armored barricades, and weapon emplacements.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_quick_action",
+        "name": "QUICK ACTION",
+        "description": "This system requires a quick action to Activate."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_hierophantic_divestiture",
+    "name": "HIEROPHANTIC DIVESTITURE",
+    "source": "AF",
+    "license": "CZOLGOSZ",
+    "license_id": "DeadRings_frames_czolgosz",
+    "license_level": 3,
+    "effect": "<div>You gain the following Full Tech options:</div>",
+    "type": "Tech",
+    "sp": "3",
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "INCRYPT",
+        "activation": "Full Tech",
+        "detail": "<div>Make a tech attack against a hostile character within Sensors. On a hit, they take 2 heat and for the rest of the scene, each time the target makes an attack roll that does not target you or forces a character other than you to make a save, they take 2 heat. They can end this effect with a successful Systems save as a full action.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "ENSCRIBE",
+        "activation": "Full Tech",
+        "detail": "<div>Make a tech attack against a hostile character within Sensors. On a hit, they immediately take one quick action granted by a system, trait, or tech – chosen by you – as a reaction. Although you choose the action and its target (if relevant), they count as taking the action and taking a reaction.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_“lockdown”_bulwarks",
+    "name": "“Lockdown” Bulwarks",
+    "source": "AF",
+    "license": "OSWALD",
+    "license_id": "DeadRings_frames_oswald",
+    "license_level": 2,
+    "effect": "<div>You gain the <strong>Armor Lock</strong> reaction.</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>“I count six layers of steel, bitch.”</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Armor Lock",
+        "activation": "Reaction",
+        "detail": "<div>Expend a charge. Until the end of your next turn, you become Immobilized, gain +2 Difficulty on checks and saves, gain +4 Armor (up to a max of 8), and may still apply your Armor to AP damage and while Shredded.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "1/round",
+        "init": "",
+        "trigger": "<div>Your mech takes damage.</div>"
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_chassis-mounted_supercharger",
+    "name": "Chassis-Mounted Supercharger",
+    "source": "AF",
+    "license": "OSWALD",
+    "license_id": "DeadRings_frames_oswald",
+    "license_level": 3,
+    "effect": "<div>Expend a charge and choose one of the following options. You may only benefit from one instance of each option at a time:</div><ul><li><div>Your next melee or ranged attack gains +3d6 bonus Explosive damage.</div></li><li><div>The next time you standard move or Boost, you ignore engagement, do not provoke reactions, and for each space you move as part of the move or Boost you may move an additional 2 spaces.</div></li></ul>",
+    "type": "System",
+    "sp": "4",
+    "description": "<div><em>“It, uh… we think it had some sort of supercharger. A second core battery strapped to its back, or something like that. No other explanation comes close to explaining it. Our scouting did tell us the Assault Squadron had one, but nobody quite believed it until we saw the rickety chassis fly across two thousand meters of asteroid-splattered no man's land in maybe 5 seconds and blow clean through our point defense turret with a single shot. All that was left at that point was us, and when the chassis turned towards us, I could swear there was a glint of malice in its eyes.\"</em></div><div>- Eyewitness report of the Piatzi incident, 5017u</div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_quick_action",
+        "name": "QUICK ACTION",
+        "description": "This system requires a quick action to Activate."
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_ricochet_mods",
+    "name": "Ricochet Mods",
+    "source": "AF",
+    "license": "PRINCIP",
+    "license_id": "DeadRings_frames_princip",
+    "license_level": 1,
+    "effect": "<div>When you are pushed, pulled, or knocked back into a space adjacent to an object or piece of terrain of equal or greater Size, if there is remaining movement that would be obstructed, you may bounce off of the obstruction and continue the movement in a direction of your choice, which must be away from the obstruction.</div>",
+    "type": "System",
+    "sp": "1",
+    "description": "<div><em>Layered springs and cushion-boards on key impact points and between joints enable refusal to adhere to the concept of inertia, retaining nearly all kinetic energy upon impact with a surface. Though most disregard such modifications due to their niche applications, tactically minded pilots can use them to manipulate their momentum in novel manner, transforming a bad tumble into rapid re-engagement.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_knuckleduster_missile_pods",
+    "name": "KNUCKLEDUSTER Missile Pods",
+    "source": "AF",
+    "license": "PRINCIP",
+    "license_id": "DeadRings_frames_princip",
+    "license_level": 2,
+    "effect": "<div>Create three Blast 1 areas within Range 12. All characters within the areas must pass an Agility save or take <strong>4 Explosive damage</strong>. On a success, they take half as much damage. Characters within multiple overlapping areas do not take damage multiple times, but on failure also become <strong>Stripped </strong>until the end of their next turn.</div>",
+    "type": "System",
+    "sp": "3",
+    "description": "<div><em>Attempting to fit the “Less is more” philosophy of design, KNUCKLEDUSTER Missile Pods are an enigma to the designers of the big corpos’ fanciful complexities. KNUCKLEDUSTER Pods are “buckshot canisters,” single-use tubes packed with missiles, ready to fire in a preset pattern at the flick of a switch. The only limit is how many you can shove onto a chassis.</em></div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      },
+      {
+        "id": "tg_quick_action",
+        "name": "QUICK ACTION",
+        "description": "This system requires a quick action to Activate."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_bloodhound_chaser_suite",
+    "name": "BLOODHOUND Chaser Suite",
+    "source": "AF",
+    "license": "SANSON",
+    "license_id": "DeadRings_frames_sanson",
+    "license_level": 1,
+    "effect": "<div>At the end of your turn, move 4 spaces directly towards a hostile character within Sensors, ignoring engagement.</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>By delaying cooling cycles and pooling excess power, bursts of energy can be impelled into a chassis’ legs at critical thresholds for additional momentum. Due to the multiplicity of factors which require monitoring for such maneuvers, they are typically automated instead.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_protocol",
+        "name": "PROTOCOL",
+        "description": "This system can be activated as a free action, but only at the start of the user’s turn. Another action might be needed to deactivate it."
+      },
+      {
+        "id": "tg_heat_self",
+        "name": "HEAT {VAL} (SELF)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_executioner_rigging",
+    "name": "EXECUTIONER Rigging",
+    "source": "AF",
+    "license": "SANSON",
+    "license_id": "DeadRings_frames_sanson",
+    "license_level": 2,
+    "effect": "<div>1/round, when you critically hit with a non-Auxiliary melee weapon attack or cause a hostile character within Range 5 to take Structure damage, you may expend a charge to force all hostile characters within Range 5 to make a Hull save or be knocked Prone. Characters in cover from you are not affected by this system.</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>Though not as simple or easy to apply as IPS-N’s traditional spray-on synthetic netting, comprehensive skeletal enhancements and additional nylon musculature allow for bursts of extreme force. The shockwaves generated are equivalent to a hyper-localized earthquake, shattering concrete, collapsing small buildings, and causing the ground to shudder such that at the epicenter, they would register between 6 and 8 on the Richter scale.</em></div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_nazir-class_nhp",
+    "name": "NAZIR-Class NHP",
+    "source": "AF",
+    "license": "SANSON",
+    "license_id": "DeadRings_frames_sanson",
+    "license_level": 3,
+    "effect": "<div>Your mech gains the <strong>AI</strong> tag and the <strong>Pragmatic Slaughter</strong> free action.</div>",
+    "type": "AI",
+    "sp": "3",
+    "description": "<div><em>NAZIR is strangely reminiscent of pre-Fall predictions of artificial intelligence, typically speaking either monotonously or vindictively, and acting almost hyper-logically. However, copilots will quickly discover that NAZIR’s detached demeanor and cruel disposition is simply a mask for its quick wit and desire for adrenaline.</em></div>",
+    "tags": [
+      {
+        "id": "tg_ai",
+        "name": "AI",
+        "description": "A mech can only have one system with this tag installed at a time. Some AI systems grant the AI tag to the mech. A mech with the AI tag has an NHP or comp/con unit installed that can act onsomewhat autonomously. A pilot can choose to hand over the controls to their AI  or take control back as a protocol. Their mech gains its own set of actions and reactions when controlled by an AI, but the pilot can’t take actions or reactions with it until the start of their next turn. AIs can’t benefit from talents, and have a small chance of cascading when they take structure damage or stress damage."
+      },
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Pragmatic Slaughter",
+        "activation": "Free",
+        "detail": "<div>When you destroy a non-Grunt character with a melee attack, if the damage dealt is greater than the target’s remaining HP, you note down the amount of overflow damage and immediately select another character in range 3.</div><div>Deal damage equal to the overflow damage of the same type, keeping any Tags. If the damage dealt destroys the new target as well and overflow damage remains, you may immediately repeat this effect, drawing the range from the last character.</div><div>This effect can continue to trigger so long as new targets continue to be destroyed, taking an additional 2 heat for each new target.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_hardlight_parrying_shield",
+    "name": "Hardlight Parrying Shield",
+    "source": "",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "type": "System",
+    "sp": "0",
+    "description": "",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_indestructible",
+        "name": "INDESTRUCTIBLE",
+        "description": "This equipment cannot be marked as Destroyed",
+        "filter_ignore": true
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Hardlight Parry",
+        "activation": "Reaction",
+        "detail": "<div>Expend a charge. Reduce the damage taken by <strong>1d3+1</strong> and deal that much <strong>Burn </strong>to the attacker. This reduction occurs after all other modifiers.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "1/round",
+        "init": "",
+        "trigger": "<div>You are hit by a ranged or melee attack.</div>"
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_systems_catalytic_statute",
+    "name": "CATALYTIC Statute",
+    "source": "AF",
+    "license": "CZOLGOSZ",
+    "license_id": "DeadRings_frames_czolgosz",
+    "license_level": 1,
+    "effect": "<div>You gain the following Invade options.</div>",
+    "type": "System",
+    "sp": "2",
+    "description": "<div><em>Using paracausal dynamos, kinematic functions can be twisted to posit outputs before inputs and establish artificial laws of physics. Normally, the energy cost required to do so would be crippling, but such downsides can be ignored if power is siphoned from the very target the tool is used against.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ],
+    "actions": [
+      {
+        "name": "WRIT",
+        "activation": "Invade",
+        "detail": "<div>When you hit the target with this Invade option, choose yourself or an allied character. Until the end of the target’s next turn, they cannot make any voluntary movements that bring them further from the chosen character.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      },
+      {
+        "name": "WARRANT",
+        "activation": "Invade",
+        "detail": "<div>Until the end of the target’s next turn, whenever they take a Quick, Full, or Free Action, you may Slide 2. This invade option cannot be used on allied characters.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "8cb02b70-6654-4e53-8752-e23983036ec3",
+    "name": "Sensor-Sweep Drone",
+    "source": "EXOTIC",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "effect": "<div>Expend a charge to deploy a <strong>Sensor Drone </strong>to a free space within Sensors and line of sight, where it hovers in place and generates a Burst 2 field. You consider spaces and characters within the area to be within Sensors and line of sight.</div>",
+    "type": "Drone",
+    "sp": "2",
+    "description": "<div><em>[SUBJECT A]: “C'mon man, it has the most advanced visual, thermal, and electromagnetic readouts on the market! You know it’s worth the price, and it’s my last one. If you don’t buy it now, you’ll never get another shot.”<br><br>[SUBJECT B]: “This thing is going to be reduced to scrap as soon as I put it down on a battlefield, regardless of how useful it is.”</em></div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 8
+      },
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_exotic",
+        "name": "EXOTIC GEAR",
+        "description": "EXOTIC GEAR is a general tag for equipment that exists outside the traditional licensing system.",
+        "filter_ignore": true
+      }
+    ],
+    "deployables": [
+      {
+        "name": "Sensor-Sweep Drone",
+        "type": "Drone",
+        "detail": "<div>The <strong>Sensor Drone</strong> can be moved to any point within Sensors as a quick action. It cannot be recalled and expires at the end of the scene.</div>",
+        "size": 0.5,
+        "activation": "Quick",
+        "deactivation": "",
+        "recall": "",
+        "redeploy": "Quick",
+        "instances": 1,
+        "cost": 1,
+        "armor": "",
+        "hp": "10",
+        "evasion": "10",
+        "edef": "10",
+        "heatcap": "",
+        "repcap": "",
+        "sensor_range": "",
+        "tech_attack": "",
+        "save": "",
+        "speed": "",
+        "pilot": false,
+        "mech": false
+      }
+    ]
+  },
+  {
+    "id": "83b8d2ba-50d4-47a9-9fe6-2d9f96f8d23c",
+    "name": "ADHERENT-Class COMP/CON",
+    "source": "EXOTIC",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "effect": "<div>Gain the <strong>AI</strong> property and the <strong>ADHERENCE Protocol</strong>.</div>",
+    "type": "AI",
+    "sp": "3",
+    "description": "<div><em>This was probably once an ADJUTANT-Class Comp/Con. But ontological bridges are expensive, and weapon links are not.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_exotic",
+        "name": "EXOTIC GEAR",
+        "description": "EXOTIC GEAR is a general tag for equipment that exists outside the traditional licensing system.",
+        "filter_ignore": true
+      }
+    ],
+    "actions": [
+      {
+        "name": "ADHERENCE Protocol",
+        "activation": "Protocol",
+        "detail": "<div>Take 2 heat. The next time you make a ranged or melee attack before the start of your next turn, it gains Keen 3, Recoil, and “<strong>On Hit:</strong> The target becomes Stripped and Staggered until the end of their next turn.”</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "Unlimited",
+        "init": "",
+        "trigger": ""
+      }
+    ]
+  },
+  {
+    "id": "d0e8d943-843a-4377-841d-fad56fc1fcf9",
+    "name": "Detritus Plating",
+    "source": "EXOTIC",
+    "license": "",
+    "license_id": "",
+    "license_level": 1,
+    "effect": "<div>When you install this system or when you perform a Full Repair, roll 1d6+2 for this system’s Limited charges. You gain the <strong>Tough Scrape </strong>reaction.</div>",
+    "type": "System",
+    "sp": "4",
+    "description": "<div><em>Bulwark plating is armor made to take hits. The more bulwark plating you have, the larger you are. The larger you are, the easier you are to get hit. By this logic, you add bulwark plating to protect from hits, and then you get hit easier. Despite this, it still seems to reduce overall damage.</em></div>",
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_limited",
+        "name": "LIMITED {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 8
+      }
+    ],
+    "actions": [
+      {
+        "name": "Tough Scrape",
+        "activation": "Reaction",
+        "detail": "<div>Expend a Limited charge to gain Resistance to all damage and Burn dealt by the attack. If you are Shredded, you may expend an additional charge to still benefit from Resistance.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "1/round",
+        "init": "",
+        "trigger": "<div>You are hit by a ranged or melee attack.</div>"
+      }
+    ]
+  }
+]

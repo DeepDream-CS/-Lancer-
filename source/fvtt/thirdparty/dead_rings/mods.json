@@ -1,0 +1,179 @@
+[
+  {
+    "id": "DeadRings_mods_probability_stabilizer",
+    "name": "Probability Stabilizer",
+    "source": "AF",
+    "license": "ANCKARSTROM",
+    "license_id": "DeadRings_frames_anckarstrom",
+    "license_level": 1,
+    "effect": "<div>Choose a weapon without the Blast, Burst, Line, or Cone pattern;</div><div>When you miss an attack roll with this weapon, record the amount of Accuracy on the final attack roll. Your next attack with this weapon gains that much additional accuracy. This effect can stack with itself. Recorded Accuracy is lost at the end of the scene.</div>",
+    "sp": "3",
+    "description": "<div><em>Probability is a wave. Probability measures reality. After every low comes a high. We are simply equipping you with the tools to ensure that you get what you are owed. You can only miss so many times.</em></div>",
+    "allowed_types": [
+      "Rifle",
+      "Cannon",
+      "Launcher",
+      "CQB",
+      "Nexus",
+      "Melee"
+    ],
+    "allowed_sizes": [
+      "Auxiliary",
+      "Main",
+      "Heavy",
+      "Superheavy"
+    ],
+    "restricted_sizes": [],
+    "added_damage": [],
+    "added_range": [],
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_mods_overclock_receiver",
+    "name": "Overclock Receiver",
+    "source": "AF",
+    "license": "OSWALD",
+    "license_id": "DeadRings_frames_oswald",
+    "license_level": 1,
+    "effect": "<div>Choose a non-Superheavy non-Melee weapon which doesn’t already have Accurate, Inaccurate, or Recoil;</div><div>It gains Accurate, Recoil, and +3 Range.</div>",
+    "sp": "2",
+    "description": "<div><em>Most mass-manufactured weapons, especially print files, are designed with broad measurements and wide margins of error, often to reduce the necessity of reprints. By precision-machining each internal mechanism down to a 0.001mm margin of error, the efficiency and output of a firearm can be vastly increased.</em></div>",
+    "allowed_types": [
+      "Rifle",
+      "Cannon",
+      "Launcher",
+      "CQB",
+      "Nexus"
+    ],
+    "allowed_sizes": [
+      "Auxiliary",
+      "Main",
+      "Heavy"
+    ],
+    "restricted_types": [
+      "Melee"
+    ],
+    "restricted_sizes": [
+      "Superheavy"
+    ],
+    "added_damage": [],
+    "added_range": [
+      {
+        "type": "Range",
+        "val": 3
+      }
+    ],
+    "added_tags": [
+      {
+        "id": "tg_accurate",
+        "name": "ACCURATE",
+        "description": "Attacks made with this weapon receive +1 Accuracy."
+      },
+      {
+        "description": "<div>After using this weapon or system, the next ranged or melee attack you make before the start of your next turn gains +1 Difficulty.</div>",
+        "id": "DeadRings_tags_recoil",
+        "name": "Recoil"
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_mods_behemoth_modifications",
+    "name": "BEHEMOTH Modifications",
+    "source": "AF",
+    "license": "PRINCIP",
+    "license_id": "DeadRings_frames_princip",
+    "license_level": 3,
+    "effect": "<div>Choose a non-Auxiliary ranged weapon;&nbsp;</div><div>This weapon gains AP, Knockback 2, Recoil, and “On Hit: 1/round, the target becomes Staggered and receives +2 Difficulty on checks and saves until the end of their next turn.” If the weapon already has Recoil, then it gains +1 Difficulty on all attacks.</div>",
+    "sp": "3",
+    "description": "<div><em>“Double the caliber, and upsize everything else to match. No, I don’t care that the frame lacks the stabilization to handle it! I want to be able to take down dropships with this, you hear?” - Elric Kazka, Squadron B7 Commander</em></div>",
+    "allowed_types": [
+      "Rifle",
+      "Cannon",
+      "Launcher",
+      "CQB",
+      "Nexus"
+    ],
+    "allowed_sizes": [
+      "Main",
+      "Heavy",
+      "Superheavy"
+    ],
+    "restricted_sizes": [],
+    "added_damage": [],
+    "added_range": [],
+    "added_tags": [
+      {
+        "id": "tg_ap",
+        "name": "ARMOR-PIERCING (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      },
+      {
+        "description": "<div>After using this weapon or system, the next ranged or melee attack you make before the start of your next turn gains +1 Difficulty.</div>",
+        "id": "DeadRings_tags_recoil",
+        "name": "Recoil"
+      },
+      {
+        "id": "tg_knockback",
+        "name": "KNOCKBACK {VAL}",
+        "description": "On a hit, the user may choose to knock their target {VAL} spaces in a straight line directly away from the point of origin (e.g., the attacking mech or the center of a Blast). Multiple Knockback effects stack with each other. This means that an attack made with a Knockback 1 weapon and a talent that grants Knockback 1 counts as having Knockback 2.",
+        "val": 2
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_mods_guillotine_bladefall_mod",
+    "name": "GUILLOTINE Bladefall Mod",
+    "source": "AF",
+    "license": "SANSON",
+    "license_id": "DeadRings_frames_sanson",
+    "license_level": 2,
+    "effect": "<div>Choose a non-Loading melee weapon; <br>This weapon gains Keen 1, and Recoil.</div>",
+    "sp": "1",
+    "description": "<div><em>Using magnetic repulsion to accelerate the swing of a weapon has been proven quite effective, though it has also been proven to have rather large kickback.</em></div>",
+    "allowed_types": [
+      "Melee"
+    ],
+    "allowed_sizes": [
+      "Auxiliary",
+      "Main",
+      "Heavy",
+      "Superheavy"
+    ],
+    "restricted_sizes": [],
+    "added_damage": [],
+    "added_range": [],
+    "added_tags": [
+      {
+        "id": "DeadRings_tags_keen_{val}",
+        "name": "Keen {VAL}",
+        "description": "<div>This weapon's Critical Hit threshold is reduced by X after all other modifiers (for example, a Weapon with Keen 2 would Critically Hit on a 18+). Multiple instances of Keen stack.&nbsp;(Designed by Gunzales)</div>",
+        "val": 1
+      },
+      {
+        "description": "<div>After using this weapon or system, the next ranged or melee attack you make before the start of your next turn gains +1 Difficulty.</div>",
+        "id": "DeadRings_tags_recoil",
+        "name": "Recoil"
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_unique",
+        "name": "UNIQUE",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      }
+    ]
+  }
+]

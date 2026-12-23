@@ -21,7 +21,9 @@ const ctx = vm.createContext({
 	document: { body: el(), addEventListener() {}, getElementById(id) { if (!elements.has(id)) elements.set(id, el()); return elements.get(id); }, querySelectorAll() { return []; }, createElement: () => ({ click() {} }) },
 	window: { scrollTo() {}, addEventListener() {} }, navigator: {}, confirm: () => true,
 });
-for (const file of ["data.js", "exotics-data.js", "wizard.js", "cardexport.js", "rules.js", "glossary.js", "ui.js", "frame-catalog.js", "battlemap.js", "app.js", "foundry-export.js"])
+const tpCfgPath = path.join(ROOT, "source/fvtt/thirdparty-packs.json");
+const tpDataFiles = fs.existsSync(tpCfgPath) ? JSON.parse(fs.readFileSync(tpCfgPath, "utf8")).packs.map(p => p.dataFile).filter(Boolean) : [];
+for (const file of ["data.js", ...tpDataFiles, "exotics-data.js", "wizard.js", "cardexport.js", "rules.js", "glossary.js", "ui.js", "frame-catalog.js", "battlemap.js", "app.js", "foundry-export.js"])
 	vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js", file), "utf8"), ctx, { filename: file });
 const run = code => vm.runInContext(code, ctx);
 
@@ -56,9 +58,9 @@ for (const dir of dataDirs) for (const f of fs.readdirSync(dir).filter(f => f.en
 	const list = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
 	if (Array.isArray(list)) addRecords(f.replace(".json", ""), list);
 }
-// 专业牌照由模组的「导入车卡器资料」建立；车卡器新增第三方异域包（思乡病/姆费卡内）尚未并入独立 FVTT LCP
+// 专业牌照由模组的「导入车卡器资料」建立；全部 154 项异域装备已并入 lancer-cn-expansions.lcp
 const professionalIds = new Set(run("D.professional_licenses.map(x=>x.id)"));
-const builderOnlyExoPacks = new Set(["homesick", "mfecane", "dead_rings", "odeon"]);
+const builderOnlyExoPacks = new Set();
 const builderOnlyExoIds = new Set(JSON.parse(run(`JSON.stringify([...window.LANCER_EXOTICS.weapons, ...window.LANCER_EXOTICS.systems, ...window.LANCER_EXOTICS.mods, ...window.LANCER_EXOTICS.pilot_gear].filter(x => ${JSON.stringify([...builderOnlyExoPacks])}.includes(x.pack)).map(x => x.id))`)));
 
 function checkExport(label, data) {
@@ -193,7 +195,8 @@ ok(extExp.mechs[0].notes.includes("突击步枪") && !extExp.mechs[0].notes.incl
 		})()`));
 		checkExport(`异域武器 ${w.id}`, expW);
 		const exportedWIds = expW.mechs[0].loadouts[0].mounts.flatMap(mt => mt.slots.map(s => s.weapon?.id)).filter(Boolean);
-		ok(exportedWIds.includes(w.id), `异域武器 ${w.id} 应原生导出到挂载槽位`);
+		const expectedWId = run(`foundryLid(${JSON.stringify(w.id)})`);
+		ok(exportedWIds.includes(expectedWId), `异域武器 ${w.id} 应原生导出到挂载槽位（${expectedWId}）`);
 		ok(!/没有对应条目|第三方异域武器/.test(expW.mechs[0].notes), `异域武器 ${w.id} 不应退回文本备注`);
 	}
 	// 导出全部 47 项异域系统（打包在同一导出校验）
@@ -207,7 +210,7 @@ ok(extExp.mechs[0].notes.includes("突击步枪") && !extExp.mechs[0].notes.incl
 	})()`));
 	checkExport("全部 47 项异域系统", expSys);
 	const gotSysIds = new Set(expSys.mechs[0].loadouts[0].systems.map(s => s.id));
-	ok(exoSysIds.every(id => gotSysIds.has(id)), `全部 47 项异域系统均应原生导出（实际 ${gotSysIds.size}）`);
+	ok(exoSysIds.every(id => gotSysIds.has(run(`foundryLid(${JSON.stringify(id)})`))), `全部 47 项异域系统均应原生导出（实际 ${gotSysIds.size}）`);
 	ok(!/第三方异域系统/.test(expSys.mechs[0].notes), "异域系统不应退回文本备注");
 
 	// 导出全部 5 项异域武器改装（配对各自兼容的武器）
@@ -230,7 +233,7 @@ ok(extExp.mechs[0].notes.includes("突击步枪") && !extExp.mechs[0].notes.incl
 		ok(expMod.mechs[0].loadouts[0].mounts[0].slots[0].weapon?.mod?.id === mid, `异域武器改装 ${mid} 应原生挂载到武器导出`);
 	}
 
-	// 导出全部 37 项异域驾驶员装备（Armor / Weapon / Gear）
+	// 导出全部 54 项异域驾驶员装备（Armor / Weapon / Gear）
 	const exoGear = JSON.parse(run("JSON.stringify(window.LANCER_EXOTICS.pilot_gear.map(g => ({ id: g.id, type: g.type })))"));
 	for (const g of exoGear) {
 		const expG = JSON.parse(run(`(() => {
@@ -242,9 +245,74 @@ ok(extExp.mechs[0].notes.includes("突击步枪") && !extExp.mechs[0].notes.incl
 		})()`));
 		checkExport(`异域驾驶员装备 ${g.id}`, expG);
 		const slotKey = g.type === "Armor" ? "armor" : g.type === "Weapon" ? "weapons" : "gear";
-		ok(expG.loadout[slotKey].some(x => x.id === g.id), `异域驾驶员装备 ${g.id}（${g.type}）应原生导出至 loadout.${slotKey}`);
+		const expectedGId = run(`foundryLid(${JSON.stringify(g.id)})`);
+		ok(expG.loadout[slotKey].some(x => x.id === expectedGId), `异域驾驶员装备 ${g.id}（${g.type} → ${expectedGId}）应原生导出至 loadout.${slotKey}`);
 		ok(!/没有对应条目/.test(expG.history), `异域驾驶员装备 ${g.id} 不应退回驾驶员经历备注`);
 	}
+}
+
+// ---- 3d. 第一批第三方扩展映射导出校验（GMS 危机核心 / 第六之声 / 格林父子 / 短环带 / 星际公司 / 扎莱夫斯基）
+{
+	const tpOut = JSON.parse(run(`(() => {
+		const q = blankPilot(); q.ll = 6; q.name = "第三方测试";
+		q.licenses = { mf_standard_pattern_i_everest: 1, mf_barbarossa: 1, mf_gs_orlando: 1, mf_sr_roberts: 1, mf_ic_coronus: 1, mf_wfz_brown_goose: 1 };
+		q.talents = { t_sr_petardier: 2, t_ic_weaponsmith: 1, t_wfz_serjeant: 1 };
+		q.coreBonuses = ["cb_ic_inter_vat_cloning_suite", "cb_gs_benimble_tread_system"];
+		const mm = blankMech("mf_ic_coronus");
+		mm.loadout = { m0: { slots: [{ w: "mw_ic_duelist_blade", mod: "wm_gs_labyrinth_bore_silencer" }], link: "" }, m1: { slots: [{ w: "mw_sv_psychopomp_fold_pike", mod: "wm_sr_shattershot_submunitions" }], link: "" } };
+		mm.systems = ["ms_sv_superpositional_profile", "ms_sr_slide_hide_routines", "ms_wfz_era"];
+		q.mechs = [mm, blankMech("mf_gmscc_denali"), blankMech("mf_sv_subutai")];
+		return JSON.stringify(foundryPilotData(q));
+	})()`));
+	checkExport("第一批第三方映射导出", tpOut);
+	ok(tpOut.mechs[0].frame === "ic_coronus" && tpOut.mechs[1].frame === "GMSC_frames_denali" && tpOut.mechs[2].frame === "9079a09c-b80d-4d7a-afb5-1ba7a0886db8", "科罗诺斯 / 德纳利 / 速不台骨架 ID 映射正确");
+	ok(tpOut.core_bonuses.includes("cb_interclone") && tpOut.core_bonuses.includes("cb_gs_benimble_tread_system"), "星际公司克隆套组映射为 cb_interclone，格林父子独占核心奖励保留原 ID");
+	const tpLo = tpOut.mechs[0].loadouts[0];
+	ok(tpLo.systems.some(s => s.id === "512") && tpLo.systems.some(s => s.id === "short-rim_ms_slide-hide-subroutines") && tpLo.systems.some(s => s.id === "ms_wfz_era"), "第六之声叠加态轮廓、短环带滑步/隐蔽与 WFZ ERA 导出正确");
+	const tpWeapons = tpLo.mounts.flatMap(mt => mt.slots.map(s => s.weapon)).filter(Boolean);
+	ok(tpWeapons.some(w => w.id === "interpoint_duelist_blade") && tpWeapons.some(w => w.id === "73bbbc6e-1059-4941-8a40-ce122ee90957"), "第三方武器 ID 映射正确");
+}
+
+// ---- 3e. 第二批第三方扩展映射导出校验（姆费卡内 / 新狂野西部 / 死环）
+{
+	const b2Out = JSON.parse(run(`(() => {
+		const q = blankPilot(); q.ll = 6; q.name = "第二批测试";
+		q.exoticUnlocked = ["mw_exo_mfc_iwisa", "ms_exo_dr_detritus_plating"];
+		q.licenses = { mf_mfc_ibutho: 1, mf_nww_nickel: 1, mf_dr_absalom: 1 };
+		q.talents = { t_nww_sacrifice: 2, t_dr_artificer: 2 };
+		q.coreBonuses = ["cb_mfc_chest_formation", "cb_mfc_left_horn_formation"];
+		q.gear.armor = "pg_mfc_umbumbuluzo";
+		const mm = blankMech("mf_mfc_ibutho");
+		mm.loadout = { m0: { slots: [{ w: "mw_exo_mfc_iwisa", mod: "wm_mfc_assegai_of_the_king" }], link: "" } };
+		mm.systems = ["ms_mfc_pillar_of_mfecane", "ms_dr_prototype_drone_2", "ms_exo_dr_detritus_plating"];
+		q.mechs = [mm, blankMech("mf_nww_nickel"), blankMech("mf_dr_absalom")];
+		return JSON.stringify(foundryPilotData(q));
+	})()`));
+	checkExport("第二批第三方映射导出", b2Out);
+	ok(b2Out.mechs[0].frame === "MFC_IBUTHO" && b2Out.mechs[1].frame === "NWW_frames_nickel" && b2Out.mechs[2].frame === "DeadRings_frames_absalom", "第二批骨架映射正确");
+	ok(b2Out.core_bonuses.includes("chest_formation_intergrated_shield") && b2Out.core_bonuses.includes("left_horn_formation_enhanced_combat_system"), "姆费卡内核心奖励映射正确");
+	ok(b2Out.loadout.armor[0]?.id === "mfc_Umbumuluzo", "姆费卡内驾驶员护甲映射正确");
+	ok(b2Out.mechs[0].loadouts[0].systems.some(s => s.id === "mfc_pillars_of_mfecane") && b2Out.mechs[0].loadouts[0].systems.some(s => s.id === "ms_dr_prototype_drone_2"), "姆费卡内系统与死环原型无人机 II 导出正确");
+	ok(b2Out.mechs[0].loadouts[0].mounts[0].slots[0].weapon?.id === "mfc_iwisa" && b2Out.mechs[0].loadouts[0].mounts[0].slots[0].weapon?.mod?.id === "mfc_Assagai of the King", "姆费卡内异域武器与改装映射正确");
+}
+
+// ---- 3f. 第三批第三方扩展映射导出校验（特尔克机甲与科技 / 奥德翁 / 阈限空间）
+{
+	const b3Out = JSON.parse(run(`(() => {
+		const q = blankPilot(); q.ll = 6; q.name = "第三批测试";
+		q.licenses = { bnf_arthur: 1, mf_ode_clio: 1, mf_ls_wrath: 1 };
+		q.coreBonuses = ["cb_ode_squad_training"];
+		const mm = blankMech("mf_ls_wrath");
+		mm.loadout = { m0: { slots: [{ w: "mw_assault_rifle", mod: "wm_ls_white_phosphorus_rounds" }], link: "" } };
+		mm.systems = ["ms_ode_th13f_5u1te_i", "ms_ls_charity_expanded_compartment"];
+		q.mechs = [mm, blankMech("bnf_arthur"), blankMech("mf_ode_clio")];
+		return JSON.stringify(foundryPilotData(q));
+	})()`));
+	checkExport("第三批第三方映射导出", b3Out);
+	ok(b3Out.mechs[0].frame === "liminal_downfall_wrath" && b3Out.mechs[1].frame === "bnf_arthur" && b3Out.mechs[2].frame === "aza_clio", "第三批骨架映射正确");
+	ok(b3Out.core_bonuses.includes("PPMC_cb_Advanced_Mechanized_Chasis_Squad_Training"), "奥德翁核心奖励映射正确");
+	ok(b3Out.mechs[0].loadouts[0].systems.some(s => s.id === "PPMC_thief_suite_1") && b3Out.mechs[0].loadouts[0].systems.some(s => s.id === "liminalspace_charity_compartment"), "奥德翁与阈限空间系统映射正确");
+	ok(b3Out.mechs[0].loadouts[0].mounts[0].slots[0].weapon?.mod?.id === "liminal_downfall_acedia_whitephosphorous", "阈限空间白磷弹药改装映射正确");
 }
 
 // ---- 4. 角色卡页面有导出按钮

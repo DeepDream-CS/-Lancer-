@@ -1,0 +1,65 @@
+[
+    {
+        "id": "wz_cb_aftermarket_upgrades",
+        "name": "Aftermarket Upgrades",
+        "source": "WAZAL",
+        "effect": "Each time you reprint your mech, you may choose to remove the effects of one of its Frame Traits.",
+        "description": "<i>While Zalewski has not allowed the Wa.Zal licenses into the public domain, pirated or modified forks of them, as well as home-built modifications, are ubiquitous.</i>"
+    },
+    {
+        "id": "wz_cb_explosive_reactive_armour",
+        "name": "EXPLOSIVE REACTIVE ARMOUR",
+        "source": "WAZAL",
+        "effect": "Your mech gains the ERA System, which costs 0 SP and has Unique and Limited 3. Once per round, as a Reaction when you take damage from an Explosive or Kinetic attack, you may spend a charge from this system to reduce the damage to 0. Every character within Burst 1 of your mech takes 1 Explosive damage. This system does not gain extra charges from your Engineering stat.",
+        "description": "<i>ERA is a semi-obsolete technology, generally out of favor because of the effectiveness of active-kill protection systems and nanotech armour, and its risks of collateral damage. It remains functionally effective, however.</i>",
+        "actions": [
+            {
+                "name": "Explosive Reactive Armour",
+                "activation": "Reaction",
+                "frequency": "1/round",
+                "trigger": "Take damage from a kinetic or explosive attack",
+                "detail": "You may spend a charge from this system to reduce the damage to 0. Every character within Burst 1 of your mech takes 1 Explosive damage."
+            }
+        ],
+        "counters": [{ "id": "wz_era_tracker", "name": "ERA Use Tracker", "default_value": 3, "min": 0, "max": 3 }]
+    },
+    {
+        "id": "wz_cb_simplified_systems",
+        "name": "Simplified Systems",
+        "source": "WAZAL",
+        "effect": "Your mech gains a flat +2 bonus to its HP, Hull saves and Engineering saves.",
+        "description": "<i>Driven more by the need to cut costs than tactical effectiveness, Wa.Zal mechs are often characterized by their extreme mechanical simplicity and reliability.</i>",
+        "bonuses": [{ "id": "hp", "val": 2 }],
+        "synergies": [{ "locations": ["hull", "engineering"], "detail": "+2 bonus on Hull and Engineering Saves" }]
+    },
+    {
+        "id": "wz_cb_depleted_uranium_components",
+        "name": "DEPLETED URANIUM COMPONENTS",
+        "source": "WAZAL",
+        "effect": "As a protocol, you may force any characters with the Biological tag that are within Burst 1 of your Mech must pass a Hull save or take 1 Burn.<br>Each time you reprint your Mech, you may additionally choose one of the following bonuses:<li>One weapon mount on your Mech gains the following: <b>On Crit:</b> Weapons on this Mount deal +2 Burn.<li>Your Mech gains +2 Armour against Kinetic damage (to a maximum of 4) and reduces the value of incoming Knockback by 1, to a minimum of 0.",
+        "description": "DU ammunition is relatively common in most military forces, but few manufacturers are willing to commit to using it on a large scale. While it is heavy and hazardous, it makes for superb armour and kinetic penetrators.</i>",
+        "Actions": [
+            {
+                "name": "Depleted Uranium Components",
+                "activation": "protocol",
+                "frequency": "1/round",
+                "detail": "You may force any characters with the Biological tag that are within Burst 1 of your Mech must pass a Hull save or take 1 Burn."
+            }
+        ]
+    },
+    {
+        "id": "wz_cb_electrostatic_discharge_scrambler",
+        "name": "Electrostatic Discharge Scrambler",
+        "source": "WAZAL",
+        "effect": "Once per round, when your Mech is hit by a Tech Attack, you may choose to ignore its effects. If you do so, your mech gains 3 Heat and all characters within Burst 1 of your Mech take 1 Energy damage.",
+        "description": "<i>The heavy plasma-based grounding systems from Zalewski telecomms systems allow a frame under electronic attack to process incoming signals through hardware, rather than software, thereby minimizing the risk of hacking.</i>"
+    },
+    {
+        "id": "wz_cb_inflatable_kinetic_shielding",
+        "name": "Inflatable Kinetic Shielding",
+        "source": "WAZAL",
+        "effect": "When you Stabilize, your mech gains Overshield 4.",
+        "description": "<i>Flash-printed inflatable ballistic pads filled with flame-retardant gasses provide a simple, if disposable, method of protecting joints and delicate systems.</i>",
+        "synergies": [{ "locations": ["stabilize"], "detail": "When you Stabilize, your mech gains Overshield 4." }]
+    }
+]

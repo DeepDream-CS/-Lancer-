@@ -1,0 +1,50 @@
+[
+  {
+    "id": "NWW_mods_protective_padding",
+    "name": "Protective Padding",
+    "source": "SCRAPPER",
+    "license": "Flies",
+    "license_id": "NWW_frames_flies",
+    "license_level": 2,
+    "effect": "<div><span>Choose one </span><strong><span>melee weapon</span></strong><span>. </span><strong><span>Attacks </span></strong><span>with this weapon do </span><strong><span>not provoke</span></strong><span> any </span><strong><span>actions</span></strong><span> or </span><strong><span>reactions </span></strong><span>by hostile characters.</span></div>",
+    "sp": 2,
+    "description": "<div>Industrial insulation with recycled nanocarbon fibers, tacked on to whatever was the quickest grab at the nearest after-hours junk shop raid, was never going to be an elegant or expedient solution, but when it comes to seeing some would-be-killer whiff with their thermal lance? Maybe a meter from the edge of my cockpit? That’s what priceless looks like.&nbsp;&nbsp;</div>",
+    "allowed_types": [
+      "Melee"
+    ],
+    "allowed_sizes": [
+      "Superheavy",
+      "Main",
+      "Heavy",
+      "Auxiliary"
+    ],
+    "restricted_sizes": [],
+    "added_damage": [],
+    "added_range": []
+  },
+  {
+    "id": "NWW_mods_reliability_refit",
+    "name": "Reliability Refit",
+    "source": "SCRAPPER",
+    "license": "Nickel",
+    "license_id": "NWW_frames_nickel",
+    "license_level": 3,
+    "effect": "<div><span>Choose one weapon. It gains one or both of the below:</span></div><div><span>- Heat 2 (Self) and Reliable 2</span></div><div><span>- Ordnance and Accurate</span></div>",
+    "sp": 2,
+    "description": "",
+    "allowed_sizes": [
+      "Superheavy",
+      "Main",
+      "Heavy",
+      "Auxiliary"
+    ],
+    "restricted_sizes": [],
+    "added_damage": [],
+    "added_range": [],
+    "tags": [
+      {
+      "id": "tg_unique"
+      }
+    ]
+  }
+]

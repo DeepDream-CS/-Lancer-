@@ -1,0 +1,51 @@
+[
+{
+    "id": "short-rim_t_arsonist",
+    "name": "Arsonist",
+    "description": "It is said that the art of sculpture is in finding the human form concealed within the block of marble. You can see the world’s form, and you will burn away the ugliness that conceals it. By your hand, the world will be reborn as the phoenix, made anew in cleansing, beautiful fire.",
+    "ranks": [
+        {
+            "name": "Pyre",
+            "description": "When you destroy an object, character, or piece of terrain, you may choose to have one space the target occupied become Dangerous Terrain (Burn) until the start of your next turn."
+        },
+        {
+            "name": "Melter Munitions",
+            "description": "1/round when you deal Burn to a hostile character, you may take 2 Heat (Self) to cause them to become Shredded until the start of your next turn."
+        },
+        {
+            "name": "Ever-Burning Flame",
+            "description": "1/round when a hostile character within line of sight and Sensors clears all Burn, you may deal 1 Burn to them as a reaction."
+        }
+    ],
+    "terse": "Burn it. Burn it all.",
+    "icon_url": "https://svgshare.com/i/Von.svg"
+},
+{  
+    "id": "short-rim_t_petardier",
+    "name": "Petardier",
+    "description": "Mantiel Green is an artist. The sublime arc of the soaring grenade, the glorious bursts of light, the percussive roar of successive explosions—these are his brushes, and all the world his canvas. His creation is destruction, his destruction creation, and if someone should stand in his way, well, isn’t all art the product of suffering?",
+    "ranks": [
+        {
+            "name": "Tuned Explosives",
+            "description": "Hostile characters receive +1 Difficulty on saves against your Grenades."
+        },
+        {
+            "name": "Grenade Mods",
+            "description": "Gain the Grenadier's Toolkit system.<br> 1/turn, when you throw a grenade, you may expend charges to apply one of the following effects to the throw at the listed cost: <ul><li>THERMOBARIC (1 charge): If the grenade requires a save, it becomes an Engineering save, and characters who fail it gain 2 Heat. </li><li>CONCUSSIVE (1 charge): If the grenade requires a save, it becomes a Hull save, and characters who fail it become Impaired until the end of their next turn.</li><li>REPULSIVE (1 charge): If the grenade requires a save, it becomes an Agility  save, and characters who fail it are Knocked Back 2 spaces away from the center of the Blast.</li></ul>",
+            "integrated": [
+                "short-rim_ms_petardier-II"
+            ],
+            "exclusive": true
+        },
+        {
+            "name": "Expanded Toolkit",
+            "description": "Your Grenade Toolkit gains new options, each of which costs two charges instead of one: <br><ul><li>PROPELLED (2 charges): Throw the grenade as if it had +10 Range and Arcing. </li><li>DOUBLED (2 charges): Throw a second copy of the same grenade (expending no additional charges). The grenades cannot target the same character and their areas cannot overlap.</li><li>SENSITIVE (2 charges): Allied characters are not affected by the grenade this throw unless they choose to be.",
+            "integrated": [
+                "short-rim_ms_petardier-III"
+            ],
+            "exclusive": true
+        }],
+        "terse": "Wreak havoc with customized explosives.",
+        "icon_url": "https://svgshare.com/i/VoP.svg"
+}
+]

@@ -662,7 +662,7 @@ const systems = [
 		"name": "Linebreaker Pulse",
 		"zh_name": "破阵脉冲",
 		"type": "System",
-		"sp": 2,
+		"sp": 3,
 		"source": "FS",
 		"license": "Hereward",
 		"license_id": "mf_sr_hereward",

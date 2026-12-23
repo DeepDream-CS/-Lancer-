@@ -1,0 +1,19 @@
+[
+  {
+    "id": "DeadRings_tags_keen_{val}",
+    "name": "Keen {VAL}",
+    "description": "<div>This weapon's Critical Hit threshold is reduced by X after all other modifiers (for example, a Weapon with Keen 2 would Critically Hit on a 18+). Multiple instances of Keen stack.&nbsp;(Designed by Gunzales)</div>",
+    "val": 1
+  },
+  {
+    "id": "DeadRings_tags_exceed_{val}",
+    "name": "Exceed {VAL}",
+    "description": "<div>A weapon or system with Exceed X can gain X Heat when you make an attack or activate the system to gain the listed effect. (Designed by Creator Unreal)</div>",
+    "val": 1
+  },
+  {
+    "description": "<div>After using this weapon or system, the next ranged or melee attack you make before the start of your next turn gains +1 Difficulty.</div>",
+    "id": "DeadRings_tags_recoil",
+    "name": "Recoil"
+  }
+]

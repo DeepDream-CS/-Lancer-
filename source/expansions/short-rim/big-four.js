@@ -333,11 +333,7 @@ const weapons = [
 		"license": "Sulphur",
 		"license_id": "mf_sr_sulphur",
 		"license_level": 1,
-		"tags": [
-			{
-				"id": "tg_smart"
-			}
-		],
+		"tags": [],
 		"range": [
 			{
 				"type": "Range",

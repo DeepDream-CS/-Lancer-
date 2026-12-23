@@ -1,0 +1,332 @@
+[
+    {
+        "id": "wz-automatic-range-assist-rifle",
+        "name": "AUTOMATIC RANGE-ASSIST RIFLE",
+        "mount": "Auxiliary",
+        "type": "Rifle",
+        "damage": [{ "type": "Explosive", "val": "1" }],
+        "range": [{ "type": "Range", "val": 8 }],
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_accurate" }],
+        "source": "WAZAL",
+        "license": "KS-1 BROWN GOOSE",
+        "license_level": 2,
+        "effect": "This weapon gains Reliable 1 when attacking targets benefitting from Cover.",
+        "on_crit": "The target gains Lock-On.",
+        "description": "<i>The AR-AR is a partially-suppressed autocannon equipped with a rangefinding and imaging sensor suite. Though not particularly complex, its incredibly bright tracer rounds are easy to locate in the most chaotic combat situations.</i>"
+    },
+    {
+        "id": "wz-vistula-volley-howitzer",
+        "name": "VISTULA VOLLEY HOWITZER",
+        "mount": "Heavy",
+        "type": "Cannon",
+        "damage": [{ "type": "Explosive", "val": "1d3+2" }],
+        "range": [
+            { "type": "Range", "val": 15 },
+            { "type": "Blast", "val": 1 }
+        ],
+        "tags": [{ "id": "tg_loading" }, { "id": "tg_arcing" }, { "id": "tg_reliable", "val": 3 }],
+        "source": "",
+        "license": "",
+        "license_level": 2,
+        "effect": "This weapon can attack up to three targets at a time, but its Blast radii cannot overlap. When fired as part of a Reaction, it may only attack a single time.",
+        "description": "<i>This long-barreled gun operates on the Gatling principle, giving it a rate of fire only limited by the physical constraints of loading its heavy ammunition. That said, its ruggedized design is notoriously inaccurate.</i>"
+    },
+    {
+        "id": "wz-gric-artillery",
+        "name": "GRIč BATTERY",
+        "mount": "Heavy",
+        "type": "Cannon",
+        "damage": [{ "type": "Explosive", "val": "1d3+1" }],
+        "range": [
+            { "type": "Range", "val": 15 },
+            { "type": "Blast", "val": 2 }
+        ],
+        "tags": [{ "id": "tg_loading" }, { "id": "tg_arcing" }],
+        "source": "WAZAL",
+        "license": "KS-2 PINK DISK",
+        "license_level": 1,
+        "effect": "You may choose to either attack once or twice with this weapon, though the Blast areas of each attack cannot overlap. If you attack once with this weapon it does not become unloaded on firing. You cannot attack twice with this weapon as part of a Reaction.",
+        "description": "<i>The cherry-red glow of a Grič repeating field gun’s barrel after several hours of sustained fire is a familiar friend to many an artilleryman.</i>"
+    },
+    {
+        "id": "wz-pulkowski-cluster-mortar",
+        "name": "PULKOWSKI CLUSTER MORTAR",
+        "mount": "Superheavy",
+        "type": "Cannon",
+        "damage": [
+            { "type": "Energy", "val": "2d6" },
+            { "type": "Burn", "val": "6" }
+        ],
+        "range": [
+            { "type": "Range", "val": 15 },
+            { "type": "Blast", "val": 3 }
+        ],
+        "tags": [{ "id": "tg_ordnance" }, { "id": "tg_loading" }, { "id": "tg_arcing" }, { "id": "tg_inaccurate" }, { "id": "tg_heat_self", "val": 2 }],
+        "source": "WAZAL",
+        "license": "KS-2 PINK DISK",
+        "license_level": 3,
+        "effect": "Each time you attack with this weapon, you target a Blast 1 area of the map. The GM determines where the Blast 3 radius actually hits (through random rolls or otherwise), but it must contain the area you picked.",
+        "on_attack": "All objects in the Blast 1 radius take 20 AP Explosive damage and the area becomes Difficult Terrain until the end of the scene.",
+        "description": "<i>“The day your village was shelled was the worst day of your entire life. For me, it was Tuesday.”</i>"
+    },
+    {
+        "id": "wz-ikonoklasta-melee-suite",
+        "name": "Ikonoklasta Melee Suite",
+        "mount": "Main",
+        "type": "Melee",
+        "damage": [{ "type": "Kinetic", "val": "2" }],
+        "range": [{ "type": "Threat", "val": 2 }],
+        "tags": [{ "id": "tg_ap" }],
+        "source": "WAZAL",
+        "license": "KS-3 PURPLE FLYTRAP",
+        "license_level": 1,
+        "on_hit": "This weapon does +2 Burn damage for each other ally non-Drone character Engaged with your target, to a maximum of +6.",
+        "description": "<i>This flexible melee system was released in dozens of different variants, the two most popular being a hammer layout or a pair of thremal-edged claws.</i>"
+    },
+    {
+        "id": "wz-incendiary-projector",
+        "name": "Incendiary Projector",
+        "mount": "Auxiliary",
+        "type": "Launcher",
+        "damage": [{ "type": "Burn", "val": 2 }],
+        "range": [
+            { "type": "Range", "val": 5 },
+            { "type": "Blast", "val": 1 }
+        ],
+        "tags": [{ "id": "tg_arcing" }, { "id": "tg_limited", "val": 3 }],
+        "source": "WAZAL",
+        "license": "KS-3 PURPLE FLYTRAP",
+        "license_level": 2,
+        "effect": "This weapon gains no Difficulty on attacks while engaged, and does 10 AP Energy damage to objects and structures.",
+        "description": "<i>“Cowards didn’t even have the courage to admit that it’s just a big Molotov hooked up to a compressed nitrogen cylinder.”</i>"
+    },
+    {
+        "id": "wz-grit-gun",
+        "name": "Grit Gun",
+        "mount": "Main",
+        "type": "CQB",
+        "damage": [{ "type": "Explosive", "val": "1d6" }],
+        "range": [{ "type": "Cone", "val": 5 }],
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_inaccurate" }, { "id": "tg_reliable", "val": 1 }],
+        "source": "WAZAL",
+        "license": "KS-4 VIOLET COURAGE",
+        "license_level": 1,
+        "effect": "The area of this weapon’s attack becomes Soft Cover until the start of your next turn.<br>When this weapon targets an enemy that is in Soft Cover, it deals +1 bonus Explosive damage and increases the value of its Reliable tag by 1.</p>",
+        "description": "<i>This weapon’s internal workings share more in common with the plasma sheathes of a fusion reactor than they do with a gun, as any contact between the weapon’s payload and its inner surfaces would inevitably cause excessive wear.</i>"
+    },
+    {
+        "id": "wz-pneumatic-piledriver",
+        "name": "Pneumatic Piledriver",
+        "mount": "Main",
+        "type": "Melee",
+        "damage": [{ "type": "Explosive", "val": "1d6" }],
+        "range": [{ "type": "Threat", "val": 2 }],
+        "tags": [{ "id": "tg_knockback", "val": 1 }],
+        "source": "WAZAL",
+        "license": "KS-5 BLUE LAKE",
+        "license_level": 1,
+        "on_hit": "Your mech may move up to three spaces away from the target. This movement must be in a straight line, but doesn't trigger Reactions and ignores Engagement.",
+        "description": "<i>This system of extensible bladders can, when installed within a frame’s limbs, permit literally explosive punches that generate considerable recoil.</i>"
+    },
+    {
+        "id": "wz-low-density-pneumocosh",
+        "name": "LOW-DENSITY PNEUMOCOSH",
+        "mount": "Heavy",
+        "type": "Melee",
+        "damage": [{ "type": "Kinetic", "val": "1d6+2" }],
+        "range": [{ "type": "Threat", "val": 3 }],
+        "tags": [],
+        "source": "WAZAL",
+        "license": "KS-5 BLUE LAKE",
+        "license_level": 3,
+        "on_crit": "Your target must pass a Hull save or be knocked Prone, <i>and</i> a Systems save or become Stunned until the end of their next turn. A character may only be Stunned by this system once per Scene.",
+        "description": "<i>Imagine a pillow the size and weight of a small house, hitting you in the face, over and over, forever.</i>"
+    },
+    {
+        "id": "wz-waveguide-nexus",
+        "name": "WAVEGUIDE NEXUS",
+        "mount": "Main",
+        "type": "Nexus",
+        "damage": [{ "type": "Energy", "val": "1d3" },{ "type": "Heat", "val": 1 }],
+        "range": [{ "type": "Range", "val": 8 },{ "type": "Line", "val": 3 }],
+        "tags": [{ "id": "tg_smart" }, { "id": "tg_seeking" }],
+        "source": "WAZAL",
+        "license": "KS-6 RED YOKE",
+        "license_level": 1,
+        "on_attack": "Once per round, you may take 2 Heat to target a second area in range with this weapon, which may overlap the same area as the first.",
+        "on_hit": "Your target must pass a Systems save or become Impaired until the end of their next turn.",
+        "description": "<i>Though marketed as Nexus weapons, the Waveguide system is just that- a distributed component of the larger CSBA, which redirects a Mech’s EM output in a more concentrated fashion.</i>"
+    },
+    {
+        "id": "wz-wideband-microwave-projection-cannon",
+        "name": "WIDEBAND MICROWAVE PROJECTION CANNON",
+        "mount": "Heavy",
+        "type": "Cannon",
+        "damage": [{ "type": "Energy", "val": "1d6" },{ "type": "Heat", "val": 2 }],
+        "range": [{ "type": "Line", "val": 10 }],
+        "tags": [{ "id": "tg_ordnance" }, { "id": "tg_loading" }, { "id": "tg_heat_self", "val": 2 }],
+        "source": "WAZAL",
+        "license": "KS-6 RED YOKE",
+        "license_level": 3,
+        "on_hit": "Once per character per scene, the target must pass a Systems save or become Jammed until the end of their next turn.",
+        "effect": "As part of this attack, you may choose up to 2 willing allies within Sensor range to become Immobilized until the end of their next turn. For each ally chosen in this way, this attack gains +3 on the length of its Line, does +1 Heat damage, and imposes +1 Difficulty on the Systems save to resist Jamming.",
+        "description": "<i>Maser weapons are not uncommon in the realm of budget EM systems. Quite conventional in design, the only thing that makes the Wideband Microwave Projection Cannon stand out is its sheer scale.</i>"
+    },
+    {
+        "id": "wz-oberth-rocket-rifle",
+        "name": "OBERTH ROCKET RIFLE",
+        "mount": "Main",
+        "type": "Launcher",
+        "damage": [{ "type": "Explosive", "val": "1d6+1" }],
+        "range": [{ "type": "Range", "val": 8 },{ "type": "Cone", "val": 3 }],
+        "source": "WAZAL",
+        "license": "KS-7 ORANGE WORM",
+        "license_level": 2,
+        "effect": "This weapon counts as both a Launcher and a Rifle for the purposes of Systems, Mods and Talents.",
+        "description": "<i>This drum-fed, pump-action gyrojet weapon contains no electronic components of any kind, and a bare minimum of moving parts.</i>"
+    },
+    {
+        "id": "wz-hermaszewski-hypervelocity-impactor",
+        "name": "HERMASZEWSKI HYPERVELOCITY IMPACTOR",
+        "mount": "Auxiliary",
+        "type": "Launcher",
+        "damage": [{ "type": "Burn", "val": "1" }],
+        "range": [{ "type": "Line", "val": 8 }],
+        "tags": [{ "id": "tg_limited", "val": 3 }],
+        "source": "WAZAL",
+        "license": "KS-7 ORANGE WORM",
+        "license_level": 2,
+        "on_crit":"The target is knocked Prone and must make a Hull save or be knocked back 2 spaces.",
+        "description": "<i>““Well, making it able to withstand a cruising speed of Mach 12 meant we kind of had to give up on the guidance system. Hits like a truck though.”</i>"
+    },
+    {
+        "id": "wz-szabla-electrolaser",
+        "name": "SZABLA ELECTROLASER",
+        "mount": "Main",
+        "type": "CQB",
+        "damage": [{ "type": "Energy", "val": "1d6" },{ "type": "Burn", "val": 2 }],
+        "range": [{ "type": "Range", "val": 5 },{ "type": "Threat", "val": 3 }],
+        "tags": [{ "id": "tg_limited", "val": 4 }],
+        "source": "WAZAL",
+        "license": "TR-8 BLACK AMBASSADOR",
+        "license_level": 2,
+        "effect": "This weapon may be used without charges. When you do so, it loses its Burn damage and cannot gain any extra bonus damage from other Systems or Talents.",
+        "description": "<i>The Szabla system was supposed to be a midrange support weapon, but its erratic power consumption and catastrophic blooming effects led to it being hastily repurposed.</i>"
+    },
+    {
+        "id": "wz-flammenshwert-arc-discharger",
+        "name": "FLAMMENSHWERT ARC DISCHARGER",
+        "mount": "Superheavy",
+        "type": "CQB",
+        "damage": [{ "type": "Energy", "val": "5d6" }],
+        "range": [
+            { "type": "Range", "val": 3 },
+            { "type": "Threat", "val": 3 }
+        ],
+        "tags": [
+            { "id": "tg_limited", "val": 3 },
+            { "id": "tg_heat_self", "val": 2 }
+        ],
+        "source": "WAZAL",
+        "license": "TR-8 BLACK AMBASSADOR",
+        "license_level": 3,
+        "effect": "When this weapon’s Limited charges are exhausted, you may choose to take a Free Action to immediately replace it with non-Superheavy weapon(s) of your choice for which you have the license and which are compatible with whatever non-Heavy mount you used for this weapon in addition to adding one other System for which you have a License and which costs no more than 2 SP. This change lasts until the end of the Mission.",
+        "description": "<i>Project Flammenshwert sought to develop a compact electromagnetic force field system.<br>It failed spectacularly.</i>",
+        "sp": 2
+    },
+    {
+        "id": "wz-nkm-autocannon",
+        "name": "NKM AUTOCANNON",
+        "mount": "Main",
+        "type": "Cannon",
+        "damage": [{ "type": "Kinetic", "val": "1d3+4" }],
+        "range": [{ "type": "Range", "val": 12 }],
+        "tags": [{ "id": "tg_accurate" }, { "id": "tg_loading" }],
+        "source": "WAZAL",
+        "license": "TR-10 INDIGO DREAM",
+        "license_level": 1,
+        "on_hit": "Pick one character or piece of terrain adjacent to the first target hit by this weapon. It takes 3 Kinetic damage.",
+        "on_crit": "Your target is Shredded until the end of their next turn.",
+        "description": "<i>Despite its slow rate of fire and low muzzle velocity, the Wa.Zal NKM’s extremely large and heavy soft-nose ammunition can reliably inflict severe structural damage on even heavy frames.</i>"
+    },
+    {
+        "id": "wz-klatte-device",
+        "name": "KLATTE DEVICE",
+        "mount": "Main",
+        "type": "CQB",
+        "damage": [{ "type": "Kinetic", "val": "1d6+1" }],
+        "range": [
+            { "type": "Line", "val": 3 },
+            { "type": "Threat", "val": 2 }
+        ],
+        "tags": [],
+        "source": "WAZAL",
+        "license": "TR-11 JADE CLIPPER",
+        "license_level": 2,
+        "effect": "The first time you hit a character with this weapon on each of your turns, you may take 1 Heat as a Free Action to move up to 3 spaces towards the target, ignoring engagement and reactions; if this movement ends adjacent to them, you may immediately Grapple them.",
+        "description": "<i>This curious mixture of riot gun and adapted polymer sprayer projects filaments of dense adhesive which can be flash-hardened with the aid of filtered UV lights.</i>"
+    },
+    {
+        "id": "wz-fluxion-bit",
+        "name": "FLUXION BIT",
+        "mount": "Auxiliary",
+        "type": "Nexus",
+        "damage": [{ "type": "Energy", "val": 1 }],
+        "range": [{ "type": "Range", "val": 12 }],
+        "tags": [{ "id": "tg_unique" }],
+        "source": "WAZAL",
+        "license": "TR-12 YELLOW HYPOTHESIS",
+        "license_level": 2,
+        "effect": "Attacks with this weapon receive no penalty from being Engaged. Once per turn, you may take 1 Heat to attack with this weapon as a Protocol.",
+        "on_hit": "You may resolve any other attacks this turn as if you were occupying your target’s space. You do not count as being Engaged with your target if you use this ability.",
+        "description": "<i>The F-Bit was, on paper at least, the homing system for a high-powered teleportation weapon. That the weapon could theoretically produce short-ranged blinkspace “corridors” was seen as an irritating glitch to be ironed out.</i>"
+    },
+    {
+        "id": "wz-blinkspace-chain-rotor",
+        "name": "BLINKSPACE CHAIN ROTOR",
+        "mount": "Main",
+        "type": "Launcher",
+        "damage": [{ "type": "Energy", "val": "1d6" }],
+        "range": [
+            { "type": "Range", "val": 8 },
+            { "type": "Threat", "val": 2 }
+        ],
+        "tags": [{ "id": "tg_unique" }, { "id": "tg_inaccurate" }],
+        "source": "WAZAL",
+        "license": "TR-12 YELLOW HYPOTHESIS",
+        "license_level": 1,
+        "effect": "This weapon counts as both a Main Launcher and a Main Melee for the purposes of Systems, Mods and Talents.",
+        "on_crit": "You may immediately switch places with your target. This movement counts as teleportation and does not trigger engagement or reactions for you, but does trigger them for your target.",
+        "description": "<i>“It’s a constrained, destabilized blinkspace aperture connected to a control tether, not a ‘combat yo-yo’!”</i>"
+    },
+    {
+        "id": "wz-paracausal-form-projector",
+        "name": "PARACAUSAL FORM PROJECTOR",
+        "mount": "Heavy",
+        "type": "Launcher",
+        "damage": [{ "type": "Energy", "val": 6 }],
+        "range": [
+            { "type": "Range", "val": 8 },
+            { "type": "Blast", "val": 1 }
+        ],
+        "tags": [{ "id": "tg_loading" }],
+        "sp": 2,
+        "source": "WAZAL",
+        "license": "TR-12 YELLOW HYPOTHESIS",
+        "license_level": 3,
+        "on_hit": "Roll 1d6:<li><b>On a 1:</b> The target is Impaired until the end of their next turn.<li><b>On a 2:</b> The target takes 2 Energy damage and must pass an Agility save or be teleported to one free space of your choice within range 3 of their position.<li><b>On a 3:</b> The target becomes Slowed and must pass an engineering save or they can only draw line of sight to adjacent spaces until the end of their next turn.<li><b>On a 4:</b> The target must pass a Hull check or take 4 Burn.<li><b>On a 5:</b> The target is knocked Prone and must pass a Systems check or become Jammed until the end of their next turn.<li><b>On a 6:</b> The target takes 5 damage that is irreducible by any means. You take 2 Heat.</li><br>The blast this weapon generates lingers until the end of your next turn. Any character who ends their turn within it must pass a Systems save or take half the weapon’s damage and its on-hit effect. You may only generate one blast at a time. If you fire the weapon a second time before the end of your next turn the original blast vanishes.",
+        "description": "<i>“Well, we weren’t quite able to make a “paracausal gun”, but we did develop some interesting fifth-dimensional forms that behave really strangely if you fling them fast enough.”</i>"
+    },
+    {
+        "id": "wz-TR8A_BS-INTEGRATED",
+        "name": "PULSAR-CLASS ENERGY PROJECTOR",
+        "mount": "Main",
+        "type": "CQB",
+        "damage": [{ "type": "Energy", "val": 2 }],
+        "range": [
+            { "type": "Range", "val": 5 },
+            { "type": "Threat", "val": 3 }
+        ],
+        "effect": "<i>“For each destroyed system on your frame, this weapon gains +2 bonus damage. For each limited system or weapon with no remaining charges on your frame, this weapon gains +1 range.”<br>{Come and see what glorious havoc we can wreak together, my friend.}</i>"
+    }
+]

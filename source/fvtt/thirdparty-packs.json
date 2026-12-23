@@ -1,0 +1,69 @@
+{
+	"_说明": "已接入 Foundry 中文扩展包的第三方车卡器扩展包（按批次追加）。dataFile 相对于 assets/js/（辅助包可省略），snapshot 为 source/fvtt/thirdparty/ 下的目录名。",
+	"packs": [
+		{
+			"id": "gms_crisis_core",
+			"dataFile": "gms-crisis-core-data.js",
+			"snapshot": "gms_crisis_core"
+		},
+		{
+			"id": "sixth_voice",
+			"dataFile": "sixth-voice-data.js",
+			"snapshot": "sixth_voice"
+		},
+		{
+			"id": "grimm_sons",
+			"dataFile": "grimm-sons-data.js",
+			"snapshot": "grimm_sons"
+		},
+		{
+			"id": "short_rim",
+			"dataFile": "short-rim-data.js",
+			"snapshot": "short_rim"
+		},
+		{
+			"id": "intercorp",
+			"dataFile": "intercorp-data.js",
+			"snapshot": "intercorp"
+		},
+		{
+			"id": "waffenfabrik_zalewski",
+			"dataFile": "wfz-data.js",
+			"snapshot": "waffenfabrik_zalewski"
+		},
+		{
+			"id": "mfecane",
+			"dataFile": "mfecane-data.js",
+			"snapshot": "mfecane"
+		},
+		{
+			"id": "mfecane_compendium",
+			"snapshot": "mfecane_compendium"
+		},
+		{
+			"id": "new_wild_west",
+			"dataFile": "new-wild-west-data.js",
+			"snapshot": "new_wild_west"
+		},
+		{
+			"id": "dead_rings",
+			"dataFile": "dead-rings-data.js",
+			"snapshot": "dead_rings"
+		},
+		{
+			"id": "tmt",
+			"dataFile": "tmt-data.js",
+			"snapshot": "tmt"
+		},
+		{
+			"id": "odeon",
+			"dataFile": "odeon-data.js",
+			"snapshot": "odeon"
+		},
+		{
+			"id": "liminal_space",
+			"dataFile": "liminal-space-data.js",
+			"snapshot": "liminal_space"
+		}
+	]
+}

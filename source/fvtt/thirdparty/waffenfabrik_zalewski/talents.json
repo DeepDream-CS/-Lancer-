@@ -1,0 +1,16 @@
+[
+    {
+        "id": "t_wz_serjeant",
+        "name": "Serjeant",
+        "description": "You didn’t start your career piloting mechs- you were a ground-pounder first, and you know all the ins and outs of mech/infantry cooperation. You’ve been assigned, or have gathered to you, a small but loyal team of infantry, who will fight alongside you and underfoot, come hell or high water.",
+        "ranks": [
+            {
+                "name": "The Wild Bunch",
+                "description": "In combat, you are always accompanied by a single Squad of 10 soldiers who you control. They use the stats for Tier 1 Squads, save that they have 5 HP, Speed 3, and can benefit from the effects of Bolster. If reduced to 0 HP, they are considered to be Down and Out and not destroyed. The squad always begins combat on a free space adjacent to your Mech, and take their turn in the turn order as an allied NPC.  If injured, your Squad regains an amount of HP equal to your Grit at the end of each Scene. During moments of rest, you may spend 1 Repair to restore your Squad to full health."
+            },
+            { "name": "Band of Brothers", "description": "Your squad now has HP equal to 8 + your Grit and Speed 4." },
+            { "name": "Platoon", "description": "Your squad benefits from two optional Squad Traits of your choice, chosen at the start of each mission. In addition, you may choose the following as one of their Squad Traits;<br>Perfect Soldiers: The squad loses the Biological tag and gains the Mech tag." }
+        ],
+        "terse": "You have a personal infantry squad."
+    }
+]

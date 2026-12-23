@@ -74,15 +74,15 @@ const frames = [
 			"stress": 4,
 			"armor": 0,
 			"hp": 8,
-			"repcap": 4,
-			"evasion": 10,
+			"repcap": 5,
+			"evasion": 12,
 			"speed": 5,
 			"save": 10,
-			"sensor_range": 15,
-			"edef": 8,
-			"tech_attack": -1,
+			"sensor_range": 10,
+			"edef": 6,
+			"tech_attack": -2,
 			"sp": 6,
-			"heatcap": 6
+			"heatcap": 5
 		},
 		"mounts": [
 			"Flex",
@@ -128,7 +128,7 @@ const frames = [
 			"speed": 4,
 			"save": 10,
 			"sensor_range": 10,
-			"edef": 8,
+			"edef": 6,
 			"tech_attack": -1,
 			"sp": 6,
 			"heatcap": 6

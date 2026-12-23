@@ -1,0 +1,1201 @@
+[
+    {
+       "id":"fgto_GMS_stetind",
+       "license_level":0,
+       "source":"GMS",
+       "name":"STETIND",
+       "mechtype":[
+          "Striker"
+       ],
+       "description":"A hyper-simplified Everest variant designed for the mech sporting scene, the Stetind’s ultra-minimalist design is better suited for mobility than for outright combat. Its elaborate power management suite and regenerative servo systems allow its aggressively overengineered joints to accelerate with surprising force.",
+       "mounts":[
+          "Main",
+          "Main/Aux"
+       ],
+       "stats":{
+          "size":1,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":6,
+          "evasion":8,
+          "edef":12,
+          "heatcap":5,
+          "repcap":4,
+          "sensor_range":10,
+          "tech_attack":-1,
+          "save":10,
+          "speed":4,
+          "sp":5
+       },
+       "traits":[
+          {
+             "name":"Replacable Parts",
+             "description":"While resting, the Stetind can be repaired at a rate of 1 Repair per 1 structure damage instead of 2 Repairs."
+          },
+          {
+             "name":"High-Accel Servos",
+             "description":"Once per scene, the Stetind may Grapple, Ram or make an Improvised Attack as a Free Action."
+          },
+          {
+             "name":"Enkelhet",
+             "description":"The Stetind increases its Armour and HP by +1 for each Weapon Mount it is equipped with that does not have a weapon attached."
+          },
+          {
+             "name":"Regenerative Power Cycle",
+             "description":"When you reprint the Stetind, you may choose to increase its Speed, Save Target or Sensor Range by 1 for each unused System Point on the chassis. Each of these stats may be increased by no more than +3 in this way."
+          }
+       ],
+       "core_system":{
+          "name":"Full-Frame Synergy",
+          "active_name":"Regenerative Cycle Overload",
+          "active_effect":"Your Mech dumps all of its stored power into its basic motive systems. For the remainder of the scene, you gain +1 Accuracy on rolls to Grapple or Ram. Your Improvised Attacks gain Threat 2, Overkill and AP.",
+          "activation":"Protocol",
+          "description":"“Every mech has its limits. This… is what breaking those limits looks like. And THIS… IS TO GO EVEN FURTHER BEYOND!”",
+          "use":"Encounter",
+          "integrated":[
+             "fgto_stetind_integrated"
+          ]
+       }
+    },
+    {
+       "id":"fgto_calais",
+       "license_level":2,
+       "source":"IPS-N",
+       "name":"CALAIS",
+       "mechtype":[
+          "Defender"
+       ],
+       "description":"A close relative of both the Tortuga and the Drake, the Calais is designed explicitly for capture operations. Equipped with both a range of mobility-kill systems and adaptive weapon systems designed for limited-lethality combat, it has earned a grim reputation as a pirate hunter; tearing high-value targets from their hardsuits and cockpits for future processing and “aggressive debriefing”. Whole squadrons of Calais-specialist paralegal asset recovery teams have deployed to Odeon space, the better to accommodate the delicate legal situation ongoing there.",
+       "mounts":[
+          "Main/Aux"
+       ],
+       "traits":[
+          {
+             "name":"Noblesse Oblige",
+             "description":"The Calais may obstruct Line of Sight to adjacent Size 1/2 allied characters and Size 1 or 2 allied characters that are Prone. Allied characters may drop Prone as a Reaction to adjacency with the Calais."
+          },
+          {
+             "name":"Tout-Tour Shield",
+             "description":"At the end of its turn the Calais may draw a Cone 9 area from a space adjacent to it as a Free Action. If the Calais moves, this area moves with it. Until the beginning of its next turn the Calais cannot make reactions but gains resistance to all damage from attacks that originate within this area."
+          }
+       ],
+       "stats":{
+          "size":0.5,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":8,
+          "evasion":8,
+          "edef":8,
+          "heatcap":6,
+          "repcap":6,
+          "sensor_range":10,
+          "tech_attack":0,
+          "save":10,
+          "speed":4,
+          "sp":6
+       },
+       "core_system":{
+          "name":"Hermitage Class Comp-Con",
+          "active_name":"To Protect the Castle",
+          "active_effect":"For the rest of the scene, when using the Tout-Tour Shield trait you may draw a second Cone 9 area of effect for the trait. This second area cannot overlap with the first.",
+          "activation":"Protocol",
+          "description":"Substantially more sophisticated than the Watchdog system it is derived from, the Hermitage supplements its base tactical programming with an elaborate ethics/fuzzy logic suite, the better to maximize enemy capture target survivability rates while minimizing the potential for friendly casualties."
+       },
+       "image_url":"https://i.imgur.com/bHpbhdC.png",
+       "y_pos":18
+    },
+    {
+       "id":"fgto_adonis",
+       "license_level":2,
+       "source":"SSC",
+       "name":"ADONIS",
+       "mechtype":[
+          "Defender"
+       ],
+       "description":"SSC has not traditionally presented itself as a media entity; indeed, it undertakes little in the form of “mass marketing”, preferring to direct its advertising against organizations and societies wealthy enough to afford it. In the new era of combat idolatry, as Apsara Zaibatsu slowly extends its tentacles through the collective consciousness of humanity, the experience-marketers of SSC cannot stand idle.<p>Their solution? A shimmering, splendorous addition to the LUX-Iconic line. A performance frame that puts AZAI to shame. Mechanized, systematized beauty. ADONIS.</p>",
+       "mounts":[
+          "Main",
+          "Main/Aux"
+       ],
+       "traits":[
+          {
+             "name":"Undeniable Presence",
+             "description":"1/round, the Adonis may take the \"Make Yourself Known\" Quick Action.",
+             "actions":[
+                {
+                   "name":"Make Yourself Known",
+                   "activation":"Quick",
+                   "detail":"Select one character within Line of Sight. They must make a Systems Save or be unable to draw Line of Sight to any character other than the Adonis until the end of their next turn. After this action resolves, the Adonis gains the Lock On Condition."
+                }
+             ]
+          },
+          {
+             "name": "Guardian",
+             "description": "Adjacent allied characters can use the Adonis for hard cover."
+          },
+          {
+             "name":"Adulatophile",
+             "description":"Gain the Adulatophile Reaction.",
+             "actions":[
+                {
+                   "name":"Adulatophile",
+                   "activation":"Reaction",
+                   "frequency":"1/round",
+                   "trigger":"An attack that has consumed Lock On hits either the Adonis or an adjacent character.",
+                   "detail":"You may reduce the damage taken from the attack by 1d3+1, calculated before applying Resitance, or give the target of the triggering attack +1 Accuracy on any Saves the triggering Attack might force."
+                }
+             ]
+          }
+       ],
+       "stats":{
+          "size":2,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":8,
+          "evasion":12,
+          "edef":8,
+          "heatcap":4,
+          "repcap":5,
+          "sensor_range":10,
+          "tech_attack":0,
+          "save":10,
+          "speed":5,
+          "sp":6
+       },
+       "core_system":{
+          "name":"Code Blue Motivators",
+          "active_name":"Anywhere Is [Yours]",
+          "active_effect":"<p>Your Mech no longer acts within the standard turn order. Instead, all of your Mech's default actions (one movement, two half actions/one Full Action) become Reactions to the end of an ally or enemy's turn. These reactions ignore the standard \"one reaction per turn\" limit, but your standard Reactions do not. You may activate Protocols on the first Reaction you take in a round. Immediately after taking any Reaction, you may activate one or more Free Actions.</p><p>If you inflict or start an effect that ends \"at the end of your next turn\", it instead resolves at the end of the next turn of the ally or enemy you are reacting to. If you gain an effect that ends \"at the end of your next turn\", that effect instead ends \"at the end of the next round.\"</p><br>You may end this effect as a Reaction to the end of an ally or enemy’s turn. Otherwise, it lasts until the end of the scene.",
+          "activation":"Free",
+          "description":"SSC has devoted nearly a decade of research to attempting to reverse-engineer AZAI’s mood effector technology, with limited success. Their closest alternative is Code Blue, a suite of low-level fractal basilisks incorporating DHIYED-derived engrams that can induce substantial mood alteration on individual minds over short distances.",
+          "passive_effect":"A number of times per round equal to your Grit, as a Reaction to the start of an ally or enemy's turn, you may immediately move 1 space, ignoring Engagement and Reactions. You may forgo this motion to instead take the Lock-On or Scan action against a target within Sensors, but you gain 2 Heat each time.",
+          "passive_name":"Perpetual [E]motion Engine"
+       },
+       "image_url": "https://i.imgur.com/kGfXjXj.png",
+       "y_pos": 20
+    },
+    {
+       "id":"fgto_dungeonmaster",
+       "license_level":2,
+       "source":"HORUS",
+       "name":"DUNGEONMASTER",
+       "mechtype":[
+          "Support",
+          "Controller"
+       ],
+       "description":"I met a mech, upon the field<br>Who insisted that I up and yield<br><br>I would not throw my weapons down<br>So it proclaimed to all aroun’<br><br>That up was left, and bottom wrong<br>And what had once been weak was strong<br><br>And back was fast, and front so slow<br>And that I had no place to go<br><br>Then suddenly its rage was past<br>And I, left lying on the grass<br><br>Pondered peace and pondered war<br>In a world left crooked, forevermore.",
+       "mounts":[
+          "Main/Aux"
+       ],
+       "stats":{
+          "size":3,
+          "structure":4,
+          "stress":4,
+          "armor":3,
+          "hp":6,
+          "evasion":6,
+          "edef":8,
+          "heatcap":5,
+          "repcap":4,
+          "sensor_range":15,
+          "tech_attack":1,
+          "save":10,
+          "speed":2,
+          "sp":8
+       },
+       "traits":[
+          {
+             "name":"Drifting Nightmare",
+             "description":"The Dungeonmaster can Hover when it moves."
+          },
+          {
+             "name":"Loremaster",
+             "description":"When the Dungeonmaster takes the Scan Quick Tech action it may choose to obtain 2 of the listed pieces of information instead of 1."
+          },
+          {
+             "name":"Narrativist",
+             "description":"Before the first round of any combat and before any deployment takes place the Dungeonmaster may place a Blast 1 area in a space of the map that isn't a deployment zone. This area contains one of the environments listed on page 278 of the Core Rulebook. Any resistances granted by this area do not apply to damage or heat that is self-inflicted. Work with your GM to determine what is appropriate when utilizing this trait."
+          },
+          {
+             "name":"Slow",
+             "description":"The Dungeonmaster recieves +1 Difficulty on Agility checks and saves."
+          }
+       ],
+       "core_system":{
+          "name":"Arneson-Carr Anomaly",
+          "active_name":"GRPS Engine",
+          "active_effect":"Choose one of the Environments listed on page 278 of the Core Rulebook. For the rest of the scene, this environment applies to all  characters save for those in the Blast 1 area created by Narrativist.",
+          "activation":"Protocol",
+          "description":"“-so much more than a dimensional disjunction. It’s strong enough to forcibly intersect higher-dimensional branes with our subjectivity on a scale that should rip most matter apart, but delicate enough that an unprotected human can just walk right into the field unharmed. Assuming what’s on the other side doesn’t kill them.”"
+       },
+       "image_url": "https://i.imgur.com/kg7yI6n.png",
+       "y_pos": 23
+    },
+    {
+       "id":"fgto_mendel",
+       "license_level":2,
+       "source":"HA",
+       "name":"MENDEL",
+       "mechtype":[
+          "Defender",
+          "Controller"
+       ],
+       "description":"Spurred on by the wild success of SSC's forays into exotic materials, Harrison Armoury's Think Tank has released the Mendel. A marvel of armoury technology and genetic engineering, the Mendel incorporates living, radiotrophic fungi referred to as Cladosporium sphaerospermum into its armour plating to act as both a heat shield and - when the plating fungi have been sufficiently “fed” - as additional armour. Looking to kill two birds with one stone, the Armoury has set the Mendel loose in Odeon space to test its capabilities in a less-than-regulated Union space and to maintain its borders with the aggressive actors within.",
+       "mounts":[
+          "Flex",
+          "Heavy"
+       ],
+       "stats":{
+          "size":2,
+          "structure":4,
+          "stress":4,
+          "armor":1,
+          "hp":10,
+          "evasion":6,
+          "edef":8,
+          "heatcap":8,
+          "repcap":5,
+          "sensor_range":10,
+          "tech_attack":-1,
+          "save":11,
+          "speed":3,
+          "sp":7
+       },
+       "traits":[
+          {
+             "name":"Radiotrophic Plating",
+             "description":"When the Mendel is in the Danger Zone it gains an additional point of Armour."
+          },
+          {
+             "name":"Feed The Colony",
+             "description":"As a Protocol the Mendel may reduce its health by 4 to clear up to 4 Heat.",
+             "actions":[
+                {
+                   "name":"Feed The Colony",
+                   "activation":"Protocol",
+                   "detail":"Reduce your health by 4 to clear up to 4 Heat."
+                }
+             ]
+          }
+       ],
+       "core_system":{
+          "name":"Fungal Radiation Shunt",
+          "active_name":"Release Swarm Tethers",
+          "active_effect":"<p>On activation, Swarm Host's Burst 1 area becomes Difficult Terrain and Enemy Characters that enter this area for the first time in a round or begin their turn in this area take 3 AP Explosive damage.</p><p>For the remainder of the scene, each time the Mendel clears 4 heat or more, the radius of the Burst grows by 1, to a maximum of Burst 3.</p>",
+          "activation":"Quick",
+          "description":"“Many ask: “what exotic world did you find the Cladosporium sphaerospermum on? what distant system on the long rim contained it?” to which I reply: “it was found right on our doorstep; buried within the home of humanity at coordinates 51°23′21″ N, 30°5′58″ E. It took the Think tank years to breed and bend it to our purpose but the result was more than worth it.”",
+          "passive_name":"Swarm Host",
+          "passive_effect":"The Mendel is surrounded by a Burst 1 area of Soft Cover that moves with them. Only Allied characters may benefit from this cover."
+       },
+       "image_url":"https://i.imgur.com/iEoEAA7.png",
+       "y_pos":18
+    },
+    {
+       "id":"PPMC_oseberg",
+       "license_level":2,
+       "name":"OSEBERG",
+       "source":"PPMC",
+       "mechtype":[
+          "Striker"
+       ],
+       "description":"The Oseberg, a product of Hoptanti R&D, is the Pallbearer's catch-all shock trooper chassis. Thriving in the high risk engagements in which it is most commonly found, the Osberg excels at adapting to, and focusing down a single target with brutal close quarters combat. One-on-one combat with this Pallbearer frame should be avoided at all costs.<br><br>Licensing of the Oseberg is currently under strict regulation from Union officials; in part, due to trace similarities between it and Horus PGs, and in part due to its man-machine interface toeing the line of existing regulations on DeCorp technology. According to Union informants, a previous iteration of the Oseberg - the \"Lytta\" - dived much deeper into these qualities than the current, marketed version.",
+       "mounts":[
+          "Aux/Aux",
+          "Flex",
+          "Heavy"
+       ],
+       "stats":{
+          "size":1,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":10,
+          "evasion":10,
+          "edef":6,
+          "heatcap":5,
+          "repcap":4,
+          "sensor_range":5,
+          "tech_attack":-2,
+          "save":10,
+          "speed":4,
+          "sp":6
+       },
+       "traits":[
+          {
+             "name":"OPEN YOUR VEINS",
+             "description":"1/round the OSEBERG may negate any net Difficulty on a single Quick Action, Full Action, Save, or Check. This negation occurs after any sources of Accuracy or Difficulty have canceled each other out."
+          },
+          {
+             "name":"Fluid Movement",
+             "description":"The Oseberg is not affected by Difficult Terrain and all attacks that are made as a Reaction against it must do so with +1 difficulty."
+          },
+          {
+             "name":"Heavy Neurocompuational Integration",
+             "description":"When either Ejecting or Dismounting from the Oseberg its pilot is Stunned or Impaired respectively until the end of the scene."
+          }
+       ],
+       "core_system":{
+          "name":"Hyper-Adaptive Stimulation Suite",
+          "active_name":"Nail in Your Own Coffin",
+          "active_effect":"The Mania Die is immediately ticked up to 6 and for the remainder of the scene points allotted to the Mania Die are doubled. You gain access to the Explosive Hypertrophy & Expanded Cognition Mania bonuses: </p> <ul> <li><strong>Explosive Hypertrophy</strong>: the Oseberg is Slowed but gains +2 armor (up to a maximum of 4) and all melee attacks gain the Overkill tag. </li> <li><strong>Expanded Cognition:</strong> Your E-defense and Evasion values swap and when you take the Lock On Quick Tech Action you may Scan your target as a Free Action.</li></ul>",
+          "activation":"Protocol",
+          "description":"The Hyper Adaptive Stim Suite escalates and accelerates the plastic qualities of a Pilot's muscular and nervous system. At peak HASS activity, the composition of Pilot and Frame becomes wholly mutable, adjusting their muscle density, reflexes, and neural makeup as the situation demands. The cost for this adaptability is the blending of the line between Pilot and Frame. As the two become more integrated a sudden separation of either can have catastrophic consequences.",
+          "use":"encounter",
+          "active_actions":[
+             {
+                "name":"Explosive Hypertrophy",
+                "activation":"Free",
+                "detail":"the OSEBERG becomes Slowed until this effect ceases but gains +2 armor (up to a maximum of 4) and all melee attacks gain the Overkill tag. This action may only be taken when the Mania Die is at 6 whereupon it ticks down at the end of the OSEBERG's turns."
+             },
+             {
+                "name":"Expanded Cognition",
+                "activation":"Free",
+                "detail":"Your E-defense and Evasion values Swap and when you take the Lock On Quick Tech Action you may  Scan your target as a Free Action."
+             }
+          ],
+          "passive_name":"Forward Unto Death",
+          "passive_effect":"At the start of every Scene you gain the Mania Die, a d6 starting at 2. The die ticks up by 1 when you:<br></br> <ul> <li>Are hit by a Ranged or Melee attack or are damaged by a hostile character's system or trait.</li> <li>Make a critical hit.</li> <li>Reduce a hostile character's Hp to 0.</li> </ul> <br> Each option can only increase the Mania Die 1/round independently.<br><br>Whenever the Mania Die is at 6 you may, 1/round as a Free Action, gain one of the bonuses listed below. Once a Bonus is selected, the Mania Die ticks down by 2 at the end of your turns. These bonuses end if a new bonus is selected, this effect is cancelled as a Protocol, or the Mania Die would drop to 0 whereupon it resets to 1.",
+          "passive_actions":[
+             {
+                "name":"Speed",
+                "detail":"You are immune to Slowed & Immobilised so long as they weren't imposed by your own systems, talents, Weapons, or due to a Grapple and the Oseberg's base Speed becomes 6.",
+                "activation":"Free"
+             },
+             {
+                "name":"Momentum",
+                "detail":"Whenever you Ram or Grapple a target you always count as the largest character. Your Rams deal 3 Kinetic and Knockback 3 on hit and whenever you end a Grapple you may knock your Grapple target back by 5 spaces as per the Knockback tag.",
+                "activation":"Free"
+             },
+             {
+                "name":"Violence",
+                "detail":"Whenever you Barrage you may attack with a single non-superheavy weapon as a Free Action dealing half damage upon hit.",
+                "activation":"Free"
+             }
+          ],
+          "counters":[
+             {
+                "id":"PPMC_mania_die",
+                "name":"Mania Die",
+                "default_value":2,
+                "min":1,
+                "max":6
+             }
+          ]
+       },
+       "image_url":"https://i.imgur.com/SEgTpsE.png",
+       "y_pos":10
+    },
+    {
+       "id":"PPMC_kurgan",
+       "license_level":2,
+       "name":"KURGAN",
+       "source":"PPMC",
+       "mechtype":[
+          "Defender",
+          "Controller"
+       ],
+       "description":"As the only defence oriented frame in the Pallbearer's marketed chassis, the Kurgan is a slight oddity. While Pallbearer Frames tend towards aggressive tactics and high risk-reward systems, the Kurgan was built to passively defend and suppress.<br><br>The Kurgan is reportedly a product of Hoptanti R&D, a little believed fact given that their first marketed frame - the Oseberg- is the most aggressive member of the Pallbearer's Mechanized chassis. Speculation suggests that the Kurgan reflects both a societal shift in the Hoptanti and an attempt to create a more marketable and less volatile frame.",
+       "mounts":[
+          "Main",
+          "Heavy"
+       ],
+       "stats":{
+          "size":2,
+          "structure":4,
+          "stress":4,
+          "armor":2,
+          "hp":8,
+          "evasion":6,
+          "edef":8,
+          "heatcap":4,
+          "repcap":5,
+          "sensor_range":7,
+          "tech_attack":0,
+          "save":10,
+          "speed":4,
+          "sp":7
+       },
+       "traits":[
+          {
+             "name":"Guardian",
+             "description":"Adjacent allies may use the Kurgan as Hard Cover."
+          },
+          {
+             "name":"Intimidation",
+             "description":"Gain access to the Intimidate reaction.",
+             "actions":[
+                {
+                   "name":"Intimidate",
+                   "activation":"Reaction",
+                   "frequency":"1/round",
+                   "trigger":"An enemy within line of sight has hit you or an allied character benefiting from your Guardian Trait with an attack.",
+                   "detail":"The triggering character must make all attack rolls within their next skirmish or barrage with +1 Difficulty."
+                }
+             ]
+          },
+          {
+             "name":"Echolocation Suite",
+             "description":"The Kurgan makes rolls to Search for Hidden targets with +1 Accuracy and ignores the Invisible status of enemies within sensor range during its turn."
+          }
+       ],
+       "core_system":{
+          "name":"D.R.G.N Killer Sonic Destabilisation Suite",
+          "active_name":"Open Ichneumon's Gaze",
+          "active_effect":"Gain access to the Ichneumon's Gaze Full Action until the end of the scene.",
+          "activation":"Protocol",
+          "description":"\"It begins subtly. A slight tremor in your arms, nothing indistinguishable from battle jitters really. Wait a little longer and you'll begin to feel the shakes in your teeth and skull. Tempt fate a little more and the tremors of your hands and legs will become indistinguishable from the convulsing 5 inches of metal that once protected you. And after that, it will stand above your seizing form; a goliath with a rose on its shoulder here to end your suffering.\"",
+          "use":"encounter",
+          "active_actions":[
+             {
+                "name":"Ichneumon's Gaze",
+                "activation":"Full",
+                "detail":"As a Full Action select one enemy within Line of Sight. Whenever they begin their turn within Line of Sight of the Kurgan, or they suffer from the effects of its Intimidation trait, your target takes a -2 to all of their attack rolls which can stack up to a maximum of -6. This lasts until the end of the Scene, the target Stabilises to reset the stack, the target dies, or a new target is selected as a Full Action."
+             }
+          ]
+       },
+       "image_url":"https://i.imgur.com/Pvz2tfa.png",
+       "y_pos":20
+    },
+    {
+       "id":"PPMC_ossuary",
+       "license_level":2,
+       "name":"OSSUARY",
+       "source":"PPMC",
+       "mechtype":[
+          "Striker",
+          "Controller"
+       ],
+       "description":"The Pallbeaer's Ossuary is a purist assault frame that bears the principles of its creators - the Conrubo peoples - on its sleeve. Its systems waste nothing and use everything, the design of its armor plating is bold and undeniable, and the livery that adorns it is emblematicof an enthusiasm potent enough to burst through most conventional walls.<br> <br>While the Ossuary espouses the principles of the Conrubo peoples in one hand, it also bears their secrets in the other. Every Ossuary frame comes printed with a cold-core reactor that is leagues more efficient than anything on the market to date. So much so that if left to idle, an Ossuary frame can act as an auxiliary power supply to small installations and ships. The secret of this reactor - dubbed the \"PERPETUS\" - is highly coveted, and any attempts to reverse engineer or modify the reactor in vivo have thus far failed explosively.",
+       "mounts":[
+          "Main",
+          "Heavy"
+       ],
+       "stats":{
+          "size":1,
+          "structure":4,
+          "stress":4,
+          "armor":1,
+          "hp":8,
+          "evasion":8,
+          "edef":6,
+          "heatcap":7,
+          "repcap":4,
+          "sensor_range":5,
+          "tech_attack":-1,
+          "save":10,
+          "speed":4,
+          "sp":6
+       },
+       "traits":[
+          {
+             "name":"Breakthrough Angular Chasis",
+             "description":"As a Protocol the Ossuary can prime its systems for hard breaching. While primed, during its Standard move or a Boost it may only move in a straight line and cannot split its movement but any objects within the path of this movement take 10 AP Kinetic Damage. If this is enough to destroy them, you may pass through unhindered."
+          },
+          {
+             "name":"Slip Speed Locomotion",
+             "description":"Becoming Engaged cannot stop the Ossuary's movement."
+          },
+          {
+             "name":"Superior Reactor",
+             "description":"The Ossuary gains +1 Accuracy on Engineering Checks and Saves."
+          }
+       ],
+       "core_system":{
+          "name":"PERPETUS Core Reactor",
+          "active_name":"PERPETUS Power Shunt: Positive Feedback Loop",
+          "active_effect":"For the rest of the scene, whenever you make a standard move or Boost a value equal to your current Speed is stored in the Perpetuation die at the end of your turn. Furthermore, the damage of the Breakthrough Angular Chassis to objects increases to 20 AP Kinetic.",
+          "activation":"Protocol",
+          "description":"\"We'll tell you nothing about the PERPETUS. We don't care what you offer or how aggressively you do it. You, and the rest of those fuckers on Ras Shamra can try and take it by force. Know though, that we are not the Vols, we can fly forever.\"",
+          "use":"encounter",
+          "passive_name":"Waste Not, Want Not",
+          "passive_effect":"Gain a Perpetuation Die, a d20 starting at 1. Whenever you have any unused movement from a Boost and/or standard move left at the end of your turn, tick the Perpetuation Die up by the amount of movement that was not used.<br> <br>As a Protocol, you may add up to 10 points of stored movement in your Perpetuation Die to your standard move ticking down the Perpetuation die by the same amount. You cannot reduce the Perpetuation Die past 1.<br> <br>During the turn in which you've used stored movement you may only travel in a straight line during your standard move and cannot Boost. You may not store any additional movement if you are Immobilised or Stunned. The Perpetuation die lasts between scenes but is reset on a Full Repair.",
+          "counters":[
+             {
+                "id":"PPMC_perpetuation_die",
+                "name":"Perpetuation Die",
+                "default_value":1,
+                "min":1,
+                "max":20
+             }
+          ]
+       },
+       "image_url":"https://i.imgur.com/uESN9dS.png",
+       "y_pos":18
+    },
+    {
+       "id":"PPMC_dakhma",
+       "license_level":2,
+       "source":"PPMC",
+       "name":"DAKHMA",
+       "mechtype":[
+          "Controller",
+          "Striker"
+       ],
+       "description":"The Dakhma is a flight chassis with a mired history. Union historians note that the Dakhma, or a frame nearly identical to it, was not always the property of the Pallbearers. The doppelganger in question, only known under the moniker of \"Waxwing\" was recorded in active engagements post 5016u. As its name implies, the Waxwing was a flying frame that spent most of its time falling. This embarrassing design flaw in tandem with recorded lackluster combat performance eventually saw the Waxwing fall into obscurity.<br> <br>Following the formation of the Pallbearers, the \"Waxwing\" officially rebranded as the Dakhma reentered the galactic scene. Despite its history, initial fieldings saw Dakhma win fame and glory. Post-op reports suggest that pilots used the short lived glide of the Dakhma not to their detriment but to their advantage. Combatants secured behind high walls were assailed from above as Dakhma pilots fell from the sky to drive specialised pikes into and through their targets.",
+       "mounts":[
+          "Aux/Aux",
+          "Heavy"
+       ],
+       "stats":{
+          "size":0.5,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":8,
+          "evasion":11,
+          "edef":8,
+          "heatcap":5,
+          "repcap":4,
+          "sensor_range":5,
+          "tech_attack":0,
+          "save":10,
+          "speed":2,
+          "sp":5
+       },
+       "traits":[
+          {
+             "name":"Wax Wings",
+             "description":"The Dakhma may Hover until the end of its turn whereupon it falls if it has not landed."
+          },
+          {
+             "name":"Femoral-Tibial VTOL",
+             "description":"1/round as a Free Action, the Dakhma may fly vertically up to 3 Spaces. Additionally, the Dakhma gains resistance to fall damage."
+          },
+          {
+             "name":"Meant for the Sky",
+             "description":"1/Round and while flying, the Dakhma may Boost as a Free Action."
+          }
+       ],
+       "core_system":{
+          "name":"Ingenuity of Daedalus",
+          "active_name":"Wax Wing Power Shunt",
+          "active_effect":"Until the end of the Dakhma’s next turn, the Hover of Wax Wings does not end at the end of the pilot's turn and the Dakhma does not trigger Engagement or Reactions during its standard move.<br></br>This Core Power is <strong>Efficient</strong>. At the end of any scene in which it is used you are refunded 1 CP.",
+          "activation":"Protocol",
+          "description":"\"The answer to the Dakhma's fragile wings was not to make them stronger but to build them faster.\"<br> <br>By shunting core power into its flight system the Dakhma can reprint its wings faster than the human eye can perceive. Briefly covering the weakness of its fragile wings and allowing for consistent and stable aerial alacrity.",
+          "use":"encounter"
+       },
+       "image_url":"https://i.imgur.com/oZl6gJ3.png",
+       "y_pos":24
+    },
+    {
+       "id":"PPMC_tholos",
+       "license_level":2,
+       "source":"PPMC",
+       "name":"THOLOS",
+       "mechtype":[
+          "Support"
+       ],
+       "description":"Tholi frames house hundreds of flash printer Nanites crews throughout its hardpoints; making it a forerunner of field repair and manufacturing. The drawback to this flexibility is that the amount of printer feed a Tholos can carry before becoming over-encumbered is limited. Thus its nanite crews must often resort to using their host as fuel, melting sections off of tholoi when manufacturing or making repairs.<br> <br>Union historians note that current iterations of the Tholos are a far cry from its predecessors. Prior to the formation of the Pallbearers, Tholi were smaller, lighter, and focused more on hit-and-run tactics and theft. While these traits are preserved in the Tholos' accompanying licensing, the Tholos frame proper seems to have undergone a radical design shift since its official release under the Pallbearers.",
+       "mounts":[
+          "Aux/Aux",
+          "Flex"
+       ],
+       "stats":{
+          "size":2,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":12,
+          "evasion":6,
+          "edef":8,
+          "heatcap":6,
+          "repcap":5,
+          "sensor_range":10,
+          "tech_attack":0,
+          "save":10,
+          "speed":4,
+          "sp":7
+       },
+       "traits":[
+          {
+             "name":"Mutable Flesh",
+             "description":"The Tholos may still use systems with the Drone or Mine Tags whose Limited charges have all been consumed. However, the Tholos takes 3 Irreducible Kinetic Damage whenever it uses a system in this way. This damage resolves after the system's effects have fully resolved."
+          },
+          {
+             "name":"\"scavenger\" Nexus Bay",
+             "description":"When you rest, the Tholos regains full HP automatically and without Repairs."
+          },
+          {
+             "name":"Eye for an Eye",
+             "description":"As a Quick Action, you may sacrifice your frame and flesh to empower an ally, Deployable, Drone, or (at the GM's discretion) object within Range 8, taking up to 6 + Grit of irreducible Kinetic Damage but repairing your target by an amount equal to the damage taken."
+          }
+       ],
+       "core_system":{
+          "name":"Minleath Core Worm Silos",
+          "active_name":"Spool Core Worm Launchers",
+          "active_effect":"Upon activation of this Core Power as a Protocol this system gains 2 Charges. These charges last until the end of the scene and can be expended 1-1 to make the Core Worm Drain and the Core Worm Investiture Actions. If you do not spend either of these charges you are refunded your CP.",
+          "activation":"Protocol",
+          "use":"encounter",
+          "description":"\"Wait, wait, boss, you want me to do WHAT With the Core Worms? I know the Priest tech we flinched from [REDACTED] is just gathering dust and we owe the other houses big for pulling our asses out of the fire but we can't just let them dictate OUR frames. Wa-, yes, but. . .<br> <br>Damit, fine. But I won't rob them of their original purpose; they're bloody Core Worms! not some teched-up stim.\"<br> </t> - Tholos Dev Log Transcript no.21",
+          "active_actions":[
+             {
+                "name":"Core Worm Drain",
+                "activation":"Full",
+                "detail":"Select one enemy character within Range 8 of you. For your target’s next 1d3+1 turns they take 1/4 of their maximum HP as irreducible kinetic damage at the beginning of their turn. However this damage cannot reduce your target below 1 HP. Any damage from this system that would do so only reduces them to 1 HP. For every turn this system is active your target gains a stacking +1 Difficulty on all checks and saves."
+             },
+             {
+                "name":"Core Worm Investiture",
+                "activation":"Full",
+                "detail":"Select one allied character within Range 8. For the next 1d3+1 turns your target repairs 1/4 of their total HP at the end of their turn. For every turn this system is active your target gains a stacking +1 Accuracy on all checks and saves. An ally may only be affected by 1 instance of Core Worm Investiture at a time."
+             }
+          ],
+          "counters":[
+             {
+                "id":"spool_core_worm_launcher_die",
+                "name":"Core Worm Launcher Charges",
+                "default_value":2,
+                "min":0,
+                "max":2
+             }
+          ]
+       },
+       "image_url":"https://i.imgur.com/19WIVTb.png",
+       "y_pos":18
+    },
+    {
+       "id":"PPMC_grave_hopper",
+       "license_level":2,
+       "source":"PPMC",
+       "name":"GRAVE HOPPER",
+       "mechtype":[
+          "Controller"
+       ],
+       "description":"As far as Union officials know, the \"Grave Hopper\" has no official designation. Rather, this mechanised chassis of Order 1 seems to have earned its name through consensus. Something that was reached after the GH had been repeatedly reported as \"melting\", \"jumping\", \"crawling\", and/or \"melding\" into destroyed frames. A mystery prior to the GH's release for public licensing, Union analysts have now linked this morbid phenomenon to the mutable composition of the GH frame and its \"Multipotent Chassis\".<br> <br>In combat, the GH seems to fit well in infiltrator/guerilla engagements as it fields several systems designed to stay out of both sight and range during combat. However, field reports seem to suggest that prior to its release for public licensing, the GH was fielded exclusively to retrieve and ensure that any deployed mechanised chassises belonging to the Pallbearers were not scavenged following an engagement.",
+       "mounts":[
+          "Main/Aux"
+       ],
+       "stats":{
+          "size":1,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":8,
+          "evasion":8,
+          "edef":8,
+          "heatcap":5,
+          "repcap":3,
+          "sensor_range":15,
+          "tech_attack":1,
+          "save":11,
+          "speed":4,
+          "sp":8
+       },
+       "traits":[
+          {
+             "name":"Dorsal Camouflage",
+             "description":"While the Grave Hopper is Prone, rolls made to Search for it gain +1 difficulty. Furthermore, while Prone and stationary, the Grave Hopper may remain Hidden while in LOS. Any movement breaks this effect for its duration."
+          },
+          {
+             "name":"Dual Profile Frame",
+             "description":"While Prone, the Grave Hopper may move its full speed while still being Slowed as normal  and counts as Size 1/2 for the purposes of calculating cover and enemy Line of Sight.<br>1/round, the Grave Hopper may either inflict the Prone Status on itself as a Free Action or remove this Status from itself as a Quick Action."
+          }
+       ],
+       "core_system":{
+          "name":"Multipotent Chassis",
+          "active_name":"Multipotent Chassis Power Supplement",
+          "active_effect":"For the rest of the scene the reaction granted by Aggressive Frame Adaptation can be used without being next to a wreck, deployable or piece of terrain.",
+          "activation":"Protocol",
+          "description":"\"Hear that? The crackling and mulching that sounds a little like an industrial meat grinder on full tilt? That's the brachial segment of your frame mutating to match the composition of the area around it. Only you have the privilege of hearing this, not a soul can hear or see the Grave Hopper. Time to get out, you need to learn how to repair what was just sloughed off of the frame.\"",
+          "use":"encounter",
+          "passive_name":"Aggressive Frame Adaptation",
+          "passive_effect":"Gain access to the Mutate Frame reaction",
+          "passive_actions":[
+             {
+                "name":"Mutate Frame",
+                "activation":"Reaction",
+                "frequency":"1/Round",
+                "trigger":"You lose the Hidden Status while adjacent to a piece of terrain, deployable, or wreck.",
+                "detail":"You may reduce your HP by 3 in order to retain your Hidden Status. If you would still be in a situation where you lose Hidden after this reaction revolves (e.g., being within LOS without being prone or invisible, staying within an area that reveals you, etc.) you still immediately lose Hidden despite taking this reaction."
+             }
+          ]
+       },
+       "image_url": "https://i.imgur.com/Cl9zR6a.png",
+       "y_pos": 19
+    },
+    {
+       "id": "fgto_pyre",
+       "license_level":2,
+       "source": "PPMC",
+       "name": "PYRE",
+       "mechtype": [
+         "Striker",
+         "Support"
+       ],
+       "description": "Unlike the rest of the Pallbearer’s marketed frames the Pyre was not a holdover from each of the three houses' existing mechanised chases. Instead, the Pyre was a true collaboration between the Pallbearer member states, launched shortly after the incorporation of the company. Thus the Pyre is an amalgamation of the design principles of the Hoptanti, Conrubo, and Minleath peoples. More than this though, the Pyre was built as a promise to the pilots of the Pallbearers, a promise that their consumption by the flames of war would fuel the birth of a new corpo-society, able to stand on its own amongst a galaxy of titans.",
+       "mounts": [
+         "Flex",
+         "Flex"
+       ],
+       "stats": {
+         "size":1,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":12,
+          "evasion":8,
+          "edef":8,
+          "heatcap":6,
+          "repcap":4,
+          "sensor_range":10,
+          "tech_attack":0,
+          "save":10,
+          "speed":5,
+          "sp":6
+       },
+         "traits": [
+            {
+               "name": "Explosive Zeal",
+               "description": "1/round as a Free Action the Pyre may take 2 Irreducible Burn to deal 1d3+1 Explosive Damage to all characters other than itself within Burst 1."
+            },
+            {
+               "name": "Built to Burn",
+               "description": "The Pyre reduces to all damage that would result from failing to clear burn at the end of one’s turn by 2 to a minimum of 0. This reduction occurs before resistances.<br>While suffering from Burn, the Pyre ignores all difficult terrain and benefits from Soft Cover. This cover is not enough to fully conceal it."
+            },
+            {
+               "name": "Scorched Nerves",
+               "description": "The Pyre receives +1 difficulty on all Agility Checks and Saves."
+            }
+         ],
+       "core_system": {
+          "name": "Phoenix Protocols",
+          "active_name": "Pyroclastic Regeneration",
+          "active_effect": "The Pyre implodes, clearing all Burn from itself and repairing itself or an allied character within Range 8 by 5 HP for every point of burn cleared using this core power. <br></br>This Core Power is <strong>Efficient</strong>. At the end of any scene in which it is used you are refunded 1 CP.",
+          "activation": "Quick",
+          "description": "“Though you will burn, we promise a reward greater than any material boon for your suffering. We promise that you will be better. Better than you were yesterday, better than you were mere moments before the flames have cleared. As the Pallbearers grow, so to do we all. So go, burn, <span class='horus--subtle'>BURN</span> and when you rise from the ashes we will welcome you home anew.”<br><br> - <em>Excerpt from the commemoration speech of the Ashwalkers PPMC Regiment</em>"
+       },
+       "image_url":"https://i.imgur.com/J3ART2m.png",
+       "y_pos":14.5
+    },
+    {
+       "id":"aza_clio",
+       "license_level":2,
+       "source":"AZAI",
+       "name":"CLIO",
+       "mechtype":[
+          "Striker",
+          "Controller"
+       ],
+       "description":"“<em>¡Venid, amigos, a bailar! ¡Baila o muere!</em>”<p></>The closest to a dedicated “infantry” platform in the public-facing AZAI lineup, the CLIO frame is nearly 50 years old, kept relevant by its high degree of versatility and the suitability of its systems for retrofitting and upgrades. Usually marketed as a “dancer” frame, it offers a solid combination of last-gen mood effector, phononic plasma weaponry and lower-end concert support equipment for performers looking for AZAI quality at a less taxing price range. The incredible invasions of privacy entailed by the process of “pre-registering” for use of the CLIO line also provides the company with useful information on up-and-comers, and their exploitable foibles. On both the stage and in battle, CLIOs are considerably more brutal and aggressive than their counterparts, with their musical output heavily overshadowed by their raw physicality.",
+       "mounts":[
+          "Main/Aux"
+       ],
+       "stats":{
+          "size":1,
+          "structure":4,
+          "stress":4,
+          "armor":1,
+          "hp":7,
+          "evasion":8,
+          "edef":8,
+          "heatcap":5,
+          "repcap":4,
+          "sensor_range":10,
+          "tech_attack":-1,
+          "save":10,
+          "speed":5,
+          "sp":6
+       },
+       "traits":[
+          {
+             "name":"UNLIMITED BEAT!",
+             "description":"The CLIO comes with a phononic Sound System, which is audible to everything in Range 50 in any environment, and always accompanies human speech with a faint flamenco beat. The CLIO benefits from Tech Actions and may communicate while Jammed, but only via its Sound System. Communicating in this way provides +1 Accuracy to any Skill Trigger to goad an enemy."
+          },
+          {
+             "name":"FLOS DUELLATORUM",
+             "description":"The Clio always has a Beat Die, as per the Rhythm tag. It gains bonus Kinetic damage equal to the value of the Beat Die on its first melee attack of each turn."
+          },
+          {
+             "name":"BLOOD ON THE DANCE FLOOR",
+             "description":"The Clio may use its Main/Aux mount to equip a single Heavy weapon, at a cost of 1 SP in addition to the weapon's regular cost."
+          }
+       ],
+       "core_system":{
+          "name":"Bespoke Blade",
+          "active_name":"Ballroom Blitz",
+          "active_effect":"For the remainder of the scene, as a Protocol, you may move a number of spaces equal to the value of the Beat Die. This movement ignores Engagement and Reactions. Pick one weapon-based Talent tree that you do not currently possess ranks in. Your Bespoke Blade counts as being a weapon relevant for the sake of that Talent tree, and you gain the effects of that Talent tree, for the rest of the scene.",
+          "activation":"Protocol",
+          "description":"The Apsara Zaibatsu Bespoke Weapons Office provides custom armaments solutions that border on the obsessively sociopathic. Applicants are required to submit to extensive physical and psychological profiling, as well as a deeply intrusive telemetry and data-collection agreement. The end result: a one-of-a kind weapon tailored to a single pilot and only that pilot. Indeed, clients who request arms too similar to those already produced have been known to \"retire\" suddenly.",
+          "integrated":[
+             "azai_clio_integrated"
+          ]
+       },
+       "image_url":"https://i.imgur.com/htTUTNK.png",
+       "y_pos":14.5
+    },
+    {
+       "id":"aza_erato",
+       "license_level":2,
+       "source":"AZAI",
+       "name":"ERATO",
+       "mechtype":[
+          "Controller",
+          "Artillery"
+       ],
+       "description":"Increasing AZAI incursions and military activity on and near Odeon have resulted in sightings of a dedicated military frame that is clearly a sidegrade of their well-known TERPSICHORE platform. Rumored to leverage a variety of illegal technology sourced from HORUS databases, the ERATO lacks any of the performative touches of its parent company. Equipped with a devastating array of offensive mood effector technology, and emitting the absorptive/reflective nano-swarm fields known sarcastically as “Love Shacks”, the matte-black silhouettes of the ERATOs have developed a nightmarish reputation on local conspiracy forums, even as AZAI strenuously denies the frame's existence.",
+       "mounts":[
+          "Aux/Aux",
+          "Flex"
+       ],
+       "stats":{
+          "size":1,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":8,
+          "evasion":10,
+          "edef":10,
+          "heatcap":4,
+          "repcap":4,
+          "sensor_range":10,
+          "tech_attack":1,
+          "save":11,
+          "speed":5,
+          "sp":8
+       },
+       "traits":[
+          {
+             "name":"THE SONG IN MY HEART!",
+             "description":"The ERATO comes with a phononic Sound System, audible to everything within Range 50 in any environment. It renders the human voice as a guttural roar. The ERATO benefits from Tech Actions and may communicate while Jammed, but only via its Sound System. Communicating in this way provides +1 Accuracy to any Skill Trigger used to frighten or unnerve."
+          },
+          {
+             "name":"My Endless Love",
+             "description":"Whenever the ERATO hits a target with a ranged attack, you may choose to halve the attack’s damage before accounting for armour and resistances. If you do so, the target becomes Entranced until the end of their next turn."
+          },
+          {
+             "name":"That Lovin' Feeling",
+             "description":"The Erato always has a Beat Die, as per the Rhythm tag. At the start of each round, the ERATO may either increase the Range of all of its weapons for that round by an amount equal to the Beat Die, or increase its Save Target for that round by an amount equal to half of the Beat Die, to a maximum of 20."
+          }
+       ],
+       "core_system":{
+          "name":"Exotic Reactor System Designate \"CAT PEOPLE\"",
+          "active_name":"Hunka Burning Love",
+          "active_effect":"Every Entranced character within your sensor range takes 6 Burn. Every character within Burst 1 of an Entranced character is knocked back 2 spaces and must pass a Systems save or take Burn equal to the value of the Beat Die. A successful save halves the damage.",
+          "passive_name": "See These Eyes",
+          "passive_effect": "Damage the ERATO inflicts on characters that are Entranced cannot be reduced in any way. Characters that are Entranced, and characters adjacent to Entranced characters, always count as being within the ERATO’s Sensor Range.",
+          "activation":"Quick",
+          "description":"The high heat output of the ERATO platform indicates that it is fitted with some form of heavily overpowered exotic/paracausal gravitic reactor, perhaps derived from the CALLIOPE's systems. The mood effectors running off this powerplant have emission spectrums that are closer to high-power UV lasers than their more subtle origins."
+       },
+       "image_url":"https://i.imgur.com/wapmxLp.png",
+       "y_pos":20
+    },
+    {
+       "id":"azai_calliope",
+       "license_level":2,
+       "source":"AZAI",
+       "name":"CALLIOPE",
+       "mechtype":[
+          "Artillery"
+       ],
+       "description":"“...prompting crew members, notably Mister Gunfyre and the rest of the accompanists, to return fire as per our pre-existing ROE. The 12-second volley that followed resulted in the destruction of 7 square kilometers of protected wilderness, more than 300 million manna in damage to the venue infrastructure, the permanent deafening of, at last count, 54,229 concert-goers, and the best live album sales we’ve had in the past eight fiscal years. Well done, everyone.”<br></br>Usually custom-built for clients who desire something with a little more percussive oomph than the standard URANIAs or TERPSICHOREs, the CALLIOPE is a barely-coherent turbocharged plasma reactor held together with artificial gravity stabilizers. At this scale, phononic energized plasma fields work less like large speakers, and more like catastrophic seismic oscillation inducers. It goes without saying that anyone who attends a concert or combat where “Callies” are fielded needs to sign a great many waivers first.",
+       "mounts":[
+          "Aux/Aux",
+          "Main",
+          "Heavy"
+       ],
+       "stats":{
+          "size":1,
+          "structure":4,
+          "stress":4,
+          "armor":3,
+          "hp":6,
+          "evasion":6,
+          "edef":6,
+          "heatcap":8,
+          "repcap":4,
+          "sensor_range":5,
+          "tech_attack":-2,
+          "save":10,
+          "speed":4,
+          "sp":6
+       },
+       "traits":[
+          {
+             "name":"FIRE SCREAM!",
+             "description":"The CALLIOPE comes with a phononic Sound System, deafeningly audible to everything within Range 50 in any environment. It shatters glass and fragile objects when used. The CALLIOPE benefits from Tech Actions and may communicate while Jammed, but only via its Sound System."
+          },
+          {
+             "name":"WALKING CALAMITY",
+             "description":"When the Calliope attacks a character benefiting from Hard Cover the Cover takes 10 AP Kinetic damage if it is a deployable or piece of terrain, or 2 AP Kinetic if it is a character, after the attack fully resolves."
+          },
+          {
+             "name":"DYNAMIC INSTABILITY",
+             "description":"The Calliope always has a Beat Die, as per the Rhythm tag. When the Beat Die is odd, it takes +1 Difficulty on Systems Checks and Saves. When the Beat Die is Even, it takes  difficulty on Engineering Checks and Saves."
+          }
+       ],
+       "core_system":{
+          "name":"SPIRAL EFFECTOR",
+          "active_name":"EVERYONE, LEND ME YOUR STRENGTH!",
+          "active_effect":"As a Full Action, the Calliope makes a paracausal sympathetic link to the hearts of all those who would support you. You may then attack with a single weapon of your choice, including Superheavy weapons. Regardless of its Blast, Line or Cone qualities, this attack hits only one hostile character within its AoE.<br></br>For every relevant Player who expresses support in-character, this attack gains +1 Accuracy and +2 Bonus Explosive damage. There is no upper limit to this attack's damage and the Accuracy gained in this way. This attack ignores cover, the Invisible status, any effect which would cause it to automatically miss, and its damage cannot be reduced by any means.<br></br>If your character makes a dramatic and impassioned speech before making the attack, you may roll twice to hit and take the higher result. If you do so while playing dramatic music in the background (or, for groups playing online, linking music to play), you may roll another time and take the highest result.",
+          "activation":"Full",
+          "description":"The CALLIOPE is too much of a blunt instrument to effectively benefit from the subtleties of mood effector technology, with one exception. Apsara discovered a limited way to reverse a mood effector, using human emotional energy to provide a single, cataclysmic burst of energy which no conventional power system can handle for long."
+       },
+       "image_url":"https://i.imgur.com/fNQoIvV.png",
+       "y_pos":16
+    },
+    {
+       "id":"azai_urania",
+       "license_level":2,
+       "source":"AZAI",
+       "name":"URANIA",
+       "mechtype":[
+          "Striker",
+          "Defender"
+       ],
+       "description":"<em>\"ARE YOU READY FOR THE BRIGHTEST, LOUDEST, MOSTSPECTACULAR?! LIGHT SHOW IN THE KNOWN UNIVERSE!!? HERE… WE… GOOOOOOOOOOOO-!!!!”</em><p></p>Many media conglomerates who seek the spectacle offered by AZAI frames but don’t want the sheer destructive excess of the CALLIOPE frequently turn to the URANIA model instead. The smallest of the mainline AZAI frames, it forgoes mood effector technology for the Tubular Bell system, a complex of plasma lasers and cooling systems with a theoretical maximum output well in excess of 250,000 lux. Combined with external sound systems, the URANIA excels at the big “sound-and-light” concerts that made AZAI famous. As a combat platform, URANIAs are effective at both short and medium ranges, though the visual bleed from their weapons systems is notoriously unpleasant for friendly infantry to cope with.",
+       "mounts":[
+          "Flex",
+          "Main/Aux"
+       ],
+       "stats":{
+          "size":0.5,
+          "structure":4,
+          "stress":4,
+          "armor":1,
+          "hp":7,
+          "evasion":10,
+          "edef":10,
+          "heatcap":6,
+          "repcap":3,
+          "sensor_range":8,
+          "tech_attack":1,
+          "save":10,
+          "speed":4,
+          "sp":6
+       },
+       "traits":[
+          {
+             "name":"ILLUMINATE A FUTURE!",
+             "description":"The URANIA comes with a phononic Sound System, audible to everything within Range 50 in any environment. It emits bursts of laser light when used. The URANIA benefits from Tech Actions and may communicate while Jammed, but only via its Sound System."
+          },
+          {
+             "name":"INTERSTELLA PULSE LASERS",
+             "description":"The Urania always has a Beat Die, as per the Rhythm tag, and deals bonus Energy damage when using non-integrated weapons equal to half the value of the Die. This bonus damage is only applied to the first hit of each turn."
+          },
+          {
+             "name":"PHOTONIC REACTOR COOLING",
+             "description":"Gain the Photonic Reactor Cooling Reaction",
+             "actions":[
+                {
+                   "name":"Photonic Reactor Cooling",
+                   "activation":"Reaction",
+                   "frequency":"1/round",
+                   "trigger":"a new round begins",
+                   "detail":"Until the end of your next turn your Beat Die does not increase, the Urania becomes Immobilized, and adjacent allies treat it as Size 1 Hard Cover. When these effects expire the Beat Die increases as normal"
+                }
+             ]
+          }
+       ],
+       "core_system":{
+          "name":"Tubular Bell Transmitters",
+          "active_name":"Hirasawa Crowdsurf Transmission",
+          "active_effect":"While this Protocol is active, the Taikobanger Electrolaser Harp resolves 4 non-overlapping lines instead of the usual 3. You may choose to trace one of these lines from the space of any ally within line of sight and sensor range. The ally you trace the line from becomes Invisible until the end of their next turn.<br></br>In addition, activating Photonic Reactor Cooling Slows you instead of Immobilizing you.<br></br>This ability lasts until the end of the scene, or until you deactivate it as a Protocol.",
+          "activation":"Protocol",
+          "use":"Encounter",
+          "description":"Equal parts weapon system and high-bandwidth optical data transmission system, the Tubular Bell array, and its Taikobanger output system, generate phononic energized plasma lasers of spectacular intensity.",
+          "integrated":[
+             "azai_unrania_integrated"
+          ]
+       },
+       "image_url":"https://i.imgur.com/faFJwM3.png",
+       "y_pos":15
+    },
+    {
+       "id":"azai_terpsichore",
+       "license_level":2,
+       "source":"AZAI",
+       "name":"TERPSICHORE",
+       "mechtype":[
+          "Controller",
+          "Support"
+       ],
+       "description":"<em>“Yeah! Yeah! Yeah! YEAH! YEAH! YEAAAAAAAAAAH!”</em><p></p>The TERPSICHORE series has been Apsara's flagship line for nearly 50 years, and though its design has changed dramatically over time, its core concept has not. “Corries” are equal parts ECM, signal broadcast and psychological warfare platform, their light, slim frames smashing into enemy lines with a volume and energy that few are equipped to handle. Agile and effective performance or racing platforms, the TERPSICHOREs were the original testbed for AZAI's signature mix of phononic energized plasma weaponry, as well as their more controversial paracausal “mood effectors”. Though not all TERPSICHOREs are humanoid, the vast majority of the options offered come with the standard Idoru bodywork, in a plethora of added-cost male/female/chibi/neuter sub-variants.",
+       "mounts":[
+          "Aux/Aux",
+          "Flex"
+       ],
+       "stats":{
+          "size":1,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":8,
+          "evasion":9,
+          "edef":8,
+          "heatcap":8,
+          "repcap":4,
+          "sensor_range":8,
+          "tech_attack":0,
+          "save":11,
+          "speed":4,
+          "sp":7
+       },
+       "traits":[
+          {
+             "name":"LISTEN TO MY SONG!",
+             "description":"The TERPISCHORE comes with a phononic Sound System, clearly audible to everything in Range 50 in any environment. The TERPSICHORE benefits from Tech Actions and may communicate while Jammed, but only via its Sound System."
+          },
+          {
+             "name":"DYNAMIC ENTRY",
+             "description":"The TERPSICHORE always has a Beat Die and has access to the Step and Clap Protocols.",
+             "actions": [
+               {
+                   "name": "Step",
+                   "detail": "You may only take the Protocol when the Beat Die is odd. The Terpsichore may move itself or 1 allied character within Sensors 3 spaces. This movement ignores reactions.",
+                   "activation": "Protocol"
+               },
+               {
+                   "name": "Clap",
+                   "detail": "You may only take this Protocol when the Beat die is Even. The Terpsichore may move any three Deployables or Drones within sensors one space. This movement ignores reactions.",
+                   "activation": "Protocol"
+               }
+             ]
+          },
+          {
+             "name":"PSYALUME",
+             "description":"When the TERPSICHORE Bolsters an ally, it may take 1 Heat to apply Lock-On to an hostile character within Burst 2 of the target.."
+          }
+       ],
+       "core_system":{
+          "name":"“BACKUP” DNCR",
+          "active_name":"Footloose",
+          "active_effect":"Deploy a fourth Backup in a free space within Burst 2 of your mech. If any of your Backups are destroyed, they are immediately redeployed at full health in a free space in the same burst.<br>For the remainder of the scene, the number of spaces a character, drone or deployable moves via the Dynamic Entry trait is doubled.<br>In addition, all saves forced by your Backups are made with +1 Difficulty. Once per round, when an hostile character character starts their turn or moves within Burst 2 of three of your Backups, you may force them to re-roll any d20 roll before the start of their next turn and keep the second result.",
+          "activation":"Protocol",
+          "description":"The Digitally Networked Cooperative Repositioning protocol uses a combination of mood effectors and data-sharing algorithms to synchronize the TERPSICHORE’s tactical (or choreographed) position with nearby frames, allowing a seemingly disorganized group of platforms to move with surprising elegance and coordination.",
+          "passive_name": "DNCR Echelon",
+          "passive_effect": "The TERPSICHORE is always accompanied by three Backups, Size 1 Drones that begin combat within sensor range of your mech. Backups have HP equal to 5 + your Grit, and an Evasion of 6. As a Quick Action, you may spend a point of Repair to redeploy a Backup (even if it has been destroyed), in a space adjacent to you at full health.<br> At the start of your turn, you must move all of your Backups if possible. They move a number of spaces between 1 and the value of the Beat Die. Backups that move are not affected by Engagement, but trigger reactions as normal. An ally that begins their turn within Burst 2 of at least two Backups gains Overshield equal to 1 + your Grit. A hostile character that begins their turn or enters within Burst 2 of a Backup must pass a Systems Save or become Entranced. If a hostile character begins their turn, or enters within Burst 2 of two Backups simultaneously, they must also pass an Agility Save or become Slowed.",
+          "passive_actions": [
+             {
+               "name": "ON YOUR FEET",
+               "activation": "Quick",
+               "detail": "Spend one repair cap to redeploy a destroyed Backup DNCR in a free adjacent space."
+             }
+          ],
+          "deployables": [
+            {
+                "name": "Backup DNCR",
+                "type": "Drone",
+                "detail": "Allies that begin their turn within Burst 2 of at least two Backups gains Overshield equal to 1 + your Grit. A hostile character that begins their turn or enters within Burst 2 of a Backup must pass a Systems Save or become Entranced. If a hostile character begins their turn, or enters within Burst 2 of two Backups simultaneously, they must also pass an Agility Save or become Slowed.",
+                "size": 1,
+                "hp": "5 + {grit}",
+                "evasion": 6
+            }
+          ]
+       },
+       "image_url":"https://i.imgur.com/wicXRng.png",
+       "y_pos":13
+    },
+    {
+       "id":"azai_melpomene",
+       "license_level":2,
+       "source":"AZAI",
+       "name":"MELPOMENE",
+       "mechtype":[
+          "Defender",
+          "Controller"
+       ],
+       "description":"<em>“...then one of their frames starts broadcasting… I think it might have been Johnny Cash, over an open frequency? Something with acoustic guitar. I've seen units break before, ma'am, but nothing like this. The entire company was weeping like children when they overran us.”</em><p></p>Originally an experimental derivative of the TERPSICHORE, the MELPOMENE line of frames are the flagships for the company’s paracausal mood effector technology. Though Apsara has dealt with years of litigation on the part of Union and various military ethics advocacy groups, “Mellows” are still fielded in both the performance and combat roles. More solidly built than most of the Zaibatsu’s frames, they are capable of wide-broadcast emotional manipulation; the discovery that feelings of loneliness, regret and yearning were particularly easy to induce cemented the MELPOMENE’s role as a battlefield interdictor and defensive platform.",
+       "mounts":[
+          "Main/Aux"
+       ],
+       "stats":{
+          "size":1,
+          "structure":4,
+          "stress":4,
+          "armor":1,
+          "hp":8,
+          "evasion":6,
+          "edef":8,
+          "heatcap":8,
+          "repcap":4,
+          "sensor_range":10,
+          "tech_attack":1,
+          "save":10,
+          "speed":4,
+          "sp":8
+       },
+       "traits":[
+          {
+             "name":"RESOUNDING HEARTS!",
+             "description":"The MELPOMENE comes with a phononic Sound System, hauntingly audible to everything in Range 50 in any environment. The MELPOMENE benefits from Tech Actions and may communicate while Jammed, but only via its Sound System. Communicating in this way provides +1 Accuracy to any Skill Trigger to pull at a character's heartstrings."
+          },
+          {
+             "name":"MOURNFUL GUARDIAN",
+             "description":"Allied mechs may use the Melopmene as Soft Cover.<br></br>The Melpomene is constantly accompanied by a constrained cloud of phononic plasma. This is a Size 1 indestructible object which counts as a Deployable. As a Protocol at the start of each turn, you destroy the previous instance of this object and place a new instance of it in a free space within Burst 1 of your Mech. Allied mechs may use it as Hard Cover."
+          },
+          {
+             "name":"LILTING RHYTHM",
+             "description":"The Melpomene always has a Beat Die, as per the Rhythm tag. When the die is odd, allies who are adjacent to the Melpomene or its deployables gain +1 armour. When the die is even, allies who are adjacent to the Melopmene or its deployables gain Resistance to heat imposed by hostile attacks and systems."
+          }
+       ],
+       "core_system":{
+          "name":"MOOD EFFECTORS",
+          "active_name":"ZETSUBOU Amp",
+          "active_effect":"While this Protocol is active, all characters affected by your Melancholy Core Passive also become immune to Stunned, Exposed and Jammed, and the Burst radius of the Melancholy effect increases to 3. Characters may also choose to become Immune to any other negative condition listed in homebrew frames or manufacturers.",
+          "activation":"Protocol",
+          "passive_name":"Melancholy",
+          "passive_effect":"Allied characters who are within Burst 2 of you may choose as a Protocol to become Entranced, even if they would normally be immune to Entranced. If they do so, they become immune to Slowed, Immobilized, Shredded, Impaired and Lock Ons that are not self-imposed so long as they remain in the burst. This effect does not end any ongoing effects that allies were suffering from when they entered the Burst. The Entranced condition, and immunity to other conditions, ends when they leave the burst.",
+          "description":"Mood effector technology has been called “mind-control rays”, but this is not, strictly speaking, true. Rather, it uses paracausal quantum entanglement to directly alter the chemical states of the human brain, inducing strong emotional responses at the press of a button."
+       },
+       "image_url":"https://i.imgur.com/PPjfDIz.png",
+       "y_pos":16
+    },
+    {
+       "id": "azai_thalia",
+       "license_level": 2,
+       "source": "AZAI",
+       "name": "THALIA",
+       "mechtype": [
+         "Striker",
+         "Support"
+       ],
+       "description": "“Well, I’m new in these parts, but I reckon I can carry a tune and run a ‘mech as good as anyone in town, maybe even better. Wont’cha gimme a chance to show what I can do?” There are many sections of the galaxy without consistent Omninet links, where the media tentacles of the Zaibatsu do not reach. It is into these frontier zones that the company distributes the THALIA, the ultimate musical first-contact combatant. These tough and flexible performance/combat frames are designed to support the distribution of AZAI product into as-yet-untapped markets. Their combination of flashy weaponry and simple, sturdy design makes them perfect for up-and-coming performers, and for overpowering any threats to the company’s business enterprise.",
+       "mounts":[
+          "Flex",
+          "Heavy"
+       ],
+       "stats": {
+         "size":2,
+          "structure":4,
+          "stress":4,
+          "armor":0,
+          "hp":8,
+          "evasion":7,
+          "edef":7,
+          "heatcap":6,
+          "repcap":4,
+          "sensor_range":10,
+          "tech_attack":-2,
+          "save":10,
+          "speed":3,
+          "sp":6
+       },
+       "traits": [
+         {
+             "name": "RUNNING GUN",
+             "description": "The THALIA always has a Beat Die, as per the Rhythm tag. At the start of each round, the THALIA may choose to increase its Speed for that round by an amount equal to 6-the value of the Beat Die, or its Armour for that round by an amount equal to half the value of the Beat Die. This ability cannot raise the THALIA’s armour value above 3."
+         },
+         {
+             "name": "FOLLOW MY LEAD",
+             "description": "The THALIA gains the following option for Bolster: Your target gains +1 accuracy to their next check or save, and increases their Speed by an amount equal to their Grit on their next standard movement or Boost."
+         },
+         {
+             "name": "COMBINING OUR VOICES!",
+             "description": "The THALIA comes with a phononic Sound System, which is audible to everything within Range 25 in any environment. The THALIA benefits from Tech Actions and may communicate while Jammed, but only via its Sound System. Allies within Range 25 may also communicate while Jammed."
+         }
+       ],
+       "core_system": {
+          "name": "GET RHYTHM",
+          "active_name": "Sing With Your Fists",
+          "active_effect": "The Thalia may attack every enemy within Burst 2 with an Improvised Attack, picking either the standard profile or COWPOKE. These Improvised Attacks gain +1 Accuracy to hit. On Hit: You may immediately Bolster. This effect ignores the usual action limit. Enemies within Burst 2 of any character you Bolster become Entranced until the end of their next turn.",
+          "activation": "Full",
+          "passive_name": "Crowd Motivator “COWPOKE”",
+          "passive_effect": "You may use the following profile for an Improvised Attack instead of the standard one: <br>1d6 Explosive, Accurate, AP. <br>If you have the Sledgehammer Talent, you may use this profile to attack two different targets as part of a single Improvised Attack. On any turn in which you have Bolstered, you may make Improvised Attacks as a Quick Action.",
+          "description": "Reasoning correctly that displays of physical prowess and musical might would have a great impact in lesser-developed societies, the engineers of the Zaibatsu designed the THALIA to be an effective brawler in its own right, without the need to rely on advanced materials or phononic sound systems."
+       },
+       "image_url":"https://i.imgur.com/AyRSvdt.png",
+       "y_pos":16
+    }
+]

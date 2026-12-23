@@ -83,11 +83,16 @@
     for (const bad of CLASS_TEMPLATE_BAN[npc.classId] || []) if (tpls.includes(bad)) msgs.push(`${classById(npc.classId).name}不能使用「${name(bad)}」模板。`);
     if (npc.classId === "npcc_cn_human" && tpls.length) msgs.push("人类永远不能附加其他模板。");
     const cls = classById(npc.classId);
+    if (cls && cls.no_grunt_elite) {
+      if (tpls.includes("npct_cn_grunt")) msgs.push(`${cls.name}是精英职业，不能套用「低等兵」模板。`);
+      if (tpls.includes("npct_cn_elite")) msgs.push(`${cls.name}是精英职业，不能套用「精英」模板。`);
+    }
     const clsPicks = (npc.picks || []).filter(id => cls && cls.optional.some(f => f.id === id)).length;
     let max = 2;
+    if (cls && cls.no_grunt_elite) max += 1;
     if (tpls.includes("npct_cn_elite")) max += 1;
     if (tpls.includes("npct_cn_ultra")) max += 2;
-    if (clsPicks > max) msgs.push(`已选 ${clsPicks} 项职业可选系统，超过建议的 ${max} 项（原书：0~2 项；精英 +1、超体 +1~2）。`);
+    if (clsPicks > max) msgs.push(`已选 ${clsPicks} 项职业可选系统，超过建议的 ${max} 项（${cls && cls.no_grunt_elite ? "精英职业基础 +1；" : ""}原书：0~2 项；精英 +1、超体 +1~2）。`);
     return { msgs, clsPicks, max };
   }
 
@@ -369,16 +374,20 @@
       return `<div class="nb-stat${adj ? " nb-adjusted" : ""}"><span>${zh}</span><strong>${v}</strong><input type="number" step="1" value="${adj || ""}" placeholder="±" data-adjust="${k}" aria-label="${zh} 手动调整" title="手动调整（加减）"></div>`;
     }).join("");
     const otherOptions = C.classes.filter(c => c !== cls).map(c => `<optgroup label="${esc(c.name)}${c.pack !== "核心规则书" ? "（" + esc(c.pack) + "）" : ""}">${c.optional.concat(c.base).map(f => `<option value="${f.id}">${esc(f.name)}（${TYPE_ZH[f.type]}）</option>`).join("")}</optgroup>`).join("");
+    const pi = packInfo(cls.pack);
+    const srcLoc = cls.pages && cls.pages.length
+      ? ` · PDF 第 ${cls.pages.join("、")} 页${cls.source && cls.page ? ` · <a href="assets/npc/${cls.source}-${cls.page}.jpg" target="_blank" rel="noopener">查看原书页</a>` : ""}`
+      : ` · 结构化扩展数据（LCP）`;
     main.innerHTML = `
 <div class="nb-row">
  <label class="nb-name">名称<input class="nb-in-name" value="${esc(npc.name)}" maxlength="60"></label>
  <label>职业<select class="nb-in-class">${classOptions(npc.classId)}</select></label>
  <div class="nb-tier" role="radiogroup" aria-label="层级">${[1, 2, 3].map(n => `<button role="radio" aria-checked="${n === tier}" data-tier="${n}">T${n}</button>`).join("")}</div>
 </div>
-<p class="nb-meta">${esc(cls.role)}${cls.special ? "（" + esc(cls.special) + "）" : ""} · ${esc(packInfo(cls.pack).book || cls.pack)}${packInfo(cls.pack).official ? "" : "（第三方）"} PDF 第 ${cls.pages.join("、")} 页 · <a href="assets/npc/${cls.source || 1}-${cls.page}.jpg" target="_blank" rel="noopener">查看原书页</a>${cls.size_note ? ` · 大小：${esc(cls.size_note[tier - 1])}` : ""}</p>
+<p class="nb-meta">${esc(cls.role)}${cls.special ? "（" + esc(cls.special) + "）" : ""}${cls.en_name ? " · " + esc(cls.en_name) : ""} · ${esc(pi.book || cls.pack)}${pi.official ? "" : "（第三方）"}${srcLoc}${cls.size_note ? ` · 大小：${esc(cls.size_note[tier - 1])}` : ""}</p>
 <div class="nb-stats">${statCells}</div>
 ${chk.msgs.length ? `<ul class="nb-warn">${chk.msgs.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
-<details class="nb-about"><summary>职业说明与战术</summary><p>${rulesHtml(cls.flavor)}</p><p><b>战术：</b>${rulesHtml(cls.tactics)}</p>${cls.custom_note ? `<p><b>定制：</b>${rulesHtml(cls.custom_note)}</p>` : ""}</details>
+<details class="nb-about"><summary>职业说明与战术</summary>${cls.flavor ? `<p>${rulesHtml(cls.flavor)}</p>` : ""}${cls.tactics ? `<p><b>战术：</b>${rulesHtml(cls.tactics)}</p>` : ""}${cls.custom_note ? `<p><b>定制：</b>${rulesHtml(cls.custom_note)}</p>` : ""}</details>
 <fieldset class="nb-templates"><legend>模板</legend>${packs.map(p => `<div><span class="nb-pack">${esc(p)}</span>${C.templates.filter(t => t.pack === p).map(t => `<label title="${esc((t.description || "").slice(0, 120))}"><input type="checkbox" data-template="${t.id}"${(npc.templates || []).includes(t.id) ? " checked" : ""}> ${esc(t.name)}</label>`).join("")}</div>`).join("")}</fieldset>
 ${pickList(cls, npc, `${cls.name}的可选系统（已选 ${chk.clsPicks}，建议 0~${chk.max}）`)}
 ${tpls.map(t => pickList(t, npc, `${t.name}的可选项`)).join("")}

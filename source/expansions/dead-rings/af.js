@@ -1159,7 +1159,7 @@ const mods = [
 		restricted_tags: ["tg_accurate", "tg_inaccurate", "tg_dr_recoil"],
 		added_tags: [{ id: "tg_accurate" }, { id: "tg_dr_recoil" }],
 		added_range: [{ type: "Range", val: 3 }],
-		tags: [{ id: "tg_mod" }, { id: "tg_unique" }],
+		tags: [{ id: "tg_mod" }],
 		effect: "选择一件原本不具有<b>精准</b>、<b>不准</b>或<b>后坐</b>标签的非超重型、非近战武器；该武器获得<b>精准</b>、<b>后坐</b>以及 <b>+3 射程</b>。",
 		description: "大多数大批量生产的武器——尤其是打印蓝图文件——在设计时都留有宽泛的尺寸公差与误差余量。通过将每一处内部机械结构的精密加工误差压缩至 0.001 毫米以内，枪械的效率与输出便能得到大幅提升。",
 	},

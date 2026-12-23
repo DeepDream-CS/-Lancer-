@@ -1,0 +1,1021 @@
+[
+  {
+    "id": "014",
+    "name": "Rend Nexus",
+    "source": "HORUS",
+    "license": "Sluagh",
+    "license_id": "15",
+    "license_level": 1,
+    "description": "<div>\"I call to you, O damned souls, sit and speak to me of the all the horrors we have wrought!\"</div>",
+    "mount": "Main",
+    "type": "Nexus",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_smart",
+        "name": "Smart",
+        "description": "This weapon has self-guidance systems, self-propelled projectiles, or even nanorobotic ammunition. These systems are effective enough that its attacks can’t simply be dodged – they must be scrambled or jammed. Because of this, all attacks with this weapon – including melee and ranged attacks – use the target’s E-Defense instead of Evasion. Targets with no E-Defense count as having 8 E-Defense."
+      },
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_crit": "Until the end of your next turn, the next attack against against you has +2 Difficulty.",
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d3+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 10
+      }
+    ]
+  },
+  {
+    "id": "023",
+    "name": "Nightfare Nexus",
+    "source": "HORUS",
+    "license": "Sluagh",
+    "license_id": "15",
+    "license_level": 2,
+    "description": "<div>The Nightfare nexus commands a small swarm of hypercharged magnetic drones that can tear through metal or flesh in seconds. The sheer force of their frenzy leaves thick black clouds of debris in their wake. To those in this cloud, it seems as though all light has vanished, leaving them in endless night.</div>",
+    "mount": "Auxiliary",
+    "type": "Nexus",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_smart",
+        "name": "Smart",
+        "description": "This weapon has self-guidance systems, self-propelled projectiles, or even nanorobotic ammunition. These systems are effective enough that its attacks can’t simply be dodged – they must be scrambled or jammed. Because of this, all attacks with this weapon – including melee and ranged attacks – use the target’s E-Defense instead of Evasion. Targets with no E-Defense count as having 8 E-Defense."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>The target gains soft cover until the start of your next turn.</div>",
+    "damage": [
+      {
+        "val": 3,
+        "type": "Energy"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 15
+      }
+    ]
+  },
+  {
+    "id": "303",
+    "name": "Blink Bolt Launcher",
+    "source": "SSC",
+    "license": "Purple Thorn",
+    "license_id": "301",
+    "license_level": 1,
+    "description": "While resembling a simple bolt launcher, the Blink carries this weapon from being useful, to being an iconic piece of the TIAX-UYL line. The head of each shard of metal is embedded with a small tracker that connects to on-frame TIAX systems. While not as destructive when compared with its contemporaries, it offers an unmatched level of reliability with its bolt being able to teleport straight through cover and into the heart of its foes.",
+    "mount": "Auxiliary",
+    "type": "Launcher",
+    "sp": "1",
+    "tags": [
+      {
+        "id": "tg_seeking",
+        "name": "Seeking",
+        "description": "This weapon has a limited form of self-guidance and internal propulsion, allowing it to follow complicated paths to its targets. As long as it’s possible to draw a path to its target, this weapon ignores cover and doesn’t require line of sight."
+      },
+      {
+        "id": "tg_reliable",
+        "name": "Reliable {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 1
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "val": 2,
+        "type": "Kinetic"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 10
+      }
+    ]
+  },
+  {
+    "id": "305",
+    "name": "Shredder Cannon",
+    "source": "SSC",
+    "license": "Purple Thorn",
+    "license_id": "301",
+    "license_level": 2,
+    "description": "<div>Comprised of a three part automatic targeting system and a short cannon, the SSC Shredder Cannon launches compacted ferroactive shards capable of tearing straight through armor. Additionally, the onboard targeting systems allow for the magnetic pull of its payload to draw allied fire straight to a weakpoint. </div>",
+    "mount": "Main",
+    "type": "Cannon",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_smart",
+        "name": "Smart",
+        "description": "This weapon has self-guidance systems, self-propelled projectiles, or even nanorobotic ammunition. These systems are effective enough that its attacks can’t simply be dodged – they must be scrambled or jammed. Because of this, all attacks with this weapon – including melee and ranged attacks – use the target’s E-Defense instead of Evasion. Targets with no E-Defense count as having 8 E-Defense."
+      },
+      {
+        "id": "tg_accurate",
+        "name": "Accurate",
+        "description": "Attacks made with this weapon receive +1 Accuracy."
+      },
+      {
+        "id": "tg_loading",
+        "name": "Loading",
+        "description": "This weapon must be reloaded after each use. Mechs can reload with Stabilize and some systems."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "Until the end of your next turn, the target is Shredded, and all characters gain +1 to all attack rolls against them.",
+    "damage": [
+      {
+        "val": 3,
+        "type": "Kinetic"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 15
+      }
+    ]
+  },
+  {
+    "id": "505",
+    "name": "Thermal Death Axe",
+    "source": "HA",
+    "license": "Leoleth",
+    "license_id": "501",
+    "license_level": 2,
+    "description": "<div>The Thermal Death Axe consists of a massive thermal axe blade propelled by massive gyrojets. Based off of an ancient Cradle martial art, the gyrojets use experimental momentum transfer technology to charge the blade and propel it straight through anything in its path. Its original name was prototyped to be 'Thermal Momentum Axe' but the sheer brutality demonstrated during early testing led to its nicknaming, and then eventual official renaming, to its current state.</div>",
+    "effect": "<div><span>You may attack with this weapon without expending or requiring charges, and this weapon can be destroyed even if it has no charges remaining. You may spend 1 charge to use the 'Thunderous' profile when making an attack. At the end of your turn, this weapon gains 1 charge if you have at least 4 spaces of unspent movement.</span></div>",
+    "mount": "Heavy",
+    "type": "Melee",
+    "sp": "1",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 1
+      }
+    ],
+    "profiles": [
+      {
+        "name": "Standard",
+        "barrage": true,
+        "skirmish": true,
+        "damage": [
+          {
+            "type": "Kinetic",
+            "val": "1d6+2"
+          }
+        ],
+        "range": [
+          {
+            "type": "Threat",
+            "val": 2
+          }
+        ]
+      },
+      {
+        "name": "Thunderous",
+        "barrage": true,
+        "skirmish": true,
+        "damage": [
+          {
+            "type": "Energy",
+            "val": "2d6+2"
+          }
+        ],
+        "range": [
+          {
+            "type": "Threat",
+            "val": 2
+          }
+        ],
+        "tags": [
+          {
+            "id": "tg_ap",
+            "name": "Armor-Piercing (AP)",
+            "description": "Damage dealt by this weapon ignores Armor.",
+            "val": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "504",
+    "name": "Thunder Sword",
+    "source": "HA",
+    "license": "Leoleth",
+    "license_id": "501",
+    "license_level": 1,
+    "description": "<div>The Thunder Sword is a strange weapon. It is powered by a massive battery on the hilt which runs a powerful electric current along the blade. When it hits, the electrical shock impairs movement systems causing significant damage if they are used.</div>",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_heat_self",
+        "name": "Heat {VAL} (Self)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 1
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<div>Until the end of your next turn, if the damaged character voluntarily moves, they take 1 AP Energy damage per space, up to a maximum of 5.</div>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "10000",
+    "name": "BIZARRE CANNON",
+    "source": "",
+    "license_id": "",
+    "license_level": 0,
+    "description": "",
+    "mount": "Heavy",
+    "type": "Cannon",
+    "no_mods": true,
+    "no_core_bonus": true,
+    "profiles": [
+      {
+        "name": "BIZARRE CANNON",
+        "barrage": true,
+        "skirmish": true,
+        "damage": [
+          {
+            "type": "Kinetic",
+            "val": "2D6"
+          }
+        ],
+        "range": [
+          {
+            "type": "Line",
+            "val": 15
+          }
+        ],
+        "tags": [
+          {
+            "id": "tg_ap",
+            "name": "Armor-Piercing (AP)",
+            "description": "Damage dealt by this weapon ignores Armor."
+          },
+          {
+            "id": "tg_inaccurate",
+            "name": "Inaccurate",
+            "description": "Attacks made with this weapon receive +1 Difficulty."
+          },
+          {
+            "id": "tg_heat_self",
+            "name": "Heat {VAL} (Self)",
+            "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+            "val": 1
+          }
+        ],
+        "on_attack": "<div>You take 2 AP Kinetic damage and are knocked back 2 spaces, away from the direction of fire.</div>"
+      },
+      {
+        "name": "MORE BLACK POWDER",
+        "barrage": true,
+        "skirmish": true,
+        "on_hit": "<div>Targets must succeed on a Hull save or become prone.</div>",
+        "damage": [
+          {
+            "type": "Kinetic",
+            "val": "2d6"
+          },
+          {
+            "type": "Explosive",
+            "val": "1d6"
+          }
+        ],
+        "range": [
+          {
+            "val": 15,
+            "type": "Line"
+          }
+        ],
+        "tags": [
+          {
+            "id": "tg_ap",
+            "name": "Armor-Piercing (AP)",
+            "description": "Damage dealt by this weapon ignores Armor."
+          },
+          {
+            "id": "tg_heat_self",
+            "name": "Heat {VAL} (Self)",
+            "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+            "val": 1
+          }
+        ],
+        "on_attack": "<div>You take 3 AP Kinetic damage and are knocked back 3 spaces, in any direction. </div>"
+      }
+    ]
+  },
+  {
+    "id": "237f0deb-e605-4eff-a9cb-71332264952f",
+    "name": "Breech-loading Swivel Gun",
+    "source": "IPS-N",
+    "license": "Fitzgerald ",
+    "license_id": "146",
+    "license_level": 1,
+    "description": "<div>306 lb. of tungsten will fix most problems.</div>",
+    "effect": "<div><span>You can fire this cannon three times before it needs to be reloaded. You may choose to fire all three shots at once by using the Grapeshot profile.</span></div>",
+    "mount": "Main",
+    "type": "Cannon",
+    "sp": "0",
+    "profiles": [
+      {
+        "name": "Single Shot",
+        "barrage": true,
+        "skirmish": true,
+        "damage": [
+          {
+            "val": "1d6+2",
+            "type": "Kinetic"
+          }
+        ],
+        "range": [
+          {
+            "type": "Range",
+            "val": 10
+          }
+        ],
+        "tags": [
+          {
+            "id": "tg_loading",
+            "name": "Loading",
+            "description": "This weapon must be reloaded after each use. Mechs can reload with Stabilize and some systems."
+          }
+        ]
+      },
+      {
+        "name": "Grapeshot",
+        "effect": "<div>Firing all three of its munitions at once, the gun must be reloaded before it is shot again.</div>",
+        "barrage": true,
+        "skirmish": true,
+        "damage": [
+          {
+            "type": "Kinetic",
+            "val": "2d6"
+          }
+        ],
+        "range": [
+          {
+            "type": "Line",
+            "val": 10
+          }
+        ],
+        "tags": [
+          {
+            "id": "tg_heat_self",
+            "name": "Heat {VAL} (Self)",
+            "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+            "val": 2
+          },
+          {
+            "id": "tg_reliable",
+            "name": "Reliable {VAL}",
+            "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+            "val": 3
+          }
+        ],
+        "on_hit": "<div>Target must make a hull save or be shredded until the end of your next turn.</div>"
+      }
+    ]
+  },
+  {
+    "id": "0f85b14e-62ea-482f-ab89-65a863c660d1",
+    "name": "Rapier Class Carronade",
+    "source": "IPS-N",
+    "license": "Fitzgerald ",
+    "license_id": "146",
+    "license_level": 3,
+    "description": "<div>The Carronade functions on a simple principle: there is no such thing as cover from a wrecking ball. So, IPS-N made that wrecking ball, packed it into a cannon, and leased it out to those discerning individuals who understand the true spirit of hard working hunks of metal moving very quickly.</div>",
+    "effect": "<div><span>This weapon ignores cover and deals 10 AP Kinetic damage to all objects or terrain within the line.</span></div>",
+    "mount": "Main",
+    "type": "Cannon",
+    "sp": "0",
+    "tags": [
+      {
+        "id": "tg_heat_self",
+        "name": "Heat {VAL} (Self)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 2
+      },
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Line",
+        "val": 8
+      }
+    ]
+  },
+  {
+    "id": "12be6215-8879-4655-9daa-7ebfcb3857d5",
+    "name": "Diversion Rail",
+    "source": "",
+    "license_id": "",
+    "license_level": 0,
+    "description": "",
+    "mount": "Main",
+    "type": "Rifle",
+    "tags": [
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_attack": "You become immobilized until the start of your next turn.",
+    "on_hit": "<div>The target gains +2 difficulty to attack against any character other than the Subutai until the end of their next turn.</div>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 15
+      }
+    ]
+  },
+  {
+    "id": "73bbbc6e-1059-4941-8a40-ce122ee90957",
+    "name": "PFP// \\\"PSYCHOPOMP\\\" Fold Pike",
+    "source": "",
+    "license_id": "",
+    "license_level": 0,
+    "description": "",
+    "effect": "<div>Gain the Uffish Gyre reaction, which is the only way you can attack with this weapon.</div>",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": 0,
+    "barrage": true,
+    "skirmish": true,
+    "range": [
+      {
+        "type": "Threat",
+        "val": 8
+      }
+    ],
+    "actions": [
+      {
+        "name": "Uffish Gyre",
+        "activation": "Reaction",
+        "detail": "<div>You may make a melee attack against evasion 8, on hit the allied character gains +2 armor until the start of their next turn.</div>",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "1/round",
+        "init": "",
+        "trigger": "<div>An allied character within threat starts to move. This does not require line of sight or a clear path between you and the target.</div>"
+      }
+    ]
+  },
+  {
+    "id": "8978943897890",
+    "name": "Eternity Hammer",
+    "source": "SSC",
+    "license": "Primrose",
+    "license_id": "3246012041247012",
+    "license_level": 3,
+    "description": "Meant to be one of the centerpieces of the LIM-AMOK line, the Eternity Hammer is the counterpart to the complex designs that surround it. There is elegance too in simplicity. There is only so much sheer force any structure can handle. There are only so many types of shielding available to a foe. There are only so many times a pilot can miss. When you have biggest and best hammer there is, the whole world starts to look like a nail.",
+    "mount": "Superheavy",
+    "type": "Melee",
+    "sp": "",
+    "tags": [
+      {
+        "id": "tg_heat_self",
+        "name": "Heat {VAL} (Self)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 1
+      },
+      {
+        "id": "tg_overkill",
+        "name": "Overkill",
+        "description": "When rolling for damage with this weapon, any damage dice that land on a 1 cause the attacker to take 1 Heat, and are then rerolled. Additional 1s continue to trigger this effect."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "Hostile characters adjacent to the target must make an Agility save or take 2 BURN.",
+    "damage": [
+      {
+        "val": "1d6",
+        "type": "Kinetic"
+      },
+      {
+        "type": "Explosive",
+        "val": "1d6"
+      },
+      {
+        "type": "Energy",
+        "val": "1d6"
+      },
+      {
+        "val": 2,
+        "type": "Burn"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 2
+      }
+    ]
+  },
+  {
+    "id": "3465124",
+    "name": " Acrasial Falcata",
+    "source": "SSC",
+    "license": "Primrose",
+    "license_id": "3246012041247012",
+    "license_level": 2,
+    "description": "SSC does not acknowledge the common term for weapons such as the Acrasial Falcata. It is uncouth, a violent misrepresentation of the mastery of its design. A long elegant blade, fashioned in the style of ancient Cradle. A flash-printer ammunition feed contained within the handle. The small cannon in the cross-guard, the perfect response to a would-be assailant. The Falcata is no mere \"gunsword\", it is far too sharp, too clever, and too wonderous to be contained by such a term.",
+    "effect": "Gain the Biting Retort reaction.",
+    "mount": "Superheavy",
+    "type": "Melee",
+    "sp": "1",
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "2d6+4"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Biting Retort",
+        "activation": "Reaction",
+        "detail": "The attack is made with +1 Difficulty. If the attack misses, the attacker takes 3 AP Kinetic damage and must succeed a Hull save or be knocked prone.",
+        "pilot": false,
+        "synergy_locations": [],
+        "tech_attack": false,
+        "frequency": "1/round",
+        "init": "",
+        "trigger": "A hostile character within line of sight attempts to hit you with a melee attack."
+      }
+    ]
+  },
+  {
+    "id": "2465263466",
+    "name": "Rend Axe",
+    "source": "SSC",
+    "license": "Primrose",
+    "license_id": "3246012041247012",
+    "license_level": 1,
+    "description": "One of SSC's more experimental creations, the Rend Axe is a masterwork of design. Consisting of a ferromagnetic blade and a focused propulsion system, it allows for quick strikes that can puncture through armor and peel it away.",
+    "effect": "<span>You may attack with this weapon without expending or requiring charges, and this weapon can be destroyed (due to critical damage or other effects) even if it has no charges remaining. </span>At the start of your turn, you may expend a charge to attack with this weapon as a free action.",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      },
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      },
+      {
+        "id": "tg_unique",
+        "name": "Unique",
+        "description": "This weapon or system cannot be duplicated – each character can only have one copy of it installed at a time."
+      },
+      {
+        "id": "tg_thrown",
+        "name": "Thrown {VAL}",
+        "description": "This melee weapon can be thrown at targets within {VAL} spaces. Thrown attacks follow the rules for melee attacks but are affected by cover; additionally, a thrown weapon comes to rest in an adjacent space to its target and must be retrieved as a free action while adjacent to that weapon before it can be used again.",
+        "val": 3
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_crit": "<span>Until the start of their next turn, the target is Shredded.</span>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": 2
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "15039259239",
+    "name": "Rendwire Sickle",
+    "source": "HA",
+    "license": "Koremasa",
+    "license_id": "2045835702953",
+    "license_level": 2,
+    "description": "A combined weapon, integrating a filament chain with a charged bladed edge, the Rendwire Sickle allows users to directly lacerate targets, and tangle their limbs simultaneously. ",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_overkill",
+        "name": "Overkill",
+        "description": "When rolling for damage with this weapon, any damage dice that land on a 1 cause the attacker to take 1 Heat, and are then rerolled. Additional 1s continue to trigger this effect."
+      },
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "Targets must succeed on a Hull save or become Impaired until the end of their next turn.",
+    "damage": [
+      {
+        "type": "Energy",
+        "val": "1d3+1"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "id": "23049324823",
+    "name": "Fusionbleed shuriken",
+    "source": "HA",
+    "license": "Koremasa",
+    "license_id": "2045835702953",
+    "license_level": 3,
+    "description": "Developed to capitalize on unready targets, the Fusionbleed Shuriken contain miniature plasma cells, that both act as a method of additional propulsion upon impact, and as a way to destabilize reactors. Coming in a wide variety of shapes and sizes pilots can pick and choose which versions they prefer, both for aesthetics, and aerodynamic functionality. They have become a symbol of infiltrators and the cunning, and are often just as much a status symbol as a weapon of war.",
+    "mount": "Auxiliary",
+    "type": "Melee",
+    "sp": "0",
+    "tags": [
+      {
+        "id": "tg_thrown",
+        "name": "Thrown {VAL}",
+        "description": "This melee weapon can be thrown at targets within {VAL} spaces. Thrown attacks follow the rules for melee attacks but are affected by cover; additionally, a thrown weapon comes to rest in an adjacent space to its target and must be retrieved as a free action while adjacent to that weapon before it can be used again.",
+        "val": 5
+      },
+      {
+        "id": "tg_heat_self",
+        "name": "Heat {VAL} (Self)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 1
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<span>You may also make a secondary attack against a different character within range 5 of the target. Any further hits cannot repeat this effect. Attacks made this way do not cause you to take any additional heat</span>",
+    "damage": [
+      {
+        "val": 1,
+        "type": "Energy"
+      },
+      {
+        "type": "Heat",
+        "val": 1
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "4262626",
+    "name": "Wavemaker Grenade Launcher",
+    "source": "IPS-N",
+    "license": "Hazard",
+    "license_id": "1246781237234",
+    "license_level": 1,
+    "description": "As the current lead in IPS-N's mid-range crowd control option, the Wavemaker has seen use again and again. Built upon the IPS-N Cartridge system, its ability to reliably push back advancing hostiles has lead to its near ubiquity on the front lines. ",
+    "mount": "Main",
+    "type": "Launcher",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_arcing",
+        "name": "Arcing",
+        "description": "This weapon can be fired over obstacles, usually by lobbing a projectile in an arc. Attacks made with this weapon don’t require line of sight, as long as it’s possible to trace a path to the target; however, they are still affected by cover."
+      },
+      {
+        "id": "tg_reliable",
+        "name": "Reliable {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 2
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 4
+      },
+      {
+        "id": "tg_inaccurate",
+        "name": "Inaccurate",
+        "description": "Attacks made with this weapon receive +1 Difficulty."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Explosive",
+        "val": "1d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 10
+      },
+      {
+        "type": "Blast",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "2-3-402395235",
+    "name": "HRR-SENESCHAL",
+    "source": "IPS-N",
+    "license": "Hazard",
+    "license_id": "1246781237234",
+    "license_level": 3,
+    "description": "The most experimental weapon IPS-N has put to mainline production, the HRR-SENESHAL is the hallmark of planet side line infantry. With its massive operational range, consistent output, and ability to capitalize on more complex terrain, its mere presence has ended battles before they have even begun.",
+    "mount": "Main",
+    "type": "Rifle",
+    "sp": "1",
+    "tags": [
+      {
+        "id": "tg_reliable",
+        "name": "Reliable {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 2
+      },
+      {
+        "id": "tg_heat_self",
+        "name": "Heat {VAL} (Self)",
+        "description": "Immediately after using this weapon or system, the user takes {VAL} Heat.",
+        "val": 1
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 20
+      }
+    ]
+  },
+  {
+    "id": "09840908",
+    "name": "Panic Breaker",
+    "source": "IPS-N",
+    "license": "Hazard",
+    "license_id": "1246781237234",
+    "license_level": 2,
+    "description": "The Panic Breaker is the most popular item in the Hazard Licensing scheme due to its ability to turn the tides in even the most dangerous situations. This sheer power under pressure lends it its namesake and has earned it a special place in the hearts of all those pilots who prefer the most direct method of problem solving.",
+    "mount": "Heavy",
+    "type": "Cannon",
+    "sp": 0,
+    "tags": [
+      {
+        "id": "tg_reliable",
+        "name": "Reliable {VAL}",
+        "description": "This weapon has some degree of self-correction or is simply powerful enough to cause damage even with a glancing blow. It always does {VAL} damage, even if it misses its target or rolls less damage. Reliable damage inherits other tags (such as AP) and base damage type but not tags that require a hit, such as Knockback.",
+        "val": 4
+      },
+      {
+        "id": "tg_knockback",
+        "name": "Knockback {VAL}",
+        "description": "On a hit, the user may choose to knock their target {VAL} spaces in a straight line directly away from the point of origin (e.g., the attacking mech or the center of a Blast). Multiple Knockback effects stack with each other. This means that an attack made with a Knockback 1 weapon and a talent that grants Knockback 1 counts as having Knockback 2.",
+        "val": 2
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": 6
+      }
+    ],
+    "range": [
+      {
+        "type": "Range",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "id": "4354325",
+    "name": "Shimmering Blade",
+    "source": "HORUS",
+    "license": "Naga",
+    "license_id": "324032742",
+    "license_level": 1,
+    "description": "\"Bleed and crack oh shrivelous thing, weep your tears of joy and pain, for they sate my hunger till the end of time\"",
+    "mount": "Main",
+    "type": "Melee",
+    "sp": "1",
+    "tags": [
+      {
+        "id": "tg_thrown",
+        "name": "Thrown {VAL}",
+        "description": "This melee weapon can be thrown at targets within {VAL} spaces. Thrown attacks follow the rules for melee attacks but are affected by cover; additionally, a thrown weapon comes to rest in an adjacent space to its target and must be retrieved as a free action while adjacent to that weapon before it can be used again.",
+        "val": 5
+      },
+      {
+        "id": "tg_smart",
+        "name": "Smart",
+        "description": "This weapon has self-guidance systems, self-propelled projectiles, or even nanorobotic ammunition. These systems are effective enough that its attacks can’t simply be dodged – they must be scrambled or jammed. Because of this, all attacks with this weapon – including melee and ranged attacks – use the target’s E-Defense instead of Evasion. Targets with no E-Defense count as having 8 E-Defense."
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_crit": "<span>Gain 2 Overshield, your target must succeed on a Systems save or become Slowed until the end of their next turn.</span>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "124823423",
+    "name": "Binding Fangs",
+    "source": "HORUS",
+    "license": "Naga",
+    "license_id": "324032742",
+    "license_level": 2,
+    "description": "L-map{23.1}: [message transcript]<br>OctoPiss: any progress on that eye puzzle? went through all those images but found nothing<br>Br1ghtG0T: YEAH! it was encrypted old cradle morse hidden in the audio graphs, linked me to some old wiki site<br>OctoPiss: anything interesting or about that REX guy?<br>Br1ghtG0T: not yet, did find the fab files for what i think is some kinda nanite knife, gonna print it togniht<br>OctoPiss: badass<br>OctoPiss: any updates?<br>Octopiss: hello? dude its been a week, where the hell are you?<br>Br1ghtG0T:<em> YOU CANNOT HIDE</em><br>[transcript ends]<br>",
+    "effect": "<span>You may attack with this weapon without expending or requiring charges, and this weapon can be destroyed (due to critical damage or other effects) even if it has no charges remaining.</span>",
+    "mount": "Auxiliary",
+    "type": "Melee",
+    "sp": "1",
+    "tags": [
+      {
+        "id": "tg_thrown",
+        "name": "Thrown {VAL}",
+        "description": "This melee weapon can be thrown at targets within {VAL} spaces. Thrown attacks follow the rules for melee attacks but are affected by cover; additionally, a thrown weapon comes to rest in an adjacent space to its target and must be retrieved as a free action while adjacent to that weapon before it can be used again.",
+        "val": 5
+      },
+      {
+        "id": "tg_smart",
+        "name": "Smart",
+        "description": "This weapon has self-guidance systems, self-propelled projectiles, or even nanorobotic ammunition. These systems are effective enough that its attacks can’t simply be dodged – they must be scrambled or jammed. Because of this, all attacks with this weapon – including melee and ranged attacks – use the target’s E-Defense instead of Evasion. Targets with no E-Defense count as having 8 E-Defense."
+      },
+      {
+        "id": "tg_seeking",
+        "name": "Seeking",
+        "description": "This weapon has a limited form of self-guidance and internal propulsion, allowing it to follow complicated paths to its targets. As long as it’s possible to draw a path to its target, this weapon ignores cover and doesn’t require line of sight."
+      },
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 2
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "on_hit": "<span>You may expend a charge. If you do, you take 1 Heat, and the target becomes Locked On.</span>",
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "2034832704",
+    "name": "Weeping Lance",
+    "source": "HORUS",
+    "license": "Naga",
+    "license_id": "324032742",
+    "license_level": 3,
+    "description": "The designation of a Weeping Lance is more of a loose term that describes its general properties rather than a specific fabrication. Typically consisting of a handle and maybe a guiding form, the weapon functions as more of a nanite delivery tool than a conventional melee armament. A container is hooked up to the pommel of the weapon and premade nanites are cycled through repeatedly to create the look of a perpetually dripping lance. Upon impact, the nanites activate and eat away at any systems or exposed core they can find.",
+    "effect": "When you attack with this weapon and consume Lock On, you may choose to forgo the +1 Accuracy from Lock On. If you do, the weapon damage becomes 2d6 + 4.",
+    "mount": "Heavy",
+    "type": "Melee",
+    "sp": "2",
+    "tags": [
+      {
+        "id": "tg_smart",
+        "name": "Smart",
+        "description": "This weapon has self-guidance systems, self-propelled projectiles, or even nanorobotic ammunition. These systems are effective enough that its attacks can’t simply be dodged – they must be scrambled or jammed. Because of this, all attacks with this weapon – including melee and ranged attacks – use the target’s E-Defense instead of Evasion. Targets with no E-Defense count as having 8 E-Defense."
+      },
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      },
+      {
+        "id": "tg_thrown",
+        "name": "Thrown {VAL}",
+        "description": "This melee weapon can be thrown at targets within {VAL} spaces. Thrown attacks follow the rules for melee attacks but are affected by cover; additionally, a thrown weapon comes to rest in an adjacent space to its target and must be retrieved as a free action while adjacent to that weapon before it can be used again.",
+        "val": 5
+      }
+    ],
+    "barrage": true,
+    "skirmish": true,
+    "damage": [
+      {
+        "type": "Kinetic",
+        "val": "1d6+3"
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 2
+      }
+    ]
+  }
+]

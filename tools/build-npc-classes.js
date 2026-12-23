@@ -82,23 +82,30 @@ function calibrateNpc(v) {
 function build() {
   const core = read("source/npc/core-npcs.json");
   const books = read("source/npc/books-npcs.json").books;
+  const extPath = path.join(ROOT, "source/npc/ext-npcs.json");
+  const extBooks = fs.existsSync(extPath) ? JSON.parse(fs.readFileSync(extPath, "utf8")).books || [] : [];
   const off = officialTemplates();
-  // 尘墓模板放在官方模组之前，其后是第三方书
-  const packs = ["核心规则书", "尘墓", ...books.map(b => b.pack).filter((p, i, a) => a.indexOf(p) === i)];
-  const bookPacks = Object.fromEntries(books.map(b => [b.pack, { book: b.book, official: b.official, note: b.note, source: b.source }]));
+  const allBooks = [...books, ...extBooks];
+  // 尘墓模板放在官方模组之前，其后是第三方书（含 LCP 结构化扩展包）
+  const packs = ["核心规则书", "尘墓", ...allBooks.map(b => b.pack).filter((p, i, a) => a.indexOf(p) === i)];
+  const bookPacks = Object.fromEntries(allBooks.map(b => [b.pack, {
+    book: b.book, official: b.official, note: b.note,
+    ...(b.source !== undefined ? { source: b.source } : {}),
+    ...(b.lcp ? { lcp: true } : {}),
+  }]));
   const data = calibrateNpc({
     source: core.source,
     template_intro: core.template_intro,
-    roles: ["突击", "炮击", "操纵", "卫兵", "支援", "生物"],
+    roles: ["突击", "炮击", "操纵", "卫兵", "支援", "生物", "均衡"],
     packs: packs.map(p => ({ name: p, ...(bookPacks[p] || { book: p === "核心规则书" ? core.source : "Foundry 官方数据（尘墓）", official: true, note: "" }) })),
     classes: [
       ...core.classes.map(c => ({ ...c, pack: "核心规则书", source: 1 })),
-      ...books.flatMap(b => b.classes),
+      ...allBooks.flatMap(b => b.classes),
     ],
     templates: [
       ...core.templates.map(t => ({ ...t, pack: "核心规则书", source: 1 })),
       ...off.templates,
-      ...books.flatMap(b => b.templates),
+      ...allBooks.flatMap(b => b.templates),
     ],
   });
   return { data, missing: off.missing };
@@ -109,7 +116,7 @@ module.exports = { build };
 if (require.main === module) {
   const { data, missing } = build();
   const file = path.join(ROOT, "assets/js/npc-classes.js");
-  fs.writeFileSync(file, "// 自动生成，请勿手改。来源：source/npc/core-npcs.json、source/npc/books-npcs.json、Foundry 官方尘墓模板（source/fvtt/zh-npc.json）。由 tools/build-npc-classes.js 生成。\nwindow.LANCER_NPC_CLASSES = " + JSON.stringify(data) + ";\n");
+  fs.writeFileSync(file, "// 自动生成，请勿手改。来源：source/npc/core-npcs.json、source/npc/books-npcs.json、source/npc/ext-npcs.json、Foundry 官方尘墓模板（source/fvtt/zh-npc.json）。由 tools/build-npc-classes.js 生成。\nwindow.LANCER_NPC_CLASSES = " + JSON.stringify(data) + ";\n");
   const n = o => o.base.length + o.optional.length;
   console.log(`职业 ${data.classes.length}、模板 ${data.templates.length}、特性 ${[...data.classes, ...data.templates].reduce((a, o) => a + n(o), 0)} → ${path.relative(ROOT, file)}`);
   if (missing.length) console.log("尘墓模板缺中文：" + missing.join(", "));

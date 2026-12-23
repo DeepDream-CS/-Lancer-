@@ -480,9 +480,10 @@ const weapons = [
 		type: "CQB",
 		sp: 0,
 		range: [{ type: "Range", val: 8 }],
-		damage: [{ type: "Kinetic", val: "2" }],
-		tags: [{ id: "tg_knockback", val: 1 }, { id: "tg_loading" }],
-		effect: "（装填 6）此武器拥有 <b>6 个弹巢</b>，装填时会一次性全部填满。每次攻击正常消耗 1 个弹巢。在发动攻击前，你可以额外清空任意数量的弹巢，每额外清空 1 个弹巢，便使其基础伤害提高 <b>+1</b>。",
+		damage: [{ type: "Kinetic", val: "1d3+1" }],
+		tags: [{ id: "tg_loading", val: 3 }, { id: "tg_reliable", val: 2 }],
+		effect: "此武器拥有 <b>3 个弹巢</b>，装填时会一次性全部填满。每次攻击正常消耗 1 个弹巢。",
+		on_attack: "消耗 3 发弹膛，将此武器的射程改为<b>锥形 3</b>。",
 		description: "在镜的无数个“永恒”之一里，它向格林氏族讲述了一则关于锈蚀荒原与枪手的故事。氏族的铁匠们随即开工，为镜锻造出这把供其握持的配枪——质朴、诚实、精准。它满足了镜对枪械的一切期许，填装贫铀弹丸并采用无壳磁力加速系统。这是一把美得令人屏息的枪，却诞生于一则永不该成为现实的残酷故事。",
 	},
 ];
@@ -826,7 +827,7 @@ const systems = [
 		license_level: 2,
 		type: "System",
 		sp: 2,
-		tags: [{ id: "tg_limited", val: 3 }, { id: "tg_grenade" }, { id: "tg_mine" }],
+		tags: [{ id: "tg_limited", val: 3 }, { id: "tg_grenade" }, { id: "tg_unique" }, { id: "tg_mine" }],
 		effect: "消耗 1 次充能，以使用<b>沙暴榴弹</b>或<b>沙暴地雷</b>。",
 		actions: [
 			{
@@ -876,8 +877,8 @@ const systems = [
 		license_id: "mf_gs_scheherazade",
 		license_level: 3,
 		type: "System",
-		sp: 3,
-		tags: [{ id: "tg_limited", val: 2 }, { id: "tg_grenade" }, { id: "tg_mine" }],
+		sp: 2,
+		tags: [{ id: "tg_limited", val: 2 }, { id: "tg_grenade" }, { id: "tg_unique" }, { id: "tg_mine" }],
 		effect: "消耗 1 次充能，以使用<b>扭曲因果（榴弹）</b>或<b>扭曲逻辑（地雷）</b>。",
 		actions: [
 			{
@@ -905,7 +906,7 @@ const systems = [
 		license_level: 3,
 		type: "AI",
 		sp: 3,
-		tags: [{ id: "tg_unique" }, { id: "tg_ai" }, { id: "tg_limited", val: 1 }],
+		tags: [{ id: "tg_unique" }, { id: "tg_ai" }, { id: "tg_limited", val: 1 }, { id: "tg_gs_slide" }],
 		effect: "你的机甲获得 <b>AI</b> 属性以及<b>迪纳扎德博弈</b>动作。",
 		actions: [
 			{
@@ -961,7 +962,7 @@ const mods = [
 		allowed_sizes: ["Main", "Heavy"],
 		allowed_types: ["Melee"],
 		added_tags: [{ id: "tg_thrown", val: 5 }],
-		tags: [{ id: "tg_mod" }, { id: "tg_unique" }],
+		tags: [{ id: "tg_mod" }, { id: "tg_gs_slide" }, { id: "tg_unique" }],
 		effect: "选择一把<b>主或重型近战</b>武器，使其获得<b>投掷 5</b> 标签及以下效果——<b>命中时：</b>花费一个<b>快速动作</b>，你可以沿尽可能直接的路径<b>滑移</b>至与目标邻接的位置。",
 		description: "这条腰带犹如一台发电机，依靠压电驱动充能，将机甲每一次动作产生的废能悉数蓄存。不断旋转，不断旋转，将一股又一股能量层层压缩，直至轰然释放，化作疾风骤雨般的动势与巨力。它把机甲的整具躯体化作投射物、化作兵器，循着手中兵刃的轨迹疾驰而去，世间再无一物能阻挡你的步伐。",
 	},

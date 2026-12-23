@@ -1,0 +1,29 @@
+[
+  {
+    "type": "Condition",
+    "name": "Staggered",
+    "exclusive": "Mech",
+    "terse": "Staggered Characters cannot take Free Actions (including Protocols and Overcharge actions) or Reactions.",
+    "effects": "<div>Staggered Characters cannot take Free Actions (including Protocols and Overcharge actions) or Reactions.</div>",
+    "icon_url": "",
+    "id": "DeadRings_statuses_staggered"
+  },
+  {
+    "effects": "<div>Hostile characters can choose to consume a character’s Vulnerable condition when they hit an attack against them in exchange for 1d6 bonus damage.</div>",
+    "name": "Vulnerable",
+    "type": "Condition",
+    "exclusive": "Mech",
+    "terse": "Hostile characters can choose to consume a character’s Vulnerable condition when they hit an attack against them in exchange for 1d6 bonus damage.",
+    "icon_url": "",
+    "id": "DeadRings_statuses_vulnerable"
+  },
+  {
+    "name": "Stripped",
+    "type": "Condition",
+    "exclusive": "Mech",
+    "terse": "A Stripped character cannot benefit from Armor.",
+    "effects": "<div>A Stripped character cannot benefit from Armor.</div>",
+    "icon_url": "",
+    "id": "DeadRings_statuses_stripped"
+  }
+]

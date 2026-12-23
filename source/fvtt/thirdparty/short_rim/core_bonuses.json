@@ -1,0 +1,56 @@
+[
+    {
+        "id": "short-rim_cb_catalogue-scanner",
+        "name": "Catalogue Scanner",
+        "source": "FS",
+        "effect": "Once on each of your turns you may make a Scan tech action as a free action. If all enemies have been Scanned, you may Lock On as a free action instead.",
+        "description": "Befitting their primary role as an exploration and colonial supplier, Frontier Solutions produces and distributes excellent scanner packages."
+    },
+    {
+        "id": "short-rim_cb_scrambler-beacon",
+        "name": "Scrambler Beacon",
+        "source": "FS",
+        "effect": "When a character attacks you and consumes Lock On, they must roll the die gained twice and use the worse result (before considering any other sources of Accuracy). At the start of your turn, you automatically clear Lock On.",
+        "description": "A more recent development for dedicated combat chassis, the Frontier Solutions Scrambler Beacon disrupts and even entirely disables tracking and targeting systems—a noteworthy design from a manufacturer traditionally focused away from direct mech combat."
+    },
+	{
+        "id": "short-rim_cb_expedition-harness",
+        "name": "Expedition Harness",
+        "source": "FS",
+        "effect": "You gain +1 Repair Cap. At your discretion, characters of your choice can spend your Repairs instead of their own when they spend Repairs while resting.",
+        "description": "First developed in the field by pilots on Frontier Solutions Expeditionary Mechanized Chassis teams, the Expedition Harness is a set of integrated straps and hooks that enabled a pilot to carry not only their own spare equipment, but redundant parts for their entire squad.",
+        "bonuses": [{
+            "id": "repcap",
+            "val": 1
+        }],
+        "synergies": [{
+            "locations": ["rest"],
+            "detail": "At your discretion, characters of your choice can spend your Repairs instead of their own when they spend Repairs while resting."
+        }]
+    },
+    {
+        "id": "short-rim_cb_disposable-printer",
+        "name": "Disposable Printer",
+        "source": "FS",
+        "effect": "1/rest, you may spend 1 Repair to replace one or two weapons and/or systems on your mech that are not destroyed with any number of new ones. You must be licensed for the new weapons and systems and must have the appropriate weapon mounts and SP available.",
+        "description": "The lightweight, single-use disposable printer is a simple but effective modification for pilots seeking battlefield versatility, recycling old weapons and systems to immediately print new ones in the field.",
+        "synergies": [{
+            "locations": ["rest"],
+            "detail": "1/rest, you may spend 1 Repair to replace one or two weapons and/or systems on your mech that are not destroyed with any number of new ones. You must be licensed for the new weapons and systems and must have the appropriate weapon mounts and SP available."
+        }]
+    },
+    {
+        "id": "short-rim_cb_expedition-mentality-subsystems",
+        "name": "Expedition Mentality Subsystems",
+        "source": "FS",
+        "effect": "When you make a structure damage check or overheating check, you may make the check twice and choose either result.",
+        "description": "Expedition Mentality Subsystems are a set of background processes aimed to ensure the continued functioning of mechs and pilots on long field missions."
+    },
+    {
+        "id": "short-rim_cb_mackenzie-modifications",
+        "name": "Mackenzie Modifications",
+        "source": "FS",
+        "effect": "You ignore difficult terrain and have Immunity to damage and Heat from dangerous terrain. You gain +1 Accuracy on attacks against Biological characters.",
+        "description": "The Frontier Solutions Mackenzie Modifications are a comprehensive suite of enhanced systems and environmental shielding that enable a mech to confront dangerous wildlife and function in even the most hostile terrain."
+    }
+]

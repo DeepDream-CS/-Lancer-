@@ -1,0 +1,250 @@
+[
+  {
+    "id": "DeadRings_pilot_gear_scrapcaster_hardsuit",
+    "name": "Scrapcaster Hardsuit",
+    "type": "Armor",
+    "effect": "<div>As a Quick Action, you may destroy an adjacent object of Size 1 or smaller and gain GRIT + 2 Overshield.</div>",
+    "bonuses": [
+      {
+        "id": "pilot_hp",
+        "val": 3,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      },
+      {
+        "id": "pilot_armor",
+        "val": 1,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      },
+      {
+        "id": "pilot_evasion",
+        "val": 8,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      },
+      {
+        "id": "pilot_edef",
+        "val": 8,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      },
+      {
+        "id": "pilot_speed",
+        "val": 4,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      }
+    ]
+  },
+  {
+    "type": "Armor",
+    "id": "DeadRings_pilot_gear_shuttle_raider_hardsuit",
+    "name": "Shuttle Raider Hardsuit",
+    "bonuses": [
+      {
+        "id": "pilot_hp",
+        "val": 2,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      },
+      {
+        "id": "pilot_armor",
+        "val": 2,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      },
+      {
+        "id": "pilot_evasion",
+        "val": 6,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      },
+      {
+        "id": "pilot_edef",
+        "val": 6,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      },
+      {
+        "id": "pilot_speed",
+        "val": 4,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      }
+    ],
+    "effect": "<div>As a Full Action, you may move up to your Speed, ignoring obstructions and destroying any objects of Size 1 or smaller that you pass through.</div>"
+  },
+  {
+    "type": "Weapon",
+    "name": "Repeater Rifle",
+    "id": "67eb9a8f-6ab9-4211-b7fc-2aa6e8485a4a",
+    "effect": "<div>This weapon can be fired twice before it becomes unloaded. This weapon gains +1 Accuracy on attacks against targets further than Range 6.</div>",
+    "range": [
+      {
+        "type": "Range",
+        "val": 12
+      }
+    ],
+    "damage": [
+      {
+        "type": "Variable",
+        "val": 3
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_loading",
+        "name": "Loading",
+        "description": "This weapon must be reloaded after each use. Mechs can reload with Stabilize and some systems."
+      }
+    ]
+  },
+  {
+    "name": "Trenchsweeper",
+    "id": "22915b2e-a3af-4c98-a105-ad9fe6cc9dc3",
+    "type": "Weapon",
+    "range": [
+      {
+        "type": "Range",
+        "val": 5
+      },
+      {
+        "type": "Threat",
+        "val": 3
+      }
+    ],
+    "damage": [
+      {
+        "type": "Variable",
+        "val": 2
+      }
+    ],
+    "tags": [
+      {
+        "id": "tg_ap",
+        "name": "Armor-Piercing (AP)",
+        "description": "Damage dealt by this weapon ignores Armor."
+      }
+    ]
+  },
+  {
+    "id": "63880323-8f3f-4750-a348-658f16747530",
+    "name": "Shotblade",
+    "type": "Weapon",
+    "effect": "<div>This weapon can still be used to attack while unloaded.</div><div>On Hit: If this weapon is loaded, you may choose to unload it and deal +5 bonus damage.</div>",
+    "tags": [
+      {
+        "id": "tg_loading",
+        "name": "Loading",
+        "description": "This weapon must be reloaded after each use. Mechs can reload with Stabilize and some systems."
+      }
+    ],
+    "range": [
+      {
+        "type": "Threat",
+        "val": 1
+      }
+    ],
+    "damage": [
+      {
+        "type": "Variable",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "type": "Gear",
+    "name": "Scrapcrafter Tools",
+    "id": "80efe430-db61-41c0-b56c-df79712fd08b",
+    "description": "<div>A kit of tools, an inbuilt hardsuit rig, a portable machining setup, whatever it may be; scrapcrafter equipment of some kind or another is exceedingly useful in the Rings, due to the amount of junk metal, spare parts, and sheer rubble present around every turn. Scrapcrafter tools enable a person to melt down, reshape, or otherwise refit machinery and metals with relative ease, and are typically self-sustained with solar batteries or other renewable electricity sources. Even the worst of scrapcrafter kits are electrically powered, though the handcrank is certainly unpleasant to use.</div>"
+  },
+  {
+    "type": "Gear",
+    "name": "Short-Range Signal Booster",
+    "id": "f4d08d1e-4a6e-437d-b907-1016956cf98e",
+    "description": "<div>Normally there would be no need for a signal booster except at long distances, but within the Dead Rings, the dampening effect of the Kessler field means that signal boosters are all but required to transmit any kind of message further than a kilometer or two at best, or even a dozen meters at worst. These portable signal boosters are small enough to fit into a backpack or a cockpit without too much effort, but are still too hefty to be carried in one hand or attached to a hardsuit.</div>"
+  },
+  {
+    "name": "Booster Board",
+    "id": "8f088786-19b9-4528-a3f9-2032cf795c68",
+    "type": "Gear",
+    "description": "<div>These personal mag-lev boards are used by pilots to better maneuver in zero-g, increase velocity, and avoid dangerous environmental conditions. Often they will be found in use among explorers, wanderers, and mercenaries.</div>",
+    "effect": "<div>While riding the booster board, your Speed is increased by 1, you ignore Difficult Terrain, and can move normally in zero-g.</div>"
+  },
+  {
+    "type": "Gear",
+    "name": "Flashflare Lens",
+    "id": "ae4c7a76-d05c-4568-abfc-c949587150cd",
+    "description": "<div>A simple but effective tool even in zero-g or vacuum, Flashflare Lenses are instant burnout tools which superheat argon gas to create massive flares of blinding light.</div>",
+    "effect": "<div>Expend a charge for the following effect:</div><div>Flare Lens (Cone 3): Affected characters must pass a Systems save or become unable to draw line of sight beyond adjacent spaces until the end of their next turn.</div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 3
+      },
+      {
+        "id": "tg_full_action",
+        "name": "Full Action",
+        "description": "This system requires a full action to Activate."
+      }
+    ]
+  },
+  {
+    "name": "Emergency Shielding",
+    "type": "Gear",
+    "id": "edf90cad-b8df-47dd-995f-f28a2d4f581a",
+    "description": "<div>This last-resort dispersal shield is often built into a hardsuit or a disc-like object attached to the skin. When the bearer’s vitals spike or their body undergoes shock, the shield triggers, releasing the entire battery’s output to negate all impacts, then initiating triage protocols and administering medications to stabilize them.</div>",
+    "effect": "<div>When you would be reduced to 0HP, expend a charge to remain at 1HP.</div>",
+    "tags": [
+      {
+        "id": "tg_limited",
+        "name": "Limited {VAL}",
+        "description": "This weapon or system can only be used {VAL} times before it requires a Full Repair. Some Limited systems, like Grenades, describe these uses as “charges”. To use the system, the user expends a charge.",
+        "val": 1
+      }
+    ]
+  }
+]

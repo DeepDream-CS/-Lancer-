@@ -1,0 +1,77 @@
+[
+  {
+    "id": "NWW_core_bonuses_foil_cladding",
+    "name": "FOIL CLADDING",
+    "source": "SCRAPPER",
+    "effect": "<div>Your mech gains +1 repair capacity. Additionally, 1/scene, when you stabilize, you may choose both to cool your mech and mark a repair to repair your mech.</div>",
+    "description": "<div>The detritius litering the outskirts of society is largely useless to anybody less enterprising than yourself. You've modified your frame to accept parts new and old, parts that barely fit. You can keep going just a little longer because of it, stay in the fight, hang in that last little bit. Take the hits that matter.</div>",
+    "mounted_effect": "",
+    "bonuses": [
+      {
+        "id": "repcap",
+        "val": 1,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      }
+    ]
+  },
+  {
+    "id": "NWW_core_bonuses_junk_rounds",
+    "name": "Junk Rounds",
+    "source": "SCRAPPER",
+    "effect": "<div>1/round, when you deal damage to a character, they mark 2 Rust. Whenever a character with Rust ends their turn, they take AP Kinetic damage equal to their marked Rust. An affected character may take the Stabilize action to clear all Rust</div>",
+    "description": "<div>A collection of handmade munitions, these rounds are loaded with chemicals designed to eat holes in metal through rapid oxidation. Dubiously legal, these rounds cannot be bought from any major manufacturer.</div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "NWW_core_bonuses_rustproof",
+    "name": "Rustproof",
+    "source": "SCRAPPER",
+    "effect": "<div>When you stabilize, you may gain Overshield 5 instead of repairing HP or clearing heat. Additionally, you ignore the negative effects of dangerous terrain, as well as environmental effects (except those caused by gravity or culture) and automatically succeed checks to clear Burn.</div>",
+    "description": "<div>A combination of oxidation-resistant metals and acidproof plastics, your mech is lovingly outfitted with some bulky modifications that allow it to go longer and stronger than any factory-standard mech. These modifications are often overlooked by major manufacturers due to their aesthetic paucity, despite their easily-sourced and cost-effective nature.</div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "NWW_core_bonuses_broken_smartfire_targeting_suite",
+    "name": "BROKEN SMARTFIRE TARGETING SUITE",
+    "source": "SCRAPPER",
+    "effect": "<div>Choose one mount. 1/round, weapons attached to this mount ignore effects that would cause their attacks to automatically miss (such as Invisible). Additionally, weapons on this mount gain the Smart tag.</div>",
+    "description": "<div>A faulty targeting computer developed by a defunct company, this suite no longer has 100% uptime. Inventive pilots can easily source these units and  anticipate their malfunctions, allowing for variable targeting modes to be manually, if unintuitively, selected.</div>",
+    "mounted_effect": ""
+  },
+  {
+    "id": "NWW_core_bonuses_external_rigging",
+    "name": "EXTERNAL RIGGING",
+    "source": "SCRAPPER",
+    "effect": "<div>You gain +2 SP. 1/mission, when you take structure damage, you may choose to take system trauma to avoid rolling on the structure damage table. If you do, you may choose whether to destroy weapons or a system.</div>",
+    "description": "<div>Though far from best practices, pilots have sometimes been able to mount additional systems through some hacky techniques that involve some tricky side loading as well as external mounting of systems. Though this leaves the gear exposed, outside of the strongest armor of the frame, this technique is important for pilots looking to get the maximum bang for their buck.</div>",
+    "mounted_effect": "",
+    "bonuses": [
+      {
+        "id": "sp",
+        "val": 2,
+        "damage_types": [],
+        "range_types": [],
+        "weapon_types": [],
+        "weapon_sizes": [],
+        "overwrite": false,
+        "replace": false
+      }
+    ]
+  },
+  {
+    "id": "NWW_core_bonuses_ballistics-oriented_design",
+    "name": "Ballistics-Oriented Design",
+    "source": "SCRAPPER",
+    "effect": "<div>Gain the following Integrated Mount.</div>",
+    "description": "<div>Rather than a normal load-bearing skeleton for your mech, the frame is built around a spinal cannon, which typically juts into the cockpit. This cannon is typically pre-loaded with a few shots, as the integrated nature of the launcher makes it difficult to reload without dismembering the frame.</div>",
+    "mounted_effect": "",
+    "integrated": [
+      "NWW_weapons_junk_launcher"
+    ]
+  }
+]

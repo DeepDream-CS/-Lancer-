@@ -1,0 +1,1318 @@
+[
+    {
+       "id":"fgto_stetind_integrated",
+       "name":"Hands of Steel",
+       "mount":"Main",
+       "type":"Melee",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"1d6"
+          }
+       ],
+       "range":[
+          {
+             "type":"Threat",
+             "val":1
+          }
+       ],
+       "effect":"Once per round, you may attack with this weapon as a Reaction to making a successful Ram or Improvised Attack attempt.",
+       "on_hit":"Select one of the following:<ul><li>The attack counts as having Knockback 2.</li><li>The target must make an Agility Save or be knocked Prone. If the target is already Prone they must save or be Immobilized until the end of their next turn.</li></ul>"
+    },
+    {
+       "id":"fgto_sine-Driver_slug_shotgun",
+       "name":"Line-Driver Slug Shotgun",
+       "source":"IPS-N",
+       "license":"CALAIS",
+       "license_level":1,
+       "mount":"Main",
+       "type":"CQB",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"1d3+2"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":3
+          },
+          {
+             "type":"Threat",
+             "val":3
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_inaccurate"
+          },
+          {
+             "id":"tg_reliable",
+             "val":1
+          },
+          {
+             "id": "tg_ap"
+          }
+       ],
+       "description":"Little more than a rechambered Deck-Sweeper with a rifled barrel, the Line-Driver is better suited for disabling and mobility-killing hardsuits and mech-scale targets via precision high-impact fire.",
+       "on_crit":"Draw a Line 3 originating from your target but in the same direction of your attack. All hostile charcaters within this line take this weapon’s reliable damage."
+    },
+    {
+       "id":"fgto_hecatoncheires_smg",
+       "name":"Hecatoncheires SMG",
+       "source":"IPS-N",
+       "license":"CALAIS",
+       "license_level":3,
+       "mount":"Auxiliary",
+       "type":"CQB",
+       "effect":"Modifications attached to this weapon cost -1 SP down to a minimum of 0. At the beginning of the scene choose a weapon profile to use. You may swap between profiles anytime you would reload a weapon (e.g., stabilising, end of the scene, etc.).",
+       "profiles":[
+          {
+             "name":"Recoil Dampening",
+             "damage":[
+                {
+                   "type":"Kinetic",
+                   "val":"1d3+1"
+                }
+             ],
+             "range":[
+                {
+                   "type":"Range",
+                   "val":8
+                },
+                {
+                   "type":"Threat",
+                   "val":3
+                }
+             ],
+             "tags":[
+                {
+                   "id":"tg_reliable",
+                   "val":1
+                }
+             ]
+          },
+          {
+             "name":"RPM Optimization",
+             "damage":[
+                {
+                   "type":"Explosive",
+                   "val":"1d3+1"
+                }
+             ],
+             "range":[
+                {
+                   "type":"Range",
+                   "val":5
+                },
+                {
+                   "type":"Threat",
+                   "val":3
+                }
+             ],
+             "tags":[
+                {
+                   "id":"tg_overkill"
+                },
+                {
+                   "id":"tg_knockback",
+                   "val":2
+                }
+             ]
+          },
+          {
+             "name":"Cold Core Tap",
+             "damage":[
+                {
+                   "type":"Energy",
+                   "val":"1d3"
+                },
+                {
+                   "type":"Burn",
+                   "val":"2"
+                }
+             ],
+             "range":[
+                {
+                   "type":"Range",
+                   "val":5
+                },
+                {
+                   "type":"Threat",
+                   "val":3
+                }
+             ],
+             "tags":[
+                {
+                   "id":"tg_heat_self",
+                   "val":2
+                }
+             ]
+          }
+       ],
+       "tags": [
+          {
+             "id": "tg_unique"
+          }
+       ],
+       "description":"The release of mechanized chasses unofficially designed for piracy like Waffenfabrik Zalewski’s Jade Clipper and C&H’s Kallarani have resulted in IPS-N’s more conventional CQB armaments becoming too rigid to respond to the sheer diversity of pirate threats. Their answer to this problem - the Hecatoncheires SMG - is a lightweight sub-caliber weapon sporting a variety of hot-swappable barrel options granting pilots tactical flexibility in close quarters engagements."
+    },
+    {
+       "id":"fgto_sphaerospermum_nexi",
+       "name":"Sphaerospermum Nexi",
+       "source":"HA",
+       "license":"MENDEL",
+       "license_level":1,
+       "mount":"Main",
+       "type":"Nexus",
+       "damage":[
+          {
+             "type":"Explosive",
+             "val":"1d3+1"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":10
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_heat_self",
+             "val":"1/2/3"
+          },
+          {
+             "id":"tg_smart"
+          }
+       ],
+       "description": "Very early on the Think Tank discovered that there was an upper limit to their genetically engineered Sphaerospermum’s capability to absorb radiation. Anything that exceeded this would result in explosive cell death. The Think Tank being what it is immediately saw the potential of this as a weapon.",
+       "on_attack":"You may choose to take either 0, 1, 2, or 3 Heat. For every 1 point of Heat taken in this way the Sphaerospermum Nexi deals 1 point of Bonus Energy Damage. When you choose to take 3 Heat in this fashion this weapon gains Accurate."
+    },
+    {
+       "id":"fgto_thermite_launcher",
+       "name":"Thermite Launcher",
+       "source":"HA",
+       "license":"MENDEL",
+       "license_level":2,
+       "mount":"Heavy",
+       "type":"Cannon",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"1d6"
+          },
+          {
+             "type":"Burn",
+             "val":"4"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":10
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_loading"
+          },
+          {
+             "id":"tg_heat_self",
+             "val":2
+          }
+       ],
+       "description":"Existing first as legacy weaponry for the Ghengis Mrk2, the Thermite Launcher was packaged alongside the Mendel’s licensing to supplement its potent area denial capabilities.",
+       "on_attack":"After any attack with this weapon fully resolves, you can place a size 1 piece of Dangerous Terrain dealing Energy Damage in a space within Burst 1 of your target. This piece of dangerous terrain follows the regular rules for Dangerous Terrain but dissipates at the beginning of your next turn."
+    },
+    {
+       "id":"fgto_tide_nexus",
+       "name":"Tide Nexus",
+       "source":"HA",
+       "license":"MENDEL",
+       "license_level":3,
+       "mount":"Superheavy",
+       "type":"Nexus",
+       "damage":[
+          {
+             "type":"Explosive",
+             "val":"2d6"
+          }
+       ],
+       "range":[
+          {
+             "type":"Burst",
+             "val":2
+          },
+          {
+             "type":"Cone",
+             "val":5
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_smart"
+          },
+          {
+             "id":"tg_accurate"
+          }
+       ],
+       "effect":"This weapon’s range may be treated as either Burst 2 or Cone 5, chosen whenever you make an attack with it. Furthermore, this weapon ignores ranged penalties from engagement.",
+       "description":"The Tide nexus functions along similar lines as the Iskander’s Broad Sweep Seeder. Although its area of effect is more constrained relative to the Seeder, the Tide nexus makes up for it by completely saturating an area with Spaherosperum Nexi. When undetonated Nexi are recalled they have a chance to inflict secondary hits on targets foolish enough to remain in its kill zone.",
+       "on_attack":"This weapon’s AOE lingers until the beginning of your next turn. Hostile characters that end their turn within this area are caught in the swarm of nexi flowing back to your frame and take 1d6 Energy damage."
+    },
+    {
+       "id":"fgto_munchkin-pattern_simulated_weapon",
+       "name":"Munchkin-Pattern Simulated Weapon",
+       "source":"HORUS",
+       "license":"DUNGEONMASTER",
+       "license_level":2,
+       "mount":"Main",
+       "type":"Cannon",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"1d6"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":15
+          }
+       ],
+       "description":"“Do your paperwork. Crunch the numbers hard enough, and you can justify anything.”",
+       "on_crit":"You may take the Scan Quick Tech action as a Free Action against your target after the attack fully resolves."
+    },
+    {
+       "id":"PPMC_ripjaw_tomahawk",
+       "name":"Ripjaw Tomahawk",
+       "source":"PPMC",
+       "license":"OSEBERG",
+       "license_level":1,
+       "mount":"Auxiliary",
+       "type":"Melee",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"1d3"
+          }
+       ],
+       "range":[
+          {
+             "type":"Threat",
+             "val":1
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_thrown",
+             "val":8
+          },
+          {
+             "id": "tg_reliable", "val": 1
+          }
+       ],
+       "description":"A hallmark of Oseberg frames, the Ripjaw is crafted using High-Speed crucible forged steel and a weighted lead head to help stabilise its flight when thrown. Although less reliable than small scale GMS edged weapons in melee, the Ripjaw excelles when used as a projectile.",
+       "effect":"When thrown, this weapon gains the Accurate tag."
+    },
+    {
+       "id":"PPMC_redline_carbine",
+       "name":"Redline Carbine",
+       "source":"PPMC",
+       "license":"OSEBERG",
+       "license_level":1,
+       "mount":"Main",
+       "type":"Rifle",
+       "damage":[
+          {
+             "type":"Explosive",
+             "val":"1d6+1"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":8
+          }
+       ],
+       "sp":1,
+       "description":"Custom designed by Hoptanti R&D to be lightweight and mobile without sacrificing stopping power, the Redline Carbine is the epitome of ranged hit-and-run combat. Despite having only recently come on the galactic market, the Redline has already attracted attention from both Ungrateful cells in the Dawnline Shore and Union Officials alike.",
+       "effect":"Use of this weapon cannot trigger reactions."
+    },
+    {
+       "id":"PPMC_cold_core_coffin",
+       "name":"Cold Core Coffin",
+       "source":"PPMC",
+       "license":"OSEBERG",
+       "license_level":2,
+       "mount":"Heavy",
+       "type":"Melee",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"2d6"
+          }
+       ],
+       "range":[
+          {
+             "type":"Threat",
+             "val":2
+          }
+       ],
+       "tags": [
+         {
+             "id": "tg_inaccurate"
+         },
+         {
+             "id": "tg_ap"
+         }
+       ],
+       "description":"Little more than a mechanized-chassis scale coffin attached to chain the CCC confused buyers at first. They wondered what utility such an unwieldy weapon could offer in an era of railguns and tachyon-lances. But what the CCC offered was not shock and awe but survivability. Its bulk, while enough to pulp most hardsuits hit by it, doubles as a shield sturdy enough to turn all but the most lethal of blows.",
+       "effect":"1/ round and during a turn in which you've used this weapon you may, as a Free Action, place a Size 1 piece of indestructible Hard Cover in a free adjacent space. While adjacent to you, this piece of cover moves with you during voluntary or involuntary movement, impeding you should it move into a space that cannot accommodate it. This Hard Cover expires at the beginning of your next turn.",
+       "deployables":[
+          {
+             "name":"Cold Core Cover",
+             "type":"Deployable",
+             "activation":"Free",
+             "size":1,
+             "detail":"This piece of cover is indestructible and moves with you, obstructing your movement if it would be moved into a space that cannot accomodate it. Cold Core Cover expires at the begining of your turn"
+          }
+       ]
+    },
+    {
+       "id":"PPMC_stapes_smg",
+       "name":"Stapes Sub Machine Gun",
+       "source":"PPMC",
+       "license":"KURGAN",
+       "license_level":1,
+       "mount":"Auxiliary",
+       "type":"Rifle",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"1d3"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":8
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_loading"
+          }
+       ],
+       "description":"The first of the three pieces of weaponry named after the Ossicles licensed alongside the Kurgan, the Stapes SMG is a compact sub-caliber machine gun sporting a variable firing rate letting pilots put more rounds down range at the cost of exceeding the capabilities of auto-loading subroutines.",
+       "effect":"This weapon does not need to be reloaded when fired normally.",
+       "on_hit":"You may make a secondary attack against the same or a different target as a Free Action with this weapon. This attack unloads the weapon and may not benefit from Bonus Damage."
+    },
+    {
+       "id":"PPMC_malleus_maul",
+       "name":"Malleus",
+       "source":"PPMC",
+       "license":"KURGAN",
+       "license_level":2,
+       "mount":"Main",
+       "type":"Melee",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"1d6+1"
+          }
+       ],
+       "range":[
+          {
+             "type":"Threat",
+             "val":2
+          }
+       ],
+       "description":"The second of the Pallbearer's ossicle weapon line, the Malleus takes inspiration from its naming. A specialised head on the haft of the maul helps to deliver percussive force strong enough to ring heads even when sheltered by a mechanised chassis of order 3.",
+       "on_crit":"Your target Is Impaired until the end of their next turn."
+    },
+    {
+       "id":"PPMC_mk5_incus_cannon",
+       "name":"Incus MK5 Cannon",
+       "source":"PPMC",
+       "license":"KURGAN",
+       "license_level":3,
+       "mount":"Superheavy",
+       "type":"Cannon",
+       "damage":[
+          {
+             "type":"Explosive",
+             "val":"2d6+3"
+          }
+       ],
+       "range":[
+          {
+             "type":"Cone",
+             "val":3
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_knockback",
+             "val":4
+          },
+          {
+             "id":"tg_ap"
+          }
+       ],
+       "description":"The final member in the Pallbearer's ossicle weaponry line, the Incus is designed to deliver a violent explosion of low-frequency sound waves. Although its \"payload\" is only effective at close range due to how sound propagates, it is enough to send even the most grounded of Frames flying.",
+       "on_hit":"If your target collides with a piece of terrain or deployable as a result of the MK5's Knockback the obstruction takes 10 AP Kinetic. If this is enough to destroy it, your target passes through unhindered but takes an additional 1d3 Kinetic for every object it passes through."
+    },
+    {
+       "id":"PPMC_revolution_piledriver",
+       "name":"Revolution Piledriver",
+       "source":"PPMC",
+       "license":"OSSUARY",
+       "license_level":1,
+       "mount":"Main",
+       "type":"Melee",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"1d3+2"
+          }
+       ],
+       "range":[
+          {
+             "type":"Threat",
+             "val":1
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_ap"
+          },
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "description":"Most conventional melee weapons in 5016u operate relatively independently of a frame's reactor. A rare exception to this rule, the Revolution Piledriver, and the servos it uses to function are powered by a stipend from a frame's cold core. This results in the weapon being relatively lackluster until some of a frame's power output is re-routed for its purposes.",
+       "on_attack":"During your standard move or a Boost but prior to an attack roll with this weapon, you may sacrifice any remaining movement to add 1 point of bonus damage to the attack per 1 space of movement sacrificed should your attack hit. This bonus damage cannot exceed +3 damage."
+    },
+    {
+       "id":"PPMC_duality_gauss_shotgun",
+       "name":"Duality Gauss Shotgun",
+       "source":"PPMC",
+       "license":"OSSUARY",
+       "license_level":3,
+       "mount":"Heavy",
+       "type":"CQB",
+       "profiles":[
+          {
+             "name":"Full Bore Slug",
+             "range":[
+                {
+                   "type":"Range",
+                   "val":5
+                },
+                {
+                   "type":"Threat",
+                   "val":3
+                }
+             ],
+             "damage":[
+                {
+                   "type":"Kinetic",
+                   "val":"1d6+3"
+                }
+             ],
+             "tags":[
+                {
+                   "id":"tg_ap"
+                }
+             ]
+          },
+          {
+             "name":"Shrapnel Packet",
+             "range":[
+                {
+                   "type":"Cone",
+                   "val":3
+                }
+             ],
+             "damage":[
+                {
+                   "type":"Kinetic",
+                   "val":"2d6"
+                }
+             ],
+             "tags":[
+                {
+                   "id":"tg_inaccurate"
+                },
+                {
+                   "id":"tg_knockback",
+                   "val":1
+                }
+             ]
+          }
+       ],
+       "description":"Another instance of the \"waste nothing\" philosophy espoused by the Conrubo peoples, the Duality is typically loaded with bits of scrap or shrapnel instead of shot or shell. These improvised munitions are converted into a feasible missile by being fused into a slug or a shrapnel packet by the electromagnetic coils that also serve as the Duality's main form of projectile propulsion.",
+       "effect":"At the beginning of the scene select which of the Duality's two profiles to use. You may swap between these two profiles as a Quick Action.",
+       "actions":[
+          {
+             "name":"Swap profiles",
+             "activation":"Quick",
+             "detail":"Swap between the Full Bore Slug and Shrapnel Packet weapon profiles."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_shademakers",
+       "name":"Shademaker Missiles",
+       "source":"PPMC",
+       "license":"DAKHMA",
+       "license_level":1,
+       "mount":"Auxiliary",
+       "type":"Launcher",
+       "damage":[
+          {
+             "type":"Explosive",
+             "val":"1d3+1"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":10
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_loading"
+          },
+          {
+             "id":"tg_reliable",
+             "val":1
+          }
+       ],
+       "description":"\"Who wants to fight in the shade anyway?\"",
+       "on_attack":"Mark the area targeted by this weapon or a space adjacent to it. If your target is larger than Size 1, mark one of the spaces they occupy or a space adjacent to them. Until the beginning of your next turn, the first character who ends their turn or moves into or above the space marked by this weapon takes 1d3+1 Explosive Damage. A single space can be marked more than once by Shademaker missiles; multiple marks stack."
+    },
+    {
+       "id": "PPMC_vulture_rockets",
+       "name": "Vulture Rockets",
+       "source": "PPMC",
+       "license": "DAKHMA",
+       "license_level": 3,
+       "mount": "Heavy",
+       "type": "Launcher",
+       "damage": [
+         {
+             "type": "Explosive",
+             "val": "1d6+3"
+         }
+       ],
+       "range": [
+         {
+             "type": "Range",
+             "val": 12
+         }
+       ],
+       "description": "Normally only afforded to veteran pilots who have survived the Gauntlet of Piloting a Dakhma, the Pallbearer’s Vulture Rockets have been released as a part of the core licensing of the Dakhma. Typically sported by the flight commander of a squad of Dakhma pilots, the Vulture Rockets are custom built to soften entrenched fighters leaving room for junior wings to drop and finish the job.",
+       "on_attack": "For every space higher you are relative to your target, negate a single point of your target’s armor."
+    },
+    {
+       "id":"PPMC_dive_pike",
+       "name":"Dive Pike",
+       "source":"PPMC",
+       "license":"DAKHMA",
+       "license_level":2,
+       "mount":"Heavy",
+       "type":"Melee",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"1d6+2"
+          }
+       ],
+       "range":[
+          {
+             "type":"Threat",
+             "val":2
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_ap"
+          }
+       ],
+       "description":"The hallmark weapon of the Dakhma frame, the Dive pike is a specialized polearm designed to both bear and drive the weight of a mechanized chassis into a target. Union historians speculate that prior to the Dahkma's re-release by the Pallbearers, the Dive pike was likely used as a cane to compensate for the Waxwing's lower half during conventional movement.",
+       "effect":"You may target hostile Characters in your line of sight with the Dive Pike while above them or above a space adjacent to them. If you do, you may fall directly onto your target, landing in a free space adjacent to them.",
+       "on_hit":"Add the total fall damage taken by yourself this turn before reductions to this weapon's damage roll."
+    },
+    {
+       "id":"PPMC_helix_ballista",
+       "name":"Helix Ballista",
+       "source":"PPMC",
+       "license":"THOLOS",
+       "license_level":2,
+       "mount":"Main",
+       "type":"Launcher",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"1d6+3"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":15
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_reliable",
+             "val":3
+          },
+          {
+             "id":"tg_loading"
+          }
+       ],
+       "description":"A weapon built on an ancient idea and augmented to lethal purpose, the Helix Ballista relies not on the size of the stake it fires but the violent rotation imparted by its rifling to impale targets. Despite its potential as a main battle cannon, the Gauss Ballista is often held as a reserve by Minleath pilots as an \"Ace in the hole\"."
+    },
+    {
+       "id":"PPMC_black_bow_dmr",
+       "name":"Black Bow DMR",
+       "source":"PPMC",
+       "license":"GRAVE HOPPER",
+       "license_level":2,
+       "mount":"Main",
+       "type":"Rifle",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"2d3"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":15
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_accurate"
+          }
+       ],
+       "sp":1,
+       "description":"\"I aim for the knee, always.\"",
+       "on_hit":"If you roll doubles on this weapon's damage dice, your target is Slowed until the end of their next turn."
+    },
+    {
+       "id": "fgto_cauterizer",
+       "name": "Cauterizer",
+       "source": "PPMC",
+       "license": "PYRE",
+       "license_level": 1,
+       "mount": "Auxiliary",
+       "type": "CQB",
+       "damage": [
+         {
+             "type": "Burn",
+             "val": 2
+         }
+       ],
+       "range": [
+         {
+             "type":"Line",
+             "val": 5
+         }
+       ],
+       "tags": [
+          {
+             "id": "tg_loading"
+          }
+       ],
+       "description": "The Cauterizer is the product of official patenting and standardisation of common aftermarket modifications of GMS’s Thermal Pistol. High-output charge packs enable it to function as a miniaturised plasma thrower, though the process of reloading these temperamental weapons comes at great risk to the frame and the weapon itself.",
+       "effect": "1/round this weapon may be loaded as a Free Action by taking 1 burn. If you are immune to burn when taking this free action you take 1 AP Energy damage instead."
+    },
+    {
+       "id": "fgto_fulmination_axe",
+       "name": "Fulmination Axe",
+       "source": "PPMC",
+       "license": "PYRE",
+       "license_level": 2,
+       "mount": "Main",
+       "type": "Melee",
+       "damage": [
+         {
+             "type": "Energy",
+             "val": "1d6+2"
+         }
+       ],
+       "range": [
+         {
+             "type": "Threat",
+             "val": 1
+         }
+       ],
+       "sp": 1,
+       "tags": [
+          {
+            "id": "tg_thrown", "val": 5
+          }
+       ],
+       "effect": "When retrieving the Fulmination Axe you may take 1 AP Energy Damage to retrieve it irrespective of the distance between you and it. When retrieved in this way the Fulmination Axe flies back to you in a straight line passing through objects, characters, and obstructions. Hostile characters within the path of this flight take 1 AP Energy Damage.",
+       "description": "The Fulmination Axe is an upscaled and charged version of the Pallbearer’s Ripjaw that incorporates an integrated plasma engine to allow for “self-retrieval.” This retrieval is not a gentle process; with the axe returning to its master in a fashion true to its namesake."
+    },
+    {
+       "id": "fgto_nexus_flail",
+       "name": "Nexus Flail",
+       "source": "PPMC",
+       "license": "PYRE",
+       "license_level": 3,
+       "mount": "Main",
+       "type": "Melee/Nexus",
+       "profiles": [
+         {
+             "name": "Focused Flail (melee)",
+             "damage": [
+               {
+                   "type": "Kinetic",
+                   "val": "1d3"
+               },
+               {
+                   "type": "Burn",
+                   "val": 3
+               }
+             ],
+             "range": [
+               {
+                   "type": "Threat",
+                   "val": 1
+               }
+             ]
+      },
+      {
+         "name": "Diffuse Lashes (Nexus)",
+         "effect": "This weapon profile ignores ranged penalties from Engagement.",
+         "damage": [
+            {
+                "type": "Kinetic",
+                "val": "1d3"
+            },
+            {
+                "type": "Burn",
+                "val": 1
+            }
+         ],
+         "range": [
+            {
+               "type": "Cone",
+               "val": 3
+            }
+         ]
+      }],
+      "tags": [
+         {"id": "tg_unique"}
+      ],
+      "effect": "This weapon can be freely used with either profile. Modifications and talents which only affect ranged or melee weapons only function when used with the appropriate profile.",
+      "description": "The Nexus flail is an unconventional application of Nexi technology. Rather than being mounted to harpoints, a quartet of nexus blisters are used as the “heads” of the nexus flail with their lethal progeny acting first as an all consuming wreath, and second as a seemingly fluid “chain” that connects the blisters to a half. This innovation gives pilots tactical flexibility in this weapon’s application allowing for both dispersal and concentration of lethal force."
+    },
+    {
+       "id":"azai_clio_integrated",
+       "name":"Bespoke Blade",
+       "mount":"Main",
+       "type":"Melee",
+       "damage":[
+          {
+             "type":"Kinetic",
+             "val":"2d3"
+          }
+       ],
+       "range":[
+          {
+             "type":"Threat",
+             "val":2
+          }
+       ],
+       "effect":"When you reprint your Mech, select a number of your Talent trees equal to your Grit. Once per round, when you attack with this weapon, it counts as any relevant weapon types and sizes for the sake of those Talents."
+    },
+    {
+       "id":"cherybomb_capsule_deployer",
+       "name":"\"CHERRYBOMB\" Capsule Deployer",
+       "source":"AZAI",
+       "license":"CLIO",
+       "license_level":1,
+       "mount":"Auxiliary",
+       "type":"Launcher",
+       "damage":[
+          {
+             "type":"Burn",
+             "val":1
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":3
+          },
+          {
+             "type":"Cone",
+             "val":3
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_limited",
+             "val":6
+          },
+          {
+             "id":"tg_heat_self",
+             "val":1
+          },
+          {
+             "id":"tg_inaccurate"
+          }
+       ],
+       "description":"One of the lower-end pyrotechnics systems in the AZAI catalog, the CHERRYBOMB is substantially more dangerous than its contemporaries due to its heavy use of magnesium and white phosphorus filler."
+    },
+    {
+       "id":"verve_nexus",
+       "name":"VERVE Nexus",
+       "source":"AZAI",
+       "license":"CLIO",
+       "license_level":2,
+       "mount":"Main",
+       "type":"Nexus",
+       "damage":[
+          {
+             "type":"Energy",
+             "val":"1d3+2"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":8
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_accurate"
+          },
+          {
+             "id":"tg_smart"
+          }
+       ],
+       "on_crit":"The target becomes Entranced until the end of their next turn. If the target is already Entranced, they take 2 Heat instead.",
+       "description":"The Violent Emotional Release through Vibratory Energetics project was the first generation of semi-functional mood effector technology, though its tendency for inducing what was euphemistically termed “cerebral thermal stress” limited its adoption as an entertainment system."
+    },
+    {
+       "id":"azai_taikoblarer_alphorn",
+       "name":"Taikoblarer \"ALPHORN\"",
+       "source":"AZAI",
+       "license":"CLIO",
+       "license_level":3,
+       "mount":"Heavy",
+       "type":"Rifle",
+       "damage":[
+          {
+             "type":"Energy",
+             "val":"2d6+4"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":10
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_loading"
+          }
+       ],
+       "effect":"When this weapon is unloaded, it may be used as a Heavy Melee with a Threat of 2, dealing 2d6 + 1 Kinetic damage.",
+       "description":"One of the earliest in the Taiko series of phononic plasma weapons, the ALPHORN is characterized by its brass-lined plasma amplification chambers, and the need for a complicated set of external control valves and “metamaterial reed” regulator."
+    },
+    {
+       "id":"azai_drops_of_jupiter",
+       "name":"Drops of Jupiter",
+       "source":"AZAI",
+       "license":"ERATO",
+       "license_level":1,
+       "mount":"Main",
+       "type":"Launcher",
+       "damage":[
+          {
+             "type":"Energy",
+             "val":"1d3+2"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":10
+          },
+          {
+             "type":"Blast",
+             "val":1
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_arcing"
+          }
+       ],
+       "description":"Clearly a weaponized version of AZAI's much-beloved pyrotechnic systems, this weapon energizes phononic plasma to the point that it sparkles like burning magnesium.",
+       "on_crit":"Target becomes Entranced until the end of their next turn."
+    },
+    {
+       "id":"azai_love_gun",
+       "name":"Love Gun",
+       "source":"AZAI",
+       "license":"ERATO",
+       "license_level":2,
+       "mount":"Auxiliary",
+       "type":"Rifle",
+       "damage":[
+          {
+             "type":"Explosive",
+             "val":"1"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":10
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_smart"
+          }
+       ],
+       "sp":1,
+       "description":"This conventional solid-projectile weapon is entirely out of AZAI's military wheelhouse, but its semi-guided incendiary rounds are unquestionably effective.",
+       "effect":"If your target is Entranced or Impaired, this weapon also deals 2 Burn damage."
+    },
+    {
+       "id": "azai_clearcutter_laser_platform",
+       "name": "Clearcutter Laser “PLATFORM”",
+       "source": "AZAI",
+       "license": "CALLIOPE",
+       "license_level": 1,
+       "mount": "Main",
+       "type": "Cannon",
+       "damage": [
+          {
+             "type": "Explosive",
+             "val": "1d3+1"
+          }
+       ],
+       "range": [
+          {
+             "type": "Range",
+             "val": 10
+          },
+          {
+             "type": "Blast",
+             "val": 1
+          }
+       ],
+       "description": "“Listen, pal, I don't care if it's a ‘protected nature reserve’ or your mee-maw's grave. In three hours fifteen thousand screamin' fans are gonna be here and they need somewhere to stand.”",
+       "effect": "This weapon deals triple damage to terrain.",
+       "on_attack": "Soft cover, marked spaces, Mines, and ongoing effects within the AOE of this weapon are removed after this attack resolves."
+    },
+    {
+       "id": "azai_heavy_subwoofer_sunblotter",
+       "name": "Heavy Subwoofer “SUNBLOTTER”",
+       "source": "AZAI",
+       "license": "CALLIOPE",
+       "license_level": 2,
+       "mount": "Heavy",
+       "type": "Launcher",
+       "damage": [
+          {
+             "type": "Energy",
+             "val": "2d6"
+          }
+       ],
+       "range": [
+          {
+             "type": "Range",
+             "val": 10
+          }
+       ],
+       "tags": [
+          {
+            "id": "tg_ap"
+          }
+       ],
+       "sp": 1,
+       "description": "The SUNBLOTTER represents the largest phononic plasma sound system AZAI mounts on their mass-production chassis, though the company has done little to dispel persistent rumours about a device supposedly named “SUNKILLER”.",
+       "effect": "When attacking a character benefiting from Hard Cover from a piece of terrain or a deployable you may choose to destroy the Hard Cover prior to your attack roll. When you do so, your attack deals half damage on hit."
+    },
+    {
+       "id":"azai_taikobooster_aria",
+       "name":"Taikobooster “ARIA”",
+       "source":"AZAI",
+       "license":"CALLIOPE",
+       "license_level":3,
+       "mount":"Superheavy",
+       "type":"Cannon",
+       "damage":[
+          {
+             "type":"Energy",
+             "val":"3d6"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":12
+          },
+          {
+             "type":"Blast",
+             "val":1
+          }
+       ],
+       "tags":[
+          {
+             "id":"fgto_rhythm_tag"
+          },
+          {
+             "id":"tg_loading"
+          }
+       ],
+       "sp":1,
+       "description":"Project ARIA was an attempt to scale infrastructure-grade phononic energized plasma systems to a level a single reasonably-sized frame would be able to support. Though the final product is reasonably stable, the concussive shockwaves produced by its activation and firing are not.",
+       "effect":"When the Beat Die is odd this weapon may be reloaded as a Free Action. This weapon may not be fired during any turn in which it has been reloaded."
+    },
+    {
+       "id":"azai_unrania_integrated",
+       "name":"Taikobanger Electrolaser Harp",
+       "mount":"Heavy",
+       "type":"CQB",
+       "damage":[
+          {
+             "type":"Energy",
+             "val":1
+          }
+       ],
+       "range":[
+          {
+             "type":"Line",
+             "val":6
+          }
+       ],
+       "effect":"Each time you attack with this weapon, you resolve 3 separate non-overlapping lines.<br></br>When the <strong>Beat Die is 3 or 4</strong>, this weapon does 2 Energy + 1 Burn.<br>When the <strong>Beat Die is 5 or 6</strong>, this weapon has 1 Heat (Self) and does 2 Energy + 2 Burn.<br></br>This weapon does not hit allies in its area of effect. Instead, they count as being in Soft Cover until the end of their next turn."
+    },
+    {
+       "id":"azai_idol_glow_baton",
+       "name":"\"IDOL\" Glow Baton",
+       "source":"AZAI",
+       "license":"URANIA",
+       "license_level":1,
+       "mount":"Auxiliary",
+       "type":"Melee",
+       "damage":[
+          {
+             "type":"Energy",
+             "val":"1d3"
+          }
+       ],
+       "range":[
+          {
+             "type":"Threat",
+             "val":1
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_thrown",
+             "val":8
+          },
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "effect":"When Thrown, after resolving damage, this weapon emits a Blast 1 area centered on the target’s space until it is retrieved. Characters who end their turn within this area must pass an Engineering Save or they can only draw line of sight to adjacent spaces or your Mech until the end of their next turn. You may always choose not to retrieve this weapon after throwing it.",
+       "description":"AZAI manufactures a gigantic range of chemical and electrical glowsticks for civilian and military-industrial use. The IDOL is their most powerful and restricted, equal parts emergency flare and less-lethal dazzler weapon."
+    },
+    {
+       "id":"azai_taikoblaster",
+       "name":"Taikoblaster",
+       "source":"AZAI",
+       "license":"TERPSICHORE",
+       "license_level":1,
+       "mount":"Main",
+       "type":"CQB",
+       "damage":[
+          {
+             "type":"Energy",
+             "val":"1d6"
+          }
+       ],
+       "range":[
+          {
+             "type":"Line",
+             "val":5
+          }
+       ],
+       "tags":[
+          {
+             "id": "tg_unique"
+          }
+       ],
+       "effect":"Allied characters caught in the area do not take damage or this weapon's On-Hit effects, but instead may clear 2 Heat. This effect may only trigger once per target per round.",
+       "description":"The Taiko series of phononic energized plasma weapons use a coherent cloud of vibrating plasma to both catastrophically erode targets, and provide crisp, clear sound, even in a vacuum.",
+       "on_hit":"The target must succeed on a Systems save or become Entranced until the end of their next turn."
+    },
+    {
+       "id":"azai_pep_nexus",
+       "name":"PEP Nexus",
+       "source":"AZAI",
+       "license":"TERPSICHORE",
+       "license_level":2,
+       "mount":"Auxiliary",
+       "type":"Nexus",
+       "damage":[
+          {
+             "type":"Energy",
+             "val":"2"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":6
+          }
+       ],
+       "description":"Apsara Zaibatsu made a small fortune off the patents for phononic energized plasma speaker technology, and a line of compact camera/surround-sound/antipersonnel weapon drones.",
+       "on_hit":"The target must pass a Systems Save or it reduces its Save Target by 1+ your Grit until the end of its next turn. This effect may only trigger once per target per round."
+    },
+    {
+       "id":"azai_taikobeamer_lament",
+       "name":"Taikobeamer “LAMENT”",
+       "source":"AZAI",
+       "license":"MELPOMENE",
+       "license_level":2,
+       "mount":"Auxiliary",
+       "type":"Launcher",
+       "damage":[
+          {
+             "type":"Energy",
+             "val":"1"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":8
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_knockback",
+             "val":2
+          }
+       ],
+       "description":"The Taikobeamer series of weapons are available in both infantry and mech-scale versions, and are tuned for high-powered phononic concussions."
+    },
+    {
+       "id": "azai_taikoboxer_banjo",
+       "name": "Taikoboxer “BANJO”",
+       "source": "AZAI",
+       "license": "THALIA",
+       "license_level": 1,
+       "mount": "Auxiliary",
+       "type": "Cannon",
+       "damage": [
+          {
+             "type": "Explosive",
+             "val": "1d3+1"
+          }
+       ],
+       "range":[
+          {
+             "type": "Range",
+             "val": 5
+          },
+          {
+             "type": "Threat",
+              "val": 2
+          }
+       ],
+       "tags": [
+         {
+             "id": "tg_unique"
+         }
+       ],
+       "description": "The first-generation BANJO weapons system was intended to be closer to compact, self-contained sonic/pyrotechnics units. When it was realized that pilots were using them as showy holdout weapons, the decision was made to just roll with it.",
+       "effect": "1/round, you may take 2 Heat to attack with this weapon as part of an Improvised Attack. It takes no penalties from Engagement when doing so. When you attack with this weapon using Overwatch or as part of an Improvised Attack, it gains its listed on hit effect",
+       "on_hit": "Your target must pass a Systems save or become Entranced until the end of their next turn. This on hit effect only takes effect when this weapon is used as apart of an Overwatch or an Improvised attack."
+    },
+    {
+       "id": "azai_taikobiter_plasma_oscillator",
+       "name": "Taikobiter Plasma Oscillator",
+       "source": "AZAI",
+       "license": "THALIA",
+       "license_level": 3,
+       "mount": "Main",
+       "type": "Cannon",
+       "damage": [
+          {
+             "type": "Explosive",
+             "val": "1d3+1"
+          }
+       ],
+       "range": [
+         { 
+             "type": "Range",
+             "val": 8
+         },
+         {
+             "type": "Threat",
+             "val": 2
+         }
+       ],
+       "tags": [
+         {
+             "id": "fgto_rhythm_tag"
+         }
+       ],
+       "sp": 1,
+       "description": "“I accept the position of Sheriff, and the responsibilities it brings. Now it’s time to lay down the Law.”",
+       "effect": "This weapon decreases its Range by an amount equal to the Beat Die, and gains the same amount of bonus Explosive damage. When the Beat Die is 3 or higher, this weapon also gains 2 Heat (Self).",
+       "on_hit": "1/round, you may Bolster as a free action after this attack has resolved."
+    },
+    {
+       "id":"cb_entourage_nexus",
+       "name":"Entourage Nexus",
+       "mount":"Main",
+       "type":"Nexus",
+       "damage":[
+          {
+             "type":"Energy",
+             "val":"1d3"
+          }
+       ],
+       "range":[
+          {
+             "type":"Range",
+             "val":8
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_accurate"
+          }
+       ],
+       "on_hit":"The target must pass a Systems save or become Entranced until the end of their next turn. If you hit a target which is already Entranced, they must pass a Systems save or become Stunned until the end of their next round. A target may only be Stunned by this weapon once per scene."
+    }
+]

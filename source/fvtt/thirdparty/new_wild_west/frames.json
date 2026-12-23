@@ -1,0 +1,936 @@
+[
+  {
+    "id": "NWW_frames_cloud",
+    "license_id": "NWW_frames_cloud",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Cloud",
+    "mechtype": [
+      "Striker"
+    ],
+    "description": "<div>Sometimes a pilot has their head in the clouds so much that they get a wild, unique, never-before-heard-of idea. Everyone else is standing on the shoulders of giants, but these pilots? They all seem to come to conclusions of their own. For some reason, these ideas always seem to hinge on the same thing: recoil-powered flight. These unique frames are all one-of-a-kind, all developed by a crazed inventive pilot in the dead of night, and all of them think they're the first to have come up with the idea of using a heavy cannon and a light body to propel themselves backwards and upwards. It's just one of those ideas that never stops popping up, and one of those ideas that never becomes even remotely workable in practice. Nevertheless, they persist.</div>",
+    "mounts": [
+      "Flex",
+      "Main/Aux"
+    ],
+    "stats": {
+      "size": 0.5,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 6,
+      "evasion": 11,
+      "edef": 6,
+      "heatcap": 6,
+      "repcap": 4,
+      "sensor_range": 5,
+      "tech_attack": -1,
+      "save": 10,
+      "speed": 4,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "JUMPSEATS",
+        "use": "Round",
+        "description": "<div><span>1/round, when the Cloud lands from flying or falling, an adjacent character must make an Agility Save or be knocked Prone</span></div>"
+      },
+      {
+        "name": "TOP BRASS",
+        "use": "Round",
+        "description": "<div><span>1/round, the Cloud's ranged attacks gain +1d6 bonus damage against targets it is engaged with.</span></div>"
+      },
+      {
+        "name": "DEADHEADING",
+        "description": "<div><span>The Cloud cannot be knocked Prone by other characters.</span></div>"
+      }
+    ],
+    "core_system": {
+      "name": "KICK TIRES",
+      "active_name": "LIGHT FIRES",
+      "active_effect": "<p><span>For the rest of the scene, when JUMPSEAT is activated, all characters in Burst 2 must make an Agility save or be knocked Prone, rather than just one.</span></p>",
+      "activation": "Free",
+      "description": "<p>\"He said it couldn't be done, that you can't cross the beams. 'Ain't no way to fly from a gun' he said, 'the propellants don't work, you'd experience such high G-forces that you'd need to be in a Nelson to live through it, much less stay conscious.' Well guess what I found? Those Albatross fuckers think they're so high and mighty, so untouchable, but they got nothin' on diasporan grit or our livers. Get one blind drunk enough and he'll help you take some of that k-couch sofa bullshit into your mech for some hand-brewed ethanol. I can't imagine what he had to tell his superiors oh my god I hope they fired him. All the same, I owe him. He told me I couldn't do it, and then he gave me the keys to the kingdom of heaven all the same.\"</p>",
+      "deactivation": "None",
+      "use": "Encounter",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [
+        "NWW_weapons_george's_gun"
+      ],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://images-ext-2.discordapp.net/external/3Zj9JGWNyJKEXJ1B1ErQRQzD0X3fES_KVG4SWUSR5FI/https/dpokimagehosting.s3.amazonaws.com/NewWildWest/cloud_colors.png?width=624&height=676",
+    "y_pos": 40
+  },
+  {
+    "id": "NWW_frames_details",
+    "license_id": "NWW_frames_details",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Details",
+    "mechtype": [
+      "Artillery"
+    ],
+    "variant": "",
+    "description": "<div>A walking gun, a behemoth, moved by recoil alone. The Details is a barely kept-together pile of junk and ammo, animated by little more than derision for the opposition. Doubtless, such ballistics-oriented construction comes at a high cost, but the Details pays its weight in silver when death is on the line.</div><div>Most similar to the IPS-N Drake and its forebears, the Details is not a licensed frame in the traditional sense. Most often, it is simply made by altering the printcode for a similar frame, and then manually assembled by chop shops. The frame is not nearly so bulky as the others, losing their blast plating and team-oriented capabilities to instead just “keep hitting that button,” as some pilots say.</div><div>This fortress can keep going when nobody else can, forging onwards using the barest materials and most paltry supplies. Sure, it seems simple to just not stop moving, to shoot the biggest guns one can find at all hours of the day. But, my dear, the devil is in the Details.</div>",
+    "mounts": [
+      "Main",
+      "Main",
+      "Superheavy"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 8,
+      "evasion": 8,
+      "edef": 8,
+      "heatcap": 6,
+      "repcap": 4,
+      "sensor_range": 5,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 3,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "Devil's Own Luck",
+        "description": "<div>When the Details is repaired from mech destruction, it returns to 2 Structure and Stress instead of one.</div>"
+      },
+      {
+        "name": "Raise Hell",
+        "use": "Encounter",
+        "description": "<div>At the start of each combat, gain a 1d6 Indulgence die starting at 1. Each time you barrage with a Superheavy weapon, tick it up by one, after the attack resolves. At the end of the scene, lose the Indulgence die. You gain the following effects, through the value of the Indulgence die:</div><ol><li><div><em>Envy: </em>Your superheavy weapons gain Knockback 1</div></li><li><div><em>Wrath: </em>Your superheavy weapons gain the Overkill tag.</div></li><li><div><em>Despair: </em>Your superheavy weapons’ gain +3 Range</div></li><li><div><em>Lust: </em>Your superheavy weapons gain the Arcing tag.</div></li><li><div><em>Pride: </em>Your superheavy weapon damage cannot be reduced in any way</div></li><li><div><em>Greed: </em>Your superheavy weapons cannot miss.</div></li></ol>",
+        "counters": [
+          {
+            "id": "NWW_Counter_Indulgence",
+            "name": "Indulgences",
+            "min": 1,
+            "max": 6,
+            "default_value": 1
+          }
+        ]
+      },
+      {
+        "name": "The Devil You Know",
+        "description": "<div>The Details has a Superheavy Mount. This mount can only hold Superheavy weapons, and they still require bracing. They cannot hold Heavy Weapons, those are too small for the mount.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "Devil's Advocate",
+      "active_name": "Gluttony",
+      "active_effect": "<p>When the Indulgence die is at 4 or above, you may Barrage as a quick action then reset the die to 1. This core power is <strong>Efficient</strong> and refunds 1 CP at the end of any combat in which it was used.</p>",
+      "activation": "Quick",
+      "description": "<p><em>The core of the Details, its raison d'etre, is the Błyskawica-Paixhans Cannon. Though no two Details’s are exactly alike, they all catch lightning in the same bottle; a large, centrally mounted cannon which fires shells loaded with whatever the pilot can scrounge up before battle. Through clever engineering, the Details is able to convert energy from the recoil of this cannon back into the next shot, building recursively as the cannon is successively fired.</em></p>",
+      "deactivation": "None",
+      "use": "Turn",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [
+        "NWW_weapons_błyskawica-paixhans"
+      ],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://dpokimagehosting.s3.amazonaws.com/NewWildWest/magdalena_color1.png",
+    "y_pos": 17
+  },
+  {
+    "id": "NWW_frames_dime",
+    "license_id": "NWW_frames_dime",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Dime",
+    "mechtype": [
+      "Controller",
+      "Support"
+    ],
+    "description": "<div>A dime a dozen, this pattern group of frames are made to be jacks-of-all-trades. While they are not nearly as common as the Everest or the Sherman in the galaxy writ large, the \"Dime\" is nevertheless the most popular pattern on many diaspora planets. Able to run and gun while frying the computers of enemy frames, the Dime is the pinnacle of scrapyard engineering, though without particular aim. The freelance nature of the design is a blessing and a curse, as the Dime often under-performs other Scrapper and professionally-designed frames in many aspects. However, the Dime comes in second place across the board, and therefore is one of the top performing patterns in general, even though it outshines no other frames on their own terms.</div><div>The one metric that allows the Dime to surpass the competition is its ability to be sustained with even the most bare skeleton of the mech being available. Even in a worst-case scenario, the Dime can be reconstructed from field-sourced repairs and a lightweight backup drive of its operating system. As long as they have the time and willpower to rebuild, there is essentially no circumstance where a Dime pilot is totally out of luck.</div>",
+    "mounts": [
+      "Flex"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 8,
+      "evasion": 8,
+      "edef": 10,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 10,
+      "tech_attack": 1,
+      "save": 11,
+      "speed": 4,
+      "sp": 8
+    },
+    "traits": [
+      {
+        "name": "WASTE NOT",
+        "description": "<div>The Dime can always be repaired from destroyed for 2 Repairs, regardless of how it was destroyed or if you no longer have access to the wreck.</div>"
+      },
+      {
+        "name": "WANT NOT",
+        "description": "<div><span>The Dime’s </span><strong><span>limited </span></strong><span>weapons and systems gain </span><strong><span>+1 charge</span></strong><span>.</span></div>",
+        "bonuses": [
+          {
+            "id": "limited_bonus",
+            "val": 1,
+            "damage_types": [],
+            "range_types": [],
+            "weapon_types": [],
+            "weapon_sizes": [],
+            "overwrite": false,
+            "replace": false
+          }
+        ]
+      }
+    ],
+    "core_system": {
+      "name": "PENNY SAVED",
+      "active_name": "KNOCK IT BACK",
+      "active_effect": "<p>Each ally in sensors may take swig of your concoction. On their next turn they gain the following benefits:</p><p>- They may take an additional Quick Action.</p><p>- They gain +1 Speed and their movement does not provide reactions.</p>",
+      "activation": "Quick",
+      "description": "<p>Dime pilots are typically miserly and frugal when refueling their reactors, and find that their machines are able to run at near-peak capacity on the lowest grade reactants available. However, by saving their money by buying less-than-ideal fuel, these pilots can afford to purchase limited quantities of the highest-grade reactants on the market, pushing their frames past normal safe operating capacity through bespoke admixtures of special fuels. While these would be available to any pilot who knows their stuff, the Dime is uniquely built to capitalize on fuel alchemy, and finds itself reaping dividends.</p>",
+      "deactivation": "None",
+      "use": "Encounter",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "PENNY EARNED",
+      "passive_effect": "<p><span>During each </span><strong><span>Full Repair</span></strong><span>, you scrimp and save; gain a </span><strong><span>Fuel Tank </span></strong><span>of </span><strong><span>20 Fuel</span></strong><span>, which you can track with a </span><strong><span>d20 </span></strong><span>starting at </span><strong><span>20</span></strong><span>. As a Protocol, you may spend up to 5 </span><strong><span>Fuel, </span></strong><span>gaining all benefits through the amount spent.</span></p><p><strong><span>1+</span></strong><span> The Dime gains </span><strong><span>Overshield 2</span></strong><span>.</span></p><p><strong><span>2+</span></strong><span> This turn, extend your </span><strong><span>Sensors </span></strong><span>to </span><strong><span>15</span></strong><span>.</span></p><p><strong><span>4+</span></strong><span> This turn, you have </span><strong><span>+1 Speed</span></strong><span> and your movement does not provoke reactions.</span></p><p><strong><span>5:</span></strong><span> Take an </span><strong><span>additional Quick Action</span></strong><span> this turn.</span></p><p><br><span>Once during each rest, you scrounge and find field munitions. You may mark </span><strong><span>1 Repair</span></strong><span> to regain </span><strong><span>5 Fuel</span></strong></p>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [
+        {
+          "id": "NWW_Counter_Gas",
+          "name": "Gas Tank",
+          "min": 0,
+          "max": 20,
+          "default_value": 20
+        }
+      ],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://dpokimagehosting.s3.amazonaws.com/NewWildWest/dime_colors1.png",
+    "y_pos": 30
+  },
+  {
+    "id": "NWW_frames_flies",
+    "license_id": "NWW_frames_flies",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Flies",
+    "mechtype": [
+      "Striker",
+      "Controller"
+    ],
+    "description": "<div>Appearing as little more than a gibbet with a pilot’s headset, complete with two antiquated sensors resembling some arthropod’s compound eyes - it’s difficult to imagine that the Flies, was at one point, considered the future of what most mechs would likely be. With its origins beginning in the early ThirdCom era, the Flies was concocted as a way to mass produce an army of small sized capable drone controllers, without sacrificing durability or subjecting the pilots to any sort of terrain imposition. The stumbling block arose when it was revealed that while the core body of the Flies was cost effective to get on the assembly line, various drones which formed its combat prime <em>outer-self </em>were a financial black hole. Each of the constituent drones, of which there were a substantial number, themselves contained an even greater number of not only its “larval” stage dronelettes, but an absurdly complex array of novel weapon systems, and hot-off-the press R&amp;D breakthroughs. It was too much for too little, at exactly the wrong time, for the worst price. The new flesh was old news, and the project was scrapped, tossed in a heap with the rest. Decades would pass before the schematics for this “what could have been” would be disinterred from a nameless landfill out past the&nbsp; Long Rim. By the time it had been rediscovered, the galaxy was a completely new ballgame, what was novel and cost prohibitive in past ages could now be cooked up by amateurs with ample time and low resources. The machine that would have been the terror of its age had gotten its second wind: ready to pick the star's bones clean. Old is new again, where the body rots there it’ll be, like flies to shit.</div>",
+    "mounts": [
+      "Flex",
+      "Main"
+    ],
+    "stats": {
+      "size": 0.5,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 6,
+      "evasion": 10,
+      "edef": 8,
+      "heatcap": 5,
+      "repcap": 2,
+      "sensor_range": 8,
+      "tech_attack": -2,
+      "save": 11,
+      "speed": 4,
+      "sp": 7
+    },
+    "traits": [
+      {
+        "name": "PERFECT STORM",
+        "description": "<div>While still counting as size 1/2 for all other purposes (height, engagement, grapples, etc.) the Flies has a size 3 token and can draw range and threat from any tile occupied by its token. The Flies can move through objects and end its turn with its footprint overlapping with objects and allied characters so long as at least one space of its token is unoccupied.</div>"
+      },
+      {
+        "name": "SKIN OF YOUR TEETH",
+        "use": "Encounter",
+        "description": "<div><span>Once per </span><strong><span>scene</span></strong><span>, when the Flies would take </span><strong><span>structure </span></strong><span>damage, it instead returns to </span><strong><span>1HP</span></strong><span> and ignores the damage.</span></div>"
+      },
+      {
+        "name": "NAIL ON THE HEAD",
+        "use": "Round",
+        "description": "<div><span>1/round, when the Flies hit a character within </span><strong><span>Range 3</span></strong><span> of one of its </span><strong><span>drones </span></strong><span>with a melee attack, the attack deals +1d6 bonus damage.</span></div>"
+      }
+    ],
+    "core_system": {
+      "name": "CHIP OFF THE OL' BLOCK",
+      "active_name": "HOOK, LINE, AND SINKER",
+      "active_effect": "<p><span>Recall your Winch Drone if deployed, fully heal it, then redeploy it to a space within Sensors and line of sight. For the rest of the scene, your Winch Drone can now fire cables at hostile characters as well. When deployed or redeployed, hostile characters in range 3 of the Winch Drone become </span><strong><span>Entangled</span></strong><span>, and are unable to voluntarily move more than 3 spaces from the Winch Drone. This effect lasts until the character is no longer within range 3 of the Winch Drone by any means, or until they succeed on a Quick Action Hull Save.</span></p><p><br></p><p><span>When your Winch Drone is destroyed, you can take a Full Action to repair and then deploy the Winch Drone.</span></p>",
+      "activation": "Quick",
+      "description": "<p>\"Buzzing sound won’t stop in the headset, the rest of this thing handles like a dream, but if I have to keep up with this noise, I’m putting this baby right back on the shelf. Look, this thing nailed my quarry down like no problem, didn’t even slow down after who knows how many walls I made that mad dash through. No complaints here, but performance be damned that buzzing is getting on the very last of my nerves. Price you pay for the classics, I suppose”</p>",
+      "deactivation": "None",
+      "use": "Encounter",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [
+        {
+          "name": "Winch Drone",
+          "type": "Drone",
+          "detail": "<p>When you deploy or redeploy this drone as a Quick Action, it shoots cables onto nearby surfaces. Draw up to two Line 3 areas from the drone towards any obstructions, except hostile characters, Hostile characters cannot move through these Lines, and treat them as obstructions. All characters can still draw line of sight through the areas. The cables last until the Winch Drone is moved in any way, or until the drone is recalled or redeployed as a Quick Action. The Winch Drone is fully repaired on each Rest, even if it was destroyed, without spending repairs</p>",
+          "size": 1,
+          "activation": "Quick",
+          "deactivation": "None",
+          "recall": "Quick",
+          "redeploy": "Quick",
+          "instances": 1,
+          "cost": 1,
+          "armor": 2,
+          "hp": 10,
+          "evasion": 10,
+          "edef": 10,
+          "heatcap": "",
+          "repcap": "",
+          "sensor_range": "",
+          "tech_attack": "",
+          "save": "",
+          "speed": "",
+          "pilot": false,
+          "mech": false,
+          "actions": [],
+          "bonuses": [],
+          "synergies": [],
+          "counters": []
+        }
+      ],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": [
+        {
+          "id": "tg_drone"
+        }
+      ]
+    },
+    "image_url": "https://dpokimagehosting.s3.amazonaws.com/NewWildWest/flies_colors1.png",
+    "y_pos": 51
+  },
+  {
+    "id": "NWW_frames_poe",
+    "license_id": "NWW_frames_poe",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Poe",
+    "mechtype": [
+      "Artillery"
+    ],
+    "description": "<div><span>While exclusively developed and manufactured by SMARTFIRE, the POE is no longer in production. Due to years of minor modifications and non OEM parts, the frames count as SCRAPPER frames for all purposes.</span></div><div><span>Birds of a feather flock together, and clouds of drones are no exception. Modeled on rusted out Hydras, the Poe is made of a small number of highly-customizable parts, as well as a swarm of small but deadly hunting drones. The main cockpit drone can autonomously control all other networked drones directly. Though there seems to be no neural interface or direct communication with the pilot, these drones almost always find themselves doing exactly what the pilot intended, though not always in a desired manner. Most Poe pilots do not even have a direct view of the outside world, instead opting to rely on the swarm to guide them to safe havens.</span></div>",
+    "mounts": [
+      "Flex",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 7,
+      "evasion": 7,
+      "edef": 10,
+      "heatcap": 4,
+      "repcap": 4,
+      "sensor_range": 10,
+      "tech_attack": 1,
+      "save": 11,
+      "speed": 3,
+      "sp": 7
+    },
+    "traits": [
+      
+      {
+        "name": "PIT AND PENDULUM",
+        "use": "Round",
+        "description": "<div><span>When the Poe hits with a Nexus or weapon with the Smart tag, the target gains a Relay Mark. On attack with any ranged weapon, the Poe may consume a character’s Relay Mark to draw range and line of sight from them.</span></div>"
+      },
+      {
+        "name": "TELLTALE HEART",
+        "description": "<div><span>When the Poe consumes a character’s Lock On, the attack ignores Invisible and Hidden. Alternatively, it can consume their Relay Mark for the same effect.</span></div>"
+      }
+    ],
+    "core_system": {
+      "name": "TAMARLANE'S BANE",
+      "active_name": "IN THE SEPULCHRE",
+      "active_effect": "<p><span>All allied characters immediately gain a Relay Mark which is not consumed on use. For the rest of the scene, you may Pulse your Relay Marks as a Quick Action. When you do, draw one Line from each Relay Mark to another Relay Marked character in Range 10. Hostile characters in the lines gain a Relay Mark and must make a Systems save or take 1d6 Explosive.</span></p>",
+      "activation": "Protocol",
+      "description": "<p>\"A big enough group got a mind of its own, and my babies ain't no exception. I trust the crowd to bring me home safe, and they trust me to repair em good, and together we ain't found nothing we ain't able to take on. Together, we are all unstoppable.\"</p>",
+      "deactivation": "None",
+      "use": "Encounter",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [
+        "NWW_weapons_raven_nexus"
+      ],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://dpokimagehosting.s3.amazonaws.com/NewWildWest/flock_colors1.png",
+    "y_pos": 34
+  },
+  {
+    "id": "NWW_frames_midnight",
+    "license_id": "NWW_frames_midnight",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Midnight",
+    "mechtype": [
+      "Striker"
+    ],
+    "variant": "",
+    "description": "<div>The most popular frame in the galaxy behind the Everest, the Sherman Mk I comes with numerous safety features and an almost worryingly-high maximum temperature ceiling. Recently, though, some enterprising pilots have begun distributing so-called \"Midnight\" modifications; non-field-approved home grown changes to remove dozens of these safety features, resulting in the mech being little more than a meltdown waiting to happen. In return for this unapproachably dangerous walking bomb, pilots have found ways to shunt excess heat through the chassis-mounted Zone Focus Mark III SOLIDCORE laser cannon.</div><div>The hacks that allow this modification are not currently possible in the Sherman Mk II, as the latter frame has its safety mechanisms hard-coded into the very fabric of its being. While doubtlessly a more competently made machine, the Sherman Mk II is sometimes derided by die-hard Mk I pilots for being too locked down, too safe. Mk I pilots know they’re gambling their lives every time they sit on the cheap synthetic seats, why not make things interesting, at least? To that end they’ve done it all. Black market modified cooling rods, high density lenses for the SOLIDCORE, and questionable machinists removing the manual safeties without asking questions, any modification can be made for the right price.</div><div>While any pilot in their right mind would never think about stepping into a frame modified in this way, a few foolhardy Lancers have turned it into something truly exceptional, if terrifying. You wouldn't happen to be one of them, would you?</div>",
+    "mounts": [
+      "Aux/Aux",
+      "Flex",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 2,
+      "hp": 8,
+      "evasion": 7,
+      "edef": 6,
+      "heatcap": 8,
+      "repcap": 5,
+      "sensor_range": 10,
+      "tech_attack": 0,
+      "save": 10,
+      "speed": 3,
+      "sp": 5
+    },
+    "traits": [
+      {
+        "name": "All Bark",
+        "description": "<div>Whenever it would repair Stress, the Midnight can be repaired at a rate of 1 Repair per 1 Stress damage, instead of the normal value.</div>",
+        "bonuses": [
+          {
+            "id": "cheap_stress",
+            "val": "true",
+            "damage_types": [],
+            "range_types": [],
+            "weapon_types": [],
+            "weapon_sizes": [],
+            "overwrite": false,
+            "replace": false
+          }
+        ]
+      },
+      {
+        "name": "No Bite",
+        "description": "<div>When the Midnight takes Stress damage, it gains immunity to all “spillover” heat, and instead returns to 0.</div>"
+      },
+      {
+        "name": "Not Your First Rodeo",
+        "description": "<div>The Midnight has an old-style targeting suite. Before firing a weapon, the Midnight may give it an additional 2 Heat (Self) to make the weapon's attack rolls at +1 Accuracy.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "\"Hell Or High Water\"",
+      "active_name": "March to the Sea",
+      "active_effect": "<p></p>",
+      "activation": "Reaction",
+      "description": "<p>The ZF4 Solidcore is an improvement over the ZF3 in almost every conceivable way. With lower maximum range, no penetration power, and terrible heat dispersion, the ZF3 barely qualifies as a poor-man’s Solidcore. It's only saving grace is the modular nature of the Sherman Mk I. By choosing to remove certain kill switches for new, hand designed thermal control mechanisms, these heavily modified Sherman Mk I models can pull additional efficiency out of the ZF3 during emergency venting procedures.</p>",
+      "deactivation": "None",
+      "use": "Turn",
+      "active_actions": [
+        {
+          "name": "Reactive Firing",
+          "activation": "Reaction",
+          "detail": "<p>The ZF3 vents excess heat. All characters in a line 10 take 8 Burn and must make an Engineering save or become Shredded until the end of their next turn. This reaction is EFFICIENT and will refund 1 Core Pont at the end of any scene in which it is used.</p>",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "1/encounter",
+          "init": "",
+          "trigger": "<p>The Midnight takes Stress Damage.</p>"
+        }
+      ],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [
+        "NWW_weapons_zf3_solidcore"
+      ],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://dpokimagehosting.s3.amazonaws.com/NewWildWest/sherman_color1.png",
+    "y_pos": 12
+  },
+  {
+    "id": "NWW_frames_nickel",
+    "license_id": "NWW_frames_nickel",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Nickel",
+    "mechtype": [
+      "Striker"
+    ],
+    "description": "<div><span>\"They're always nickel and diming me at Smartfire, you know?\" Maya Chicyuia leaned back in her seat at the Bull Moose Outpost. Smelling of sweat, cheap beer, and black mold, the Outpost was the perfect place for Chicyuia to stand out. Her frame was parked conspicuously outside the front door, blocking parking spaces for a dozen electric airscooters. She spat some dip into a spittoon across the table, perfect shot, as always. \"I just needed some lower receivers for the frame, I build the rest of the gun myself, ya know? anyway, they were trying to charge me full price for the guns even after I pulled the receivers out of 'em. Like, you still got the rest of the gun, don't charge me for that shit, I don't want it! By my calculations, I was only using 30% of the gun so I should only be charged 30% of the price! Fuck, I'd be willing to pay for half the gun, but all of it? Fuck that, I am so happy they went out of business. Fuck 'em all.\"</span></div>",
+    "mounts": [
+      "Main/Aux",
+      "Main/Aux"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 10,
+      "evasion": 8,
+      "edef": 7,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 8,
+      "tech_attack": 0,
+      "save": 10,
+      "speed": 4,
+      "sp": 6
+    },
+    "traits": [
+      {
+        "name": "LOCKED AND LOADED",
+        "description": "<div><span>When the Nickel marks a repair to repair a destroyed weapon, it repairs all destroyed weapons instead.</span></div>",
+        "synergies": [
+          {
+            "locations": [
+              "repair"
+            ],
+            "detail": "<div><span>When the Nickel marks a repair to repair a destroyed weapon, it repairs all destroyed weapons instead.</span></div>",
+            "weapon_types": [],
+            "weapon_sizes": [],
+            "system_types": []
+          }
+        ]
+      },
+      {
+        "name": "QUICK DRAW",
+        "use": "Round",
+        "description": "<div></div>",
+        "actions": [
+          {
+            "name": "QUICK DRAW",
+            "activation": "Protocol",
+            "detail": "<div>As a protocol the Nickel can attack with any one mounted Auxiliary weapon.</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "Unlimited",
+            "init": "",
+            "trigger": ""
+          }
+        ],
+        "synergies": [
+          {
+            "locations": [
+              "weapon"
+            ],
+            "detail": "<div><span>As a protocol the Nickel can attack with any one mounted Auxiliary weapon.</span></div>",
+            "weapon_types": [],
+            "weapon_sizes": [
+              "Auxiliary"
+            ],
+            "system_types": []
+          }
+        ]
+      },
+      {
+        "name": "40 Paces",
+        "description": "<div><span>The Nickel can take its standard movement between firing weapons, even if they are on the same mount or as part of the same action</span></div>",
+        "synergies": [
+          {
+            "locations": [
+              "weapon"
+            ],
+            "detail": "<div><span>The Nickel is not prevented from moving between attacks in Skirmishes and Barrages.</span></div>",
+            "weapon_types": [],
+            "weapon_sizes": [],
+            "system_types": []
+          }
+        ]
+      }
+    ],
+    "core_system": {
+      "name": "SUNSET STAND OFF",
+      "active_name": "The Bell Tolls",
+      "active_effect": "<p><span>Gain the Shootout reaction for the rest of the scene.</span></p>",
+      "activation": "Protocol",
+      "description": "<p><em><span>Little more than a box full of guns, the Nickel is a walking army. Everything, inside and out, has been ripped out to create more space for guns. The frame is optimized not to repair itself, but to repair its armaments.</span></em></p>",
+      "deactivation": "None",
+      "use": "Encounter",
+      "active_actions": [
+        {
+          "name": "Shootout",
+          "activation": "Reaction",
+          "detail": "<p><span>Contest the attack roll with one of your mounted weapons. On a success, the triggering character's attack roll misses and you immediately Skirmish against them with the selected weapon, using the contest's result in place of the attack roll.</span></p>",
+          "cost": 0,
+          "pilot": false,
+          "damage": [],
+          "range": [],
+          "synergy_locations": [],
+          "tech_attack": false,
+          "frequency": "1/round",
+          "init": "",
+          "trigger": "<p><span>A weapon attack has been rolled against you, and damage has not been rolled.</span></p>"
+        }
+      ],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "HOT IRON",
+      "passive_effect": "<p><span>The Nickel’s mounted weapons gain bonuses based on their type. Each bonus may be applied 1/round.</span></p><p><strong><span>Cannon</span></strong><span>- </span><em><span>On Attack</span></em><span>: Arcing</span></p><p><strong><span>Launcher </span></strong><span>- </span><em><span>On Attack</span></em><span>: Smart</span></p><p><strong><span>Nexus </span></strong><span>- </span><em><span>On Attack</span></em><span>: Reliable 1 (or +1 Reliable)</span></p><p><strong><span>CQB </span></strong><span>- </span><em><span>On Hit</span></em><span>: Knockback 1</span></p><p><strong><span>Rifle</span></strong><span>-&nbsp; </span><em><span>On Crit</span></em><span>: the attack gains AP</span></p>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://dpokimagehosting.s3.amazonaws.com/NewWildWest/nickel_colors1.png",
+    "y_pos": 25
+  },
+  {
+    "id": "NWW_frames_onion",
+    "license_id": "NWW_frames_onion",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Onion",
+    "mechtype": [
+      "Support"
+    ],
+    "description": "<div>Being the diplomat’s frame of choice, the Onion is a genuine diamond in the rough - a frame whose focus is setting up truces and building bridges, a promising would be guarantor of peace in the otherwise (New) Wild West. And while battlefield truces rarely last, Onion pilots know how to milk it for all its worth, turning their short ceasefires into tactical advantages for the whole crew. Never out of place on a team full of high damage hot-shots, the Onions are often the bedrock of their crews and their pilots are often the true heart and soul behind the team, though rarely are they a captain or leader. So called for its rounded form, and the scent that wafts from the prominent cooling tower in its center, the Onion was first cooked up as a waste disposal unit, getting its start cleaning up many of the very same types of landfill and scrapyard in which endless future modes would be constructed. The energy gathered from the waste processing systems in the Onion would be observed to have a pacifying effect when fully converted into steam. The mechanics of this process are still under researched and broadly unknown; with the closest working hypothesis being that, having upcycled countless spare mech parts, the Onion had inadvertently spooled innumerable half functioning AIs into itself. The theory goes that it unintentionally produces a paracausal steam as a result, layering this over itself and its surroundings. This theory may hold some water, as the subsequent Onions, even if they have never formally converted even a micron of refuse into their steam, seem to produce the same&nbsp; stultifying effects regardless — perhaps suggesting that if even one Onion has been the locus of a paracausal event, this same event will eventually spread to all extant Onions, as well as Onions which have yet to be. Despite this haze surrounding the “how” of its function, no such doubts exist about the effectiveness of the Onion as a peacemaker at a time when it is needed more than ever. As lawlessness metastasizes in the fringes of the system, the Onion blooms. A petunia in the poison.</div>",
+    "mounts": [
+      "Flex"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 12,
+      "evasion": 6,
+      "edef": 10,
+      "heatcap": 5,
+      "repcap": 4,
+      "sensor_range": 15,
+      "tech_attack": 0,
+      "save": 11,
+      "speed": 3,
+      "sp": 10
+    },
+    "traits": [
+      {
+        "name": "FRIEND OF THE DEVIL",
+        "use": "Free",
+        "description": "<div>The Onion's Lock Ons and Scans are never considered hostile actions. Additionally, when it Scans a target, it may choose all three options instead of only one.</div>"
+      },
+      {
+        "name": "FRIEND OF MINE",
+        "use": "Round",
+        "description": "<div>1/round, when the Onion targets an allied mech character with a tech action, it may Supercharge their targeting. Until the end of their next turn, all their attacks are made at +1.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "Make Peace, Not War",
+      "active_name": "Breathing Room",
+      "active_effect": "<p><span>As a reaction, when a hostile character with no more than 1 Structure would be newly deployed, you can ask them to reconsider. That one NPC cannot be deployed until the next round. This ability is Efficient and will refund 1 Core Point at the end of any scene in which this ability was used.</span></p>",
+      "activation": "Reaction",
+      "description": "<p>\"C'mon man, we don't wanna fight you guys, we just want to split the loot in this factory. The Tinmen and the Steelbones both gotta eat, you know? Look, let's agree to disagree, lay down our arms, and each pretend we never saw each other. If your boss don't mind, I'll even swing by y'all's camp later with some extra rations. I hate printloaf as much as the next guy, but I hear Crunch makes a mean damp-lizard stew. Those things are so slimy, they remind me of the okra my mom made sometimes, we would always have these big pots of okra and wertshroom pilaf and it was just the best... Anyway, sorry I got a bit off base. I'm gonna grab a crate and head out, I hope you have better luck than I did here. See you tonight, big guy!\"</p>",
+      "deactivation": "None",
+      "use": "Turn",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Fast Friends",
+      "passive_effect": "<p><span>1/round, when the Onion </span><strong><span>scans </span></strong><span>a target, it may force the target to make a </span><strong><span>SYSTEMS </span></strong><span>save. On a failure, that character gains a </span><strong><span>d3 Friendship Die</span></strong><span>, starting at 1, which increments by one at the end of each of their turns. At the start of their turn, they gain below effects according to the die’s value. Each effect stacks with the ones preceding it.</span></p><p><strong><span>1-</span></strong><span> They take 2 Heat at the end of each of their turns.</span></p><p><strong><span>2-</span></strong><span> They cannot benefit from Accuracy on any attacks.</span></p><p><strong><span>3-</span></strong><span> They are Stunned until the start of their next turn, then lose the Friendship Die and end the effect. Each character can only be Stunned this way 1/scene.</span></p><p><br><span>Otherwise, the die and effects last until the Onion uses </span><strong><span>Fast Friends </span></strong><span>&nbsp;again, targets them with a hostile action, or they remove the effect with a Quick Action Systems Save. If any characters have reached a value of 3 you can choose one such character and may interact with them non-violently at the end of the scene. Whether or not you do so, you gain one piece of mission-sensitive information from the GM.</span></p>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [
+        {
+          "id": "NWW_Counter_Friendship",
+          "name": "Friendship Die",
+          "default_value": 0,
+          "min": 0,
+          "max": 3
+        }
+      ],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://dpokimagehosting.s3.amazonaws.com/NewWildWest/onion_colors_small.png",
+    "y_pos": 45
+  },
+  {
+    "id": "NWW_frames_spill",
+    "license_id": "NWW_frames_spill",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Spill",
+    "mechtype": [
+      "Defender"
+    ],
+    "description": "<div>“A slapdash on-site monstrosity, assembled typically for rush job teardowns and demolitions, the Spill took off in popularity where it shouldn’t have, and now is more common a sight among the soldier for hire class then your average underpaid construction crew. Cost wise, the Spill, on average is about one-twentieth the price to produce then even the cheapest IPS-N tin man. Whereas other frames, and even other so called “scrapper” builds, are recreated from shared, broadly standardized designs. The Spill? no two Spills are made the same. Built of whatever, whenever, the Spill only ever had one job it needed to do - level everything around it - doesn’t matter if it was put together from a trash heap before lunch, as long as it can knock down what needed knocked down the Spill was right as rain in the eyes of its pilots and its contractors. The problem now is that the Spill has spread, and the way it looks, a lot more is coming down. No use crying anyhow” - Radovan Trelle-Larkey, Age 55, Foreman of Thirty Years (Originally published in the Skarth Topside Tribune)</div>",
+    "mounts": [
+      "Main",
+      "Main",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 2,
+      "structure": 4,
+      "stress": 4,
+      "armor": 3,
+      "hp": 6,
+      "evasion": 6,
+      "edef": 8,
+      "heatcap": 4,
+      "repcap": 5,
+      "sensor_range": 5,
+      "tech_attack": -2,
+      "save": 10,
+      "speed": 5,
+      "sp": 5
+    },
+    "traits": [
+      {
+        "name": "Break a Leg",
+        "description": "<div>Adjacent hostile characters receive +2 difficulty on attacks against the Spill's allies&nbsp;</div>"
+      },
+      {
+        "name": "ROUGH AND TUMBLE",
+        "description": "<div>The Spill's Grapples have Threat 3 and the Spill can Overwatch with grapples. If it successfully initiates a Grapple against a non adjacent character, they are pulled adjacent to the Spill.</div>"
+      }
+    ],
+    "core_system": {
+      "name": "Best Of Both Worlds",
+      "active_name": "Speak of the Devil",
+      "active_effect": "<p>Until the end of your next turn, the Spill gains Resistance to all Damage, Heat, and Burn. All hostile characters in Line of Sight gain +3 Difficulty to attack rolls against its allies for the same duration.</p>",
+      "activation": "Protocol",
+      "description": "<p>“You’ll be a titan of this world, kid. A real unstoppable bull crashing against that fine, fine dishware. You’ll bring down blocks and flatten this whole thing into bits. Undeniable. But once you’re on that track you’re not getting off. Take it from me. Once you’re in there, you think you’re going to stop how many tons of heavy metals once that momentum kicks off? You won’t. You’ll be a shining star kid. Same way a star goes up and burns everything that was into dust. Brighter than all belief. That’ll be you in that dust, but that’ll be everyone else too. Take comfort in that, if you can, it’s not a bad way to be ”</p>",
+      "deactivation": "None",
+      "use": "Turn",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Glass Jaw",
+      "passive_effect": "<p>When an allied character in line of sight is attacked, draw a line directly between the attacker and the target. If the line overlaps the Spill, it may force the attack to target itself instead.</p>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "image_url": "https://dpokimagehosting.s3.amazonaws.com/NewWildWest/spill_colors1.png",
+    "y_pos": 23
+  },
+  {
+    "id": "NWW_frames_lorrain",
+    "license_id": "NWW_frames_lorrain",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Lorrain",
+    "mechtype": [
+      "Striker",
+      "Controller"
+    ],
+    "variant": "",
+    "description": "",
+    "mounts": [
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 1,
+      "hp": 8,
+      "evasion": 9,
+      "edef": 6,
+      "heatcap": 5,
+      "repcap": 3,
+      "sensor_range": 10,
+      "tech_attack": 0,
+      "save": 11,
+      "speed": 5,
+      "sp": 7
+    },
+    "traits": [
+      {
+        "name": "LONGSHOT",
+        "description": "<div><span>The Lorrain may treat all grenades as though they had Range 10.</span></div>"
+      },
+      {
+        "name": "KNUCKLEBALL",
+        "use": "Round",
+        "description": "<div><span>1/round, when a character fails a save forced by the Lorrain, they become Shredded until the end of their next turn.</span></div>"
+      },
+      {
+        "name": "DUST DEVIL",
+        "use": "Turn",
+        "description": "<div><span>The Lorrain has Soft Cover on its turn.</span></div>"
+      }
+    ],
+    "core_system": {
+      "name": "BLUEPRINT DEMOLITION",
+      "active_name": "HADES CHARGE",
+      "active_effect": "<p><span>Target a space in Range 10. All hostile characters within Burst 2 of the target space must make a Systems save or become Stunned until the end of their next turn and a Hull save or take 2d6 Burn (half on a success). Any characters occupying the target space automatically fail both saves.</span></p>",
+      "activation": "Quick",
+      "description": "",
+      "deactivation": "None",
+      "use": "Turn",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "Schematic Charge",
+      "passive_effect": "<div><span>(Limited 2)The Lorrain may expend a charge of this system to throw a Schematic Charge, choosing one of the following options. <div><span>- Concussion: (Grenade, Range 10) Your target must make an Agility save or take 1d6 Explosive and treat all characters as Invisible until the end of their next turn.</span></div><div><span>- Voltage: (Grenade, Range 10) Your target must make an Engineering save or take 4 Energy and become Immobilized until the end of their next turn.</span></div><div><span> This system regains all spent limited charges when the Lorrain rests.</span></div>",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [
+        "NWW_systems_schematic_charges"
+      ],
+      "special_equipment": [],
+      "tags": []
+    },
+    "specialty": false,
+    "image_url": "",
+    "y_pos": 0
+  },
+  {
+    "id": "NWW_frames_zola",
+    "license_id": "NWW_frames_zola",
+    "source": "SCRAPPER",
+    "license_level": 2,
+    "name": "Zola",
+    "mechtype": [],
+    "variant": "",
+    "description": "<div><span>You should be using the other one instead!</span></div>",
+    "mounts": [
+      "Flex",
+      "Heavy"
+    ],
+    "stats": {
+      "size": 1,
+      "structure": 4,
+      "stress": 4,
+      "armor": 0,
+      "hp": 10,
+      "evasion": 9,
+      "edef": 7,
+      "heatcap": 5,
+      "repcap": 3,
+      "sensor_range": 12,
+      "tech_attack": 0,
+      "save": 10,
+      "speed": 3,
+      "sp": 7
+    },
+    "traits": [
+      {
+        "name": "Cheap Shot",
+        "description": "<div><span>When a hostile character in line of sight’s Lock On is consumed, the Gambit may deal 1 AP Kinetic to the target.</span></div>"
+      },
+      {
+        "name": "Hail Mary",
+        "use": "Round",
+        "description": "<div><span>1/round, when the Gambit critically hits, it can apply Lock On to a hostile character within range 5 and line of sight of the target, regardless of sensors.</span></div>"
+      },
+      {
+        "name": "Marching Orders",
+        "use": "Encounter",
+        "description": "<div><span>The Gambit and its allies in sensors gain +1 accuracy on their first attack each scene.</span></div>"
+      }
+    ],
+    "core_system": {
+      "name": "One-Upmanship",
+      "active_name": "Kingmaker",
+      "active_effect": "<p><span>For the rest of the scene, 1/round, when you or an ally critically hits, you may cause the attack to additionally knock the target Prone and Shred them until the end of their next turn.</span></p>",
+      "activation": "Protocol",
+      "description": "",
+      "deactivation": "None",
+      "use": "Encounter",
+      "active_actions": [],
+      "active_bonuses": [],
+      "active_synergies": [],
+      "passive_name": "",
+      "passive_effect": "",
+      "passive_actions": [],
+      "passive_bonuses": [],
+      "passive_synergies": [],
+      "deployables": [],
+      "counters": [],
+      "integrated": [],
+      "special_equipment": [],
+      "tags": []
+    },
+    "specialty": false,
+    "image_url": "",
+    "y_pos": 0
+  }
+]

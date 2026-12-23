@@ -1,0 +1,7 @@
+[
+    {
+    "name": "Entranced",
+    "type": "Condition",
+    "effects": "A character that is Entranced does not benefit from its H.A.S.E Stats for the purposes of making Checks or Saves."
+    }
+]

@@ -153,6 +153,7 @@ module.exports = {
 				"Controller"
 			],
 			"mounts": [
+				"Main",
 				"Flex",
 				"Main"
 			],
@@ -296,7 +297,7 @@ module.exports = {
 				"tech_attack": 0,
 				"evasion": 9,
 				"sp": 8,
-				"speed": 3,
+				"speed": 5,
 				"heatcap": 5
 			},
 			"description": "星际杰作形形色色的技术员、工程师与跃迁空间物理学家从未主动招惹战火。他们同样不愿开战，绝大多数人甚至连靠近到能看见战场的距离都避之唯恐不及。“弗拉梅尔（Flamel）”最初正是为了把那些胆子更小的技术员哄到前线而诞生的：其传感器经过精密调校，能筛选万物网讯息并中继给附近盟友，而将其装在机甲骨架上，起初只是为了方便把中继点运到需要的位置。\n当这些中继节点开始遭到袭击时，一切都变了。骤然间，为这些原本的非战斗人员提供自卫手段成了当务之急。于是，强大的跃迁空间传感器套件被改装到“所罗门”骨架原有的屏障操纵架构上，化作一座安全得多的平台，护佑着坐在舱内更加紧张兮兮的技术员们。",
@@ -934,7 +935,7 @@ module.exports = {
 			],
 			"range": [
 				{
-					"type": "Range",
+					"type": "Line",
 					"val": 10
 				}
 			],
@@ -1100,10 +1101,10 @@ module.exports = {
 			"type": "Launcher",
 			"tags": [
 				{
-					"id": "tg_loading"
+					"id": "tg_smart"
 				},
 				{
-					"id": "tg_smart"
+					"id": "tg_seeking"
 				}
 			],
 			"range": [
@@ -1325,6 +1326,10 @@ module.exports = {
 				{
 					"type": "Range",
 					"val": 15
+				},
+				{
+					"type": "Line",
+					"val": 5
 				}
 			],
 			"damage": [
@@ -1337,7 +1342,7 @@ module.exports = {
 					"val": 3
 				}
 			],
-			"effect": "<b>命中时</b>：<b>轨道打击</b>对<b>可展开物</b>、<b>无人机</b>以及掩护、地形与环境等物体造成 <b>40 穿甲能量伤害</b>。<br><b>补充：</b>🔥 5（原文图标疑为线形 5 或溅射 5 错印，详见文末勘误）",
+			"effect": "<b>命中时</b>：<b>轨道打击</b>对<b>可展开物</b>、<b>无人机</b>以及掩护、地形与环境等物体造成 <b>40 穿甲能量伤害</b>。",
 			"description": "尽管名字威风凛凛，场面也宛如一道核泵浦激光从天穹裂隙中悍然劈落，但这件武器实则是借由星际杰作的跃迁镜实现的——它将储存在 MOI 工厂宝库深处的巨炮轰击隔空折射而来，如愤怒神明降下天罚。"
 		},
 		{
@@ -1349,12 +1354,7 @@ module.exports = {
 			"license_level": 1,
 			"mount": "Main",
 			"type": "CQB",
-			"tags": [
-				{
-					"id": "tg_reliable",
-					"val": 2
-				}
-			],
+			"tags": [],
 			"range": [
 				{
 					"type": "Range",
@@ -1419,7 +1419,7 @@ module.exports = {
 			],
 			"damage": [
 				{
-					"type": "Heat",
+					"type": "Burn",
 					"val": 5
 				}
 			],

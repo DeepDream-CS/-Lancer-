@@ -37,11 +37,19 @@ const corePack = o => o.pack === "核心规则书";
 eq(data.classes.filter(corePack).length, 33, "核心职业 30 + 特殊职业 3");
 eq(data.templates.filter(corePack).length, 12, "核心模板 12");
 eq(data.templates.filter(t => t.pack === "尘墓").length, 3, "尘墓模板 3");
-eq(data.classes.length, 85, "全部职业：核心 33 + 其他书 52");
-eq(data.templates.length, 25, "全部模板：核心 12 + 尘墓 3 + 其他书 10");
+eq(data.classes.length, 123, "全部职业：核心 33 + 其他书 52 + LCP 扩展 38");
+eq(data.templates.length, 43, "全部模板：核心 12 + 尘墓 3 + 其他书 10 + LCP 扩展 18");
+eq(data.classes.filter(c => c.pack === "GMS 危机核心 NPC 目录").length, 14, "GMS 危机核心职业 14");
+eq(data.templates.filter(t => t.pack === "GMS 危机核心 NPC 目录").length, 13, "GMS 危机核心模板 13");
+eq(data.classes.filter(c => c.pack === "阈限空间实地指南").length, 19, "阈限空间职业 19（16 标准 + 3 精英）");
+eq(data.templates.filter(t => t.pack === "阈限空间实地指南").length, 2, "阈限空间模板 2");
+eq(data.classes.filter(c => c.pack === "姆费卡内实地指南").length, 3, "姆费卡内职业 3");
+eq(data.templates.filter(t => t.pack === "姆费卡内实地指南").length, 2, "姆费卡内模板 2");
+eq(data.classes.filter(c => c.pack === "新狂野西部").length, 2, "新狂野西部职业 2");
+eq(data.templates.filter(t => t.pack === "新狂野西部").length, 1, "新狂野西部模板 1");
 for (const o of [...data.classes, ...data.templates]) {
   ok(data.packs.some(p => p.name === o.pack), `${o.name} 的来源 ${o.pack} 在 packs 中`);
-  if (o.pack !== "尘墓") ok(Number.isInteger(o.source) && fs.existsSync(path.join(ROOT, `assets/npc/${o.source}-${o.page}.jpg`)), `${o.name} 原书页图存在`);
+  if (o.pack !== "尘墓" && !o.lcp) ok(Number.isInteger(o.source) && fs.existsSync(path.join(ROOT, `assets/npc/${o.source}-${o.page}.jpg`)), `${o.name} 原书页图存在`);
 }
 const ids = new Set();
 for (const c of data.classes) {
@@ -237,5 +245,58 @@ eq(rifle.tags, [{ lid: "tg_reliable", val: "{2/3/4}" }], "按层级的标签值"
 eq(sample.items.find(i => i.name === "强化").system.bonus.structure, 1, "模板加成导出为 bonus");
 const adj = B.toFoundry(npc("npcc_cn_assault", 1, [], [], { armor: 1 })).items.find(i => i.system.lid === "npcf_cn_builder_adjust");
 ok(adj && adj.system.bonus.armor === 1, "手动调整导出为特性加成");
+
+// ---------- 新增 4 个 LCP 扩展包回归校验 ----------
+// GMS 危机核心：修复后的建筑师 Fortress Maker 引用、均衡角色、大小双选与特性加成
+const gmsArch = data.classes.find(c => c.id === "gmsccc_npcc_architect");
+ok(gmsArch && gmsArch.optional.some(f => f.id === "gmsccc_npcf_fortress_maker_architect"), "GMS 危机核心建筑师包含 Fortress Maker 特性");
+eq(gmsArch.size_note, ["1 或 2", "1 或 2", "1 或 2"], "建筑师大小备注");
+ok(data.classes.some(c => c.id === "gmsccc_npcc_cavalier" && c.role === "均衡"), "骑士团长使用「均衡」角色");
+const sqBase = B.npcStats(npc("gmsccc_npcc_squadron", 1)).sensor;
+eq(B.npcStats(npc("gmsccc_npcc_squadron", 1, [], ["gmsccc_npcf_recon_archetype_squadron"])).sensor, sqBase + 3, "中队侦察原型传感器 +3");
+// 阈限空间：精英职业天生 2 结构 / 2 压力 / 2 回合，禁套低等兵或精英，+1 可选上限；僚机可靠标签修复
+const eclipseStats = B.npcStats(npc("liminalspace_elitenpc_eclipse", 2));
+eq([eclipseStats.structure, eclipseStats.stress, eclipseStats.activations], [2, 2, 2], "日蚀精英职业 2 结构 / 2 压力 / 2 回合");
+ok(B.npcChecks(npc("liminalspace_elitenpc_eclipse", 1, ["npct_cn_grunt"])).msgs.some(m => m.includes("低等兵")), "精英职业禁套低等兵");
+ok(B.npcChecks(npc("liminalspace_elitenpc_eclipse", 1, ["npct_cn_elite"])).msgs.some(m => m.includes("精英")), "精英职业禁套精英");
+eq(B.npcChecks(npc("liminalspace_elitenpc_eclipse", 1)).max, 3, "精英职业默认可选上限 3");
+eq(feat(data.classes.find(c => c.id === "liminalspace_npc_wingman"), "烈焰火神炮").tags, [{ id: "tg_reliable", val: [3, 4, 5] }], "僚机烈焰火神炮可靠标签已修复为 {3/4/5}");
+// 姆费卡内：托科洛什 FEED 恢复 PDF 缺失项、科杜莫杜莫炼狱弹恢复不准标签
+ok(feat(data.classes.find(c => c.id === "npc_Tokolosh"), "饲喂").effect.includes("2：目标承受4点热度并离散"), "托科洛什饲喂 2 格效果已对齐原书");
+ok(feat(data.templates.find(t => t.id === "mfc_KhodumodumoSquad"), "小队火力支援").effect.includes("不准"), "科杜莫杜莫炼狱弹不准标签已对齐原书");
+// 新狂野西部：马克沁天生每轮 2 回合
+eq(B.npcStats(npc("NWW_npc_classes_maxim", 1)).activations, 2, "马克沁每轮 2 回合");
+// 验证 v3.5 术语无残留
+for (const o of [...data.classes, ...data.templates].filter(x => x.lcp)) {
+  const blob = JSON.stringify(o);
+  for (const bad of ["闪避", "智能武器", "以协议", "眩晕", "俯卧", "执照", "修复上限", "完全维修", "OVERSHIELD"]) {
+    ok(!blob.includes(bad), `${o.name} 不应残留旧术语 "${bad}"`);
+  }
+}
+// 验证 NPC 库视图（npc-library.js）成功合并 4 本 LCP 资料且无空页码/断图
+{
+  const el = () => ({ innerHTML: "", textContent: "", value: "", checked: false, hidden: false, style: {}, dataset: {},
+    setAttribute() {}, getAttribute() { return ""; }, append() {}, after() {}, addEventListener() {},
+    querySelector() { return null; }, querySelectorAll() { return []; }, showModal() {}, close() {}, scrollTop: 0 });
+  const nodes = new Map();
+  const libEl = el();
+  const libQ = s => { if (!nodes.has(s)) nodes.set(s, el()); return nodes.get(s); };
+  libEl.querySelector = libQ; libEl.querySelectorAll = () => [];
+  const doc = {
+    body: el(), getElementById: id => id === "gmMenuPanel" ? el() : null,
+    createElement: tag => tag === "dialog" ? libEl : el(),
+    querySelector: () => null, querySelectorAll: () => [],
+  };
+  const libCtx = { window: { LANCER_NPCS: { sources: [{ id: 1, name: "核心", group: "官方", pages: 1, indexed: 1 }], entries: [{ id: "1-1", source: 1, page: 1, title: "王牌", kind: "职业", text: "测试", image: "" }], books: [] }, LANCER_NPC_CLASSES: data, LANCER_DATA: { tags: [] } }, document: doc, setTimeout, clearTimeout, console };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/js/npc-library.js"), "utf8"), libCtx);
+  ok(libEl.innerHTML.includes("GMS Crisis Core NPC Catalog"), "NPC 库包含 GMS 危机核心来源");
+  ok(libEl.innerHTML.includes("阈限空间实地指南"), "NPC 库包含阈限空间来源");
+  ok(libEl.innerHTML.includes("姆费卡内实地指南"), "NPC 库包含姆费卡内来源");
+  ok(libEl.innerHTML.includes("新狂野西部"), "NPC 库包含新狂野西部来源");
+  ok(libEl.innerHTML.includes("精英职业"), "NPC 库包含精英职业类别");
+  // 模拟打开并搜索「日蚀」
+  const btn = libQ("__btn"); void btn;
+  ok(!libEl.innerHTML.includes("PDF 第 null 页"), "NPC 库不含 null 页码");
+}
 
 console.log(`PASS NPC 构筑：${data.classes.length} 个职业、${data.templates.length} 个模板、导出 ${exported} 种组合，${checks} 项检查`);

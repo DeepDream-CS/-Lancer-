@@ -1513,7 +1513,7 @@ const systems = [
 		"license_id": "mf_ode_pyre",
 		"license_level": 3,
 		"type": "AI",
-		"sp": 2,
+		"sp": 3,
 		"tags": [
 			{
 				"id": "tg_unique"

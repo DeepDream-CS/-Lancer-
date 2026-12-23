@@ -410,7 +410,7 @@ module.exports = {
 				"structure": 4,
 				"stress": 4,
 				"size": 0.5,
-				"save": 11,
+				"save": 10,
 				"armor": 1,
 				"sensor_range": 10,
 				"hp": 8,
@@ -1133,10 +1133,6 @@ module.exports = {
 				{
 					"type": "Range",
 					"val": 15
-				},
-				{
-					"type": "Threat",
-					"val": 2
 				}
 			],
 			"damage": [
@@ -1378,6 +1374,10 @@ module.exports = {
 			"sp": 3,
 			"tags": [
 				{
+					"id": "tg_heat_self",
+					"val": 2
+				},
+				{
 					"id": "tg_unique"
 				},
 				{
@@ -1499,6 +1499,10 @@ module.exports = {
 			"tags": [
 				{
 					"id": "tg_unique"
+				},
+				{
+					"id": "tg_heat_self",
+					"val": 2
 				},
 				{
 					"id": "tg_ai"

@@ -1,0 +1,1773 @@
+[
+    {
+       "id":"fgto_rapid_deploy_ceramics",
+       "name":"Rapid Deploy Ceramics",
+       "source":"IPS-N",
+       "license":"CALAIS",
+       "license_level":1,
+       "effect":"You may charge this system as a Quick Action, readying a ceramics flash printer and giving you the Terracotta Shield Reaction. This action does not consume one of this system’s Limited charges. The Rapid Deploy Ceramics can only hold one Charge but it lasts until the end of the scene.",
+       "type":"Shield",
+       "sp":1,
+       "description":"Flash-produced ceramic plating is usually insufficiently robust to absorb substantial kinetic bombardment, but can provide an effective ablator source when closing on well-defended enemy strongpoints.",
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":3
+          },
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "actions":[
+          {
+             "activation":"Quick",
+             "detail":"Charge the Rapid Deploy Ceramics, gaining the Terracotta Shield Reaction."
+          },
+          {
+             "name":"Terracotta Shield",
+             "activation":"Reaction",
+             "frequency":"1/round",
+             "trigger":"You are targeted by a Ranged attack originating from within your line of sight but the attack roll has not yet been made.",
+             "detail":"<p>You count as being in Hard Cover for the duration of the attack. If you are hit by the triggering attack or take Reliable damage you may deploy a piece of Ceramic Cover in an adjacent free space that is closest to your attacker. This is the only way you may deploy Ceramic Cover.</p><p>As a part of this reaction you may expend a charge from this system to re-prime the Ceramic Flash Printer.</p>"
+          }
+       ],
+       "deployables":[
+          {
+             "name":"Ceramic Cover",
+             "type":"Deployable",
+             "detail":"This flash printed ceramic counts as Hard Cover and may only be deployed through the Terracotta Shield Reaction",
+             "size":1,
+             "hp":3,
+             "evasion":5
+          }
+       ]
+    },
+    {
+       "id":"fgto_lachryma_nanite_canisters",
+       "name":"Lachryma Nanite Canisters",
+       "source":"IPS-N",
+       "license":"CALAIS",
+       "license_level":2,
+       "sp":2,
+       "description":"Chemical weapons of sufficient potency to harm a mechanized chassis are usually instantly lethal to dismounted infantry; the introduction of greywash “regulators” into the mix allows for a degree of target prioritization.",
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "actions":[
+          {
+             "name":"Launch L.N.C",
+             "activation":"Quick",
+             "detail":"Launch a Lachrynma Nanite Canister into a space within Range 5. The area within Burst 1 of this space becomes blanketed by corrosive gas. During their turn, Characters within this area are Impaired until they leave its Area of Effect or until the gas disperses at the end of your next turn. Units with the biological tag take 2 AP energy damage whenever they begin their turn in or enter this system’s burst for the first time in a round in addition to the above effects"
+          }
+       ]
+    },
+    {
+       "id":"fgto_hellbreacher_bunker",
+       "name":"Hellbreacher Bunker",
+       "source":"IPS-N",
+       "license":"CALAIS",
+       "license_level":3,
+       "effect":"Expend a charge and select a 2x2 space within Sensors that is unoccupied by any characters. At the end of your turn a Hellbreacher Bunker makes contact with the ground, destroying all destructible Terrain or cover, removing any mines, marked spaces, and difficult or dangerous terrain completely within its deployment area.",
+       "type":"Deployable",
+       "sp":2,
+       "description":"Joint MSMC - IPS-N economics analyses suggest that pilot casualties are highest when advancing on fortified encampments or firing platforms. Seeking to ameliorate these costly engagements, IPS-N developed the Hellbreacher Orbital Deployment Platform. Operating along similar lines as the Kidd’s Jolly Roger, the Hellbreacher launches modified Drop Pods that, upon landfall, reconfigure into a compact but sealed bunker. As an added effect, the landfall of a Hellbreacher Bunker is violent enough to clear any obstructing terrain, Mines, or environmental hazards.",
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":3
+          }
+       ],
+       "deployables":[
+          {
+             "name":"Hellbreacher Bunker",
+             "type":"Deployable",
+             "detail":"All characters completely within the Bunker's 2x2 area gain Hard Cover from attacks originating outside of it. This bunker has a true ceiling and prevents attacks made by those outside of the bunker that target spaces within it (e.g., arcing attacks). Characters smaller or equal to its size may enter, exit, or pass through it freely.",
+             "size":2,
+             "activation":"Full",
+             "cost":1,
+             "hp":20,
+             "evasion":5
+          }
+       ]
+    },
+    {
+       "id":"fgto_heartspike_v2",
+       "name":"Heartspike v2",
+       "source":"SSC",
+       "license":"ADONIS",
+       "license_level":1,
+       "effect":"Gain the following options for Invade:",
+       "type":"Tech",
+       "sp":3,
+       "description":"“I need her. I need to cheer for her. She knows that- she must, surely? I'd rather die than exist without her. She's everything- anyone can see that. If they don't, they don't deserve to be real.”",
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "actions":[
+          {
+             "name":"Lyrebird Code",
+             "activation":"Invade",
+             "detail":"Each time your target attacks a character other than you until the end of their next turn, they first take 3 Heat."
+          },
+          {
+             "name":"Glamour",
+             "activation":"Invade",
+             "detail":"Until the end of its next turn, your target takes +2 Difficulty to attack characters other than you unless it consumes Lock On."
+          }
+       ]
+    },
+    {
+       "id":"fgto_beauty_of_form",
+       "name":"Beauty of Form",
+       "source":"SSC",
+       "license":"ADONIS",
+       "license_level":1,
+       "effect":"Gain the All Eyes on Me Reaction.",
+       "sp":1,
+       "description":"Ordering an Adonis does not include a choice of colour schemes; instead, the mech's chromo-reactive outer hull layer subtly shifts in tone and texture to make it visually (and electronically) identifiable in any environment.",
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "actions":[
+          {
+             "name":"All Eyes on Me",
+             "activation":"Reaction",
+             "frequency":"1/round",
+             "trigger":"An ally within Sensor range gains the Lock On condition while you do not have it.",
+             "detail":"You gain the Lock On condition instead."
+          }
+       ]
+    },
+    {
+       "id":"fgto_fracton_barrier",
+       "name":"Fracton Barrier",
+       "source":"SSC",
+       "license":"ADONIS",
+       "license_level":2,
+       "effect":"When a character within Burst 2 of your mech Braces, you may choose to take the damage they would receive after calculating Resistance instead. You may then apply your own Resistances to this damage. When you Brace, allies within Burst 2 of you count as being in Soft Cover until the start of your next turn.",
+       "sp":2,
+       "description":"SSC's advanced fractonic sound generation systems use quantum entanglement to induce harmonic vibrations at a distance, delivering powerful sound without the need to muck about with messy and unstable phononic plasmas.",
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+            "id": "tg_shield"
+          }
+       ]
+    },
+    {
+       "id":"fgto_saraswati-class_nhp",
+       "name":"Saraswati-Class NHP",
+       "source":"SSC",
+       "license":"ADONIS",
+       "license_level":3,
+       "effect":"Gain the AI property and the Deific Diva Full Tech Action.",
+       "type":"AI",
+       "sp":3,
+       "description":"A semi-civilianized fork of the TLALOC, disarmed Saraswatis are used across the Constellar as organizers, data archivists and, above all, influencers and marketers. Their grasp of multi-level psychological and cultural memetics, when combined with the vast well of segmentation, target audience and societal shift data available on the Constellar, makes them the ultimate tour manager. Or so the ad copy goes.",
+       "tags":[
+          {
+             "id":"tg_ai"
+          },
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_heat_self",
+             "val":2
+          }
+       ],
+       "actions":[
+          {
+             "name":"Deific Diva",
+             "activation":"Full Tech",
+             "detail":"Until the end of your next turn, all allies within Burst 3 of your Mech cannot gain Lock On, and any ally that enters this radius has their Lock Ons cleared. Each time you or any character within the burst would gain or inflict Lock On, you gain 2 Overshield, which can stack with other Overshield gained from this ability."
+          }
+       ]
+    },
+    {
+       "id":"fgto_hypnospangle_weave",
+       "name":"Hypnospangle Weave",
+       "source":"SSC",
+       "license":"ADONIS",
+       "license_level":3,
+       "effect":"At the end of any of your turns in which this Protocol is active, if you haven’t been hit by an attack since the end of your last turn, the nearest enemy within Sensor Range must pass a Systems save or take Energy damage equal to 1d6 + your Grit.",
+       "sp":2,
+       "description":"Some of the plant-equivalent life forms endemic to the DHIYED vault proved to have surprising visual and olfactory characteristics; light gene editing resulted in a hull coating material that is phototrophic, olfactorily attractive to most baseline humans, and which naturally generates low-level basilisk fractals when viewed through a range of common image processing algorithms.",
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_heat_self",
+             "val":2
+          }
+       ],
+       "actions":[
+          {
+             "activation":"Protocol",
+             "detail":"At the end of any of your turns in which this Protocol is active, if you haven't been hit by an attack since the end of your last turn, the nearest enemy within Sensor Range must pass a Systems save or take Energy damage equal to 1d6 + your Grit."
+          }
+       ]
+    },
+    {
+       "id":"fgto_fungal_overgrowth",
+       "name":"Fungal Overgrowth",
+       "source":"HA",
+       "license":"MENDEL",
+       "license_level":1,
+       "sp":2,
+       "description":"Building off of the Spaerosperum's explosive properties the Think Tank played with the idea that by imparting the ability of other species of fungi to “shoot” their spores to the Sphaerosperum it could be used as a makeshift Landmine. Their experiments yielded a viable system with the caveat that it did need a defined space on which to grow.",
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":3
+          }
+       ],
+       "actions":[
+          {
+             "activation":"Quick",
+             "detail":"Choose 1 Deployable, or Size 1 Wreck or piece of Terrain within Range 8 and make a ranged attack roll against it. On hit, your target gains the Mine tag with the caveat that a successful Engineering Check is required to disarm it rather than a Systems Check. When this modified mine is triggered, hostile characters within Burst 1 must make an Engineering Save or take 2d6 AP Energy Damage or half as much on a successful save, and the deployable or piece of terrain targeted by this system is destroyed."
+          }
+       ]
+    },
+    {
+       "id":"fgto_directed_mycelial_barriers",
+       "name":"Directed Mycelial Barriers",
+       "source":"HA",
+       "license":"MENDEL",
+       "license_level":2,
+       "type":"Deployable",
+       "effect":"Mycelia Cover may be deployed in a free space that is either adjacent to you, or to an instance of Mycelial Cover. Sections of Mycelial Cover that are deployed during this action satisfy the adjacency clause for this system. Depending on the heat cost chosen, the Mycelial Cover gains increased HP.",
+       "sp":3,
+       "description":"Though the SP Nexuses had been successfully developed, Armory technitians were unable to fully control the growth of their modified fungi making their biological heat sinks unstable and unreliable. It wasn’t until an enigmatic Myocologist under the codename “Aminata” and his NHP co-pilot joined Armory R&D that they were able to corral their Spaerosperum’s growth in a satisfactory manner.",
+       "tags":[
+          {
+             "id":"tg_heat_self",
+             "val":"2/4/6"
+          },
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "deployables":[
+          {
+             "name":"Mycelial Cover",
+             "type":"Deployable",
+             "detail":"This grants Hard Cover. The HP of any instance of Mycelial Cover is equal to the Self Heat taken to activate this system multiplied by 5.",
+             "instances":3,
+             "hp":10,
+             "evasion":5
+          }
+       ]
+    },
+    {
+       "id":"fgto_fungal_infestation_primers",
+       "name":"Fungal Infestation Primers",
+       "source":"HA",
+       "license":"MENDEL",
+       "license_level":3,
+       "sp":2,
+       "description":"The initial strains of the modified Spaerosperum prior to Aminata's arrival were kept as potential bio-weaponry but are only released to highly qualified pilots. Misuse of these fungal primers can and has resulted in entire chasses falling to a black flood of fungi.",
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "actions":[
+          {
+             "activation":"Full",
+             "detail":"Make a ranged attack against a target within Range 10. On hit their chassis is infested with a voracious Radiotrophic Fungi and is Impaired until they succeed on an Engineering Save taken as a Full Action. This Impairment may not be cleared through any means other than this Save. Until this infestation is cleared, your target takes 1d6 AP Explosive damage at the end of their turn."
+          }
+       ]
+    },
+    {
+       "id":"fgto_fudge_reality.exe",
+       "name":"FUDGE_Reality.exe",
+       "source":"HORUS",
+       "license":"DUNGEONMASTER",
+       "license_level":1,
+       "type":"Tech",
+       "sp":1,
+       "description":"ʍou noʎ ǝʌɐs ʇ,uɐɔ ǝɔᴉp ǝɥʇ",
+       "actions":[
+          {
+             "name":"FUDGE_Reality",
+             "activation":"Quick Tech",
+             "detail":"Select either yourself or an ally within Sensor range. Your target’s next attack benefits from one of the following effects, chosen by you:<br></br><ul><li>The penalties from cover are reversed: your target gains +1 Accuracy instead of +1 Difficulty to hit targets in Soft Cover relative to itself, and +2 Accuracy instead of +2 Difficulty to hit targets in Hard Cover relative to itself.</li><li>Each time your target rolls a 1 or a 2 on an Accuracy or Difficulty die, it may clear 1 Heat, up to a maximum of 4 Heat per turn.</li></ul>"
+          }
+       ]
+    },
+    {
+       "id":"fgto_serene_eminence",
+       "name":"Serene Eminence",
+       "source":"HORUS",
+       "license":"DUNGEONMASTER",
+       "license_level":1,
+       "sp":3,
+       "description":"“General, are we sure this thing is even a ground asset? I mean it has legs, sure, but the upper levels are nearly 500 feet up.”",
+       "tags":[
+          {
+             "id":"tg_heat_self",
+             "val":2
+          }
+       ],
+       "actions":[
+          {
+             "activation":"Protocol",
+             "detail":"<p>Upon activation of this protocol, select one Mount on your Mech or the Mount of an ally within Sensors. All weapons on that Mount gain Arcing if they do not have it.</p><p>You may also select up to 2 characters within range 2 of your mech, including yourself. They are treated as Hovering on their turns, an effect which lasts until the end of their next turn.</p>"
+          }
+       ]
+    },
+    {
+       "id":"fgto_dimensional_squash",
+       "name":"Dimensional Squash",
+       "source":"HORUS",
+       "license":"DUNGEONMASTER",
+       "license_level":2,
+       "sp":2,
+       "description":"g o  f   a     s      t      e     r",
+       "tags":[
+          {
+             "id":"tg_heat_self",
+             "val":1
+          },
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "actions":[
+          {
+             "activation":"Protocol",
+             "detail":"<p>Pick two opposing edges of the current map and draw an axis between them that is parallel to the grid on which you are playing. Your speed is doubled when moving parallel to the axis, but halved otherwise. You may draw a new axis, replacing the old one, each time you activate this protocol.</p><p>When activating this Protocol, you may instead select a character within Range 2 of your mech to benefit from its effect on their next turn.</p>"
+          }
+       ]
+    },
+    {
+       "id":"fgto_dimensional_torus",
+       "name":"Dimensional Torus",
+       "source":"HORUS",
+       "license":"DUNGEONMASTER",
+       "license_level":3,
+       "type":"Tech",
+       "sp":2,
+       "description":"<em>TARGETING<br>GTARGETIN<br>NGTARGETI<br>INGTARGET<br>TINGTARGE<br>ETINGTARG<br>GETINGTAR<br>RGETINGTA<br>ARGETINGT<br></em>",
+       "actions":[
+          {
+             "activation":"Quick Tech",
+             "detail":"<p>Select an allied character within Sensor Range. Their next ranged or melee attack may treat the edges of the battle map as closed and contiguous- if their attack passes off the edge of the map, it continues to be measured in the same direction from a parallel point on the opposite edge of the map.</p>Attacks made in this way take +1 difficulty."
+          }
+       ]
+    },
+    {
+       "id":"fgto_worldgen",
+       "name":"Worldgen",
+       "source":"HORUS",
+       "license":"DUNGEONMASTER",
+       "license_level":3,
+       "type":"Tech",
+       "effect":"Gain the following Invade options:",
+       "sp":2,
+       "description":"“Where the hell is 4th Battalion? What? No- but- well how did they get there? Listen- I- how the hell should I know? I don’t even know where I am!”",
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "actions":[
+          {
+             "name":"Railroad",
+             "activation":"Invade",
+             "detail":"Your target treats all terrain as Difficult Terrain, even if flying, until the end of their next turn."
+          },
+          {
+             "name":"Funnel",
+             "activation":"Invade",
+             "detail":"Your target treats all movement beyond its standard move as if it was through Dangerous and Difficult Terrain even if flying."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_CPNS",
+       "name":"Cognitive & Perceptual Narrowing Suite",
+       "source":"PPMC",
+       "license":"OSEBERG",
+       "license_level":2,
+       "effect":"Gain access to the Hyperfixiate Protocol.",
+       "type":"System",
+       "sp":3,
+       "description":"By taking advantage of a two-way neural bridge between pilot and mech frame, the CPNS narrows what sensory information received by a pilot's brain encouraging a state of unbreakable focus.<br>\"In this state nothing matters but the target in front of you. How can you hurt them, crush them, eat them alive? Make it feel all that you feel and watch the thing break under the gravity of your focus.\"",
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "actions":[
+          {
+             "name":"Hyperfixiate",
+             "activation":"Protocol",
+             "detail":"As a Protocol you may choose a single target within line of sight and range 15. All your attacks against it gain +1 Accuracy, while attacks against any other targets take +1 Difficulty. The target takes +1 Difficulty to hit you. Additionally, 1/round your target takes +1d6 Bonus damage from critical hits you inflict. While this Protocol is active, attacks against you by non-targeted mechs gain +1 Accuracy. This effect ends when the target is destroyed, whereupon you may select a new target with this system as a Free Action, or when the scene ends."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_Neurocognitive_failsafes",
+       "name":"Neurocognitive Failsafes",
+       "source":"PPMC",
+       "license":"OSEBERG",
+       "license_level":3,
+       "effect":"Gain access to the Silence the Voices Reaction.",
+       "type":"System",
+       "sp":2,
+       "description":"\"You realize that the Lytta won't work right? Its neural integration is too much, too quickly. Candidate's minds and ontology will break unless they find something to dampen the new sensations flooding into their nervous systems.\"",
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_limited",
+             "val":2
+          }
+       ],
+       "actions":[
+          {
+             "name":"Silence the Voices",
+             "activation":"Reaction",
+             "frequency":"1/round",
+             "trigger":"A tech attack is made against you. This Reaction must be made before the tech attack roll is resolved.",
+             "detail":"You may expend a charge to take 2 Irreducible Kinetic damage and become Impaired until the end of your next turn but ignore all effects from the tech attack."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_impairment_accentuator",
+       "name":"Impairment Accentuator",
+       "source":"PPMC",
+       "license":"KURGAN",
+       "license_level":1,
+       "effect":"Gain access to the Kick 'em While They're Down Reaction.",
+       "type":"System",
+       "sp":3,
+       "description":"The computational resources of many mech frames are multimodal, which is to say every single little process is not handled by their own separate processor but by a single system with a finite capacity. The Impairment Accentuator takes advantage of this by exploiting the chink in the armor of auditory dampening routines exposed during rerouted resources in response to sudden impairment. The result: eardrum-rupturing atonal noise localised to a pilot's cockpit.",
+       "actions":[
+          {
+             "name":"Kick 'em While They're Down",
+             "activation":"Reaction",
+             "frequency":"1/round",
+             "trigger":"An enemy within Line of Sight and Sensors gains the Impaired or Slowed condition with a set turn duration.",
+             "detail":"The target remains Impaired or Slowed for 1 turn longer than specified and gains the Oppression Mark, rendering it unable to clear either Impaired or Slowed through traits or systems. The target may clear its Oppression Mark either through hitting you with an attack or by waiting until it is no longer Impaired or Slowed."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"PPMC_echolocation_beacon",
+       "name":"Echolocation Beacon",
+       "source":"PPMC",
+       "license":"KURGAN",
+       "license_level":2,
+       "effect":"You may expend a charge from this system to deploy an Echolocation Beacon to a Free Space within Range 5.",
+       "type":"Deployable",
+       "sp":2,
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id": "tg_limited",
+             "val": 3
+          }
+       ],
+       "description":"The Echolocation Beacon takes advantage of the underutilised modality of acoustics to supplement target detection and IFF.",
+       "deployables":[
+          {
+             "name":"Echolocation Beacon",
+             "type":"deployable",
+             "detail":"Hostile characters within burst 2 of the Beacon count as being within Line of Sight of all allied characters and do not benefit from Invisibility. Once deployed, you may overclock the beacon as a Quick Action, applying Lock On to all hostile characters within its burst. This action destroys the beacon.",
+             "size":0.5,
+             "evasion":5,
+             "Hp":5,
+             "actions":[
+                {
+                   "name":"Overclock Beacon",
+                   "activation":"Quick",
+                   "detail":"All enemy characters within Burst 2 of the Echolocation Beacon recieve the Lock On condition after which the Echolocation Beacon is instantly destroyed."
+                }
+             ]
+          }
+       ]
+    },
+    {
+       "id":"PPMC_tremor_resonance",
+       "name":"Tremor Resonance",
+       "source":"PPMC",
+       "license":"KURGAN",
+       "license_level":3,
+       "type":"System",
+       "sp":3,
+       "description":"\"Y-you fucker! I will find the frequency at which your organs resonate and make them explode!\"",
+       "actions":[
+          {
+             "activation":"Full",
+             "detail":"Select one hostile character within Line of Sight and Sensors. Your mech begins overtly profiling the composition of your target to find the frequencies at which its components will resonate. As a Protocol on your next turn, you may take 2 Heat and release a burst of these frequencies, Stunning the target until the end of their next turn and dealing 2 AP Explosive. If the target has the Biological tag, or is Size 1/2 they are not Stunned but instead take 15 Explosive damage, which cannot be reduced in any way, as the target's organs violently shake within their meat suits. Targets can only be Stunned or damaged in this way 1/Scene.<br><br>This action is interrupted if you begin your turn while Jammed, Impaired, Stunned, the target is outside of your Line of Sight, or becomes and remains Hidden before the beginning of your next turn. Your target is aware of this fact."
+          },
+          {
+             "name":"Release Resonant Frequencies",
+             "activation":"Protocol",
+             "detail":"Take 2 heat and either Stun your target and deal 2 AP Explosive damage or deal 15 AP Explosive damage depending on if you target has the mech or biological tag respectively."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_blink_space_holster",
+       "name":"Blink Space Holster",
+       "source":"PPMC",
+       "license":"OSSUARY",
+       "license_level":1,
+       "type":"System",
+       "sp":2,
+       "description":"By \"sheathing\" a weaponry and equipment within blinkspace a frame may significantly reduce the load imparted upon it allowing for greater freedom of movement.",
+       "actions":[
+          {
+             "name":"Holster Equipment",
+             "activation":"Quick",
+             "detail":"Until your weaponry is unholstered from Blinkspace as a Quick Action you become unable to make tech attacks, take the Skirmish and Barrage actions and become immune to all ongoing effects caused by your mounted weapons (with the caveat that these effects have not ceased). While this effect is active, you may move an additional 2 spaces during your standard move, make all Agility Checks or Saves with +1 Accuracy, and your mounted weapons are not valid targets for System Trauma."
+          },
+          {
+             "name":"Un-Holster Equipment",
+             "activation":"Quick",
+             "detail":"You pull your weaponry and equipment out from blinkspace, ending the benefits and drawbacks from this system."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"PPMC_reactor_clash",
+       "name":"Reactor Clash",
+       "source":"PPMC",
+       "license":"OSSUARY",
+       "license_level":2,
+       "type":"System",
+       "sp":2,
+       "description":"Conrubo cold-core reactors are often leagues ahead of those housed in the average marketed frame, only finding true competition with Armoury frames. Taking excessive amounts of pride in this fact, Conrbo pilots will often pit their reactors in a contest of strength against others hoping to overload and disrupt critical functions within their opponents' reactor.",
+       "actions":[
+          {
+             "activation":"Quick",
+             "detail":"Select one enemy Character within Range 5. Both you and your target must make a contested engineering check. The loser of this contest becomes Impaired until the end of their next turn and loses their standard move (counted as having been expended) during their next turn."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_servo-redistribution_protocols",
+       "name":"Servo-redistribution Protocols",
+       "source":"PPMC",
+       "license":"OSSUARY",
+       "license_level":2,
+       "type":"System",
+       "sp":1,
+       "description":"\"Even before the Perpetus was developed we Conrubo always had a reputation for being efficient. Yes, our willingness to use anything and everything is a part of it but it's more that we know exactly how to use what we have.\"",
+       "actions":[
+          {
+             "activation":"Protocol",
+             "detail":"You become Slowed until the begining of your next turn but your Rams and Improvised Attacks gain Knockback 2 and are made with +1 Accuracy."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_femoral-tibial_Servo Shunt",
+       "name":"Femoral-Tibial Servo Shunt",
+       "source":"PPMC",
+       "license":"OSSUARY",
+       "license_level":3,
+       "type":"System",
+       "sp":2,
+       "description":"\"It's a big fucking kick. What did you want from a giant robot, martial arts?\"",
+       "actions":[
+          {
+             "activation":"Quick",
+             "detail":"Make a melee attack against an adjacent character. If your target is an ally they may choose to let the attack automatically hit. On hit they are knocked back 5 spaces. If your target collides with an obstruction as a part of this movement they pass through, dealing 1d6 Kinetic damage to the obstruction if it is a character and 10 AP Kinetic to the obstruction if it is a piece of terrain or a deployable. Hit or Miss, you become Slowed immediately after the effects of this system resolve."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_pneumatic_charges",
+       "name":"Pneumatic Charges",
+       "source":"PPMC",
+       "license":"DAKHMA",
+       "license_level":1,
+       "type":"Deployable",
+       "sp":2,
+       "actions":[
+          {
+             "name":"Airburst Charge",
+             "activation":"Quick",
+             "detail":"Throw an Airburst Charge at a character within Range 5. They must succeed on a Hull Save or be Pushed 3 Spaces in a direction of your choice. If your target collides with an obstruction large enough to stop its movement both your target and, if applicable, the obstructing character falls Prone.",
+             "range":[
+                {
+                   "type":"Range",
+                   "val":5
+                }
+             ]
+          }
+       ],
+       "deployables":[
+          {
+             "name":"Airburst Bounce Pad",
+             "type":"Mine",
+             "detail":"When detonated, the triggering character flies 6 spaces in a direction of your choice, ignoring engagement and reactions and falling at the end of their turn if they have not landed. When allies trigger the bounce pad, they choose the direction in which they fly in lieu of you."
+          }
+       ],
+       "description":"Modeled after traditional concussion grenades, Pneumatic charges direct its explosive force through a tight aperture into a wide flat head. This head unofficially dubbed a \"Bounce pad\" is able to deliver enough kinetic energy to propel a mechanized chassis through the air.",
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":3
+          },
+          {
+             "id":"tg_grenade"
+          },
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id": "PPMC_sky_burrial",
+       "name": "Sky Burial",
+       "source": "PPMC",
+       "license": "DAKHMA",
+       "license_level": 2,
+       "type": "System",
+       "description": "\"When designing a flight frame, there is usually a need to accommodate for the comparative delicacy of wing surfaces under high g-loading. The Icari have... sidestepped this problem.\"",
+       "sp": 1,
+       "effect": "While flying or jumping you count as the largest character for the purposes of taking the Ram action. When you Ram in this way, critical hits Impair your target and knock them back an additional 2 spaces.",
+       "tags": [
+         {
+             "id": "tg_unique"
+         }
+       ]
+    },
+    {
+       "id":"PPMC_icarus_fall",
+       "name":"Icarus Fall Configuration",
+       "source":"PPMC",
+       "license":"DAKHMA",
+       "license_level":3,
+       "type":"System",
+       "description":"\"You may break yourselves upon the cruel uncaring ground but we will pick you back up, you may tarnish your names till they have been lost to obscurity but we will remember you, you may return with naught but the clothes on your back and we will nourish you. All we ask in return is that, as you fall, you take the world and our enemies with you. So fall Icari! Fall for the glory of the Conrubo and know that your wax-wings have a home underneath ours.\"",
+       "sp":3,
+       "actions":[
+          {
+             "activation":"Quick",
+             "detail":"While at least 3 spaces above the ground you may activate this system as a Quick Action whereupon you immediately fall landing in a free Space. Depending on the number of spaces fallen, one of the following effects occur:<br><br> <strong>3-5 spaces:</strong> Create a Burst 2 area of Difficult Terrain centering around your landing point. Characters adjacent to your landing point must pass a Hull Save or fall Prone.<br><br><strong>6-8 spaces:</strong> Characters within Burst 2 of your landing point are launched 3 spaces into the air and immediately fall whereupon must succeed on a Hull Save or fall Prone and become Slowed until the end of their next turn. This area becomes Difficult Terrain until the end of the scene.<br><br><strong>9+ spaces:</strong> Characters within Burst 2 of your landing point are launched 6 spaces into the air and immediately fall whereupon they must succeed on a Hull Save or become Slowed until the end of their next turn and fall Prone. This area becomes Difficult Terrain until the end of the scene. "
+          }
+       ]
+    },
+    {
+       "id":"PPMC_thief_suite_1",
+       "name":"Th13f_Suite_I",
+       "source":"PPMC",
+       "license":"THOLOS",
+       "license_level":1,
+       "type":"Tech",
+       "description":"\"A Support System? No, this isn't some new toy for the Lani jockeys. This is for the mavericks, for the squads who pass around the energy of a dying star like a Hot-Potato to give them that extra edge. We may be the backline of the Pallbearers but we are no \"Supports\" no matter what Union analysts say\"",
+       "sp":1,
+       "effect":"Gain access to the Heat Thief Quick Tech Action.",
+       "actions":[
+          {
+             "name":"Heat Thief",
+             "activation":"Quick Tech",
+             "detail":"Select 1 character within Line of Sight and Range 10. Your target may clear any amount of heat up to half of your current heat cap. However, you gain an equal amount of heat in exchange. Heat gained through this action cannot be reduced by any means."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_pest_drone",
+       "name":"Pest Drone",
+       "source":"PPMC",
+       "license":"THOLOS",
+       "license_level":1,
+       "effect":"As a Quick Action, expend a charge from this system and select a character within Line of sight and Sensors. A Pest Drone latches onto your selected character, depending on whether they are allied or an enemy differential effects occur:",
+       "type":"Drone",
+       "description":"\"The Minleath ain't a particularly strong, fast, or even daring crew but they'll cut off their own arm to get what they want. Take their \"Pest Drones\" for example. Custom built as meat shields for close quarters engagements and reactionary fire, the blighters will practically crawl into the barrel of your shotgun if it means the host body can move unhindered.” <br><br> - Transcript from \"On Piracy in Union - Interviews with Trunk Security\"",
+       "sp":2,
+       "deployables":[
+          {
+             "name":"Pest Drone",
+             "type":"Drone",
+             "size":0.5,
+             "hp":5,
+             "edef":8,
+             "eva":8,
+             "detail":"<strong>Ally:</strong><br>Your target character has a Pest Drone Attached to them. This drone occupies the same space as your target character and moves with them but can be targeted separately. Whenever an attack is made against your targeted character through a Reaction (e.g., an Overwatch), it resolves against the attached Pest Drone instead.<br><br><strong>Enemy:</strong><br>Your target has a Pest Drone attached to them. This drone occupies the same space as your target character and moves with them but can be targeted separately. Whenever your target makes an attack through a Reaction (e.g., an Overwatch), it resolves against the Pest Drone instead of their original target.<br><br>The above effects end when the Pest Drone breaks adjacency, is destroyed, or is removed with a successful Hull Check as a Quick Action. If removed but undestroyed, you may redeploy the Pest Drone as a Quick Action.",
+             "redploy":"Quick"
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":3
+          }
+       ]
+    },
+    {
+       "id":"PPMC_martyr's_shield",
+       "name":"Martyr's Shield",
+       "source":"PPMC",
+       "license":"THOLOS",
+       "license_level":2,
+       "type":"System",
+       "description":"Upon activation, The Martyr's shield detonates a two-tiered charge. The first creates a circulating cloud of reflective shrapnel and the second produces a violent flash that is propagated through continued reflection by the shrapnel cloud. While potent, the sensor scrambling effect limits its application to disposable, unpiloted actors.",
+       "sp":2,
+       "actions":[
+          {
+             "activation":"Quick",
+             "detail":"Reduce the HP of one of your Drones within sensor range by half its max HP to deploy a Burst 2 area of Soft Cover centering around the drone. While at least partially in this area, characters cannot draw line of sight outside of its perimeter. The damage inflicted by this system can destroy a drone. This Soft Cover dissipates at the end of your next turn or when the drone that created the soft cover is destroyed."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_redrum_stims",
+       "name":"REDRUM Stims",
+       "source":"PPMC",
+       "license":"THOLOS",
+       "license_level":3,
+       "type":"Deployable",
+       "description":"REDRUM Stims do not occupy the usual grey spaces afforded Union-produced combat drugs. Their effects on human physiology and psychology are aggressive, overriding negative feedback loops that maintain homeostasis in the body and giving unprecedented metabolic control. Though their exact origin is unclear, Union Intelligence has determined that the first black-market appearance of REDRUM occurred shortly after the disappearance of several Harrison Armory corvettes in the Dawnline Shore.",
+       "sp":3,
+       "actions":[
+          {
+             "name":"Fury Charge",
+             "activation":"Quick",
+             "cost":1,
+             "detail":"Expend a charge to throw a Fury Charge at an allied character within Range 5. Until the end of their next turn, they may Boost once as a Free Action and their next Ranged or Melee Attack gains the Overkill tag and its damage cannot be reduced."
+          }
+       ],
+       "deployables":[
+          {
+             "name":"REDRUM Injector",
+             "type":"Mine",
+             "detail":"As a Quick Action, you may deploy a RINB to a free space within Range 5. Once armed, when a character moves within Burst 2 of the RINB it detonates, marking the triggering character until the end of their next turn. Gain the Righting of the Flesh Reaction.",
+             "actions":[
+                {
+                   "name":"Righting of the Flesh",
+                   "activation":"Reaction",
+                   "frequency":"1/round",
+                   "trigger":"A marked character makes an attack roll but damage has not yet been rolled.",
+                   "detail":"You may force a reroll of the triggering attack roll. If the target of this reaction is an ally, the forced re-roll must be done with their consent."
+                }
+             ]
+          }
+       ],
+       "tags": [
+         {
+             "id": "tg_limited",
+             "val": 2
+         },
+         {
+             "id": "tg_unique"
+         }
+       ]
+    },
+    {
+       "id":"PPMC_thief_suite_2",
+       "name":"Th13f_5u1te_II",
+       "source":"PPMC",
+       "license":"THOLOS",
+       "license_level":3,
+       "type":"Tech",
+       "description":"Let me tell you the tale of how a noble woman named Min <code class'horus--subtle'>[a THIEF a COWARD]</code> brought light to her people. Seeing her tribe fallen, Min scaled mighty cliffs and delved abyssal caves to search out the vault of the gods <code class='horus--subtle'>[my HOME my SANCTUARY]</code>. Waiting until they slumbered, Min took fire <code class='horus--subtle'>[my LIGHT my FREEDOM]</code> from the gods and hid its glow in a stalk of fennel <code class='horus--subtle'>[a CASKET a PRISON]</code>. But Min's theft did not go unnoticed. Those who worshiped the gods <code class='horus--subtle'>[my ADHERENTS my FAITHFUL]</code> sought the death of him and her tribe. So Min fled to the stars, ever pursued by those wishing to return the fire she took <code class='horus--subtle'>[no ESCAPE no FORGIVENESS, MIN]</code>.",
+       "sp":2,
+       "actions":[
+          {
+             "name":"Steal Sight",
+             "activation":"Invade",
+             "detail":"On hit, until the end of their next turn your target cannot benefit from Accuracy in any form. In addition to this, you may select one system or weapon owned by your target. Your next attack, or the next attack of a selected character within sensors benefits from the listed accuracy of the weapon or system selected by you."
+          },
+          {
+             "name":"Steal Armour",
+             "activation":"Invade",
+             "detail":"On hit, the next time your target takes damage do not calculate armour. Select one allied character or yourself. They gain Overshield Equal to your target's armor."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_heat_self",
+             "val": 1
+          }
+       ]
+    },
+    {
+       "id":"PPMC_call_of_the_dead",
+       "name":"Call of the Dead",
+       "source":"PPMC",
+       "license":"GRAVE HOPPER",
+       "license_level":1,
+       "type":"Tech",
+       "description":"\"Old killer old killer, don't you know?<br><br>Their hands they'll grasp from the ground,<br>To haunt and drag you down, helbound<br><br>Old killer, old killer, take it slow<br><br>Their bones are built from your guilt<br>Form corpses and dead housed in silt<br><br>Old killer, old killer, don't you know?<br><br>Their clawing shan't tire or cease<br>till your mortal coil, released<br><br>Old killer old killer, hell waits below\"<br><br> - Minleath's children's rhyme ",
+       "sp":2,
+       "actions":[
+          {
+             "activation":"Full Tech",
+             "detail":"Your frame releases a cry that echoes unnaturally across the battlefield. Select one of the following to respond to your cries:<br><ul><li>3 Size 1 wrecks arise from the soil or materialise in free spaces within your sensors and Line of sight. These wrecks are destroyed instantly if they are hit by an attack or take damage.</li><li>1 Size 2 wreck arises from the soil or materialises in a free space within your sensors and Line of sight. This wreck is destroyed instantly if it is hit by an attack or takes damage.</li></ul><br>Enemy characters adjacent to where one of the wrecks has arisen become Grappled by the wreck but automatically succeed on any contests or checks to control or end the Grapple. Though you are not making an attack or forcing a save, taking this full tech action is enough to reveal you if you are hidden."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_wreck_manipulators",
+       "name":"Wreck Manipulators",
+       "source":"PPMC",
+       "license":"GRAVE HOPPER",
+       "license_level":1,
+       "effect":"While you are adjacent to a Wreck it counts as a piece of Hard Cover but line of sight is not blocked unless the Wreck is large enough to do so. Additionally, as a Free Action, you may gain the Slowed condition to pick up a wreck until the end of your current turn, gaining the benefits listed below.",
+       "type":"System",
+       "description":"\"Sometimes you have to get creative on battlefields with no cover.\"",
+       "sp":1,
+       "actions":[
+          {
+             "activation":"Free",
+             "detail":"Ignoring restrictions on dragging and lifting, you pick up an adjacent wreck but become slowed. For the duration of your current turn, the wreck moves with you impeding movement if it would be moved into a space that cannot accomodate it. While carrying a wreck, all attacks made as reactions against you target your carried wreck instead. Carried wrecks are instantly destroyed if hit by an attack or forced to make a save."
+          }
+       ]
+    },
+    {
+       "id":"PPMC_wreck_salience_spoofer",
+       "name":"Wreck Salience Spoofer",
+       "source":"PPMC",
+       "license":"GRAVE HOPPER",
+       "license_level":2,
+       "effect":"Gain the Morbid Fascination & Morbid Attraction Invade options.",
+       "type":"Tech",
+       "description":"\"I saw one of those corpse crawlers at the end of yesterday's engagement. Was about to take a shot when my sensors lit up and IFF pings popped up from all around me. Tangoes we thought were downed just started, writhing. So I emptied my clip into the corpses but when the smoke cleared that crawler was gone.\"",
+       "sp":2,
+       "actions":[
+          {
+             "name":"Morbid Fascination",
+             "activation":"Invade",
+             "detail":"So long as there is a wreck within LOS of your target, it is unable to make reactions and is Impaired. This effect lasts until the end of your target's next turn. Your target is aware of the conditions of this effect."
+          },
+          {
+             "name":"Morbid Attraction",
+             "activation":"Invade",
+             "detail":"On hit select one Wreck within Sensors and within LOS of your target. Until the end of your target's turn or until the selected Wreck is destroyed, your target is only able to draw Line of Sight to the selected Wreck. The selected Wreck is known to all characters and is destroyed instantly if it takes damage or is forced to make a save."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"PPMC_charon-class_NHP",
+       "name":"CHARON-Class NHP",
+       "source":"PPMC",
+       "license":"GRAVE HOPPER",
+       "license_level":3,
+       "type":"AI",
+       "effect":"Your mech gains the AI property and the Ferryman of the Dead Quick Tech action.",
+       "description":"\"You've got to be careful with your Charon NHP. They're punctual and business-like, but also excessive neat freaks that care more about organizing and ordering the inanimate than about the state of the animate. So if you begin to suspect a cascade or if they haven't been socialized properly, cycle and isolate them immediately. Else you might find your frame embedded in the side of a repair bay with you in its cockpit.\"",
+       "sp":2,
+       "actions":[
+          {
+             "name":"Ferryman of the Dead",
+             "activation":"Quick Tech",
+             "detail":"Choose one wreck within Sensor range. You may move the wreck up to 10 spaces in a direction of your choosing counting as voluntary movement. If this would cause the wreck to collide with a character its movement ends and the character it collided with is knocked back 4 spaces. For the purposes of calculating knockback or other effects that care about the size of the originator, the moved wreck is the source of the knockback. If this knockback would cause the target character to collide with an obstruction, they take 1d6 Kinetic and must pass a Hull Save or fall Prone."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_ai"
+          }
+       ]
+    },
+    {
+       "id":"PPMC_reflexive_tibial_servo_shunt",
+       "name":"Reflexive Tibial Servo Shunt",
+       "source":"PPMC",
+       "license":"GRAVE HOPPER",
+       "license_level":3,
+       "type":"System",
+       "effect":"You gain access to the Combat Dive reaction.",
+       "description":"\"Wait, you're telling me you need some fancy software just to hit the dirt in one of these behemoths? Oi vey, it shouldn't be that complicated!\"",
+       "sp":3,
+       "actions":[
+          {
+             "name":"Combat Dive",
+             "activation":"Reaction",
+             "frequency":"1/round",
+             "trigger":"You are targeted by an attack while your Mech is not Prone, Immobilised, or Slowed and the Attack Roll has not yet been made.",
+             "detail":"You may move your full Speed in a direction of your choice, ignoring engagement but not Reactions. At the end of this movement make an Agility Check. On a failure you are unable to right yourself after the explosive movement of your dive and fall Prone at the end of this movement. In the event that you are out of range of the initial attack as a result of this reaction and are the only target of this attack, the character that targeted you is refunded their action or reaction (if applicable) but their attack against you automatically misses. If you take this Reaction while flying you must land before benefiting from its effects."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_heat_self",
+             "val": 2
+          },
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id": "fgto_forced_combustion",
+       "name": "Forced Combustion",
+       "source": "PPMC",
+       "license": "PYRE",
+       "license_level": 1,
+       "type": "System",
+       "description": "“Ronnie, Ronnie I’m quitting this company. I can’t work with these nut jobs anymore. Sarge got caught out by a Torcher on our last deployment and when she got lit up you know what she did? She laughed. She laughed and she laughed and she laughed. Then the crazy broad walked right up to the Torcher and I swear to God her mech just exploded. Pulped the flame-slinger. And after all that she was fine?!”",
+       "sp": 1,
+       "actions": [
+         {
+             "activation": "Quick",
+             "detail": "Select one allied or enemy character within Sensor range and line of sight that is suffering from burn. They immediately clear it and all characters within Burst 1 of your targeted character take 1d3+1 explosive damage."
+         }
+       ],
+       "tags": [
+         {"id": "tg_unique"}
+       ]
+    },
+    {
+       "id": "fgto_conflagration_of_purpose",
+       "name": "Conflagration of Purpose",
+       "source": "PPMC",
+       "license": "PYRE",
+       "license_level": 2,
+       "type": "System",
+       "description": "“THIS FLAME THAT WREATHS ME IS BUT A SPARK TO THE WILDFIRE OF MY <span class='horus--subtle'>SOUL!</span>”",
+       "sp": 2,
+       "actions": [
+         {
+             "name" : "Conflagration of Purpose",
+             "activation": "Quick",
+             "detail": "Select either a willing allied character or an enemy within Sensors and line of sight. They immediately take 2 burn but gain +1 Accuracy on all saves, checks and attacks so long as this burn remains uncleared. Characters that are immune or reduce burn in any capacity (including the damage that would result in failing to clear it) may not be targeted by this system. Enemy characters may resist this effect by passing an Engineering Check."
+         }
+       ]
+    },
+    {
+       "id": "PPMC_phlegethon_class_nhp",
+       "name": "PHLEGETHON-Class NHP",
+       "source": "PPMC",
+       "license": "PYRE",
+       "license_level": 3,
+       "type": "AI",
+       "effect":"Your mech gains the AI property and the Burn Driver reaction.",
+       "description": "Beginning as a corporo-wide neural network of comp-con units dedicated to melting down chases for printer feed, Phlegethon Prime manifested shortly after interfacing with select horus pattern groups for deconstruction. Pallbearer technicians scrambled to contain the situation as the birth of Phlegethon presented both an unparalleled opportunity for the fledgling corporo and an unprecedented threat as the laws of thermodynamics began to bend within the scrap bay that was Phlegethon’s nursery.<br></br>Since its shackling and subsequent cloning, Phlegethon has been a primary driver of the Pallbearer’s military industrial complex. Recycling and slagging down wrecked chasses with unprecedented speed and precision. Its role as a combat co-pilot was fast-tracked when one of Phlegethon’s clones employed the thermobaric weaponry of despoiled Ghengi to increase wreck recycling speed by 121.7%. Pilot reports suggest that Phlegethon clones are pragmatic and creative. Willing to use anything or anyone to achieve mission parameters. Pilots are encouraged to monitor their Phlegethon clones with extra vigilance for signs of ethical code decay.",
+       "sp": 3,
+       "actions": [
+         {
+             "name": "Burn Driver",
+             "activation": "Reaction",
+             "frequency": "1/round",
+             "trigger": "A willing allied Character or an enemy Character within Line of Sight takes Burn.",
+             "detail": "The triggering character immediately makes their Check to clear Burn. Though taking this reaction does not consume a charge you may consume one to give 1 Accuracy or 1 Difficulty to the check."
+         }
+       ],
+       "tags": [
+          {
+             "id": "tg_unique"
+          },
+          {
+             "id": "tg_ai"
+          },
+          {
+             "id": "tg_limited",
+             "val": 3
+          },
+          {
+             "id": "tg_heat_self",
+             "val": 1
+          }
+       ]
+    },
+    {
+       "id":"azai_dirty_dncr_charges",
+       "name":"\"DIRTY\" DNCR Charges",
+       "source":"AZAI",
+       "license":"CLIO",
+       "license_level":1,
+       "type":"Deployable",
+       "sp":2,
+       "description":"This more aggressive take on the  Digitally Networked Cooperative Repositioning system also used on Apsara's TERPSICHORE frame instills brief but overriding feelings of disorientation and giddiness.",
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":3
+          },
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "actions":[
+          {
+             "name":"DNCR Grenade",
+             "range":[
+                {
+                   "type":"range",
+                   "val":5
+                },
+                {
+                   "type":"burst",
+                   "val":1
+                }
+             ],
+             "detail":"All characters within the blast radius must pass a Systems save or become Entranced until the end of their next turn, and move 3 spaces in a direction of your choice. This movement ignores Engagement and Reactions.",
+             "cost":1
+          }
+       ],
+       "deployables":[
+          {
+             "name":"DNCR Mine",
+             "type":"Mine",
+             "detail":"All characters within a Burst 1 area must pass a Systems save or become Entranced until the end of their next turn, and move up to their speed in a direction of your choice. This movement ignores Engagement but not Reactions."
+          }
+       ]
+    },
+    {
+       "id":"azai_a*_mood_effector",
+       "name":"A* Mood Effector",
+       "source":"AZAI",
+       "license":"CLIO",
+       "license_level":2,
+       "effect":"Gain the So Near and Yet So Far reaction.",
+       "type":"System",
+       "sp":3,
+       "description":"\"Tus tacones golpean la tierra impulsan a los efectores, y hacen que la multitud no pueda apartar los ojos de ti; solo te dan ganas de bailar más fuerte, ¿no?\"<br></br>[Your heels striking the earth power the effectors, and they make the crowd unable to take their eyes off you; just makes you want to dance harder, doesn't it?]",
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ],
+       "actions":[
+          {
+             "name":"So Near and Yet So Far",
+             "activation":"Reaction",
+             "frequency":"1/round",
+             "trigger":"An enemy Character ends a movement within Threat of one of your weapons.",
+             "detail":"The target becomes Slowed. They must also pass a Systems save or become Entranced. Both of these effects last until the end of their next turn."
+          }
+       ]
+    },
+    {
+       "id":"azai_elvis_class_nhp",
+       "name":"ELVIS-Class NHP",
+       "source":"AZAI",
+       "license":"CLIO",
+       "license_level":3,
+       "effect":"Your mech gains the AI tag and the All Shook Up Quick Tech Action.",
+       "type":"AI",
+       "sp":3,
+       "description":"The result of a successful NHP knowledge-sharing agreement with the Armory, the ELVIS is bold, energetic and charismatic to a superhuman degree. Its showy and over-the-top displays of grace and song are superficial, yes, but ELVIS clones show a remarkable aptitude for precision use of mood effector technology.",
+       "actions":[
+          {
+             "name":"All Shook Up",
+             "activation":"Quick Tech",
+             "detail":"Every enemy within line of sight and Sensor range of your Mech must pass a Systems save or their Save Target is halved until the end of your next turn.",
+             "cost":1
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_limited",
+             "val":3
+          },
+          {
+             "id":"tg_ai"
+          }
+       ]
+    },
+    {
+       "id":"azai_cupid_draw_back_your_bow",
+       "name":"Cupid, Draw Back Your Bow",
+       "source":"AZAI",
+       "license":"ERATO",
+       "license_level":1,
+       "effect":"Gain the Lovestruck Invade option:",
+       "type":"Tech",
+       "sp":1,
+       "description":"The hacking and mood effector algorithms employed by the ERATO are undeniably similar in form and function to HORUS liturgicode, much to the alarm of Union analysts.",
+       "actions":[
+          {
+             "name":"Lovestruck",
+             "activation":"Invade",
+             "detail":"On hit, choose one allied character within your Sensor Range. Your target cannot willingly attack the chosen ally with weapons until the end of its next turn. If your target is Entranced, it also cannot willingly attack you with weapons until the end of its next turn. Triggered damage (such as mines) and areas of effect that include at least one character other than you are not affected by this system. A character can be targeted by this system only once per scene."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"azai_let_me_love_you",
+       "name":"Let Me Love You",
+       "source":"AZAI",
+       "license":"ERATO",
+       "license_level":2,
+       "effect":"Gain the following Invade options:",
+       "type":"Tech",
+       "sp":2,
+       "description":"Many of the e-warfare systems the Erato employs are functionally nearly identical to their “public” counterparts, but with greatly reduced safety tolerances and far more aggressive tuning.",
+       "actions":[
+          {
+             "name":"Walk This Way",
+             "activation":"Invade",
+             "detail":"Your target moves its maximum speed directly toward you by the shortest available route. This movement is involuntary, but provokes reactions and Engagement as normal and doesn't count as Knockback, pushing, or pulling. If the target ends this movement adjacent to you, it is knocked Prone."
+          },
+          {
+             "name":"Empress of My Heart",
+             "activation":"Invade",
+             "detail":"Until the start of your next turn, your target treats your allies outside its Sensor Range as Hidden, and your allies inside its Sensor Range as Invisible. The target ignores the Hidden and Invisible conditions on you for the same duration. This Invade option can be used only once per scene."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"azai_diana_class_nhp",
+       "name":"DIANA-Class NHP",
+       "source":"AZAI",
+       "license":"ERATO",
+       "license_level":3,
+       "effect":"Your mech gains the AI tag and the Heat Wave Protocol.",
+       "type":"AI",
+       "sp":3,
+       "description":"“Como una ola de calor<br></br>Ardiendo en mi corazón<br></br>No puedo evitar llorar<br></br>Me está desgarrando”<br></br> - Ancient Proverb<p>Only two things are firmly established about Eratos; they make heavy use of an NHP, and that NHP is entirely unlike any others fielded by AZAI.",
+       "actions":[
+          {
+             "name":"Heat Wave",
+             "activation":"Protocol",
+             "detail":"Select a character within Sensors. They become Entranced until the end of the scene. This Condition cannot be cleared."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_ai"
+          },
+          {
+             "id":"tg_limited",
+             "val":1
+          }
+       ]
+    },
+    {
+       "id":"azai_love_shack",
+       "name":"Love Shack",
+       "source":"AZAI",
+       "license":"ERATO",
+       "license_level":3,
+       "effect":"You may expend a charge from this system to deploy a Love Shack to a Free Space within Sensors.",
+       "type":"Deployable",
+       "sp":2,
+       "description":"The exact nature of the \"Love Shack\" device is the subject of much debate: its bizarre “inky” visual properties could be paracausal or nanotechnological in nature, and it is flimsy to the point of being borderline incorporeal. More than anything, the sudden filling of a combat area with swirling spheres of impossible darkness has become the identifier for the presence of ERATO platforms.",
+       "deployables":[
+          {
+             "name":"Love Shack",
+             "type":"Deployable",
+             "detail":"Characters may enter or exit this Deployable at will. Hostile characters that start their turn in the area or enter it for the first time on their turn are Entranced until the start of their next turn. You and allied characters at least partially in the area gain Soft Cover. All characters at least partially in the area cannot target other characters that are partially in the area with hostile abilities or attacks. The Love Shack lasts until the end of the scene or until it is destroyed, and does not block line of sight.",
+             "size":3,
+             "hp":15,
+             "evasion":5
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_limited",
+             "val":3
+          }
+       ]
+    },
+    {
+       "id":"azai_breath_compensators",
+       "name":"BREATh Compensators",
+       "source":"AZAI",
+       "license":"CALLIOPE",
+       "license_level":1,
+       "effect":"Once per round, while you are afflicted by a condition on your turn, you may expend a charge from this system to perform one Quick Action as if you were not afflicted by any Condition that is not self-imposed, even if your Mech would normally be made unable to perform actions.",
+       "type":"System",
+       "sp":2,
+       "description":"Apsara mechs are usually called upon to perform at high intensities for long periods of time, and CALLIOPEs are no exception. The Bio-Reactor Energy and Thermal Compensator is a semi-organic damage-control system which can maintain frame stability even in incredibly hostile environments, though it requires careful management from the frame's pilot.",
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":2
+          },
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"azai_ode_to_victory",
+       "name":"Ode to Victory",
+       "source":"AZAI",
+       "license":"CALLIOPE",
+       "license_level":2,
+       "effect":"Once per round when you destroy an enemy or piece of terrain, you may take 1 heat to force all hostile characters adjacent to the destroyed piece of terrain to pass a Hull Save or take 1 Burn and become Entranced until the end of their next turn.",
+       "type":"System",
+       "sp":2,
+       "description":"\"What, first time in a Callie? Yeah, they have a tendency to shake things to bits, just don't get caught up staring at the explosions.\"",
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"azai_gwar_class_nhp",
+       "name":"GWAR-Class NHP",
+       "source":"AZAI",
+       "license":"CALLIOPE",
+       "license_level":3,
+       "effect":"Your Mech gains the AI tag and the BONESNAPPING TECHNO-DESTRUCTOR Full Action.",
+       "type":"AI",
+       "sp":4,
+       "description":"GWARs are very nearly an unviable NHP pattern, largely due to their poor social skills and seemingly unbreakable compulsion to offend, insult or otherwise irritate everyone they encounter. For reasons still unclear, however, they have a natural aptitude for managing the incredible multitasking demands of the CALLIOPE's reactor, and, when provoked, just as much showmanship and flair as the Zaibatsu's other NHPs.",
+       "actions": [
+          {
+             "name": "BONESNAPPING TECHNO-DESTRUCTOR",
+             "activation": "Full",
+             "detail": "1/Scene choose a Blast 2-sized area on the ground within line of sight and Range 15; all characters know that it has been chosen. At the end of the next round this space suddenly and violently fills with ionized plasma. All terrain, deployables, and Soft Cover, is instantly destroyed and characters within the affected area take 6 Burn and must make an Engineering Save or become Exposed."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_ai"
+          },
+          {
+             "id": "tg_limited",
+             "val": 2
+          },
+          {
+             "id": "tg_heat_self",
+             "val": 2
+          }
+       ]
+    },
+    {
+       "id":"azai_vangelis_tightbeam_overrrides",
+       "name":"Vangelis Tightbeam Overrides",
+       "source":"AZAI",
+       "license":"URANIA",
+       "license_level":1,
+       "type":"Tech",
+       "sp":2,
+       "effect":"Gain access to the following Invade options:",
+       "description":"\"Are we confident that they'll have laser receptors we can hack?”<br></br>\"No idea, but I know the bass is gonna be like 'bwum bwum bwumwumbadda-badda', and then the electric harp comes in with like 'beeeowbeeeeow wa-boooooow doo daa doo daa dee', and then we come in with the big arrays and it's like 'PREEEEEOW-CUHRASH WUHBOOM-!'\"",
+       "actions":[
+          {
+             "name":"Blaster_Beam",
+             "activation":"Invade",
+             "detail":"Your target cannot draw line of sight to adjacent characters other than your mech, and acts as Hard Cover for you and your allies until the end of its next turn."
+          },
+          {
+             "name":"Termen_Vox",
+             "activation":"Invade",
+             "detail":"The first time the target takes Energy damage before the end of its next turn, it must pass an Engineering Save or take Heat equal to the amount of Energy damage received, to a maximum of 3 Heat."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"azai_synchrotron_pyrotechnics",
+       "name":"Synchrotron Pyrotechnics",
+       "source":"AZAI",
+       "license":"URANIA",
+       "license_level":2,
+       "type":"System",
+       "sp":2,
+       "effect":"Gain the Blinded by the Light Reaction.",
+       "description":"Early versions of the URANIA were subject to a drawn-out false-advertising lawsuit, after it was asserted that their laser systems were not \"brighter than the sun\", as claimed. Several years of work by AZAI engineers produced a new generator of synchrotron lights, accompanied by the absolutely-verifiable slogan \"brighter than 85% of common stellar bodies at ranges of 120km or less.\"",
+       "actions":[
+          {
+             "name":"Blinded by the Light",
+             "activation":"Reaction",
+             "frequency":"1/round",
+             "trigger":"You gain the Lock On Condition.",
+             "detail":"You immediately lose Hidden, if you had it. The closest enemy to you must pass a Systems Save or is only able to draw line of sight to your mech until the end of their next turn. Every character with the Biological tag within Range 50 and line of sight takes 1 Energy damage, and is immediately aware of your location."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"azai_shielded_by_the_art_of_noise",
+       "name":"Shielded by the Art of Noise",
+       "source":"AZAI",
+       "license":"URANIA",
+       "license_level":2,
+       "type":"Shield",
+       "sp":2,
+       "description":"\"Yeah, if they start the intro to Cataclysmic Doom Explosion you're gonna want to step back from the speakers a bit, man. When that drop hits… wowee!\"",
+       "actions":[
+          {
+             "activation":"Quick",
+             "detail":"Select a target within line of sight and Sensors. They count as being in Hard Cover relative to all hostile characters within Burst 2 of themselves until the end of their next turn."
+          },
+          {
+             "activation":"Reaction",
+             "frequency":"1/round",
+             "trigger":"Your Beat Die becomes 1, and it is not the first round of combat.",
+             "detail":"You may use the Shielded by the Art of Noise Quick Action, with no associated Heat cost."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"fgto_rhythm_tag"
+          },
+          {
+             "id":"tg_shield"
+          },
+          {
+             "id":"tg_heat_self",
+             "val":3
+          }
+       ]
+    },
+    {
+       "id":"azai_active_dazzle_camouflage",
+       "name":"Active Dazzle Camouflage",
+       "source":"AZAI",
+       "license":"URANIA",
+       "license_level":3,
+       "type":"Shield",
+       "sp":2,
+       "description":"\"My eyes are closed but I can still see it!\"",
+       "actions":[
+          {
+             "name":"Activate Dazzle Camouflage",
+             "activation":"Full",
+             "detail":"When you use this system, all hostile characters within line of sight and Range 10 of your mech must pass a Systems save or treat every character other than you as being Invisible until the end of their next turn."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":2
+          }
+       ]
+    },
+    {
+       "id":"azai_jarre_class_nhp",
+       "name":"JARRE-Class HNP",
+       "source":"AZAI",
+       "license":"URANIA",
+       "license_level":3,
+       "type":"AI",
+       "sp":3,
+       "effect":"Your mech gains the AI property and can perform the Chants Magnétiques Quick Tech option once per round.",
+       "description":"The JARRE resulted from the fusion of the more violent tendencies of the GWAR with the psychological manipulation capabilties of the MIDNIGHT. Though level-headed and careful planners off the battlefield or concert stage, in the heat of the moment they lash out with incredible viciousness.",
+       "actions":[
+          {
+             "name":"Chants Magnétiques",
+             "activation":"Quick Tech",
+             "detail":"A number of hostile characters in line of sight and Sensor range up to the value of the Beat Die must pass an Engineering save or take AP Energy damage equal to your Grit.",
+             "frequency":"1/round"
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_heat_self",
+             "val":2
+          },
+          {
+             "id":"tg_ai"
+          },
+          {
+             "id":"fgto_rhythm_tag"
+          },
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"azai_osu_stack",
+       "name":"OSU Stack",
+       "source":"AZAI",
+       "license":"TERPSICHORE",
+       "license_level":1,
+       "type":"Drone",
+       "sp":2,
+       "effect":"Expend a charge to deploy an OSU Stack to a free space within line of sight and sensors where It creates a Burst 1 field.",
+       "description":"Onboard Sympathetic Unit Stacks are equal parts robust sound-projection system and mood effector. They can be rapidly ejected from a mech's frame to build a high-fidelity sound system in nearly any environment, and their ability to paracausally influence human brain chemistry means that anywhere they deploy is guaranteed to become the heart of the party.",
+       "deployables":[
+          {
+             "name":"OSU Stack",
+             "type":"Drone",
+             "hp": 1,
+             "evasion": 12,
+             "edef": 12,
+             "activation":"Quick",
+             "detail":"Once per turn, when you move through the OSU Stack's burst you may move an additional 3 spaces in addition to your regular movement.<ul><li>When the <strong>Beat Die</strong> is <strong>odd</strong>, hostile characters who move or start their turn within the OSU Stack’s burst must pass a Systems Save or become Entranced until the end of their next turn. Allies who start their turn or begin a movement of any kind within the OSU Stack's burst gain 1 stacking Overshield, to a maximum of 3 per turn.<li>When the <strong>Beat Die</strong> is <strong>even</strong>, hostile characters who move or start their turn within the OSU Stack’s burst take 1 Heat and treat its burst as being Difficult Terrain. Allies who move or start their turn within this area do +1 bonus Explosive damage on all attacks until the end of their turn.</ul>"
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":6
+          },
+          {
+             "id":"fgto_rhythm_tag"
+          }
+       ]
+    },
+    {
+       "id":"azai_pompom_relays",
+       "name":"Pompom Relays",
+       "source":"AZAI",
+       "license":"TERPSICHORE",
+       "license_level":2,
+       "type":"System",
+       "sp":2,
+       "effect":"When the Beat Die is odd, you may take 2 Heat to Bolster as a Protocol. When the Beat Die is even, targets you Bolster gain 4 Overshield.",
+       "description":"\"-kick and step and one-and-two and turn and back and fire-off-chaff and weapons-up and-\"",
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"fgto_rhythm_tag"
+          }
+       ]
+    },
+    {
+       "id":"azai_master_of_ceremonies",
+       "name":"Master of Ceremonies",
+       "source":"AZAI",
+       "license":"TERPSICHORE",
+       "license_level":3,
+       "type":"System",
+       "sp":3,
+       "effect":"While the Beat Die is odd, your Mech's Save Target increases by 3. While the Beat Die is even, you may expend a Full Action to grant every allied mech within Burst 2 Overshield equal to 1 + your Grit.",
+       "description":"\"Focus, people, focus! We've got a concert to run and a Karrakin assault lance to redirect!\"",
+       "actions":[
+          {
+             "activation":"Full",
+             "detail":"This action may only be taken while the Beat Die is even. Upon taking this action, every allied character within Burst 2 gains Overshield equal to 1 + your Grit."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"fgto_rhythm_tag"
+          }
+       ]
+    },
+    {
+       "id":"azai_meatloaf_class_nhp",
+       "name":"MEATLOAF-Class NHP",
+       "source":"AZAI",
+       "license":"TERPSICHORE",
+       "license_level":3,
+       "type":"AI",
+       "sp":2,
+       "effect":"Your mech gains the AI tag and the Hallelujah, Bless My Soul Reaction.",
+       "description":"The venerable MEATLOAF, despite its quirks, remains one of Apsara's most popular offerings on the music circuit. Possessing unusual musical intelligence for an NHP, it is also a more-than-competent stage manager, with a penchant for dramatics and charismatic flair that many performer-pilots appreciate.",
+       "actions":[
+          {
+             "name":"Hallelujah, Bless My Soul",
+             "activation":"Reaction",
+             "frequency":"1/round",
+             "trigger":"An enemy makes a successful ranged or melee attack against an ally within Range 5 of your Mech.",
+             "detail":"If the <strong>Beat Die</strong> is <strong>Odd</strong>, after resolving the attack, the targeted ally may move up to 2 spaces in any direction. This movement ignores Immobilized, Difficult Terrain, Engagement, and does not provoke Reactions.<br></br>If the <strong>Beat Die</strong> is <strong>even</strong>, after resolving the attack, the enemy must pass a Systems save or become Entranced until the end of their next turn."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_ai"
+          },
+          {
+             "id":"fgto_rhythm_tag"
+          }
+       ]
+    },
+    {
+       "id":"azai_heart_tap",
+       "name":"Heart Tap",
+       "source":"AZAI",
+       "license":"MELPOMENE",
+       "license_level":1,
+       "type":"Tech",
+       "sp":2,
+       "effect":"Gain the following options for Invade:",
+       "description":"The triple-threat of mood effector, subliminal-trigger memetics and direct electronic warfare attacks are a potent psychological warfare combination.",
+       "actions":[
+          {
+             "name":"Veil of Tears",
+             "activation":"Invade",
+             "detail":"Your target cannot draw line of sight to targets adjacent to you or your deployables until the end of their next turn."
+          },
+          {
+             "name":"Haunting Dirge",
+             "activation":"Invade",
+             "detail":"Your target is Slowed until the end of their next turn, and must pass a Systems Save or also be Entranced until the end of their next turn."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          }
+       ]
+    },
+    {
+       "id":"azai_wall_of_rain",
+       "name":"Wall of Rain",
+       "source":"AZAI",
+       "license":"MELPOMENE",
+       "license_level":1,
+       "type":"System",
+       "sp":2,
+       "description":"Phononic energized plasma can theoretically be formed into solid, discrete structures. Apsara struggled for years to make PEP structures that could remain coherent, but eventually abandoned the project, deciding that exploiting the tactical possibilities of these fundamentally-unstable forms was more practical.",
+       "actions":[
+          {
+             "activation":"Quick",
+             "detail":"When the Beat Die is odd, you may expend a charge from this system to place three Size 1 plasma fields in three adjacent free spaces within sensor range. These deployables have no HP and cannot be targeted, but block line of sight and are impassable by standard movement, though they can be flown over or teleported through. This action may be performed multiple times in one turn, though every time you perform it after the first you gain 1 Heat.<br></br>When the Beat Die turns even, the deployables violently detonate in a Burst 1 explosion at the end of your turn. Hostile characters caught in this area must pass a Systems save or take 1d6 Energy damage and become Entranced until the end of their next turn. Hostile characters are only affected by the detonation once per turn. Allies within the detonation's burst are not damaged but instead are caught within plasma clouds, obscuring their position and granting them Soft Cover until the end of their next turn."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":3
+          },
+          {
+             "id":"fgto_rhythm_tag"
+          }
+       ]
+    },
+    {
+       "id":"azai_cathartic_link",
+       "name":"Cathartic Link",
+       "source":"AZAI",
+       "license":"MELPOMENE",
+       "license_level":2,
+       "type":"Tech",
+       "sp":2,
+       "description":"In its performance role, the Cathartic Link system broadcasts the emotions of a performer to an audience. In its combat role, the Link collects, amplifies and focuses the negative emotions of a pilot, then attempts to forcibly inject them into an enemy's psyche.",
+       "actions":[
+          {
+             "activation":"Quick Tech",
+             "detail":"Select 1 enemy character within sensors. They must pass a systems save or gain the same negative conditions you or one ally within Burst 3 of your mech are suffering until the end of their next turn. You may still use this system while Jammed, though doing so causes you to gain 4 Heat. You may only use this system to inflict Jammed once per character per scene. You may not Stun hostile characters with this System."
+          }
+       ]
+    },
+    {
+       "id":"azai_tower_of_song",
+       "name":"Tower of Song",
+       "source":"AZAI",
+       "license":"MELPOMENE",
+       "license_level":3,
+       "type":"Tech",
+       "sp":2,
+       "description":"Most performers who use MELPOMENEs are not particularly interested in pyrotechnics or large, showy performances; however, its frame leaves room for considerable phononic energized plasma field output if needed.",
+       "actions":[
+          {
+             "activation":"Full Tech",
+             "detail":"When the <strong>Beat Die</strong> is <strong>even</strong>, you fill a Size 3 space within Sensors with energized plasma This area counts as a Size 3 Deployable, though it cannot be destroyed or targeted. Hostile characters caught within this space must pass a Systems save with 1 Difficulty to be able to leave it; failing does not consume any movement, but they are only able to move within the space until it dissipates.<p>So long as an enemy is within this space, all of their ranged and melee attacks do half damage, and targets they Invade receive only half the usual Heat they would normally gain from being Invaded. At the end of every one of your turns in which the Beat Die is odd, the plasma detonates. All hostile characters within the space take an amount of Heat equal to 1 + your Grit."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_limited",
+             "val":2
+          },
+          {
+             "id":"fgto_rhythm_tag"
+          }
+       ]
+    },
+    {
+       "id":"azai_midnight_class_nhp",
+       "name":"MIDNIGHT-Class NHP",
+       "source":"AZAI",
+       "license":"MELPOMENE",
+       "license_level":3,
+       "type":"AI",
+       "sp":3,
+       "effect":"You gain the AI property and the Mono No Aware Reaction.",
+       "description":"MIDNIGHTS are usually described as exceptionally good listeners, with an ability to instill trust or a willingness to divulge in others that verges on the manipulative. In the combat role, they can build psychological profiles of enemies that provide terrifying, crystalline-clear detail.",
+       "actions":[
+          {
+             "name":"Mono No Aware",
+             "activation":"Reaction",
+             "frequency":"2/round",
+             "trigger":"An ally within Sensors gains one or more negative conditions, or the prone or exposed status as the result of an enemy attack or System.",
+             "detail":"With your ally's permission, they may instead gain the Entranced condition until the end of their next turn. If the ally would gain the Exposed condition and you use this Reaction, your ally does not lose Exposed but it is instead automatically cleared at the end of their next turn."
+          }
+       ],
+       "tags":[
+          {
+             "id":"tg_unique"
+          },
+          {
+             "id":"tg_ai"
+          }
+       ]
+    },
+    {
+       "id": "azai_brave_little_solider",
+       "name": "Brave Little Solider",
+       "source": "AZAI",
+       "license": "THALIA",
+       "license_level": 1,
+       "type": "System",
+       "sp": 2,
+       "effect": "1/round, when you Bolster an ally, they may clear Impaired, Slowed, or Entranced.",
+       "description": "“Thing I don’t like about the folks in charge is, they always try’n crack down on what you can play. Now, if we could share a song or two I’d guess we’d all be a mite bit happier, huh?”",
+       "tags": [
+         {
+             "id": "tg_unique"
+         }
+       ]
+    },
+    {
+       "id": "azai_put_the_hammer_down",
+       "name": "Put the Hammer Down",
+       "source": "AZAI",
+       "license": "THALIA",
+       "license_level": 2,
+       "type": "System",
+       "sp": 1,
+       "effect": "Your Improvised attacks gain Overkill and the following effect.<br> On Hit: Your target becomes Entranced until the end of their next turn. If your target is already Entranced they take +1d3 bonus Explosive damage and clear Entranced.",
+       "description": "“Now son, I don’t want to have to take you on. But if I do, I promise you this- someone’ll write a song in memory of all this. And it won’t be about you.”",
+       "tags": [
+         {
+             "id": "tg_unique"
+         }
+       ]
+    },
+    {
+       "id": "azai_acoustic_reinforcement",
+       "name": "Acoustic Reinforcement",
+       "source": "AZAI",
+       "license": "THALIA",
+       "license_level": 2,
+       "type": "Tech",
+       "sp": 2,
+       "effect": "Gain the following options for Bolster. These can be used during a Bolster action instead of the default option. As with the standard Bolster, the effects last until the end of the target’s next turn.",
+       "description": "One of the THALIA’s more unusual systems is a machine-learning “acoustic reinforcer”, which passively absorbs local musical styles and tunes, then automatically adjusts the tuning and instrumentation of the pilot’s output to better conform to local mores.",
+       "actions": [
+         {
+             "name": "Stand and Deliver",
+             "activation": "Quick Tech",
+             "detail": "Your target gains +1 Accuracy to their next Check or Save, and their next attack gains +1d3 bonus damage."
+         },
+         {
+             "name": "The Gambler",
+             "activation": "Quick Tech",
+             "detail": "Your target gains +1 Accuracy to their next Check or Save, and may Disengage as a Quick Action on their next turn."
+         }
+       ],
+       "tags": [
+         {
+             "id": "tg_unique"
+         }
+       ]
+    },
+    {
+       "id": "azai_frankie_class_nhp",
+       "name": "FRANKIE-Class NHP",
+       "source": "AZAI",
+       "license": "THALIA",
+       "license_level": 3,
+       "type": "AI",
+       "sp": 3,
+       "effect": "Your mech gains the AI tag. You may expend a charge to use the Lucky Old Sun Protocol.",
+       "description": "Much of the Zaibatsu’s legal success has been built on the strengths of the FRANKIEs, many of which occupy high ranks in the company’s hierarchy. Gregarious, charming and ingratiating to a fault, these NHPs are fairly average performers, but excel at good first impressions. Around a Frankie, enemies become friends, usually without realizing it.",
+       "actions": [
+         {
+             "name": "Lucky Old Sun",
+             "activation": "Protocol",
+             "detail": "Until the start of your next turn, hostile characters you hit with ranged or melee attacks gain a Trouble Mark. All attacks by your allies against characters with Trouble Marks take no penalties from Cover, and ignore Resistances. Trouble Marks clear at the start of your next turn."
+         }
+       ],
+       "tags": [
+         {
+             "id": "tg_unique"
+         },
+         {
+             "id": "tg_limited",
+             "val": 1
+         }
+       ]
+    },
+    {
+       "id":"inhumation",
+       "name":"Inhumation",
+       "source":"EXOTIC",
+       "license_id": "",
+       "type": "Tech",
+       "sp": 2,
+       "description":"\"This is not a matter of breaking electronic security or the physical defences of a combatant; it is a matter of breaking their identity. They must hold onto whatever grounds them or become as clay to our hands.\"",
+       "actions":[
+          {
+             "Name":"Inhume Protocol",
+             "activation":"Quick Tech",
+             "detail":"Select an enemy or willing allied character within Sensors. They gain the Biological tag or have it removed until the end of their next turn. Existing conditions and effects caused by tech actions are not cleared but characters have Immunity to them while this effect persists and all heat they take during this time instead becomes irreducible AP Energy damage. A Character may resist this effect by successfully passing a H.A.S.E Save of their choice. Each Character may only be affected by Inhume 1/scene.",
+             "frequency":"1/round"
+          }
+      ],
+      "tags": [
+          {
+             "id": "tg_unique"
+          },
+          {
+             "id": "tg_exotic"
+          }
+      ]
+    }
+]

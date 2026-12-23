@@ -1,0 +1,189 @@
+[
+  {
+    "id": "DeadRings_talents_breacher",
+    "name": "Breacher",
+    "ranks": [
+      {
+        "name": "Breakthrough",
+        "description": "<div>1/round, when you move in any way, you may move directly through an object, deployable, or piece of terrain of your Size +1 or smaller and take <strong>3 AP Kinetic</strong> damage.</div>",
+        "exclusive": false
+      },
+      {
+        "name": "Breach Rounds",
+        "description": "<div>1/round, when you make an attack with a Cannon or Rifle, you may target characters through obstructions that would block line of sight, but the target is considered to be in hard cover, or soft cover if the attack is AP.</div>",
+        "exclusive": false
+      },
+      {
+        "name": "Hullbreaker",
+        "description": "<div>When you use Breakthrough, you can move through objects, deployables, or terrain of any Size.</div><div>In a Cone 3 from where you emerge and in the direction you moved, all characters of your choice must make an Agility save or take 1d3+2 Kinetic damage. On a success, they instead take half as much damage.</div>",
+        "exclusive": false
+      }
+    ],
+    "description": "<div><em>There are no walls. Only windows and doors. Doors are easy; either they’re locked or not. Anyone can use an unlocked door. As for soldiers, most know how to pick a lock, or give it a good kick if needed. But few understand windows. A window is merely a door that people think they cannot pass through. To most a window is a barrier that can be opened, gazed out of or into. But all that distinguishes windows from doors, is that they cannot be shut once passed through. This is why soldiers think themselves safe behind closed windows.</em></div>"
+  },
+  {
+    "id": "DeadRings_talents_sentinel",
+    "name": "Sentinel",
+    "description": "<div><em>You may not be able to keep up with the cavalry, but you’re still going to keep the gunfire off their ass. You may be able to stand as a shield, but you can’t be everywhere at once. Or can you?</em></div>",
+    "ranks": [
+      {
+        "name": "Distant Bastion",
+        "description": "<div>You gain access to the <strong>Sentinel </strong>protocol.</div>",
+        "actions": [
+          {
+            "name": "Sentinel Protocol",
+            "activation": "Protocol",
+            "detail": "<div>1/round, you take 1 heat, and project a remote shield onto an allied character within Sensors. Until you change targets, or deactivate the Sentinel as a free action, the chosen character gains +1 Accuracy on Hull and Agility saves. This protocol has the Shield tag.</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "Unlimited",
+            "init": "",
+            "trigger": ""
+          }
+        ],
+        "exclusive": false
+      },
+      {
+        "name": "Vigilant Guardian",
+        "description": "<div>You gain the <strong>Intervene </strong>reaction. The Intervene reaction has the Shield tag.</div>",
+        "actions": [
+          {
+            "name": "Intervene",
+            "activation": "Reaction",
+            "detail": "<div>Reduce the damage by 1d6, and the Sentinel protocol effect ends. </div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "1/round",
+            "init": "",
+            "trigger": "<div>The character affected by Sentinel takes damage from an external source.</div>"
+          }
+        ],
+        "exclusive": false
+      },
+      {
+        "name": "Eternal Partisan",
+        "description": "<div>1/scene, when your Sentinel target takes structure damage as the result of a hostile action, you may sacrifice the shield to protect them. Instead of structuring, they remain on 1 HP and may immediately Slide up to their Speed as a reaction, ignoring engagement and reactions. The shield is then shattered and you cannot use the Sentinel protocol on that character for the rest of the scene.</div>",
+        "exclusive": false
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_talents_black_hat",
+    "name": "Black Hat",
+    "description": "<div><em>Those Midnight nodes were no joke: password databases, classified schematics, corporate override protocols, even HORUS pen-scripts, and all of it at your fingertips. You can slip through the cracks of even the tallest firewalls, and scramble any program faster than an egg. Now it’s just a matter of making sure you don’t get the same treatment.&nbsp;</em></div>",
+    "ranks": [
+      {
+        "name": "Backdoor Script",
+        "description": "<div>Your tech attacks gain +1 Accuracy against Impaired or Jammed targets.</div>",
+        "exclusive": false
+      },
+      {
+        "name": "Vindictive Code",
+        "description": "<div>You gain the Malware Package, ZIP Bomb, and Key-Stroke Logger Invade options.</div>",
+        "actions": [
+          {
+            "name": "Malware Package",
+            "activation": "Invade",
+            "detail": "<div>Until the end of the target’s next turn, when the target takes an action which affects another character(s), they must instead target a random character(s) - hostile or allied - with the triggering effect.</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "Unlimited",
+            "init": "",
+            "trigger": ""
+          },
+          {
+            "name": "ZIP Bomb",
+            "activation": "Invade",
+            "detail": "<div>The target’s Sensor range becomes 3 until the end of their next turn.</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "Unlimited",
+            "init": "",
+            "trigger": ""
+          },
+          {
+            "name": "Key-Stroke Logger",
+            "activation": "Invade",
+            "detail": "<div>The target takes 2 AP Energy damage each time they take any action or reaction until the end of their next turn (to a max of 8).</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "Unlimited",
+            "init": "",
+            "trigger": ""
+          }
+        ],
+        "exclusive": false
+      },
+      {
+        "name": "Propagation Algorithm",
+        "description": "<div>1/round, when you hit with a non-Invade tech attack, you may apply one Invade option to the targeted character.</div>",
+        "exclusive": false
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_talents_analog",
+    "name": "Analog",
+    "description": "<div><em>What the hell is all this?! Relay conjugation suites, file autoquarantine subscripts, ordnance calibration protocols, never heard of any of it. Is that Karrakin or some shit?! Oh, the handbook? Figured it was good kindling, tossed it into my reactor. My fault?! Oh, fuck off. I didn’t sign up to be a software engineer, I signed up to beat some ass! Quit your bitching, or I’m shutting off my comms. That’s it- [CONNECTION ERROR: USER DISABLED COMMS]</em></div>",
+    "ranks": [
+      {
+        "name": "Manual Override",
+        "description": "<div>As a protocol, you may become Jammed until the start of your next turn. While you are Jammed, you can still communicate and attack with melee weapons, but you receive +2 Difficulty on all weapon attacks.</div>",
+        "exclusive": false
+      },
+      {
+        "name": "Total Disconnect",
+        "description": "<div>When you are Jammed and targeted by a tech action besides Lock On, the attacker must first roll a 4+ on a d6, or automatically fail and regain the action. When you are Jammed and targeted by a Smart weapon, it must target your Evasion.</div>",
+        "exclusive": false
+      },
+      {
+        "name": "Back In My Day…",
+        "description": "<div>1/round, as a free action at the end of your turn, you may clear the Jammed condition.</div><div>While you are Jammed, your non-weapon melee attacks become base 3 Kinetic damage, or increase by 3 if they already deal damage, and before or after you Ram or Grapple, you may Slide 1 space.</div>",
+        "exclusive": false
+      }
+    ]
+  },
+  {
+    "id": "DeadRings_talents_artificer",
+    "name": "Artificer",
+    "description": "<div><em>Command said the old frames in the Pits weren’t good for anything. Due to be scrapped in three days, more slag for the bullet mill. But you have ideas, and three days is plenty of time. No one said the Pits were off-limits; another weapon is another weapon after all, whether it’s attached to your mech or not.</em></div>",
+    "ranks": [
+      {
+        "name": "Structural Base",
+        "description": "<div>When you perform a Full Repair, you can, with some hands-on engineering work, devise and implement a prototype drone for deployment alongside your mech.</div>",
+        "integrated": [
+          "DeadRings_systems_prototype_drone"
+        ],
+        "exclusive": false
+      },
+      {
+        "name": "Reactive Suite",
+        "description": "<div>While the Prototype Drone is deployed, gain the Response reaction. The reaction has 1d3+2 Limited charges which you roll when you perform a Full Repair.</div>",
+        "actions": [
+          {
+            "name": "Response",
+            "activation": "Reaction",
+            "detail": "<div>Choose a skill and a condition when you perform a Full Repair; The target must make a (Hull, Agility, Systems, or Engineering) save, or take <strong>1d6 damage</strong> of the chosen type and (become <strong>Slowed </strong>until the end of their next turn, become <strong>Impaired </strong>until the end of their next turn, or gain the <strong>Lock On </strong>condition).</div>",
+            "pilot": false,
+            "synergy_locations": [],
+            "tech_attack": false,
+            "frequency": "Unlimited",
+            "init": "",
+            "trigger": "<div>Choose a trigger when you perform a Full Repair;</div><ul><li><div>When a hostile character targets a character within the Burst with an attack/the chosen hostile character makes an attack.</div></li><li><div>When a hostile character within the Burst voluntarily moves/the chosen hostile character voluntarily moves.</div></li></ul>"
+          }
+        ],
+        "exclusive": false
+      },
+      {
+        "name": "Additional Tune-Ups",
+        "description": "<div><strong>Response </strong>instead deals 1d6+2 damage, becomes Limited 1d6+2.</div>",
+        "exclusive": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,81 @@
+[
+    {
+        "id": "short-rim_wm_booster-rocklets",
+        "name": "Booster Rocklets",
+        "source": "FS",
+        "license": "HEREWARD",
+        "license_level": 1,
+        "sp": 2,
+        "description": "The \"poor man’s pilebunker,\" Booster Rocklets are a simple modification for a melee weapon that substantially enhance its striking power—at the cost of a commensurately massive increase in weight.",
+        "effect": "Choose one Melee weapon: in addition to its usual damage, 1/round you may activate the rocklets as a quick action when you hit a character with this weapon to deal an additional 1d6 Kinetic and knock the target Prone.",
+        "tags":[{
+            "id": "tg_unique"
+        }],
+        "allowed_types": ["Melee"],
+        "actions": [{
+            "name": "Activate Booster Rocklets",
+            "activation": "Quick",
+            "detail": "1/round you may activate your equipped Booster Rocklets as a quick action when you hit a character with the weapon they are applied to to cause it to take 1d6 Kinetic and be knocked Prone."
+        }]
+    },
+    {
+        "id": "short-rim_wm_jaunt-key",
+        "name": "Jaunt Key",
+        "source": "FS",
+        "license": "MOREIRA",
+        "license_level": 3,
+        "sp": 2,
+        "description": "An unstable, single-use blinkspace carver mounted into the structure of a melee weapon, a Jaunt Key hurls the user and the target alike on a short-range blink jump when activated. Frontier Solutions recommends avoiding using them on targets which teleport already, citing a history of unexpected reactions.",
+        "effect": "Choose one Melee weapon: 1/round on a hit with this weapon, expend a charge as a free action to force your target to be teleported to a free, valid space within Range 5 of their original position. Then you may teleport to a free, valid space adjacent to their new position.",
+        "tags":[
+            {"id": "tg_unique"},
+            {"id": "tg_limited", "val": 3}
+        ],
+        "allowed_types": ["Melee"],
+        "actions": [{
+            "name": "Activate Jaunt Key",
+            "activation": "Free",
+            "detail": "1/round on a hit with this weapon, expend a charge to force your target to be teleported to a free, valid space of your choice within Range 5 of their original position. Then you may teleport to a free, valid space adjacent to their new position."
+        }]
+    },
+    {
+        "id": "short-rim_wm_overcharger-rifling",
+        "name": "Overcharger Rifling",
+        "source": "FS",
+        "license": "OAKLEY",
+        "license_level": 1,
+        "sp": 2,
+        "description": "One of the more popular items in the Frontier Solutions catalogue of single-use equipment has been the overcharger barrel, an extension compatible with most weapons capable of accelerating projectiles far beyond standard speeds. The sheer penetrating power of the resulting shots is impressive, but the screw-on barrel attachments have an unfortunate tendency to disintegrate themselves on firing.",
+        "effect": "Choose one CQB, Rifle, or Cannon weapon that does not have a Line, Cone, Blast, or Burst and cannot attack multiple targets: when you attack with this weapon you may consume a charge as a free action to make the attack as a Line attack with length equal to the weapon’s Range, dealing half damage, Heat, and Burn.",
+        "tags":[
+            {"id": "tg_unique"},
+            {"id": "tg_limited", "val": 3}
+        ],
+        "allowed_types": ["Rifle", "CQB", "Cannon"],
+        "actions": [{
+            "name": "Activate Overcharger Rifling",
+            "activation": "Free",
+            "detail": "When you attack with this weapon you may consume a charge as a free action to make the attack as a Line attack with length equal to the weapon’s Range, dealing half damage, Heat, and Burn."
+        }]
+    },
+    {
+        "id": "short-rim_wm_scattershot-submunitions",
+        "name": "Scattershot Submunitions",
+        "source": "IPS-N",
+        "license": "ROBERTS",
+        "license_level": 1,
+        "sp": 2,
+        "description": "Scattershot Submunitions are among the more brutal IPS-N designs, employing a secondary detonator to release a blast of deadly flechettes. Initially designed for firing through hull breaches to shred mobilizing infantry, they have also found use on the Roberts frame for wide-area decimation in ground combat.",
+        "effect": "Choose a Ranged weapon: on a hit with this weapon, you may expend a charge as a free action to draw a Cone 3 in any direction from one target hit by the attack. Characters in the cone take 1 Kinetic Damage. Biological characters take 3 Kinetic Damage instead.",
+        "tags":[
+            {"id": "tg_unique"},
+            {"id": "tg_limited", "val": 3}
+        ],
+        "allowed_types": ["Rifle", "CQB", "Cannon", "Nexus", "Launcher"],
+        "actions": [{
+            "name": "Activate Scattershot Submunitions",
+            "activation": "Free",
+            "detail": "When you hit with this weapon you may expend a charge as a free action to draw a Cone 3 in any direction from one target hit by the attack. Characters in the cone take 1 Kinetic Damage. Biological characters take 3 Kinetic Damage instead."
+        }]
+    }
+]
