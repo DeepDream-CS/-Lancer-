@@ -35,7 +35,7 @@ const BOOKS = [
   },
   {
     source: 7, code: "wf", pack: "壁花不容", official: true, pages: [180, 183], skip: [],
-    strip: ["新 NPC 职业"], templates: {},
+    strip: ["新 NPC 职业"], dropExact: ["基础套件", "可选套件"], templates: {},
     moves: [
       { from: "任何战斗开始时，当他们作为增援部队抵达", until: "护罩区域可以互相重叠", after: "本影护罩", skip: 1 },
       { from: "视线感应内某角色必须通过系统豁免，否则受到 4/5/6", until: "已感染病毒目标若再次遭到监禁", after: "监禁", skip: 1 },
@@ -125,7 +125,7 @@ function bookLines(D, b) {
     const book = D.books.find(x => x.source === b.source);
     let text = e ? e.text : (book && book.pages[p - 1]) || "";
     for (const raw of text.split("\n")) {
-      const t = raw.trim();
+      const t = raw.trim().replace(/伏臥/g, "伏卧");
       if (b.cut && b.cut[p] && t.startsWith(b.cut[p])) break;
       if (!t || core.STRIP.has(t) || b.strip.includes(t)) continue;
       if ((b.drop || []).some(d => t.startsWith(d)) || (b.dropExact || []).includes(t)) continue;
@@ -234,6 +234,18 @@ const FEATURE_PATCHES = {
   "冷核圆形竞技场/地球化/超原胞播种机": { prefix: "原文伤害：[3/5/7 ???伤害]，伤害类型缺失。" },
   "冷核圆形竞技场/标志性超体：技术症候群/清明梦 协定":{ mergeInto: "伊格林高利万物链接" },
   "冬痕行动/主战坦克/全向炸药": { optional: true, set: { attack_bonus: [1, 2, 3] }, prefix: "原文攻击加值为「+1/2/33」，按 +1/2/3 录入。" },
+  // 神行客（壁花不容 pp.181–182）：射手套件与散兵套件为默认自带基础套件，攻城套件与工兵套件为可选套件（整包计 1 项可选）
+  ...Object.fromEntries(["射手套件", "游骑兵长步枪", "闪避"]
+    .map(n => [`壁花不容/神行客/${n}`, { base: true, set: { kit: "射手套件" } }])),
+  "壁花不容/神行客/射手套件": { base: true, set: { kit: "射手套件", effect: "切换增益：仅在本回合，游骑兵长步枪的伤害不能以任何方式减少，并且它忽略重炮标签。" } },
+  ...Object.fromEntries(["散兵套件", "爆破步枪", "复位"]
+    .map(n => [`壁花不容/神行客/${n}`, { base: true, set: { kit: "散兵套件" } }])),
+  ...Object.fromEntries(["攻城套件", "肩部迫击炮", "防爆屏蔽", "盘踞"]
+    .map(n => [`壁花不容/神行客/${n}`, { set: { kit: "攻城套件" } }])),
+  ...Object.fromEntries(["工兵套件", "电磁霰弹枪", "烟雾弹", "干扰桥塔"]
+    .map(n => [`壁花不容/神行客/${n}`, { set: { kit: "工兵套件" } }])),
+  // 原书 p.182 工兵套件漏印「切换增益：」标签，补齐以与其余三套一致
+  "壁花不容/神行客/工兵套件": { set: { kit: "工兵套件", effect: "切换增益：神行客向视线射程 5 内的角色发射一枚闪光榴弹。目标必须通过敏捷豁免，否则受扰直到他们下一回合结束。" } },
 };
 
 function applyFeaturePatches(pack, o, report) {
@@ -258,6 +270,9 @@ function applyFeaturePatches(pack, o, report) {
       list.splice(i, 1);
       o._movedToOptional = (o._movedToOptional || 0) + 1;
       o.optional.splice(o._movedToOptional - 1, 0, f);
+    } else if (p.base && list === o.optional) {
+      list.splice(i, 1);
+      o.base.push(f);
     }
   }
 }

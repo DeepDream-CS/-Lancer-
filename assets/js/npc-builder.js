@@ -87,7 +87,16 @@
       if (tpls.includes("npct_cn_grunt")) msgs.push(`${cls.name}是精英职业，不能套用「低等兵」模板。`);
       if (tpls.includes("npct_cn_elite")) msgs.push(`${cls.name}是精英职业，不能套用「精英」模板。`);
     }
-    const clsPicks = (npc.picks || []).filter(id => cls && cls.optional.some(f => f.id === id)).length;
+    const clsOpt = (cls && cls.optional) || [];
+    const pickedKits = new Set();
+    let clsPicks = 0;
+    for (const id of npc.picks || []) {
+      const f = clsOpt.find(x => x.id === id);
+      if (!f) continue;
+      if (f.kit) {
+        if (!pickedKits.has(f.kit)) { pickedKits.add(f.kit); clsPicks++; }
+      } else clsPicks++;
+    }
     let max = 2;
     if (cls && cls.no_grunt_elite) max += 1;
     if (tpls.includes("npct_cn_elite")) max += 1;
@@ -159,7 +168,7 @@
     lines.push(STATS.map(([k, zh]) => `${zh} ${k === "size" ? sizeText(s[k]) : ["hull", "agi", "sys", "eng"].includes(k) ? signed(s[k]) : s[k]}`).join("　"));
     for (const { f, owner, how } of npcFeatures(npc)) {
       const tags = [...f.tags.map(t => tagName(t, tier)), ...(f.keywords || [])].join("，");
-      let head = `【${f.name}】${TYPE_ZH[f.type]}${tags ? "，" + tags : ""}（${owner.name}${how === "base" ? "" : how === "optional" ? " · 可选" : " · 外加"}）`;
+      let head = `【${f.name}】${TYPE_ZH[f.type]}${tags ? "，" + tags : ""}（${owner.name}${f.kit ? " · " + f.kit : ""}${how === "base" ? "" : how === "optional" ? " · 可选" : " · 外加"}）`;
       lines.push(head);
       if (f.type === "Weapon") lines.push("  " + weaponLine(f, tier).replace(/<[^>]+>/g, ""));
       if (f.type === "Tech") lines.push("  " + techLine(f, tier));
@@ -334,7 +343,7 @@
   function featureCard(entry, tier, removable) {
     const { f, owner, how } = entry;
     const tags = [...f.tags.map(t => tagName(t, tier)), ...(f.keywords || [])].map(t => `<span class="nb-tag">${esc(t)}</span>`).join("");
-    const origin = `${esc(owner.name)}${how === "base" ? " · 基础" : how === "optional" ? " · 可选" : " · 外加"}`;
+    const origin = `${esc(owner.name)}${f.kit ? " · " + esc(f.kit) : ""}${how === "base" ? " · 基础" : how === "optional" ? " · 可选" : " · 外加"}`;
     let body = "";
     if (f.type === "Weapon") body += `<p class="nb-wline">${weaponLine(f, tier)}</p>`;
     if (f.type === "Tech") body += `<p class="nb-wline">${techLine(f, tier)}</p>`;
@@ -344,11 +353,49 @@
     return `<section class="nb-feat nb-${f.type.toLowerCase()}"><header><strong>${esc(f.name)}</strong><span class="nb-kind">${TYPE_ZH[f.type]}</span><span class="nb-origin">${origin}</span>${removable ? `<button class="nb-unpick" data-id="${f.id}" title="移除">✕</button>` : ""}</header>${tags ? `<div class="nb-tags">${tags}</div>` : ""}${body}</section>`;
   }
 
+  function baseKitSummary(cls) {
+    const kits = new Map();
+    for (const f of cls.base || []) {
+      if (!f.kit) continue;
+      if (!kits.has(f.kit)) kits.set(f.kit, []);
+      kits.get(f.kit).push(f);
+    }
+    if (!kits.size) return "";
+    const parts = [...kits.entries()].map(([name, list]) => {
+      const members = list.filter(x => x.name !== name).map(x => x.name).join("、");
+      return `<strong>${esc(name)}</strong>${members ? `（${esc(members)}）` : ""}`;
+    });
+    return `<p class="nb-base-kits">默认自带基础套件：${parts.join("；")}</p>`;
+  }
+
   function pickList(owner, npc, label) {
     if (!owner.optional.length) return "";
     const tier = npc.tier;
-    return `<fieldset class="nb-picks"><legend>${esc(label)}</legend>${owner.optional.map(f => {
-      const on = (npc.picks || []).includes(f.id);
+    const picks = npc.picks || [];
+    const kitGroups = new Map();
+    const items = [];
+    for (const f of owner.optional) {
+      if (f.kit) {
+        if (!kitGroups.has(f.kit)) {
+          const arr = [];
+          kitGroups.set(f.kit, arr);
+          items.push({ kind: "kit", name: f.kit, list: arr });
+        }
+        kitGroups.get(f.kit).push(f);
+      } else items.push({ kind: "feat", f });
+    }
+    return `<fieldset class="nb-picks"><legend>${esc(label)}</legend>${items.map(it => {
+      if (it.kind === "kit") {
+        const pickedCount = it.list.filter(x => picks.includes(x.id)).length;
+        const allOn = pickedCount === it.list.length;
+        const partial = pickedCount > 0 && !allOn;
+        const members = it.list.filter(x => x.name !== it.name).map(x => x.name).join("、");
+        const hint = it.list.map(x => `${x.name}：${rulesText(x.effect || x.on_hit || x.trigger || "").replace(/\n/g, " ").slice(0, 50)}`).join("；");
+        const ids = it.list.map(x => x.id).join(",");
+        return `<label class="nb-pick-kit" title="${esc(plainTier(hint, tier))}"><input type="checkbox" data-pick-kit="${esc(it.name)}" data-kit-ids="${esc(ids)}"${allOn ? " checked" : ""}${partial ? ' data-indeterminate="1"' : ""}> <strong>${esc(it.name)}</strong> <small>套件 · 整包 ${it.list.length} 项${members ? "（含" + esc(members) + "）" : ""}${partial ? ` · 已选 ${pickedCount}/${it.list.length}` : ""}</small></label>`;
+      }
+      const f = it.f;
+      const on = picks.includes(f.id);
       const hint = rulesText(f.effect || f.on_hit || f.trigger || "").replace(/\n/g, " ").slice(0, 90);
       return `<label title="${esc(plainTier(hint, tier))}"><input type="checkbox" data-pick="${f.id}"${on ? " checked" : ""}> ${esc(f.name)} <small>${TYPE_ZH[f.type]}</small></label>`;
     }).join("")}</fieldset>`;
@@ -389,6 +436,7 @@
 ${chk.msgs.length ? `<ul class="nb-warn">${chk.msgs.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
 <details class="nb-about"><summary>职业说明与战术</summary>${cls.flavor ? `<p>${rulesHtml(cls.flavor)}</p>` : ""}${cls.tactics ? `<p><b>战术：</b>${rulesHtml(cls.tactics)}</p>` : ""}${cls.custom_note ? `<p><b>定制：</b>${rulesHtml(cls.custom_note)}</p>` : ""}</details>
 <fieldset class="nb-templates"><legend>模板</legend>${packs.map(p => `<div><span class="nb-pack">${esc(p)}</span>${C.templates.filter(t => t.pack === p).map(t => `<label title="${esc((t.description || "").slice(0, 120))}"><input type="checkbox" data-template="${t.id}"${(npc.templates || []).includes(t.id) ? " checked" : ""}> ${esc(t.name)}</label>`).join("")}</div>`).join("")}</fieldset>
+${baseKitSummary(cls)}
 ${pickList(cls, npc, `${cls.name}的可选系统（已选 ${chk.clsPicks}，建议 0~${chk.max}）`)}
 ${tpls.map(t => pickList(t, npc, `${t.name}的可选项`)).join("")}
 <label class="nb-extra">从其他职业添加系统<select class="nb-in-extra"><option value="">选择…</option>${otherOptions}</select></label>
@@ -397,6 +445,7 @@ ${tpls.length ? `<details class="nb-about"><summary>模板说明</summary>${tpls
 <label class="nb-notes">备注<textarea class="nb-in-notes" rows="3">${esc(npc.notes)}</textarea></label>
 <div class="nb-actions"><button class="primary nb-foundry" title="Foundry：新建 NPC 角色 → 右键 → 导入数据">导出到 Foundry</button><button class="nb-copytext">复制文字版</button><button class="nb-dup">复制此 NPC</button><button class="danger nb-del">删除</button><span class="nb-status" role="status"></span></div>
 <p class="nb-help">导出的文件在 Foundry 中这样导入：在角色目录新建一个 <b>NPC</b> 类型的角色 → 右键该角色 → 「导入数据」→ 选择文件。职业、模板与全部特性会一起导入，层级可在角色表上切换。</p>`;
+    main.querySelectorAll('input[data-indeterminate="1"]').forEach(el => { el.indeterminate = true; });
   }
 
   function render() { renderList(); renderMain(); }
@@ -438,6 +487,10 @@ ${tpls.length ? `<details class="nb-about"><summary>模板说明</summary>${tpls
       const id = t.dataset.template;
       n.templates = t.checked ? [...new Set([...(n.templates || []), id])] : (n.templates || []).filter(x => x !== id);
       if (!t.checked) { const tp = templateById(id); n.picks = (n.picks || []).filter(p => !tp.optional.some(f => f.id === p)); }
+    });
+    else if (t.matches("[data-pick-kit]")) update(n => {
+      const ids = (t.dataset.kitIds || "").split(",").filter(Boolean);
+      n.picks = t.checked ? [...new Set([...(n.picks || []), ...ids])] : (n.picks || []).filter(x => !ids.includes(x));
     });
     else if (t.matches("[data-pick]")) update(n => {
       const id = t.dataset.pick;

@@ -148,6 +148,24 @@ eq(feat(bcls("冬痕行动", "主战坦克"), "全向炸药").attack_bonus, [1, 
 eq(feat(bcls("塞壬之歌", "暴风雨"), "灰浴控制").effect.slice(0, 9), "暴风雨可激活另一种", "排在名称前的效果已移回");
 ok(feat(bcls("塞壬之歌", "暴风雨"), "气象灰浴").effect.includes("【类别 II】"), "类别并入气象灰浴");
 ok(feat(bcls("壁花不容", "潜伏者"), "本影护罩").effect.startsWith("任何战斗开始时"));
+// 神行客（壁花不容 pp.181–182）：基础套件归入 base、无误吞大标题或错字残留
+{
+  const strider = bcls("壁花不容", "神行客");
+  eq(strider.base.length, 7, "神行客基础含切换套件 + 射手套件 3 项 + 散兵套件 3 项");
+  eq(strider.optional.length, 11, "神行客可选含 3 项独立特性 + 攻城套件 4 项 + 工兵套件 4 项");
+  eq(strider.base.filter(f => f.kit === "射手套件").map(f => f.name), ["射手套件", "游骑兵长步枪", "闪避"]);
+  eq(strider.base.filter(f => f.kit === "散兵套件").map(f => f.name), ["散兵套件", "爆破步枪", "复位"]);
+  eq(strider.optional.filter(f => f.kit === "攻城套件").map(f => f.name), ["攻城套件", "肩部迫击炮", "防爆屏蔽", "盘踞"]);
+  eq(strider.optional.filter(f => f.kit === "工兵套件").map(f => f.name), ["工兵套件", "电磁霰弹枪", "烟雾弹", "干扰桥塔"]);
+  ok(feat(strider, "射手套件").effect.includes("重炮") && !feat(strider, "射手套件").effect.includes("重火器"), "射手套件使用 v3.5 术语「重炮」");
+  ok(feat(strider, "工兵套件").effect.startsWith("切换增益："), "工兵套件已补齐「切换增益：」前缀");
+  for (const o of data.classes.concat(data.templates)) {
+    for (const f of o.base.concat(o.optional)) {
+      ok(f.name !== "基础套件" && f.name !== "可选套件", `${o.name}/${f.name} 不得把分组大标题误作特性名`);
+      ok(!JSON.stringify(f).includes("伏臥"), `${o.name}/${f.name} 不得残留繁体错字「伏臥」`);
+    }
+  }
+}
 eq(feat(bcls("卡斯特与帕勒克", "架构师"), "泥浆加农炮").type, "Weapon", "无伤害武器");
 eq(feat(bcls("冷核圆形竞技场", "蚊"), "泡罩").keywords, ["鲜血 2+"], "Foundry 没有的关键词");
 ok(feat(bcls("冷核圆形竞技场", "武库"), "特殊规则").effect.includes("装置"), "特殊规则成为特征");
@@ -297,6 +315,26 @@ for (const o of [...data.classes, ...data.templates].filter(x => x.lcp)) {
   // 模拟打开并搜索「日蚀」
   const btn = libQ("__btn"); void btn;
   ok(!libEl.innerHTML.includes("PDF 第 null 页"), "NPC 库不含 null 页码");
+}
+
+// 神行客套件配置校验：默认 0 项可选无警告，整包选 1~2 套计 1~2 项，超 2 项触发警告
+{
+  const strider = bcls("壁花不容", "神行客");
+  const siegeIds = strider.optional.filter(f => f.kit === "攻城套件").map(f => f.id);
+  const sapperIds = strider.optional.filter(f => f.kit === "工兵套件").map(f => f.id);
+  const hustleId = feat(strider, "奔忙").id;
+  eq(B.npcChecks(npc(strider.id, 1, [], [])).clsPicks, 0, "神行客默认自带两套基础套件，可选计 0");
+  eq(B.npcChecks(npc(strider.id, 1, [], [])).msgs.length, 0, "神行客默认配置无警告");
+  eq(B.npcChecks(npc(strider.id, 1, [], siegeIds)).clsPicks, 1, "攻城套件整包 4 项计为 1 项可选");
+  eq(B.npcChecks(npc(strider.id, 1, [], [...siegeIds, ...sapperIds])).clsPicks, 2, "攻城+工兵两套计为 2 项可选");
+  eq(B.npcChecks(npc(strider.id, 1, [], [...siegeIds, ...sapperIds])).msgs.length, 0, "选两套可选套件无超限警告");
+  eq(B.npcChecks(npc(strider.id, 1, [], [...siegeIds, ...sapperIds, hustleId])).clsPicks, 3, "两套套件+奔忙计为 3 项可选");
+  eq(B.npcChecks(npc(strider.id, 1, [], [...siegeIds, ...sapperIds, hustleId])).msgs.length, 1, "超 2 项触发警告");
+  const stText = B.npcText(npc(strider.id, 2, [], siegeIds));
+  ok(stText.includes("射手套件") && stText.includes("散兵套件") && stText.includes("攻城套件"), "文字版标注各套件归属");
+  const stFvtt = B.toFoundry(npc(strider.id, 2, [], siegeIds));
+  checkFoundry(stFvtt, "神行客 T2+攻城套件");
+  eq(stFvtt.items.filter(i => i.type === "npc_feature").length, 7 + 4, "神行客+攻城套件导出 11 个特性");
 }
 
 console.log(`PASS NPC 构筑：${data.classes.length} 个职业、${data.templates.length} 个模板、导出 ${exported} 种组合，${checks} 项检查`);

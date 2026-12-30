@@ -56,6 +56,25 @@
 				"universalCompat"
 			]
 		},
+		"cover_aura": {
+			"name": "掩护区与跟随掩护圈",
+			"keywords": [
+				"掩护区",
+				"掩护圈",
+				"跟随掩护",
+				"cover aura",
+				"软性掩护",
+				"硬性掩护"
+			],
+			"symbols": [
+				"applyCover",
+				"coverFor",
+				"inferDeployableCoverSpec",
+				"isCoverSourceIncapacitated",
+				"setTokenCoverAura",
+				"syncBoundCoverRegionForToken"
+			]
+		},
 		"damage_and_cards": {
 			"name": "伤害结算与通用卡片动作",
 			"keywords": [
@@ -105,14 +124,11 @@
 				"热度抗性",
 				"抗热",
 				"heat resistance",
-				"自热",
-				"烟囱"
+				"自热"
 			],
 			"symbols": [
-				"absorbHeatBySmokestack",
 				"actorHasHeatResistance",
 				"applyHeatResistanceDelta",
-				"findSmokestackFor",
 				"runWithPreResistedHeat"
 			]
 		},
@@ -750,6 +766,9 @@
 			"offeringArrowCasterName",
 			"offeringArrowTurnsLeft"
 		],
+		"ms_ext_purge_code": [
+			"purifyingCode"
+		],
 		"ms_ext_radiant_plume": [
 			"radiantPlumeActive"
 		],
@@ -981,15 +1000,13 @@
 			"deployableAdjRange",
 			"deployableBurstRadius",
 			"deployableCoverAuraCardHTML",
-			"inferDeployableCoverSpec",
 			"parseNpcDeployableSpec",
 			"releaseTrappedByDeployable",
 			"resolveDeployableOwner",
 			"spawnNpcDeployableFromCard"
 		],
 		"ms_pebcac": [
-			"pebcacTechImmuneTurnsLeft",
-			"purifyingCode"
+			"pebcacTechImmuneTurnsLeft"
 		],
 		"ms_perimeter_command_plate": [
 			"commanderAuraBonuses",
@@ -1277,7 +1294,7 @@
 		],
 		"ms_smokestack_heatsink": [
 			"absorbHeatBySmokestack",
-			"isCoverSourceIncapacitated",
+			"findSmokestackFor",
 			"smokestackHeat"
 		],
 		"ms_spike_charges": [

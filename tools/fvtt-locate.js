@@ -35,9 +35,15 @@ const DEFAULT_TOPICS = {
 	},
 	heat_resistance: {
 		name: "热度抗性与冷源吸收",
-		keywords: ["热抗性", "热度抗性", "抗热", "heat resistance", "自热", "烟囱"],
+		keywords: ["热抗性", "热度抗性", "抗热", "heat resistance", "自热"],
 		patterns: [],
-		functions: ["actorHasHeatResistance", "applyHeatResistanceDelta", "runWithPreResistedHeat", "absorbHeatBySmokestack", "findSmokestackFor"],
+		functions: ["actorHasHeatResistance", "applyHeatResistanceDelta", "runWithPreResistedHeat"],
+	},
+	cover_aura: {
+		name: "掩护区与跟随掩护圈",
+		keywords: ["掩护区", "掩护圈", "跟随掩护", "cover aura", "软性掩护", "硬性掩护"],
+		patterns: [],
+		functions: ["coverFor", "applyCover", "isCoverSourceIncapacitated", "inferDeployableCoverSpec", "syncBoundCoverRegionForToken", "setTokenCoverAura"],
 	},
 	grapple: {
 		name: "擒拿与对抗",
@@ -121,7 +127,8 @@ const CURATED_OVERRIDES = {
 	t_crack_shot: ["steadyAim", "usedCrackShotZeroIn", "watchThisArmed", "crackShotWatchThis"],
 	ms_osiris_class_nhp: ["osirisGate", "osirisResetGate", "usedOsirisRound"],
 	ms_sisyphus_class_nhp: ["sisyphusRolls", "sisyphusTurnsLeft", "sisyphusPendingSub"],
-	ms_smokestack_heatsink: ["smokestackHeat", "absorbHeatBySmokestack"],
+	ms_smokestack_heatsink: ["smokestackHeat", "absorbHeatBySmokestack", "findSmokestackFor"],
+	ms_purifying_code: ["purifyingCode"],
 	ms_emergency_repair_module: ["emergencyRepairFullHealPending", "emergencyRepairStructReduce", "emergencyRepairPrompt"],
 	t_spaceborn: ["spacebornBullied", "spacebornBulliedTurnsLeft", "usedSpacebornSeaLegsRound", "usedSpacebornBulliedRound", "spacebornFreeMoveTurn", "spacebornEva"],
 	t_exemplar: ["exemplarMarkUuid", "exemplarMarkedByUuid", "exemplarDuelTargetUuid", "exemplarDuelByUuid", "exemplarDuelTempPaused", "usedExemplarValiantRound", "usedExemplarPunishmentRound", "usedExemplarMarkTurn"],
@@ -444,8 +451,8 @@ function clusterLineRanges(lineNums, gap = 25) {
 }
 
 // 定位单个实体或主题并返回结构化结果（自动整合正则前缀匹配与父子装备关系）
-function locateTarget({ title, id, kind, pack, aliases, symbols, parents = [], children = [], regexIds = [], scan, full }) {
-	const searchTokens = [...new Set([...(aliases || []), ...(symbols || [])])];
+function locateTarget({ title, id, kind, pack, aliases, symbols, parents = [], children = [], regexIds = [], extraSearchIds = [], scan, full }) {
+	const searchTokens = [...new Set([...(aliases || []), ...(extraSearchIds || []), ...(symbols || [])])];
 	const litHits = scan.findSymbolsInSource(searchTokens);
 	const regexHits = scan.findRegexHitsForIds([...(aliases || []), ...(regexIds || [])]);
 	const regexPatterns = [...new Set(regexHits.flatMap(h => h.matched))].sort();
@@ -652,12 +659,20 @@ function main() {
 			for (const s of symMap.entities?.[a] || []) syms.add(s);
 		}
 		// 若子装备（如原型武器 mw_prototype_1）自身未单列符号，自动继承其父天赋/核心奖励的符号与同源正则
-		if (parentsList.length && syms.size === 0) {
+		if (parentsList.length && syms.size === 0 && e?.kind !== "npc_feature") {
 			for (const pid of parentsList) {
 				const pe = cat.entries.get(pid);
 				for (const pa of pe ? [...pe.aliases] : [pid]) {
 					for (const s of symMap.entities?.[pa] || []) syms.add(s);
 				}
+			}
+		}
+		// NPC 职业/模板自动纳入源码中实际引用到的子特性 ID 及其映射符号（如搜「暴风雨」直接命中 npcf_x_ss_2_5）
+		const extraSearchIds = [];
+		if (e && (e.kind === "npc_class" || e.kind === "npc_template")) {
+			for (const cid of childrenList) {
+				if (scan.lids.has(cid)) extraSearchIds.push(cid);
+				for (const s of symMap.entities?.[cid] || []) syms.add(s);
 			}
 		}
 		const regexIds = [...aliasList, ...childrenList];
@@ -666,6 +681,7 @@ function main() {
 			parents: parentsList.map(fmtBrief),
 			children: childrenList.map(fmtBrief),
 			regexIds,
+			extraSearchIds,
 			symbols: [...syms],
 		};
 	};
@@ -726,6 +742,7 @@ function main() {
 	for (const { entry: e, score } of catHits) {
 		const metaInfo = enrichEntityMeta(e);
 		const hasCode = metaInfo.aliases.some(a => scan.lids.has(a))
+			|| (metaInfo.extraSearchIds?.length > 0)
 			|| metaInfo.symbols.length > 0
 			|| scan.findRegexHitsForIds(metaInfo.regexIds).length > 0;
 		const boosted = score + (hasCode ? 10 : 0);

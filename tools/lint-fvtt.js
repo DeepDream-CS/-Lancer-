@@ -80,15 +80,14 @@ function runFvttLint({ audit = false } = {}) {
 		check(dupCp.length === 0, `CP_PROFILES 存在重复骨架键：${dupCp.join("、")}`);
 	}
 
-	// 2. LID 存在性检查（允许 Foundry 物品类型 npc_feature 与官方英文付费 NPC 包 npcf_*）
+	// 2. LID 存在性检查（仅豁免 Foundry 物品类型 npc_feature 与未入库的官方付费英文核心 NPC 特性 ID）
 	{
 		const badLids = [];
 		for (const [id, hits] of scan.lids) {
 			if (id === "npc_feature") continue;
-			if (id.startsWith("npcf_") && !id.startsWith("npcf_cn_")) continue; // 官方英文核心 NPC LCP 不入库
-			if (!cat.entries.has(id)) {
-				badLids.push(`${id} (L${hits.slice(0, 3).map(h => h.line).join(",")})`);
-			}
+			if (cat.entries.has(id)) continue;
+			if (meta.isOfficialCoreEnNpcf(id)) continue;
+			badLids.push(`${id} (L${hits.slice(0, 3).map(h => h.line).join(",")})`);
 		}
 		check(badLids.length === 0, `lancer-cn.mjs 引用了目录中不存在的 LID（疑似拼写错误）：${badLids.join("、")}`);
 	}
@@ -231,28 +230,37 @@ function runFvttLint({ audit = false } = {}) {
 			const staleLids = [];
 			const staleSyms = [];
 			const packMismatches = [];
+			const symOwnerMap = new Map();
+			const recordOwner = (s, owner) => {
+				if (!symOwnerMap.has(s)) symOwnerMap.set(s, []);
+				symOwnerMap.get(s).push(owner);
+			};
 			const { detectSymbolPackPrefix } = require("./fvtt-locate");
 			const presentInSrc = sym => new RegExp(`(?<![A-Za-z0-9_$])${sym.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_$])`).test(scan.src);
 
 			for (const [tid, tdef] of Object.entries(symMap._topics || {})) {
 				for (const s of tdef.symbols || []) {
 					mappedSyms.add(s);
+					recordOwner(s, `topic:${tid}`);
 					if (!presentInSrc(s)) staleSyms.push(`topic:${tid}.${s}`);
 				}
 			}
 			for (const [lid, syms] of Object.entries(symMap.entities || {})) {
-				if (!cat.entries.has(lid) && !lid.startsWith("npcf_")) staleLids.push(lid);
+				if (!cat.entries.has(lid) && !meta.isOfficialCoreEnNpcf(lid)) staleLids.push(lid);
 				for (const s of syms || []) {
 					mappedSyms.add(s);
+					recordOwner(s, lid);
 					if (!presentInSrc(s)) staleSyms.push(`${lid}.${s}`);
 					const px = detectSymbolPackPrefix(s);
 					if (px && !new RegExp(`_${px}_`).test(lid)) packMismatches.push(`${s} -> ${lid}`);
 				}
 			}
+			const dupOwners = [...symOwnerMap.entries()].filter(([, arr]) => arr.length > 1).map(([s, arr]) => `${s} (${arr.join(" & ")})`);
 			const unmapped = [...trackable.keys()].filter(s => !mappedSyms.has(s)).sort();
 			check(staleLids.length === 0, `symbol-map.json 包含不存在的 LID：${staleLids.slice(0, 15).join("、")}`);
 			check(staleSyms.length === 0, `symbol-map.json 包含源码中已不存在的陈旧符号（请运行 node tools/fvtt-locate.js --sync-map）：${staleSyms.slice(0, 15).join("、")}`);
 			check(packMismatches.length === 0, `symbol-map.json 存在扩展包前缀跨包误归属：${packMismatches.slice(0, 15).join("、")}`);
+			check(dupOwners.length === 0, `symbol-map.json 存在重复归属的符号（同一符号不应同时归属多个实体或主题）：${dupOwners.slice(0, 15).join("、")}`);
 			check(unmapped.length === 0, `lancer-cn.mjs 新增了 ${unmapped.length} 个未归属符号（请运行 node tools/fvtt-locate.js --sync-map）：${unmapped.slice(0, 20).join("、")}`);
 		}
 	}
