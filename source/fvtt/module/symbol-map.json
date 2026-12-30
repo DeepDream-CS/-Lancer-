@@ -1,0 +1,2160 @@
+{
+	"_说明": "FVTT 模组符号归属索引（不含行号，行号由 tools/fvtt-locate.js 实时扫描生成）。新增状态键/按钮动作/消息标记后运行 node tools/fvtt-locate.js --sync-map 更新，并由 tools/lint-fvtt.js 校验零遗漏与零陈旧。",
+	"_topics": {
+		"brace": {
+			"name": "受身与抗性",
+			"keywords": [
+				"受身",
+				"brace"
+			],
+			"symbols": [
+				"braceCleared",
+				"bracedActive",
+				"bracedUntilTurnEnd",
+				"clearBraceResistances",
+				"usedBraceRound"
+			]
+		},
+		"cascade": {
+			"name": "AI 层流检定",
+			"keywords": [
+				"层流",
+				"cascade",
+				"nhp"
+			],
+			"symbols": [
+				"cascadingTalentNhps",
+				"executeCascadeCheck",
+				"onCascadeButtonClick"
+			]
+		},
+		"core_power": {
+			"name": "机甲核心协议(CP)",
+			"keywords": [
+				"核心",
+				"cp",
+				"core power",
+				"高效",
+				"返还",
+				"核心能量"
+			],
+			"symbols": [
+				"counterDelta",
+				"cpDamageMod",
+				"deactivate",
+				"deactivateCoreEffect",
+				"endCorePower",
+				"executeCoreAction",
+				"fireIntegrated",
+				"freeBoost",
+				"placeBurst3",
+				"placeBurst4",
+				"renderCoreControlHTML",
+				"sceneEnd",
+				"toggleAllResist",
+				"tournamentHardening",
+				"universalCompat"
+			]
+		},
+		"damage_and_cards": {
+			"name": "伤害结算与通用卡片动作",
+			"keywords": [
+				"伤害",
+				"damage",
+				"豁免",
+				"save",
+				"物件",
+				"掩护",
+				"聊天卡"
+			],
+			"symbols": [
+				"damageMod",
+				"decorateDamageCard",
+				"executeCardRider",
+				"executeCardSave",
+				"extCounterfireDone",
+				"extraDmg",
+				"patchTrueblackDamageCalc",
+				"placeCaltropZone",
+				"prepareCard",
+				"previewDamageCalc",
+				"selfDmg"
+			]
+		},
+		"grapple": {
+			"name": "擒拿与对抗",
+			"keywords": [
+				"擒拿",
+				"grapple",
+				"对抗",
+				"contest"
+			],
+			"symbols": [
+				"contest",
+				"endGrapple",
+				"findActiveGrappleFor",
+				"grappleState",
+				"isGrappleImmobilized",
+				"startGrappleContest"
+			]
+		},
+		"heat_resistance": {
+			"name": "热度抗性与冷源吸收",
+			"keywords": [
+				"热抗性",
+				"热度抗性",
+				"抗热",
+				"heat resistance",
+				"自热",
+				"烟囱"
+			],
+			"symbols": [
+				"absorbHeatBySmokestack",
+				"actorHasHeatResistance",
+				"applyHeatResistanceDelta",
+				"findSmokestackFor",
+				"runWithPreResistedHeat"
+			]
+		},
+		"jockey": {
+			"name": "步战骑乘",
+			"keywords": [
+				"骑乘",
+				"jockey",
+				"步战"
+			],
+			"symbols": [
+				"jockeyState"
+			]
+		},
+		"npc_features": {
+			"name": "NPC 特征与模板",
+			"keywords": [
+				"npc",
+				"老兵",
+				"超体",
+				"怪形",
+				"哨兵",
+				"海盗",
+				"低等兵",
+				"异种"
+			],
+			"symbols": [
+				"assassinDenialAttack",
+				"ultraJuggernautPrompt",
+				"usedVeteranLightningReflex",
+				"veteranHackerHeat"
+			]
+		},
+		"overwatch": {
+			"name": "守望与反应体系",
+			"keywords": [
+				"守望",
+				"overwatch",
+				"反应",
+				"reaction",
+				"威胁",
+				"准备动作"
+			],
+			"symbols": [
+				"consumeReaction",
+				"eyeOfMidnightActive",
+				"findDefenderReactionActor",
+				"noReactionsUntilTurnEnd",
+				"onOverwatchTokenUpdate",
+				"onPreUpdateTokenOverwatch",
+				"overwatchAttack",
+				"overwatchPrompt",
+				"preparedAction",
+				"prospectorNoReactionTurn",
+				"reactionsUsedTurn",
+				"usedOverwatchRound"
+			]
+		},
+		"tactical_bar": {
+			"name": "机甲表战术栏通用操作",
+			"keywords": [
+				"战术栏",
+				"天赋骰",
+				"tactical",
+				"dice",
+				"动作页签"
+			],
+			"symbols": [
+				"collectSheetItemActions",
+				"dieDec",
+				"dieInc",
+				"executeTalentSheetAction",
+				"renderTalentControlHTML",
+				"select",
+				"toggle"
+			]
+		},
+		"thrown": {
+			"name": "投掷武器闭环",
+			"keywords": [
+				"投掷",
+				"thrown",
+				"拾回",
+				"retrieve"
+			],
+			"symbols": [
+				"pickupThrown",
+				"pickupThrownAll",
+				"retrieveThrownWeapon",
+				"thrownAttack",
+				"weaponTrackKey"
+			]
+		},
+		"turn_lifecycle": {
+			"name": "回合与场景生命周期",
+			"keywords": [
+				"回合",
+				"场景",
+				"round",
+				"turn",
+				"状态清除",
+				"充能",
+				"全面维修"
+			],
+			"symbols": [
+				"affectedHostileThisTurn",
+				"appliedStatusesUndone",
+				"armorLockUntilTurnEnd",
+				"attackedOrForcedSaveThisTurn",
+				"boostedThisTurn",
+				"damagedBySinceLastTurnEnd",
+				"disengagedThisTurn",
+				"ensureCombatTurnState",
+				"firedHeavyOrSuperheavyThisTurn",
+				"flewWithTypeIFlightThisTurn",
+				"movedThisTurn",
+				"noFlyTurnsLeft",
+				"noFlyUntilTurnEnd",
+				"npcRechargePrompt",
+				"onDeleteCombat",
+				"onFullRepair",
+				"onUpdateCombatTurnEnd",
+				"roundKey",
+				"saveResults",
+				"turnEndClear",
+				"turnKey",
+				"usedLockOnThisTurn",
+				"weaponsFiredThisTurn"
+			]
+		}
+	},
+	"entities": {
+		"cb_adaptive_reactor": [
+			"adaptiveReactor"
+		],
+		"cb_armory_sculpted_chassis": [
+			"armoryOverchargeSoftCover"
+		],
+		"cb_ext_enhanced_system_upgrade": [
+			"enhanceDiceLimitedElements",
+			"enhancedSysInvade",
+			"usedEnhancedSysInvade"
+		],
+		"cb_ghostweave": [
+			"ghostweaveCloak"
+		],
+		"cb_the_lesson_of_the_open_door": [
+			"usedOpenDoorSave"
+		],
+		"cb_the_lesson_of_thinking_tomorrows_thought": [
+			"tomorrowsThoughtTargetUuid"
+		],
+		"mf_Empakaai_alt_blackbeard": [
+			"empakaaiConduit",
+			"empakaaiHand"
+		],
+		"mf_amber_phantom": [
+			"amberPrecog"
+		],
+		"mf_atlas": [
+			"atlasTrip"
+		],
+		"mf_balor": [
+			"balorReconstitute",
+			"balorRegen",
+			"balorRegenPaused",
+			"balorSwarm"
+		],
+		"mf_balor_alt_hecatoncheires": [
+			"hecatonBurn"
+		],
+		"mf_barbarossa": [
+			"barbarossaReset"
+		],
+		"mf_black_witch": [
+			"blackWitchCollapse",
+			"blackWitchParry",
+			"usedBlackWitchParry"
+		],
+		"mf_black_witch_alt_orchidea": [
+			"orchideaFalcon",
+			"orchideaRam"
+		],
+		"mf_ch_callista": [
+			"callistaRepairStruct"
+		],
+		"mf_ch_matador": [
+			"matadorExtend"
+		],
+		"mf_ch_pesilat": [
+			"pesilatMuscleDmg",
+			"usedPesilatMuscle"
+		],
+		"mf_ch_retiarius": [
+			"retiariusNet"
+		],
+		"mf_ch_sagittarius": [
+			"sagittariusAmmo"
+		],
+		"mf_chomolungma": [
+			"chomolungmaPulse"
+		],
+		"mf_deaths_head": [
+			"deathsHeadMark",
+			"deathsHeadUnmark"
+		],
+		"mf_dusk_wing": [
+			"duskWingBurst",
+			"duskWingCloak"
+		],
+		"mf_emperor": [
+			"emperorArc",
+			"emperorShield"
+		],
+		"mf_ext_agrippa": [
+			"agrippaRepairAlly"
+		],
+		"mf_ext_comet_moth": [
+			"cometMothAll"
+		],
+		"mf_ext_feathered_serpent": [
+			"serpentStorm"
+		],
+		"mf_ext_grant": [
+			"grantSpend"
+		],
+		"mf_ext_hubble": [
+			"hubbleFlare"
+		],
+		"mf_ext_jouken": [
+			"joukenInterrupt"
+		],
+		"mf_ext_pharos": [
+			"pharosRoll"
+		],
+		"mf_ext_spectre": [
+			"spectreCurse"
+		],
+		"mf_ext_tametomo": [
+			"tametomoBurst"
+		],
+		"mf_ext_wodeng": [
+			"wodengBarrage"
+		],
+		"mf_genghis": [
+			"genghisManualVent"
+		],
+		"mf_gilgamesh": [
+			"decrementGilgameshDieIfNeeded",
+			"gilgameshReroll"
+		],
+		"mf_gorgon": [
+			"gorgonGaze"
+		],
+		"mf_iskander": [
+			"iskanderMine"
+		],
+		"mf_kkca_tizona": [
+			"tizonaHeat"
+		],
+		"mf_kkca_wondrous_sword": [
+			"wondrousShield"
+		],
+		"mf_kutuzov": [
+			"kutuzovBraceProtected"
+		],
+		"mf_lancaster": [
+			"lancasterBind"
+		],
+		"mf_lancaster_alt_taraxacum": [
+			"lockTargets"
+		],
+		"mf_lycan": [
+			"lycanAllyStructCount",
+			"lycanProfile"
+		],
+		"mf_manticore": [
+			"manticoreBlast"
+		],
+		"mf_micro_monarch": [
+			"microMonarchLockFail"
+		],
+		"mf_minotaur": [
+			"mazeState",
+			"minotaurMaze"
+		],
+		"mf_minotaur_alt_wraith": [
+			"wraithIntangible"
+		],
+		"mf_napoleon": [
+			"hasTrueblack",
+			"trueblack"
+		],
+		"mf_pegasus": [
+			"pegasusOmnigun"
+		],
+		"mf_piof_basil": [
+			"basilCleanse"
+		],
+		"mf_piof_lemongrass": [
+			"lemongrassDischarge"
+		],
+		"mf_piof_pepper": [
+			"pepperZap"
+		],
+		"mf_raleigh": [
+			"raleighFire",
+			"raleighLoad2"
+		],
+		"mf_sagarmatha": [
+			"sagarmathaBind"
+		],
+		"mf_saladin": [
+			"saladinPulse"
+		],
+		"mf_sherman": [
+			"shermanVentSoftCover"
+		],
+		"mf_sherman_alt_tagetes": [
+			"tagetesCool"
+		],
+		"mf_störtebeker": [
+			"stortebekerUsedWeaponIds"
+		],
+		"mf_swallowtail": [
+			"swallowtailSim",
+			"usedSwallowtailProphetic"
+		],
+		"mf_swallowtail_alt_swallowtail_ranger_variant": [
+			"groundedInvisible"
+		],
+		"mf_tokugawa_alt_enkidu": [
+			"enkiduBifurcate"
+		],
+		"mf_tortuga": [
+			"shrike3"
+		],
+		"mf_white_witch": [
+			"syncWhiteWitchArmor",
+			"whiteWitchBurst",
+			"whiteWitchGain2"
+		],
+		"mf_zheng": [
+			"zhengPunch"
+		],
+		"ms___scorpion_v70.1": [
+			"findScorpionHolderFor",
+			"scorpionCounter",
+			"scorpionCounterDone",
+			"scorpionSavePrompt"
+		],
+		"ms_aceso_stabilizer": [
+			"acesoOvershieldActive"
+		],
+		"ms_active_camouflage": [
+			"activeCamoTurnsLeft"
+		],
+		"ms_aegis_shield_generator": [
+			"aegisDamageReduction",
+			"aegisDie",
+			"pendingAegisDamageReduction"
+		],
+		"ms_aggressive_system_sync": [
+			"excommunicateByUuid",
+			"excommunicateDc",
+			"prometheusChainByUuid",
+			"prometheusChainDc",
+			"syncEscapeExcommunicate",
+			"syncEscapePrometheus",
+			"usedExcommunicateRound"
+		],
+		"ms_agni_class_nhp": [
+			"agniProtocolPending"
+		],
+		"ms_argonaut_shield": [
+			"argonautClear",
+			"argonautShareCard",
+			"argonautTargetName",
+			"argonautTargetUuid",
+			"findArgonautShielderFor"
+		],
+		"ms_armament_redundancy": [
+			"canTriggerArmamentRedundancy",
+			"findArmamentRedundancySystem",
+			"toggleArmamentRedundancy",
+			"usedArmamentRedundancy"
+		],
+		"ms_asura_class_nhp": [
+			"usedAsuraScene"
+		],
+		"ms_athena_class_nhp": [
+			"isHostileInAthenaZone"
+		],
+		"ms_auto_cooler": [
+			"autoCoolerArmed"
+		],
+		"ms_autoloader_drone": [
+			"autoloaderReload",
+			"usedAutoloaderRound"
+		],
+		"ms_ayah_of_the_syzygy": [
+			"usedAyahTurn"
+		],
+		"ms_black_ice_module": [
+			"blackIceStacks"
+		],
+		"ms_camuss_razor": [
+			"camusIntervene",
+			"camusRazorArmed"
+		],
+		"ms_ch_adaptive_coating": [
+			"chAdaptiveCoatingBroken"
+		],
+		"ms_ch_arcturus": [
+			"chArcturusMarkName",
+			"chArcturusMarkUuid",
+			"usedChArcturusCritRound"
+		],
+		"ms_ch_cascade_collapse": [
+			"chCascadeActive",
+			"isCascadeResistantItem",
+			"resolveCascadeActor"
+		],
+		"ms_ch_echo_mirage": [
+			"chEchoMirageBonusReady",
+			"chEchoMirageMimicUuid"
+		],
+		"ms_ch_ecm": [
+			"chEcm",
+			"chEcmTurnsLeft"
+		],
+		"ms_ch_evasive_array": [
+			"chEvasiveArray"
+		],
+		"ms_ch_falling_star": [
+			"chFallingStarAttack",
+			"usedChFallingStarRound"
+		],
+		"ms_ch_flytrap": [
+			"chFlytrap",
+			"chFlytrapByUuid",
+			"chFlytrapDc"
+		],
+		"ms_ch_fold_carbine": [
+			"foldCarbineAttack"
+		],
+		"ms_ch_geometry": [
+			"chGeometryCycle",
+			"chGeometryMode",
+			"computeBoundCoverRegionGeometry"
+		],
+		"ms_ch_ogun": [
+			"chOgunTurnsLeft",
+			"ogunMasterPrompt"
+		],
+		"ms_ch_repair_pipeline": [
+			"chRepairPipelineDiffNext",
+			"repairPipelinePrompt"
+		],
+		"ms_ch_saboteur": [
+			"chSaboteurDisruptTurnsLeft",
+			"chSaboteurDroneTokenId",
+			"chSaboteurTargetName",
+			"chSaboteurTargetUuid",
+			"saboteurActionPrompt",
+			"saboteurContestCard",
+			"saboteurMountContest",
+			"saboteurOptionChoice",
+			"usedChSaboteurExecScene",
+			"usedChSaboteurOptRound"
+		],
+		"ms_ch_serpent_fang": [
+			"chSerpentTrapTurnsLeft",
+			"chViperStrikePrompt",
+			"serpentCascadeMark"
+		],
+		"ms_ch_shatter_palm": [
+			"chShatterDisabledWeaponId",
+			"chShatterDisabledWeaponName",
+			"chShatterPrompt",
+			"chShatterReleaseTurnsLeft",
+			"chShatterUsedTargets",
+			"restoreShatterWeapon"
+		],
+		"ms_ch_shield_array": [
+			"chShieldArray",
+			"chShieldArrayPrompt"
+		],
+		"ms_ch_skates": [
+			"chSkatesBoost",
+			"usedChSkatesRound"
+		],
+		"ms_ch_swallow": [
+			"chSwallowPrompt"
+		],
+		"ms_ch_thorn": [
+			"chThorn",
+			"chThornUsedTargets"
+		],
+		"ms_charged_stake": [
+			"chargedStakeByUuid",
+			"chargedStakeDc",
+			"chargedStakeEscape"
+		],
+		"ms_clamp_bombs": [
+			"clampBombAttached",
+			"clampBombSplashHalf"
+		],
+		"ms_core_siphon": [
+			"coreSiphonState"
+		],
+		"ms_custom_paint_job": [
+			"canTriggerCustomPaintJob",
+			"findCustomPaintJobSystem",
+			"toggleCustomPaint",
+			"usedCustomPaintJob"
+		],
+		"ms_deep_well_heat_sink": [
+			"deepWellHeatResist"
+		],
+		"ms_didymos_class_nhp": [
+			"didymosSplitCard",
+			"didymosTimeSplit"
+		],
+		"ms_dominions_breadth": [
+			"dominionsBreadthDc",
+			"dominionsBreadthOwnerUuid"
+		],
+		"ms_emergency_repair_module": [
+			"emergencyRepairFullHealPending",
+			"emergencyRepairPrompt",
+			"emergencyRepairStructReduce"
+		],
+		"ms_emp_pulse": [
+			"empPulseStunTurnsLeft",
+			"empPulsedScene"
+		],
+		"ms_enclave_pattern_support_shield": [
+			"enclaveDomeActive",
+			"enclaveDomeTurnsLeft",
+			"enclaveIntervene",
+			"enclaveInterveneDone",
+			"enclaveSingleResist",
+			"isAttackFromOutsideEnclaveDome"
+		],
+		"ms_entangled_co-consciousness_rig": [
+			"entangledByUuid",
+			"entangledTargetUuid"
+		],
+		"ms_expanded_compartment": [
+			"passengerControlToggle"
+		],
+		"ms_explosive_vents": [
+			"triggerExplosiveVentsIfEquipped",
+			"usedExplosiveVentsRound"
+		],
+		"ms_ext_agrippa_crane": [
+			"agrippaCraneCarryingUuid"
+		],
+		"ms_ext_agrippa_optimizer": [
+			"agrippaOptimizerPrompt"
+		],
+		"ms_ext_agrippa_parvati": [
+			"agrippaCraneCarryingName",
+			"usedAgrippaVentScene"
+		],
+		"ms_ext_anti_surveillance": [
+			"antiSurveillanceArmed"
+		],
+		"ms_ext_bloodhound_sniffer": [
+			"bloodhoundTrackTargetUuid"
+		],
+		"ms_ext_boarding_rail": [
+			"boardingRailActive"
+		],
+		"ms_ext_cbnrn_sealing": [
+			"cbnrnSealActive"
+		],
+		"ms_ext_comet_ew_ecm": [
+			"ewEcm",
+			"ewEcmDone"
+		],
+		"ms_ext_comet_sabr": [
+			"cometSabrActive"
+		],
+		"ms_ext_curtain_aem": [
+			"curtainAemJammedScene"
+		],
+		"ms_ext_em_induction_welder": [
+			"emWeldedDc",
+			"escapeEmWeld"
+		],
+		"ms_ext_evaporative_cooling_plating": [
+			"evapCoolingPrompt"
+		],
+		"ms_ext_fallen_mask": [
+			"fallenMaskHeal"
+		],
+		"ms_ext_ifrit_entangler": [
+			"breakMobiusAnchorByCaster",
+			"mobiusAnchorByUuid",
+			"mobiusAnchorCasterName",
+			"mobiusAnchorDc",
+			"mobiusAnchorTargetUuid"
+		],
+		"ms_ext_ifrit_ivan": [
+			"ifritEchoTokenId",
+			"ifritSpawnEcho"
+		],
+		"ms_ext_insight_proto_mind": [
+			"insightCosmicEyeUsedScene"
+		],
+		"ms_ext_judas_exploit": [
+			"extJudasChain",
+			"judasExploitUsedRound"
+		],
+		"ms_ext_jump_drive": [
+			"jumpDriveTargetName",
+			"jumpDriveTargetUuid",
+			"jumpDriveTurnsLeft"
+		],
+		"ms_ext_lens_codex": [
+			"lensNullPtrActive",
+			"lensNullPtrUsedScene",
+			"lensStackOverflowPending"
+		],
+		"ms_ext_local_sterilization_vent": [
+			"sterilizationVentActive"
+		],
+		"ms_ext_needle_and_thread": [
+			"needleThreadTargetUuid"
+		],
+		"ms_ext_offering_arrow": [
+			"offeringArrowByUuid",
+			"offeringArrowCasterName",
+			"offeringArrowTurnsLeft"
+		],
+		"ms_ext_radiant_plume": [
+			"radiantPlumeActive"
+		],
+		"ms_ext_sonic_explosives": [
+			"aceSupersonicPrompt",
+			"aceSupersonicTargetName",
+			"aceSupersonicTargetUuid",
+			"escapeSonicVentriloquist",
+			"sonicVentriloquistDc"
+		],
+		"ms_ext_unsigned_surrender": [
+			"unsignedSurrenderActive",
+			"unsignedSurrenderOff"
+		],
+		"ms_ext_wodeng_counterfire": [
+			"usedWodengCounterfireRound",
+			"wodengCounterfire",
+			"wodengCounterfireTargetUuid",
+			"wodengCounterfireTurnsLeft"
+		],
+		"ms_ext_wodeng_giant_bag": [
+			"giantBagAmmo",
+			"giantBagSwitch",
+			"giantBagWeaponId"
+		],
+		"ms_external_ammo_feed": [
+			"usedExternalAmmoFeedRound"
+		],
+		"ms_eye_of_horus": [
+			"eyeOfHorusTurnsLeft"
+		],
+		"ms_fade_cloak": [
+			"fadeCloakActive",
+			"fadeCloakToggle"
+		],
+		"ms_ferrospike_barrier": [
+			"spikeDetonateAll",
+			"spikeRemove",
+			"usedFerrospikeRound"
+		],
+		"ms_field_approved_brass_ignorant_modifications": [
+			"fabiArmed",
+			"fabiAttack",
+			"fabiHullSave"
+		],
+		"ms_flash_anchor": [
+			"flashAnchorImmune"
+		],
+		"ms_flicker_field_projector": [
+			"flickerFieldReady",
+			"flickerToggle"
+		],
+		"ms_forge_clamps": [
+			"forgeClampsActive",
+			"forgeClampsOff"
+		],
+		"ms_grounding_charges": [
+			"gravityGrenadeSlow"
+		],
+		"ms_h0r_os_system_upgrade_i": [
+			"ejectPowerCoresHitScene"
+		],
+		"ms_h0r_os_system_upgrade_iii": [
+			"celestialShackles",
+			"celestialShacklesSnap",
+			"celestialShacklesTargetName",
+			"celestialShacklesTargetUuid"
+		],
+		"ms_hardlight_defense_system": [
+			"hardlightActive",
+			"hardlightOff",
+			"parvatiHardlightActive",
+			"parvatiSpawnHardlight"
+		],
+		"ms_hive_drone": [
+			"findHostileHiveDroneFor",
+			"usedHiveDroneRound"
+		],
+		"ms_hunter_lock": [
+			"hunterLockClear",
+			"hunterLockTargetName",
+			"hunterLockTargetUuid",
+			"usedHunterLockRound"
+		],
+		"ms_hunter_logic_suite": [
+			"stalkPreyByUuid"
+		],
+		"ms_hyperdense_armor": [
+			"hyperdenseActive",
+			"hyperdenseToggle"
+		],
+		"ms_iceout_drone": [
+			"isInsideIceoutDroneBurst"
+		],
+		"ms_immolate": [
+			"immolateByUuid",
+			"immolateSearActive",
+			"immolateSearBurnDealt",
+			"immolateSearTurnsLeft",
+			"immolateSlagTerrain"
+		],
+		"ms_interdiction_field": [
+			"interdictionFieldActive",
+			"interdictionFieldOff",
+			"usedInterdictionRound"
+		],
+		"ms_jäger_kunst_i": [
+			"jagerKunstContest",
+			"jagerKunstLoopCard",
+			"jagerKunstPrompt"
+		],
+		"ms_kinetic_compensator": [
+			"kineticCompensatorReady"
+		],
+		"ms_kkca_archer_companion": [
+			"kkcaArcherEyeActive",
+			"kkcaArcherFirstShotUsed"
+		],
+		"ms_kkca_aurora_aegis": [
+			"kkcaAuroraBasiliskActive",
+			"kkcaAuroraToxinByUuid",
+			"kkcaAuroraToxinDone",
+			"kkcaAuroraToxinTurnsLeft"
+		],
+		"ms_kkca_bulwark_engine": [
+			"kkcaBulwarkSpawn"
+		],
+		"ms_kkca_cricket_art_2": [
+			"kkcaCricket2Active"
+		],
+		"ms_kkca_emergency_laminate": [
+			"kkcaEmergencyLaminateActive",
+			"kkcaEmergencyLaminateDone",
+			"kkcaEmergencyLaminateUsedScene"
+		],
+		"ms_kkca_emergency_shunt": [
+			"kkcaEmergencyShuntActive",
+			"kkcaEmergencyShuntClear"
+		],
+		"ms_kkca_pankration_gambit": [
+			"kkcaPankrationResolve"
+		],
+		"ms_kkca_rps_world_guard": [
+			"kkcaWorldGuardPrompt",
+			"kkcaWorldGuardStaggerTurnsLeft",
+			"kkcaWorldGuardThreatActive",
+			"usedKkcaWorldGuardRound"
+		],
+		"ms_kkca_suppression_explosives": [
+			"hasReactionSuppressionFromThirdParty",
+			"kkcaSuppressionNoReactTurnsLeft",
+			"kkcaSuppressionTechDiffTurnsLeft"
+		],
+		"ms_kkca_transdomain_plating": [
+			"findTransdomainGuard",
+			"kkcaTransdomain",
+			"kkcaTransdomainActive",
+			"kkcaTransdomainDone"
+		],
+		"ms_kkca_trickster_kit": [
+			"kkcaTricksterAsceticTurnsLeft"
+		],
+		"ms_kkca_valkyrie_weave": [
+			"kkcaValkyrie",
+			"kkcaValkyriePrompt"
+		],
+		"ms_law_of_blades": [
+			"lawOfBladesConsumeReaction"
+		],
+		"ms_lb_oc_cloaking_field": [
+			"cloakingFieldActive",
+			"cloakingFieldAllies",
+			"cloakingFieldOff",
+			"cloakingFieldTurnsLeft",
+			"endCloakingField"
+		],
+		"ms_lucifer_class_nhp": [
+			"luciferBonusHeat"
+		],
+		"ms_magnetic_shield": [
+			"toggleMagneticShieldResist"
+		],
+		"ms_markerlight": [
+			"markerlightByUuid",
+			"markerlightCrit",
+			"markerlightCritDone",
+			"markerlightNoSoftCover",
+			"markerlightTargetUuid"
+		],
+		"ms_metahook": [
+			"getMetahookPartner",
+			"metahookAllyName",
+			"metahookAllyUuid",
+			"metahookClear",
+			"metahookLinkedByUuid"
+		],
+		"ms_monitor_module": [
+			"monitorAllyName",
+			"monitorAllyUuid",
+			"monitorCharges",
+			"monitorSkirmish",
+			"monitorTurnsLeft"
+		],
+		"ms_neurospike": [
+			"mirageInvisibleUuid",
+			"mirageTurnsLeft",
+			"shrikeCodeTurnsLeft"
+		],
+		"ms_noah_class_nhp": [
+			"noahDeflect",
+			"noahDeflectDone",
+			"noahDiluvianTurnsLeft",
+			"noahRetaliate"
+		],
+		"ms_oasis_wall": [
+			"oasisWallStraightMove",
+			"toggleOasisWallResist"
+		],
+		"ms_omnibus_plate": [
+			"findOmnibusPlateUnder",
+			"isOmnibusPlateToken"
+		],
+		"ms_osiris_class_nhp": [
+			"osirisGate",
+			"osirisResetGate",
+			"usedOsirisRound"
+		],
+		"ms_pattern_a_jericho_deployable_cover": [
+			"deployableAdjRange",
+			"deployableBurstRadius",
+			"deployableCoverAuraCardHTML",
+			"inferDeployableCoverSpec",
+			"parseNpcDeployableSpec",
+			"releaseTrappedByDeployable",
+			"resolveDeployableOwner",
+			"spawnNpcDeployableFromCard"
+		],
+		"ms_pebcac": [
+			"pebcacTechImmuneTurnsLeft",
+			"purifyingCode"
+		],
+		"ms_perimeter_command_plate": [
+			"commanderAuraBonuses",
+			"pcpAttractDc",
+			"pcpAttractEscape",
+			"pcpAttractTokenId",
+			"pcpTokenId",
+			"usedPcpRound"
+		],
+		"ms_pinning_spire": [
+			"pinningSpireActive",
+			"pinningSpirePartnerName",
+			"pinningSpirePartnerUuid",
+			"pinningSpireRelease",
+			"pinningSpireRole"
+		],
+		"ms_piof_all_terrain_muscle": [
+			"applyDangerousTerrainDamage",
+			"ignoresDifficultTerrain",
+			"isDangerousTerrainIgnoredFor"
+		],
+		"ms_piof_amphora_drone": [
+			"piofAmphoraDetonate"
+		],
+		"ms_piof_avalanche_charge": [
+			"piofAvalanchePending"
+		],
+		"ms_piof_carbon_steel_autosaw": [
+			"piofAutosawRevved"
+		],
+		"ms_piof_ceramic_coating": [
+			"piofCeramicShieldActive"
+		],
+		"ms_piof_cherenkov_manifold": [
+			"piofCherenkovActive",
+			"piofCherenkovDone",
+			"piofCherenkovUsed"
+		],
+		"ms_piof_cicada_chatter": [
+			"piofCicadaActive",
+			"piofCicadaNoiseUsedScene"
+		],
+		"ms_piof_damping_pump_alloy": [
+			"piofDampingCharge",
+			"piofDampingCharged",
+			"piofDampingPrompt"
+		],
+		"ms_piof_frost_explosives": [
+			"piofGlacierSpawnIce"
+		],
+		"ms_piof_ghillie_cloak": [
+			"piofGhillieSmokePrompt"
+		],
+		"ms_piof_grease_explosives": [
+			"greaseOiled"
+		],
+		"ms_piof_greenbath_kit": [
+			"piofGreenbathPrompt"
+		],
+		"ms_piof_mercury_nhp": [
+			"piofMercuryTargetName",
+			"piofMercuryTargetUuid"
+		],
+		"ms_piof_nano_ceramsite": [
+			"piofCeramsiteActive",
+			"piofCeramsiteStop",
+			"piofCeramsiteWall"
+		],
+		"ms_piof_overgrowth_charges": [
+			"escapePiofLeech",
+			"piofLeechByUuid",
+			"piofLeechDc",
+			"piofOvergrowthAllyStealth"
+		],
+		"ms_piof_overgrowth_explosives": [
+			"escapePiofBramble",
+			"piofBrambleDc"
+		],
+		"ms_piof_parvati_nhp": [
+			"escapePiofSwarm",
+			"piofParvatiDesignate",
+			"piofParvatiSwarm",
+			"piofParvatiSwarmPrompt",
+			"piofParvatiWeaponId",
+			"piofParvatiWeaponName",
+			"usedPiofParvatiSwarmRound"
+		],
+		"ms_piof_resupply_explosives": [
+			"piofResupplyHeal",
+			"piofResupplyPrompt"
+		],
+		"ms_piof_skadi_nhp": [
+			"piofSkadiChoiceCard",
+			"piofSkadiDeepFreeze",
+			"piofSkadiFreezeByUuid",
+			"piofSkadiFreezeDc",
+			"piofSkadiUsedTargets",
+			"piofSkadiWinterWind"
+		],
+		"ms_piof_smoke_generator": [
+			"piofSmokeMisdirect"
+		],
+		"ms_piof_spike_driver": [
+			"escapePiofSpike",
+			"piofSpikeDriverByUuid",
+			"piofSpikeDriverCard",
+			"piofSpikeDriverDc"
+		],
+		"ms_piof_springlock_seeder": [
+			"piofSpringlockActive"
+		],
+		"ms_piof_tt6_strongman": [
+			"strongmanIronFistDc"
+		],
+		"ms_piof_tt7_snowblind": [
+			"isInsideSnowblindField",
+			"snowblindActive"
+		],
+		"ms_pl_active_defense": [
+			"passengerControlActive"
+		],
+		"ms_pl_atg_bombs": [
+			"plAtgBombPrepared",
+			"plAtgDropBomb"
+		],
+		"ms_pl_disgust_reflex": [
+			"plMissLolTurnsLeft",
+			"plPariahStrainTurnsLeft"
+		],
+		"ms_pl_fcs_relay": [
+			"plFcsNextAccTurnsLeft",
+			"triggerPlFcsRelayOnLockonConsumed",
+			"usedPlFcsRelayRound"
+		],
+		"ms_pl_gravity_vane": [
+			"plAtgDrop",
+			"plGravityVaneActive",
+			"plGravityVaneToggle"
+		],
+		"ms_pl_hsc": [
+			"plHscPrompt"
+		],
+		"ms_pl_kkca_banner": [
+			"isAllyInKkcaBannerBurst",
+			"plBannerNextAcc",
+			"usedPlBannerStructScene"
+		],
+		"ms_pl_kkca_challenge": [
+			"pickGrappleChallengerRole",
+			"plChallengeByUuid",
+			"plChallengeTargetName",
+			"plChallengeTargetUuid"
+		],
+		"ms_pl_kkca_guard": [
+			"plGuardPrompt",
+			"plGuardTempShield",
+			"plKkcaGuard",
+			"usedPlGuardScene"
+		],
+		"ms_pl_kkca_triumph": [
+			"plKkcaTriumphAllies",
+			"plTriumphNextAcc",
+			"plTriumphPrompt",
+			"plTriumphReadyTurn",
+			"plTriumphTrigger"
+		],
+		"ms_pl_mitra": [
+			"plMitraBuff",
+			"plMitraChoose",
+			"plMitraPrompt"
+		],
+		"ms_pl_ontological_pulse": [
+			"plOntologicalAllies",
+			"plOntologicalPrompt"
+		],
+		"ms_pl_piof_tunnel": [
+			"plTunnelActive"
+		],
+		"ms_pl_piof_weather": [
+			"findWeatherTowerAffecting",
+			"plWeatherMode",
+			"plWeatherSwitch"
+		],
+		"ms_pl_piof_workbench": [
+			"plWorkbenchRepair",
+			"plWorkbenchUsedScene"
+		],
+		"ms_pl_sentry_drone": [
+			"plSentryDroneTokenId",
+			"plSentryMountWeapon",
+			"plSentryWeaponId",
+			"plSentryWeaponName"
+		],
+		"ms_pl_tazo_worm": [
+			"plTazoNextTechBonus"
+		],
+		"ms_pl_weapon_pod": [
+			"plWeaponPodStored"
+		],
+		"ms_plasma_gauntlet": [
+			"plasmaGauntletStunned"
+		],
+		"ms_ramjet": [
+			"ramjetActive",
+			"ramjetKnockback"
+		],
+		"ms_rapid_maneuver_jets": [
+			"celestialShacklesEscape",
+			"rapidManeuverJets",
+			"usedRapidManeuverJetsRound"
+		],
+		"ms_reactive_weave": [
+			"reactiveWeaveTurnsLeft"
+		],
+		"ms_reactor_stabilizer": [
+			"reactorStabUsed"
+		],
+		"ms_redundant_systems_upgrade": [
+			"isPuppetSystemsMoveFor",
+			"trackPuppetSystemsFromMessage"
+		],
+		"ms_reinforced_cabling": [
+			"cablePullDownContest"
+		],
+		"ms_restock_drone": [
+			"activateRestockDrone",
+			"fuseArmorPack",
+			"restockDroneUse"
+		],
+		"ms_retractable_profile": [
+			"retractableProfileActive",
+			"retractableToggle",
+			"setWeaponProfile",
+			"weaponProfileOf"
+		],
+		"ms_rewrite": [
+			"rewriteBorrowedStatuses",
+			"rewriteTurnsLeft"
+		],
+		"ms_ricochet_blades": [
+			"ricochetBounce"
+		],
+		"ms_roland_chamber": [
+			"armRolandChamberIfEquipped",
+			"rolandChamberArmed",
+			"rolandToggle"
+		],
+		"ms_roller_directed_payload_charges": [
+			"gmUndoDamageByPayload"
+		],
+		"ms_scylla_class_nhp": [
+			"scyllaActive",
+			"scyllaSkirmish",
+			"scyllaTurnsLeft"
+		],
+		"ms_sekhmet_class_nhp": [
+			"sekhmetActive",
+			"sekhmetFreeSkirmish",
+			"sekhmetRelinquish",
+			"sekhmetStunned",
+			"usedSekhmetFreeSkirmishRound"
+		],
+		"ms_sentinel_drone": [
+			"findHostileSentinelDroneForAttacker"
+		],
+		"ms_shahnameh": [
+			"shahnamehActive"
+		],
+		"ms_siege_ram": [
+			"siegeRamDamage",
+			"siegeRamObject"
+		],
+		"ms_siege_stabilizers": [
+			"siegeStabToggle",
+			"siegeStabilizersExtended"
+		],
+		"ms_singularity_motivator": [
+			"singularityPrompt"
+		],
+		"ms_sisyphus_class_nhp": [
+			"sisyphusPendingSub",
+			"sisyphusRolls",
+			"sisyphusTurnsLeft",
+			"sisyphusUse"
+		],
+		"ms_smokestack_heatsink": [
+			"absorbHeatBySmokestack",
+			"isCoverSourceIncapacitated",
+			"smokestackHeat"
+		],
+		"ms_spike_charges": [
+			"spikeChargeByUuid",
+			"spikeChargeCount",
+			"spikeChargeDc"
+		],
+		"ms_stable_structure": [
+			"structureOutcomeStatuses"
+		],
+		"ms_stasis_barrier": [
+			"stasisBarrierSwallow"
+		],
+		"ms_stasis_bolt": [
+			"stasisBoltCharged",
+			"stasisBoltDeflect",
+			"stasisBoltDone"
+		],
+		"ms_stasis_generator": [
+			"stasisImmune",
+			"stasisTurnsLeft",
+			"stasisWillingAlly"
+		],
+		"ms_stay_of_execution": [
+			"stayOfExecutionImmune",
+			"stayOfExecutionStunTurnsLeft",
+			"stayOfExecutionStunned",
+			"stayOfExecutionTurnsLeft",
+			"stayWillingTarget"
+		],
+		"ms_swarm_body": [
+			"swarmBodyStacks",
+			"swarmBodyStop",
+			"swarmBodyTurnKey"
+		],
+		"ms_sympathetic_shield": [
+			"sympatheticShieldCasterName",
+			"sympatheticShieldCasterUuid"
+		],
+		"ms_tear_firmament": [
+			"findTearFirmamentZoneFor"
+		],
+		"ms_tempest_drone": [
+			"findAdjacentTempestDrone",
+			"usedTempestDroneRound"
+		],
+		"ms_tesseract": [
+			"tesseractDescend",
+			"tesseractFloatActive",
+			"tesseractHitScene",
+			"tesseractWillingAlly"
+		],
+		"ms_the_imperial_eye": [
+			"emperorSuperchargeTurnsLeft",
+			"imperialEyeArmed",
+			"imperialEyeTargetUuid"
+		],
+		"ms_the_walk_of_kings": [
+			"usedWalkOfKingsBurstTurn",
+			"walkOfKingsActive"
+		],
+		"ms_tlaloc_class_nhp": [
+			"tlalocProtocolActive",
+			"tlalocReroll"
+		],
+		"ms_total_strength_suite_i": [
+			"tss1SpawnTerrain"
+		],
+		"ms_tracking_bug": [
+			"trackingBugByUuid",
+			"trackingBugRemove"
+		],
+		"ms_turret_drones": [
+			"healSceneDrones",
+			"turretDroneAttack",
+			"turretDroneDone"
+		],
+		"ms_type_3_projected_shield": [
+			"projectedShieldTargetName",
+			"projectedShieldTargetUuid"
+		],
+		"ms_type_i_flight_system": [
+			"typeIFlightToggle"
+		],
+		"ms_unhinge_chronoflow": [
+			"chronoflowHaste",
+			"chronoflowSlow",
+			"chronoflowSlowDc",
+			"chronoflowSlowEscape"
+		],
+		"ms_unravel": [
+			"unravelByUuid",
+			"unravelCasterName",
+			"unravelPrompt",
+			"unravelWillingTarget"
+		],
+		"ms_utility_drone": [
+			"utilityDroneAuraFor"
+		],
+		"ms_viral_logic_suite": [
+			"banishActive",
+			"banishByUuid",
+			"banishHeatDealt",
+			"banishTurnsLeft"
+		],
+		"ms_webjaw_snare": [
+			"webjawSnareTokenId",
+			"webjawTokenId"
+		],
+		"ms_whitewash_sealant_spray": [
+			"whitewashAlly",
+			"whitewashTerrain"
+		],
+		"mw_annihilation_nexus": [
+			"annihilationFollowupAvailable",
+			"annihilationFollowupFire",
+			"annihilationFollowupPrompt",
+			"annihilationFollowupReady",
+			"resolveAnnihilationBurstOrigin"
+		],
+		"mw_annihilator": [
+			"annihilatorBurst1"
+		],
+		"mw_arc_projector": [
+			"arcChainHitUuids",
+			"arcChainOriginUuid",
+			"arcProjectorChain"
+		],
+		"mw_assault_cannon": [
+			"assaultCannonSpunUp"
+		],
+		"mw_autogun": [
+			"autogunPrompt"
+		],
+		"mw_autopod": [
+			"autopodStrike",
+			"usedAutopodRound"
+		],
+		"mw_barbarossa_integrated": [
+			"barbarossaObjectAp",
+			"barbarossaStormZone"
+		],
+		"mw_blackspot_targeting_laser": [
+			"blackspotTurnsLeft"
+		],
+		"mw_bolt_nexus": [
+			"boltNexusTargetUuid"
+		],
+		"mw_bristlecrown_flechette_launcher": [
+			"adjustBristlecrownPerTargetDamage"
+		],
+		"mw_caliban_integrated": [
+			"calibanButtstock"
+		],
+		"mw_ch_blackjack": [
+			"blackjackDraw",
+			"blackjackDrawn",
+			"usedBlackjackDrawRound"
+		],
+		"mw_ch_bull_missile": [
+			"bullEnhancedTrack",
+			"bullMissileTargets",
+			"bullTrackToggle",
+			"explosiveChainPull"
+		],
+		"mw_ch_clearing_nexus": [
+			"clearingObjectAp",
+			"clearingPatchUsedTargets"
+		],
+		"mw_ch_cover_missile": [
+			"coverMissileSmoke"
+		],
+		"mw_ch_demons_fang": [
+			"demonsFangKillPrompt",
+			"usedDemonsFangKillRound"
+		],
+		"mw_ch_explosive_chain": [
+			"explosiveChainDetonate",
+			"explosiveChainGrappleTargetUuid"
+		],
+		"mw_ch_markov_chain": [
+			"rollMarkovChainBonus"
+		],
+		"mw_ch_model96": [
+			"model96ArmorFloorTurnsLeft",
+			"model96Toggle"
+		],
+		"mw_ch_sharovski": [
+			"sharovskiUsedProfileRound"
+		],
+		"mw_ch_tangle_cannon": [
+			"tangleHullAgiDiffTurnsLeft",
+			"tangleWallPin"
+		],
+		"mw_ch_tether": [
+			"tetherBeacon",
+			"tetherDeploySpace",
+			"tetherRemoveBeacon"
+		],
+		"mw_ch_typhoon": [
+			"typhoonCloseDef"
+		],
+		"mw_ch_virus_dagger": [
+			"triggerVirusDaggerIfInfected",
+			"virusPayloadTurnsLeft"
+		],
+		"mw_cutter_mkii_plasma_torch": [
+			"cutterObjectDamage"
+		],
+		"mw_d_d_288": [
+			"dd288Charged",
+			"dd288Charging",
+			"dd288DebrisBlast",
+			"dd288Discharge",
+			"dd288ObjectDestroy",
+			"dischargeDd288"
+		],
+		"mw_daisy_cutter": [
+			"daisyCutterSmoke"
+		],
+		"mw_empakaai_alt_blackbeard_integrated": [
+			"empakaaiPrePull",
+			"empakaaiPullGrapple"
+		],
+		"mw_emperor_integrated": [
+			"emperorBowShield"
+		],
+		"mw_exo_unidentified_combat_object": [
+			"getObjectFlag"
+		],
+		"mw_ext_affinity_edge": [
+			"affinityEdgeCounter",
+			"affinityEdgeInvisTargetUuid",
+			"affinityEdgeTurnKey"
+		],
+		"mw_ext_bulkhead_auger": [
+			"bulkheadObjectAp"
+		],
+		"mw_ext_cluster_bomb_dispenser": [
+			"clusterBombDifficult"
+		],
+		"mw_ext_comet_hound": [
+			"cometHoundPrompt",
+			"cometHoundZap"
+		],
+		"mw_ext_comet_swarm": [
+			"cometSwarmMap"
+		],
+		"mw_ext_corona_outpouring": [
+			"coronaLastDamageDealt",
+			"coronaOutpouringDamage"
+		],
+		"mw_ext_ea17_mortar": [
+			"ea17HazardZone"
+		],
+		"mw_ext_ifrit_scimitar": [
+			"ifritScimitarSwap",
+			"ifritScimitarThreat"
+		],
+		"mw_ext_ifrit_slip": [
+			"ifritSlipDamage"
+		],
+		"mw_ext_incendiary_grenade_launcher": [
+			"incendiaryKb2Note"
+		],
+		"mw_ext_maelstrom_drill_extended": [
+			"maelstromExtDebris",
+			"maelstromExtObjectAp"
+		],
+		"mw_ext_maelstrom_drill_retracted": [
+			"maelstromRetractObjectAp"
+		],
+		"mw_ext_pt3_flare_bow": [
+			"flareBowBlast",
+			"flareBowCharges",
+			"flareBowDec",
+			"flareBowHeatAcc",
+			"flareBowInc",
+			"flareBowLastOverkill"
+		],
+		"mw_ext_swan_song_lance": [
+			"swanSongArmed",
+			"swanSongToggle"
+		],
+		"mw_ext_torrent_harpoon": [
+			"postKraulReelPromptIfHarpooned",
+			"torrentPinWall",
+			"torrentPinned",
+			"torrentUnpin"
+		],
+		"mw_ext_wodeng_mk12": [
+			"wodengMk12Stabilized",
+			"wodengMk12Suppress",
+			"wodengMk12Toggle"
+		],
+		"mw_ext_wodeng_sticky_launcher": [
+			"stickyDetonate",
+			"stickyGrenades"
+		],
+		"mw_ext_wonderland_cannon": [
+			"wonderlandMisfireTurnsLeft"
+		],
+		"mw_ferrofluid_lance": [
+			"ferrofluidPinnedByUuid",
+			"ferrofluidPinnedTargetUuid",
+			"ferrofluidToss",
+			"releaseFerrofluidPin"
+		],
+		"mw_fold_knife": [
+			"foldKnifeTeleport"
+		],
+		"mw_fusion_rifle": [
+			"adjustFusionRiflePerTargetDamage",
+			"fusionRifleDistanceDmg"
+		],
+		"mw_gravity_gun": [
+			"gravityGunDamage"
+		],
+		"mw_hhs_155_cannibal": [
+			"cannibalReloadBlastPrompt",
+			"cannibalShells",
+			"cannibalShellsOf"
+		],
+		"mw_integrated_shock_claws": [
+			"firedShockClawsThisTurn",
+			"shockClawsArc"
+		],
+		"mw_kkca_chain_wheel": [
+			"chainWheelAttackedSinceLastStart",
+			"chainWheelRelBonus"
+		],
+		"mw_kkca_chakram_chain": [
+			"chakramReturnPending",
+			"chakramReturnPrompt"
+		],
+		"mw_kkca_garrison_lance": [
+			"garrisonLanceLocked",
+			"garrisonToggle",
+			"usedGarrisonLanceRound"
+		],
+		"mw_kkca_kinetic_musket": [
+			"kineticMusketUsedModeRound"
+		],
+		"mw_kkca_pulse_shield": [
+			"pulseShieldWallPrompt"
+		],
+		"mw_kkca_samyeli_bow": [
+			"samyeliArrows",
+			"samyeliDec",
+			"samyeliInc",
+			"samyeliVolley"
+		],
+		"mw_kkca_valencia_lance": [
+			"valenciaButcherContest",
+			"valenciaDetonateLine3",
+			"valenciaHeadsLoaded",
+			"valenciaHeadsOf",
+			"valenciaImpaled",
+			"valenciaUnpin"
+		],
+		"mw_kraul_rifle": [
+			"kraulHarpoonPromptedRound",
+			"kraulHarpoonTurnsLeft",
+			"kraulHarpoonedByUuid",
+			"kraulReelPrompt"
+		],
+		"mw_lancaster_integrated": [
+			"latchDroneHeal"
+		],
+		"mw_legion_nexus": [
+			"legionAssault",
+			"legionDeployDrone",
+			"legionSuppress",
+			"legionSuppressedByUuid",
+			"legionSuppressedTurnsLeft",
+			"usedLegionDeployRound"
+		],
+		"mw_legionnaire_battle_rifle": [
+			"battleMapFootprint",
+			"importBattleMap",
+			"legionnairePushNote",
+			"openBattleMapImportDialog",
+			"parseBattleMap"
+		],
+		"mw_leviathan_heavy_assault_cannon": [
+			"leviathanSpunUp"
+		],
+		"mw_mimic_gun": [
+			"mimicRolledRound",
+			"mimicValues",
+			"rollMimic",
+			"rollMimicGunValues"
+		],
+		"mw_nanobot_whip": [
+			"nanobotWhipPull"
+		],
+		"mw_pinaka_missiles": [
+			"pinakaDeclareDelay",
+			"pinakaDelayed",
+			"pinakaImpactPrompt",
+			"pinakaSlowTurnsLeft",
+			"pinakaTriggerImpact"
+		],
+		"mw_piof_apothecary_rifle": [
+			"usedApothecaryRound"
+		],
+		"mw_piof_current_swarm": [
+			"currentSwarmGrant",
+			"currentSwarmShield"
+		],
+		"mw_piof_dazzle": [
+			"dazzleDiffStacks"
+		],
+		"mw_piof_flintlock_pistol": [
+			"flintlockPush1"
+		],
+		"mw_piof_furnace_hammer": [
+			"furnaceHammerObject",
+			"furnaceHammerPumped",
+			"furnacePumpToggle",
+			"iceLakeClear"
+		],
+		"mw_piof_geomorph_wrecking_ball": [
+			"wreckingBallCone3",
+			"wreckingBallObjectAp"
+		],
+		"mw_piof_grim_harvest_scythe": [
+			"findDeployedScytheDrone"
+		],
+		"mw_piof_grinder_uzi": [
+			"grinderUziSplash"
+		],
+		"mw_piof_plasma_caster": [
+			"plasmaCasterBurnDmg"
+		],
+		"mw_piof_tt32_ice_lake_nozzle": [
+			"iceLakeSpeedPenalty"
+		],
+		"mw_piof_tt8_alpine_carbine": [
+			"alpineCarbineZone",
+			"findAlpineHazardFor",
+			"usedAlpineHazardTurn"
+		],
+		"mw_piof_wildfire_missiles": [
+			"findWildfireSmokeAffecting",
+			"wildfireIgnite",
+			"wildfirePlaceSmoke"
+		],
+		"mw_pl_buckler": [
+			"bucklerExtended",
+			"bucklerShieldActive",
+			"bucklerStance",
+			"toggle-buckler-stance"
+		],
+		"mw_pl_gorgon_micro": [
+			"parvatiMicrobeam",
+			"usedParvatiMicrobeamRound"
+		],
+		"mw_pl_kkca_joust": [
+			"joustCharge",
+			"joustShatteredUntilFullRepair",
+			"usedJoustChargeScene"
+		],
+		"mw_pl_kkca_oath": [
+			"kkcaOathParry",
+			"usedKkcaOathParryRound"
+		],
+		"mw_pl_piof_drill": [
+			"piofDrillObjectAp",
+			"piofDrillWallSlam"
+		],
+		"mw_pl_piof_rivet": [
+			"rivetObjectDouble",
+			"rivetPinned",
+			"rivetUnpin"
+		],
+		"mw_pl_plasma_shield": [
+			"plasmaShieldBlock",
+			"plasmaShieldBonus",
+			"plasmaShieldOvercharge",
+			"plasmaShieldResistActive",
+			"usedPlasmaShieldBlockRound"
+		],
+		"mw_pl_seeking_launcher": [
+			"seekingLauncherBounce"
+		],
+		"mw_pl_underslung_data": [
+			"underslungObjectBreach"
+		],
+		"mw_plasma_thrower": [
+			"plasmaThrowerHazard",
+			"plasmaThrowerMark"
+		],
+		"mw_raleigh_integrated": [
+			"mjolnirReloadPrompt",
+			"usedMjolnirFreeRound"
+		],
+		"mw_slag_cannon": [
+			"slagCannonDeploy"
+		],
+		"mw_superthermal_blade": [
+			"superthermalHeat",
+			"usedSuperthermalRound"
+		],
+		"mw_tachyon_lance": [
+			"tachyonBackblast",
+			"tachyonBackblastCone3",
+			"tachyonBackblastCover"
+		],
+		"mw_terashima_blade": [
+			"terashimaLordCounter",
+			"terashimaLordDeflect",
+			"terashimaStorm",
+			"terashimaWindStep",
+			"usedTerashimaStormRound"
+		],
+		"mw_variable_sword": [
+			"chosenVariableDamageType",
+			"itemHasVariableDamage"
+		],
+		"mw_veil_rifle": [
+			"veilRifleAllyCover",
+			"veilRifleCoverTurnsLeft"
+		],
+		"mw_vorpal_gun": [
+			"usedVorpalGunRound",
+			"vorpalSnickerSnack"
+		],
+		"mw_warp_rifle": [
+			"warpRifleLastDamage"
+		],
+		"npcf_argus_armor_ultra": [
+			"argusArmorLoss"
+		],
+		"npcf_cn_exotic_10": [
+			"tookEnergyThisTurn"
+		],
+		"npcf_cn_ultra_21": [
+			"usedUltraExtraDeadly"
+		],
+		"npcf_feign_death_veteran": [
+			"usedFeignDeath"
+		],
+		"npcf_lightning_reflexes_veteran": [
+			"veteranLightningReflex"
+		],
+		"t_ace": [
+			"aceAfterburner"
+		],
+		"t_black_thumb": [
+			"applyBlackThumbTargetUpdate",
+			"blackThumbShield",
+			"isBlackThumbRigCard"
+		],
+		"t_bonded": [
+			"bondedCoverMe",
+			"bondedProtectDone",
+			"bondedSetMate",
+			"executeBondedProtect",
+			"findBondedMechForAlly",
+			"usedBondedProtectRound"
+		],
+		"t_centimane": [
+			"centimaneImpaired",
+			"centimaneSave"
+		],
+		"t_combined_arms": [
+			"hasCombinedArmsShieldSoftCover",
+			"stormOfViolenceLast",
+			"stormOfViolenceTargetUuid"
+		],
+		"t_crack_shot": [
+			"crackShotWatchThis",
+			"steadyAim",
+			"usedCrackShotZeroIn",
+			"watchThisArmed"
+		],
+		"t_demolitionist": [
+			"demolitionistGrenadeFrag",
+			"demolitionistMineBonus",
+			"recoverMines",
+			"usedDemolitionistR3Round"
+		],
+		"t_drone_commander": [
+			"droneEnergized",
+			"usedDroneEnergized"
+		],
+		"t_duelist": [
+			"duelistFeintTargetUuid",
+			"duelistUnstoppableGrapple",
+			"duelistUnstoppableRam",
+			"usedDuelistUnstoppableRound"
+		],
+		"t_empath": [
+			"empathR1",
+			"empathR1Used",
+			"empathR2",
+			"empathR2Armed",
+			"empathR3Stunned",
+			"empathSharedSubjectivity",
+			"empathSharedTurnsLeft",
+			"empathTake10Next",
+			"usedEmpathR1Scene",
+			"usedEmpathR2Scene",
+			"usedEmpathR3Scene"
+		],
+		"t_engineer": [
+			"configurePrototype",
+			"engineerRemoveShield",
+			"prototypeCfg",
+			"prototypeReconfigPrompt",
+			"prototypeWeaponConfig",
+			"syncPrototype",
+			"syncPrototypeWeaponOnMech",
+			"toggleProtoMeleeShield"
+		],
+		"t_executioner": [
+			"executionerBackswing",
+			"executionerNoEscape",
+			"executionerWideArc",
+			"usedExecutionerBackswing",
+			"usedExecutionerNoEscape",
+			"usedExecutionerWideArc"
+		],
+		"t_exemplar": [
+			"applyExemplarMark",
+			"clearExemplarMarkGlobally",
+			"exemplarDuel",
+			"exemplarDuelByUuid",
+			"exemplarDuelTargetUuid",
+			"exemplarDuelTempPaused",
+			"exemplarMark",
+			"exemplarMarkUuid",
+			"exemplarMarkedByUuid",
+			"exemplarPunishment",
+			"exemplarValiant",
+			"usedExemplarMarkTurn",
+			"usedExemplarPunishmentRound",
+			"usedExemplarValiantRound"
+		],
+		"t_ext_blade_dancer": [
+			"bladeDancerDervish",
+			"bladeDancerDervishActive",
+			"bladeDancerEntranceReady",
+			"usedBladeDancerDervishRound"
+		],
+		"t_ext_bricklayer": [
+			"usedBricklayerR3Scene"
+		],
+		"t_ext_crusher": [
+			"crusherRecklessExposed",
+			"crusherStructBonus",
+			"usedCrusherAllOutScene"
+		],
+		"t_ext_gladiator": [
+			"gladiatorActiveCombo",
+			"gladiatorSig",
+			"gladiatorTauntAgi",
+			"gladiatorTauntDiffTurnsLeft",
+			"gladiatorTauntEng",
+			"gladiatorTauntHull",
+			"gladiatorUsedCount",
+			"gladiatorUsedOpts",
+			"promptGladiatorSignatureDialog"
+		],
+		"t_ext_guerrilla": [
+			"guerrillaAmbush",
+			"guerrillaAmbushTurnsLeft",
+			"guerrillaBurrowTurnsLeft",
+			"guerrillaGhostTurnsLeft"
+		],
+		"t_ext_junker": [
+			"gammaFlooded",
+			"gammaFloodedTurnsLeft",
+			"junkerRod",
+			"junkerRodPrompt",
+			"usedJunkerGammaRound"
+		],
+		"t_ext_razorman": [
+			"activateRazormanBrainSync",
+			"executeRazormanSyncCheck",
+			"razormanBrainSyncActive",
+			"razormanBrainSyncDiff",
+			"razormanNeuralLink",
+			"razormanSync",
+			"razormanSyncPrompt",
+			"usedRazormanBrainSync"
+		],
+		"t_ext_sapper": [
+			"sapperRoamingMines",
+			"usedSapperToolboxTurn"
+		],
+		"t_ext_scavenger": [
+			"scavengerReserve",
+			"scavengerSalvageAtk",
+			"scavengerSalvagedWeapon",
+			"scavengerSpoils",
+			"usedScavengerReserveMission"
+		],
+		"t_field_analyst": [
+			"analystUsed",
+			"fieldAnalystUsedRound",
+			"findOwnedAnalystMech"
+		],
+		"t_grease_monkey": [
+			"greaseMonkeySupply",
+			"greaseMonkeyUpgrade",
+			"usedGreaseMonkeySupplyMission"
+		],
+		"t_gunslinger": [
+			"gunslingerReturnFire",
+			"usedFirstAuxRanged",
+			"usedGunslingerReturnFireRound"
+		],
+		"t_hacker": [
+			"disableLifeSupport",
+			"hackSlashLocked",
+			"jamCockpit",
+			"snowcrashHeat"
+		],
+		"t_heavy_gunner": [
+			"coveringFireTargets",
+			"heavyGunnerReactionArmed"
+		],
+		"t_house_guard": [
+			"findHouseGuardR3ForAlly",
+			"hasHouseGuardAuraCover",
+			"houseGuardShield",
+			"usedHouseGuardShieldRound"
+		],
+		"t_hunter": [
+			"hunterDisdainful",
+			"hunterLunge",
+			"usedHunterDisdainful",
+			"usedHunterLunge"
+		],
+		"t_iconoclast": [
+			"memeticSpark",
+			"transcendActive",
+			"transcendTurnsLeft"
+		],
+		"t_infiltrator": [
+			"triggerInfiltratorMastermind",
+			"usedInfiltratorAmbush"
+		],
+		"t_juggernaut": [
+			"executeUltraJuggernautChoice",
+			"juggernautKineticChar",
+			"juggernautKineticWall",
+			"juggernautUnstoppable",
+			"usedJuggernautKineticRound",
+			"usedJuggernautUnstoppableRound"
+		],
+		"t_leader": [
+			"armReceivedLeaderDie",
+			"canUseReceivedLeaderDie",
+			"consumeReceivedLeaderDie",
+			"eligibleLeaderAllies",
+			"getReceivedLeaderDie",
+			"giveLeaderDie",
+			"leaderArm",
+			"leaderDamageReduction",
+			"leaderDieCard",
+			"leaderGive",
+			"leaderOrderPrompt",
+			"leaderReduceDmg",
+			"leaderRest",
+			"leaderReturn",
+			"pendingLeaderDamageReduction",
+			"promptGiveLeaderDie",
+			"restRecoverLeaderDie",
+			"returnLeaderDie",
+			"setReceivedLeaderDieCompat",
+			"syncLeaderCounter",
+			"useLeaderDieReduceDamage"
+		],
+		"t_nuclear_cavalier": [
+			"usedNuCavBonus"
+		],
+		"t_orator": [
+			"oratorInvestigateReady",
+			"oratorSilverTongueUuid",
+			"oratorSpend",
+			"usedOratorRound"
+		],
+		"t_siege_specialist": [
+			"siegeCollateral",
+			"siegeImpact",
+			"siegeJackhammerSplash",
+			"usedSiegeCollateral",
+			"usedSiegeImpact"
+		],
+		"t_skirmisher": [
+			"skirmisherSoftCover",
+			"usedSkirmisherWeaveRound"
+		],
+		"t_spaceborn": [
+			"spacebornBullied",
+			"spacebornBulliedTurnsLeft",
+			"spacebornEva",
+			"spacebornFreeMoveTurn",
+			"usedSpacebornBulliedRound",
+			"usedSpacebornSeaLegsRound"
+		],
+		"t_spotter": [
+			"hasAdjacentSpotter",
+			"spotterFreeLockonPrompt"
+		],
+		"t_stormbringer": [
+			"stormbringerLightning",
+			"stormbringerThunder",
+			"usedStormbringerR1",
+			"usedStormbringerR2"
+		],
+		"t_sysop": [
+			"sysopCountermeasures",
+			"sysopFirewall",
+			"sysopInoculatedBolster",
+			"usedSysopCounterRound"
+		],
+		"t_tactician": [
+			"findTacticianR3ForHitTarget",
+			"tacticianFlankOverwatch",
+			"usedTacticianFlankOverwatch"
+		],
+		"t_technophile": [
+			"technophileRerollUsed",
+			"usedTechnophileRerollRound"
+		],
+		"t_walking_armory": [
+			"usedWalkingArmoryTurn",
+			"walkingArmoryAmmo",
+			"walkingArmoryJavelin",
+			"walkingArmoryShock"
+		],
+		"wm_ch_adaptive_weight": [
+			"usedAdaptiveWeightRound"
+		],
+		"wm_ch_interference": [
+			"interferenceTurnsLeft"
+		],
+		"wm_ch_weapon_hardening": [
+			"toggleWeaponHardening",
+			"usedWeaponHardeningMission"
+		],
+		"wm_ext_seek_devour_canister": [
+			"seekDevour",
+			"seekDevourBlast1"
+		],
+		"wm_molten_wreathe": [
+			"moltenWreathe",
+			"moltenWreatheCone3",
+			"usedMoltenWreatheRound"
+		],
+		"wm_piof_fragmentation_rounds": [
+			"fragRoundsCritSplash"
+		],
+		"wm_pl_optimized": [
+			"optimizedReroll",
+			"optimizedRestRepair",
+			"usedOptimizedRerollRound"
+		],
+		"wm_shock_wreath": [
+			"shockWreath",
+			"shockWreathBlindTurnsLeft",
+			"usedShockWreathRound"
+		],
+		"wm_thermal_charge": [
+			"thermalChargeSpend"
+		],
+		"wm_throughbolt_rounds": [
+			"throughbolt",
+			"throughboltLine3"
+		],
+		"wm_uncle_class_comp_con": [
+			"uncleLockedWeaponId",
+			"usedUncleTurn"
+		]
+	}
+}

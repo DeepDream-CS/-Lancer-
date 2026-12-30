@@ -19,3 +19,5 @@
 
 - `node tools/build-lcp.js` / `node tools/test-lcp.js`：构建并校验两个 LCP 内容包及核对表（变更数据后须同步提高 `PACKS` 版本号）。
 - `node tools/build-fvtt-module.js` / `node tools/test-fvtt-module.js`：构建并校验 `lancer-cn` 模组（改动后须提高 `source/fvtt/module/module.json` 版本号，且须由用户在实际 Foundry 中确认）。
+- `node tools/fvtt-locate.js <中文名|英文名|LID|符号>`：实时定位某天赋/武器/系统/骨架/主题在 `lancer-cn.mjs` 全生命周期的精确行号与测试区间（支持父子装备联动、正则前缀匹配及 `--all` / `--full` / `--json` / `--stats` / `--sync-map`）。
+- `node tools/lint-fvtt.js`（可选 `--audit`）：静态校验 `lancer-cn.mjs` 的 LID 合法性、Socket 白名单闭环、按钮与下拉框（`talent-sel`）事件分发配对、`combatState` 与 `talentConfig` 读写对称性及 `source/fvtt/module/symbol-map.json` 覆盖率与防跨包误归属（已接入 `tools/lint-repo.js`）。

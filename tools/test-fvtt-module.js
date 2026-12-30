@@ -1050,7 +1050,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 	// ---- 战斗自动化（1.10.0）：自动挂异常与撤销、豁免检定与减半联动、非攻击掷伤害与模板、跨权限护甲抗性结算与预览、Flow 补完、回合结束清异常、抗性开关
 	{
 		const L = ctx.LancerCN;
-		ok(manifest.version === "1.37.0", "清单版本应为 1.37.0");
+		ok(manifest.version === "1.38.0", "清单版本应为 1.38.0");
 		for (const k of ["autoApplyStatus", "crossPermDamage", "autoDangerZone", "turnEndPrompt", "overwatchPrompt", "autoDeployableCover"]) {
 			const cfg = log.settings[`lancer-cn.${k}`];
 			ok(cfg && cfg.scope === "world" && cfg.config === true && cfg.default === true, `应注册世界设置 ${k}（默认开启）`);
@@ -4474,6 +4474,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 				constructor(f) { this.formula = String(f ?? ""); }
 				async evaluate() { this.total = Number(this.formula) || 4; return this; }
 				async getTooltip() { return ""; }
+				async toMessage(data) { return ctx.ChatMessage.create(data ?? {}); }
 			};
 			ctx.game = {
 				...prevGame,
@@ -4914,7 +4915,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 		// ---- v1.17.0 全项目交叉审计回归测试
 		{
 			const L = ctx.LancerCN;
-			ok(manifest.version === "1.37.0", `模组版本号应为 1.37.0（实际 ${manifest.version}）`);
+			ok(manifest.version === "1.38.0", `模组版本号应为 1.38.0（实际 ${manifest.version}）`);
 
 			// 1) UI/聊天词典与全大写/首字母大写匹配修复
 			ok(L.translate("// 埃弗勒斯 IS STARTING THEIR TURN //") === "// 埃弗勒斯开始回合 //", "全大写回合开始横幅正常汉化");
@@ -9506,6 +9507,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 					return this;
 				}
 				async getTooltip() { return ""; }
+				async toMessage(data) { return ctx.ChatMessage.create(data ?? {}); }
 			};
 
 			ctx.ChatMessage = {
@@ -10205,6 +10207,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 					return this;
 				}
 				async getTooltip() { return ""; }
+				async toMessage(data) { return ctx.ChatMessage.create(data ?? {}); }
 			};
 
 			ctx.ChatMessage = {
@@ -11209,6 +11212,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 					return this;
 				}
 				async getTooltip() { return ""; }
+				async toMessage(data) { return ctx.ChatMessage.create(data ?? {}); }
 			};
 
 			ctx.ChatMessage = {
@@ -11436,6 +11440,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 			const steps130 = new Map([
 				["consumeCorePower", async () => true],
 				["checkItemLimited", async () => true],
+				["setAttackTags", async () => true],
 				["applySelfHeat", async state => {
 					const v = Number(state?.data?.self_heat) || 0;
 					if (v > 0 && state?.actor?.system?.heat) state.actor.system.heat.value += v;
@@ -12220,6 +12225,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 					return this;
 				}
 				async getTooltip() { return ""; }
+				async toMessage(data) { return ctx.ChatMessage.create(data ?? {}); }
 			};
 
 			const mkActor131 = (id, name, { type = "mech", x = 0, y = 0, disp = 1, size = 1, hp = 12, maxHp = 12, heat = 0, maxHeat = 8, burn = 0, os = 0, grit = 2, repairs = 4, structure = 4, maxStruct = 4, sensor = 10, save = 12, items = [], flags = {}, statuses = [], ownerId = null } = {}) => {
@@ -12600,6 +12606,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 					return this;
 				}
 				async getTooltip() { return ""; }
+				async toMessage(data) { return ctx.ChatMessage.create(data ?? {}); }
 			};
 
 			const mkWeapon132 = (id, lid, name, {
@@ -13359,6 +13366,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 					return this;
 				}
 				async getTooltip() { return ""; }
+				async toMessage(data) { return ctx.ChatMessage.create(data ?? {}); }
 			};
 
 			const mkWpn133 = (id, lid, name, {
@@ -13493,6 +13501,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 			const steps133 = new Map([
 				["checkWeaponLoaded", async state => state?.item?.system?.loaded !== false],
 				["checkItemLimited", async () => true],
+				["setAttackTags", async () => true],
 				["applySelfHeat", async () => true],
 				["initAttackData", async () => true],
 				["rollAttacks", async () => true],
@@ -13857,6 +13866,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 					return this;
 				}
 				async getTooltip() { return ""; }
+				async toMessage(data) { return ctx.ChatMessage.create(data ?? {}); }
 			};
 
 			const mkActor134 = (id, name, { type = "mech", hp = 12, maxHp = 12, struct = 4, heat = 0, maxHeat = 8, burn = 0, armor = 1, os = 0, size = 1, grit = 2, repairs = 4, disp = 1, x = 0, y = 0, items = [], flags = {}, statuses = [] } = {}) => {
@@ -13973,6 +13983,7 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 				}],
 				["checkWeaponLoaded", async state => state.item?.system?.loaded !== false],
 				["checkItemLimited", async () => true],
+				["setAttackTags", async () => true],
 				["applySelfHeat", async state => {
 					const h = Number(state.data?.self_heat) || 0;
 					if (h > 0 && state.actor) state.actor.system.heat.value = (Number(state.actor.system.heat.value) || 0) + h;
@@ -14526,6 +14537,294 @@ const mkActor = (img, token, lid = "mf_monarch") => {
 				};
 				const exoCasc = L.collectCascadeableSources(cascadeMech);
 				ok(exoCasc.eligible === true && exoCasc.items.length === 1 && exoCasc.items[0].id === "s_m", "v1.34.1 莽汉级与山寨老爹应免疫 AI 层流，而异域 NHP（马尔杜克级）应正常纳入层流检定");
+			}
+
+			// ---- v1.38.0 工程师天赋与原型武器全链路回归（自动安装/1→2→3 升级/卸载、resetMounts 保护、备注导入回填、Item 本体写回、近战误判修复、智慧/能量联动、屏蔽分形态、全面维修重配卡）
+			{
+				let seq138 = 1;
+				const mkProtoItem138 = (data, owner) => {
+					const flags = JSON.parse(JSON.stringify(data.flags ?? {}));
+					const sys = JSON.parse(JSON.stringify(data.system ?? {}));
+					if (!sys.active_profile && Array.isArray(sys.profiles) && sys.profiles[0]) {
+						sys.active_profile = sys.profiles[0];
+					}
+					const it = {
+						id: data._id || `it138_${seq138++}`,
+						uuid: `Actor.${owner.id}.Item.it138_${seq138}`,
+						name: data.name || "物品",
+						type: data.type || "mech_weapon",
+						actor: owner,
+						parent: owner,
+						system: sys,
+						flags,
+						is_mech_weapon: () => (data.type || "mech_weapon") === "mech_weapon",
+						getFlag: (ns, key) => key.split(".").reduce((o, k) => o?.[k], flags[ns]),
+						update: async patch => {
+							for (const [k, v] of Object.entries(patch)) {
+								if (k === "system.profiles") {
+									it.system.profiles = JSON.parse(JSON.stringify(v));
+									it.system.active_profile = it.system.profiles[it.system.selected_profile_index || 0];
+								} else if (k === "system.uses") {
+									it.system.uses = typeof v === "object" ? v : { ...(it.system.uses ?? {}), value: v };
+								} else if (k.startsWith("flags.")) {
+									const [, ns, ...rest] = k.split(".");
+									flags[ns] = flags[ns] ?? {};
+									let cur = flags[ns];
+									for (let i = 0; i < rest.length - 1; i++) { cur[rest[i]] = cur[rest[i]] ?? {}; cur = cur[rest[i]]; }
+									cur[rest[rest.length - 1]] = v;
+								}
+							}
+							return it;
+						},
+					};
+					return it;
+				};
+				const mkEngMech138 = (id, name, { rank = 1, frameLid = "mf_deaths_head", notes = "", systems = [], coreBonuses = [] } = {}) => {
+					const flags = {};
+					const talent = rank > 0 ? { id: `tal_${id}`, type: "talent", system: { lid: "t_engineer", curr_rank: rank } } : null;
+					const cbItems = coreBonuses.map((lid, idx) => ({ id: `cb_${id}_${idx}`, type: "core_bonus", system: { lid } }));
+					const pilot = { id: `pilot_${id}`, type: "pilot", itemTypes: { talent: talent ? [talent] : [], core_bonus: cbItems }, items: [...(talent ? [talent] : []), ...cbItems] };
+					const mech = {
+						id, uuid: `Actor.${id}`, name, type: "mech", isOwner: true,
+						is_mech: () => true,
+						statuses: new Set(),
+						flags,
+						items: [
+							{ id: `fr_${id}`, type: "frame", system: { lid: frameLid, core_system: { integrated: [] } } },
+							...systems.map((lid, idx) => ({ id: `sys_${id}_${idx}`, type: "mech_system", system: { lid } })),
+						],
+						system: {
+							notes,
+							heat: { value: 0, max: 10 },
+							bonuses: { flat: { ranged_attack: 1 } },
+							pilot: { value: pilot, id: pilot.id },
+							loadout: {
+								limited_bonus: 1,
+								weapon_mounts: [{ bracing: false, type: "Main", slots: [{ size: "Main", weapon: null, mod: null }] }],
+							},
+						},
+						getFlag: (ns, key) => key.split(".").reduce((o, k) => o?.[k], flags[ns]),
+						setFlag: async (ns, key, val) => {
+							flags[ns] = flags[ns] ?? {};
+							const parts = key.split(".");
+							let cur = flags[ns];
+							for (let i = 0; i < parts.length - 1; i++) { cur[parts[i]] = cur[parts[i]] ?? {}; cur = cur[parts[i]]; }
+							cur[parts[parts.length - 1]] = val;
+						},
+						unsetFlag: async (ns, key) => { if (flags[ns]) delete flags[ns][key]; },
+						update: async patch => {
+							for (const [k, v] of Object.entries(patch)) {
+								if (k === "system.loadout.weapon_mounts") mech.system.loadout.weapon_mounts = JSON.parse(JSON.stringify(v));
+								else if (k === "system.heat.value") mech.system.heat.value = v;
+							}
+							return mech;
+						},
+						createEmbeddedDocuments: async (_docType, arr) => {
+							const created = arr.map(d => mkProtoItem138(d, mech));
+							mech.items.push(...created);
+							return created;
+						},
+						deleteEmbeddedDocuments: async (_docType, ids) => {
+							const del = new Set(ids);
+							mech.items = mech.items.filter(x => !del.has(x.id));
+							return ids;
+						},
+					};
+					class MockLoadoutHelper138 {
+						constructor(a) { this.actor = a; }
+						async resetMounts() {
+							await this.actor.update({ "system.loadout.weapon_mounts": [{ bracing: false, type: "Main", slots: [{ size: "Main", weapon: null, mod: null }] }] });
+						}
+					}
+					mech.loadoutHelper = new MockLoadoutHelper138(mech);
+					return { mech, pilot, talent };
+				};
+
+				// 1) 自动安装 I → 升级 II（保留受限）→ 升级 III（1d6+4 / 2d6 重置受限）→ resetMounts 保护 → 卸载
+				const { mech: engMech, talent: engTal138 } = mkEngMech138("m138_eng", "工程师测试机", {
+					rank: 1,
+					frameLid: "mf_deaths_head",
+					systems: ["ms_external_batteries"],
+					coreBonuses: ["cb_auto_stabilizing_hardpoints"],
+				});
+				const rifle138 = mkProtoItem138({ _id: "w138_rifle", name: "突击步枪", type: "mech_weapon", system: { lid: "mw_assault_rifle", size: "Main", profiles: [{ type: "Rifle", range: [{ type: "Range", val: 10 }], damage: [{ type: "Kinetic", val: "1d6" }], tags: [] }] } }, engMech);
+				engMech.items.push(rifle138);
+				engMech.system.loadout.weapon_mounts[0].slots[0].weapon = rifle138.id;
+
+				const r1Sync = await L.syncPrototypeWeaponOnMech(engMech, { allowCreate: true });
+				const p1 = engMech.items.find(i => i.system?.lid === "mw_prototype_1");
+				ok(r1Sync.action === "installed" && Boolean(p1) && engMech.system.loadout.weapon_mounts.some(mt => mt.type === "Integrated" && mt.slots.some(sl => sl.weapon === p1.id)), "v1.38.0 工程师 I 应自动在机甲内建挂载槽安装原型武器 I");
+				await p1.update({ "flags.lancer-cn.limitedRoll": 5, "system.uses": { value: 4, max: 6 } });
+
+				// 升级到 2 级：自动替换为 mw_prototype_2 并保留已掷受限与剩余次数
+				engTal138.system.curr_rank = 2;
+				const r2Sync = await L.syncPrototypeWeaponOnMech(engMech, { allowCreate: true });
+				const p2 = engMech.items.find(i => i.system?.lid === "mw_prototype_2");
+				ok(r2Sync.action === "upgraded" && Boolean(p2) && !engMech.items.some(i => i.system?.lid === "mw_prototype_1") && p2.getFlag("lancer-cn", "limitedRoll") === 5 && p2.system.uses.value === 4, "v1.38.0 工程师 I→II 升级应自动替换为原型武器 II 并保留已掷受限与剩余次数");
+
+				// 未配置前 UI 不应提前暴露屏蔽开关，且核心奖励下拉框过滤内建原型武器、B11 不重复渲染伤型下拉框
+				const barUnconf = L.renderTalentControlHTML(engMech, { inline: true });
+				ok(barUnconf.includes("待选二级 2 项") && !barUnconf.includes("移除屏蔽") && !barUnconf.includes("伤型：") && !barUnconf.includes(`<option value="${p2.id}">`), "v1.38.0 未配置二改前不暴露屏蔽按钮、去除重复 B11 伤型选择器且自稳定下拉过滤内建原型武器");
+
+				// 严格二选校验：仅选 1 项应拒绝
+				const badPick = await L.executeTalentSheetAction(engMech, "configurePrototype", { weaponType: "Melee", damageType: "Energy", optOptics: true, optComputer: false, optRemoveShield: false });
+				ok(badPick === false, "v1.38.0 工程师 II 配置仅选 1 项时应拦截拒绝");
+
+				// 选满 2 项（近战 · 能量 · 电脑智慧 + 移除屏蔽）：写回 Item 本体 profiles[0]
+				const okPick = await L.executeTalentSheetAction(engMech, "configurePrototype", { weaponType: "Melee", damageType: "Energy", optOptics: false, optComputer: true, optRemoveShield: true });
+				const prof2 = p2.system.profiles[0];
+				ok(okPick === true && prof2.type === "Melee" && prof2.range.length === 1 && prof2.range[0].type === "Threat" && prof2.damage[0].type === "Energy" && prof2.tags.some(t => t.lid === "tg_smart") && prof2.effect.includes("【当前配置】"), "v1.38.0 configurePrototype 应同步写回原型武器本体的类型/射程/伤型/智慧标签与配置摘要");
+				ok(L.weaponAllTagsOf(p2).some(t => t.lid === "tg_smart") && L.maxWeaponRangeVal(p2, engMech) === 0, "v1.38.0 调整电脑应接入 weaponAllTagsOf(tg_smart)，近战原型武器 maxWeaponRangeVal 应为 0");
+
+				// 近战原型武器攻击：修正误判为远程、撤销远程平直加值（以及未迁移旧 Special 武器上的死亡之首+1）、设置 melee=true / engaged=false，并由 setAttackTags 注入 tg_smart
+				const meleeAtkState = {
+					actor: engMech,
+					item: p2,
+					data: {
+						attack_type: "Ranged",
+						flat_bonus: 1,
+						tags: [],
+						acc_diff: { base: { accuracy: 0, difficulty: 0, flatBonus: 1 }, weapon: { melee: false, engaged: true, smart: false }, targets: [] },
+					},
+				};
+				await L.setTalentConfig(engMech, { engineerRemoveShield: "burst1" });
+				const meleeReachShield = L.attackReach({ state: { actor: engMech, item: p2 } });
+				ok(meleeReachShield.reach === 1 && meleeReachShield.aoe.length === 1 && meleeReachShield.aoe[0].type === "Burst" && meleeReachShield.aoe[0].val === 1, `v1.38.0 近战原型武器开启爆发 1 屏蔽应返回 reach=1 + 爆发 1（实际 reach=${meleeReachShield.reach}）`);
+				await steps134.get("initAttackData")(meleeAtkState);
+				ok(meleeAtkState.data.attack_type === "Melee" && meleeAtkState.data.acc_diff.weapon.melee === true && meleeAtkState.data.acc_diff.weapon.engaged === false && meleeAtkState.data.acc_diff.weapon.smart === true && meleeAtkState.data.flat_bonus === 0 && engMech.system.heat.value === 2, `v1.38.0 近战原型武器应修正为 Melee、剥离远程加值、开启智慧并自承 +2 热度（actual type=${meleeAtkState.data.attack_type}, flat=${meleeAtkState.data.flat_bonus}, heat=${engMech.system.heat.value}）`);
+				// 未写回本体的旧 Special 原型武器（仍带 Range 10）在死亡之首上同样应剥离 +1 死亡之首远程加值与 +1 远程平直加值
+				const legacySpecialProto = mkProtoItem138({ _id: "w138_leg", name: "旧原型 II", type: "mech_weapon", system: { lid: "mw_prototype_2", size: "Main", profiles: [{ type: "Special", range: [{ type: "Threat", val: 1 }, { type: "Range", val: 10 }], damage: [{ type: "Variable", val: "1d6+2" }], tags: [] }] } }, engMech);
+				const legacyMeleeState = { actor: engMech, item: legacySpecialProto, data: { attack_type: "Ranged", flat_bonus: 2, tags: [], acc_diff: { base: { accuracy: 0, difficulty: 0, flatBonus: 2 }, weapon: { melee: false, engaged: true, smart: false }, targets: [] } } };
+				await steps134.get("initAttackData")(legacyMeleeState);
+				ok(legacyMeleeState.data.attack_type === "Melee" && legacyMeleeState.data.flat_bonus === 0 && legacyMeleeState.data.acc_diff.weapon.melee === true, `v1.38.0 未迁移旧 Special 近战原型武器应同时剥离死亡之首 +1 与远程平直加值（actual flat=${legacyMeleeState.data.flat_bonus}）`);
+				await steps134.get("setAttackTags")(meleeAtkState);
+				ok(meleeAtkState.data.tags.some(t => t.lid === "tg_smart"), "v1.38.0 setAttackTags 应补齐调整电脑赋予的 tg_smart 标签");
+				await steps134.get("printAttackCard")(meleeAtkState);
+				ok(String(meleeAtkState.data.on_attack ?? "").includes("移除反应炉屏蔽") && String(meleeAtkState.data.on_attack ?? "").includes("+2 热度"), "v1.38.0 printAttackCard 应在攻击卡写入【原型武器强化】自热标注");
+
+				// 近战能量原型武器 + 外置电池：过望威胁 +1（1→2）
+				ok(L.overwatchThreatVal(p2, engMech) === 2, `v1.38.0 能量近战原型武器应触发外置电池威胁 +1（实际 ${L.overwatchThreatVal(p2, engMech)}）`);
+
+				// 远程原型武器 + 屏蔽细分模式（锥 3 / 线 5 / 溅 1 射程 10）+ 能量外置电池 +5 射程
+				await L.executeTalentSheetAction(engMech, "configurePrototype", { weaponType: "Rifle", damageType: "Energy", optOptics: true, optComputer: false, optRemoveShield: true });
+				const rifleBaseReach = L.attackReach({ state: { actor: engMech, item: p2 } });
+				ok(rifleBaseReach.reach === 15, `v1.38.0 远程能量原型武器 + 外置电池射程应为 15（实际 ${rifleBaseReach.reach}）`);
+				await L.setTalentConfig(engMech, { engineerRemoveShield: "cone3" });
+				const coneReach = L.attackReach({ state: { actor: engMech, item: p2 } });
+				ok(coneReach.reach === 3 && coneReach.aoe.length === 1 && coneReach.aoe[0].type === "Cone", `v1.38.0 远程屏蔽选「锥形 3」应精准收紧射程为 3 且仅挂锥形 3 模板（实际 reach=${coneReach.reach}）`);
+				await L.setTalentConfig(engMech, { engineerRemoveShield: "line5" });
+				const lineReach = L.attackReach({ state: { actor: engMech, item: p2 } });
+				ok(lineReach.reach === 5 && lineReach.aoe.length === 1 && lineReach.aoe[0].type === "Line", `v1.38.0 远程屏蔽选「线形 5」应精准收紧射程为 5 且仅挂线形 5 模板（实际 reach=${lineReach.reach}）`);
+				await L.setTalentConfig(engMech, { engineerRemoveShield: "blast1" });
+				const blastReach = L.attackReach({ state: { actor: engMech, item: p2 } });
+				ok(blastReach.reach === 15 && blastReach.aoe.length === 1 && blastReach.aoe[0].type === "Blast", `v1.38.0 远程屏蔽选「溅射 1·射程 10」应保留射程(+外置电池=15)并仅挂溅射 1 模板（实际 reach=${blastReach.reach}）`);
+				await L.setTalentConfig(engMech, { engineerRemoveShield: false });
+
+				// 升级到 3 级：自动替换为 mw_prototype_3（1d6+4 伤害 / 2d6 受限，重置旧受限）
+				engTal138.system.curr_rank = 3;
+				const r3Sync = await L.syncPrototypeWeaponOnMech(engMech, { allowCreate: true });
+				const p3 = engMech.items.find(i => i.system?.lid === "mw_prototype_3");
+				ok(r3Sync.action === "upgraded" && Boolean(p3) && p3.system.profiles[0].damage[0].val === "1d6+4" && !p3.getFlag("lancer-cn", "limitedRoll"), "v1.38.0 工程师 II→III 升级应替换为原型武器 III（1d6+4 伤害 / 清空旧 1d6+2 受限记录）");
+
+				// resetMounts 保护：原生重置挂载点后自动恢复原型武器内建挂载
+				L.patchLoadoutResetMounts(engMech);
+				await engMech.loadoutHelper.resetMounts();
+				ok(engMech.system.loadout.weapon_mounts.some(mt => mt.type === "Integrated" && mt.slots.some(sl => sl.weapon === p3.id)), "v1.38.0 resetMounts 后应自动保留/恢复原型武器内建挂载");
+
+				// 全面维修：自动重掷 2d6 受限并发出带「重新配置原型武器」标记的聊天卡
+				posted134.length = 0;
+				rollQueue134 = [9];
+				await L.onFullRepair({ state: { actor: engMech } }, true);
+				ok(p3.getFlag("lancer-cn", "limitedRoll") === 9 && posted134.some(m => m.flags?.["lancer-cn"]?.prototypeReconfigPrompt?.mechUuid === engMech.uuid), "v1.38.0 全面维修应自动重掷原型武器受限并发送带 prototypeReconfigPrompt 的重配提示卡");
+
+				// 车卡器导出备注自动解析回填
+				const { mech: impMech } = mkEngMech138("m138_imp", "导入机甲", {
+					rank: 2,
+					notes: "<p><b>【车卡器配置】</b></p><ul><li>原型武器（工程师 2 级）配置：大炮 · 爆炸伤害 · 强化：调整光学（+1准度）、调整电脑（智慧）</li></ul>",
+				});
+				await L.syncPrototypeWeaponOnMech(impMech, { allowCreate: true });
+				const impCfg = L.prototypeWeaponConfig(impMech);
+				const impP2 = impMech.items.find(i => i.system?.lid === "mw_prototype_2");
+				ok(impCfg.configured && impCfg.weaponType === "Cannon" && impCfg.damageType === "Explosive" && impCfg.optOptics && impCfg.optComputer && !impCfg.optRemoveShield && impP2?.system?.profiles?.[0]?.type === "Cannon" && impP2?.system?.profiles?.[0]?.tags?.some(t => t.lid === "tg_smart"), "v1.38.0 从车卡器导出备注应自动解析并回填原型武器配置与武器本体");
+
+				// 删除工程师天赋（rank=0, removeIfZero: true）：自动移除原型武器及内建挂载
+				engTal138.system.curr_rank = 0;
+				const rmSync = await L.syncPrototypeWeaponOnMech(engMech, { allowCreate: false, removeIfZero: true });
+				ok(rmSync.action === "removed" && !engMech.items.some(i => /^mw_prototype_/.test(i.system?.lid || "")) && !engMech.system.loadout.weapon_mounts.some(mt => mt.type === "Integrated"), "v1.38.0 移除工程师天赋时应清理原型武器与其专属内建挂载槽");
+
+				// 2) 静态护栏抓出的 3 处隐藏 Bug 专项回归：12 个跨权限 combatState 白名单键、4 个跨权限消息标记、破坏者无人机「突破」1/场景斩杀消耗与场景末重置
+				const { actor: sockMech } = mkActor134("m138_sock", "跨权限回传测试机", { hp: 10, maxHp: 10, struct: 4, disp: 1 });
+				const patch12 = {
+					usedCustomPaintJob: true,
+					smokestackHeat: 3,
+					usedExemplarMarkTurn: true,
+					gladiatorActiveCombo: { setup: "threat2", finish: "crit18" },
+					gladiatorUsedCount: 2,
+					gladiatorUsedOpts: { setup: ["threat2"] },
+					spacebornFreeMoveTurn: true,
+					hackSlashLocked: true,
+					disableLifeSupport: true,
+					jamCockpit: true,
+					emergencyRepairFullHealPending: true,
+					bracedUntilTurnEnd: true,
+				};
+				await L.handleModuleSocketMessage({ action: "patchCombatState", uuid: sockMech.uuid, patch: patch12 });
+				const sockCs = L.getCombatState(sockMech);
+				ok(
+					Object.keys(patch12).every(k => JSON.stringify(sockCs[k]) === JSON.stringify(patch12[k])),
+					"lint-fvtt 隐藏 Bug #1：全部 12 个新增 ALLOWED_SOCKET_COMBAT_STATE_KEYS 键应通过 GM Socket 完整写入不丢弃",
+				);
+
+				const sockMsg = await ctx.ChatMessage.create({ content: "测试消息", flags: {} });
+				const msgFlags4 = {
+					chainWheelRelBonus: 4,
+					samyeliArrows: 3,
+					plasmaShieldBonus: 2,
+					damageMod: { ap: true },
+				};
+				for (const [fk, fv] of Object.entries(msgFlags4)) {
+					await L.handleModuleSocketMessage({ action: "setMessageFlag", messageId: sockMsg.id, key: fk, value: fv });
+				}
+				ok(
+					Object.entries(msgFlags4).every(([fk, fv]) => JSON.stringify(sockMsg.getFlag("lancer-cn", fk)) === JSON.stringify(fv)),
+					"lint-fvtt 隐藏 Bug #2：全部 4 个新增 ALLOWED_SOCKET_MSG_FLAGS 标记应通过 GM Socket 完整写入不丢弃",
+				);
+
+				// Bug #3：破坏者无人机（ms_ch_saboteur）「突破」1/场景斩杀首次消耗 usedChSaboteurExecScene，同场景二次不复触发，场景结束自动重置
+				const { actor: sabMech } = mkActor134("m138_sab", "破坏者测试机", { hp: 12, maxHp: 12, struct: 4, disp: 1 });
+				const { actor: lowFoe, tok: lowFoeTok } = mkActor134("m138_foe", "残血敌机", { hp: 4, maxHp: 10, struct: 1, disp: -1, x: 100, y: 0 });
+				await L.setCombatState(sabMech, { chSaboteurTargetUuid: lowFoe.uuid });
+				const prevDlg138 = ctx.foundry?.applications?.api?.DialogV2;
+				ctx.foundry = ctx.foundry ?? {};
+				ctx.foundry.applications = ctx.foundry.applications ?? {};
+				ctx.foundry.applications.api = ctx.foundry.applications.api ?? {};
+				ctx.foundry.applications.api.DialogV2 = { wait: async () => ({ key: "breach" }) };
+				try {
+					ctx.game.user.targets = new Set([lowFoeTok]);
+					posted134.length = 0;
+					await L.executeCardRider({ flags: {} }, { actor: sabMech }, "saboteurOptionChoice");
+					const firstCard = posted134[posted134.length - 1]?.content ?? "";
+					ok(
+						L.getCombatState(sabMech).usedChSaboteurExecScene === true && firstCard.includes("满足 1/场景斩杀条件"),
+						"lint-fvtt 隐藏 Bug #3：破坏者无人机「突破」首次满足斩杀条件时应标记 usedChSaboteurExecScene=true 并播报斩杀条款",
+					);
+					await L.setCombatState(sabMech, { usedChSaboteurOptRound: false });
+					posted134.length = 0;
+					await L.executeCardRider({ flags: {} }, { actor: sabMech }, "saboteurOptionChoice");
+					const secondCard = posted134[posted134.length - 1]?.content ?? "";
+					ok(
+						L.getCombatState(sabMech).usedChSaboteurExecScene === true && !secondCard.includes("满足 1/场景斩杀条件"),
+						"lint-fvtt 隐藏 Bug #3：同场景再次执行「突破」不应重复触发 1/场景斩杀",
+					);
+					await L.resetSceneTalentState(sabMech);
+					ok(
+						!L.getCombatState(sabMech).usedChSaboteurExecScene,
+						"lint-fvtt 隐藏 Bug #3：场景结束（resetSceneTalentState）后应重置 usedChSaboteurExecScene",
+					);
+				} finally {
+					ctx.foundry.applications.api.DialogV2 = prevDlg138;
+					ctx.game.user.targets = new Set();
+				}
 			}
 
 			ctx.CONFIG.Actor.documentClass = prevActorCls134;

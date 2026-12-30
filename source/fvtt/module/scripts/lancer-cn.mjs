@@ -98,6 +98,9 @@ async function cleanupPilotImportedMechs(actor, changes, userId) {
 		if (talentRank(mech, "t_leader") >= 1) {
 			await syncLeaderCounter(mech);
 		}
+		if (talentRank(mech, "t_engineer") >= 1) {
+			await syncPrototypeWeaponOnMech(mech, { allowCreate: true }).catch(err => reportError("同步导入机甲原型武器", err));
+		}
 	}
 	if (talentRank(actor, "t_leader") >= 1) {
 		await syncLeaderCounter(actor);
@@ -105,12 +108,21 @@ async function cleanupPilotImportedMechs(actor, changes, userId) {
 }
 
 Hooks.on("updateActor", async (actor, changes, options, userId) => {
+	patchLoadoutResetMounts(actor);
 	onSensorActorUpdate(actor);
 	if (changes?.flags?.[MODULE_ID] && "thrownWeapons" in changes.flags[MODULE_ID] && needsManualSheetRefresh(actor)) {
 		try { actor.sheet.render(false); } catch { /* ignore */ }
 	}
 	await updateMechFrameArt(actor, changes, userId);
 	await cleanupPilotImportedMechs(actor, changes, userId).catch(err => reportError("清理导入机甲重复内建装备", err));
+	if (actor?.type === "mech" && userId === globalThis.game?.user?.id && talentRank(actor, "t_engineer") >= 1) {
+		const needProtoSync = foundry?.utils?.hasProperty?.(changes, "system.loadout.frame")
+			|| foundry?.utils?.hasProperty?.(changes, "system.pilot")
+			|| foundry?.utils?.hasProperty?.(changes, "system.notes");
+		if (needProtoSync) {
+			await syncPrototypeWeaponOnMech(actor, { allowCreate: true }).catch(err => reportError("同步机甲原型武器", err));
+		}
+	}
 	await onUpdateActorStatus(actor, changes, options, userId).catch(err => reportError("自动状态", err));
 	await onCoverAuraActorUpdate(actor, changes).catch(err => reportError("跟随掩护圈同步", err));
 });
@@ -2267,27 +2279,40 @@ function attackReach(flow) {
 		const scimTh = Math.max(2, Math.min(4, Number(getCombatState(actor).ifritScimitarThreat) || 2));
 		return { reach: scimTh, label: `威胁 ${scimTh}（1d3+1 不可更改）`, aoe: [] };
 	}
-	// 原型武器 I–III（mw_prototype_1/2/3）：按配置区分近战（威胁 1）/ 远程（射程 10），并在开启「移除反应炉屏蔽」时注入锥 3 / 线 5 / 溅 1 / 爆 1 模板
+	// 原型武器 I–III（mw_prototype_1/2/3）：按配置区分近战（威胁 1）/ 远程（射程 10），并在开启「移除反应炉屏蔽」时按所选模式精准设置锥 3 / 线 5 / 溅 1 射程 10 / 爆 1
 	if (/^mw_prototype_/i.test(weaponLidOf(item))) {
 		const pCfg = prototypeWeaponConfig(actor ?? item?.actor ?? item?.parent);
 		const isProtoMelee = pCfg.weaponType === "Melee";
-		ranges.length = 0;
-		ranges.push(isProtoMelee ? { type: "Threat", val: 1 } : { type: "Range", val: 10 });
 		const mechA = combatMechOf(actor) ?? actor;
-		if (mechA && talentRank(mechA, "t_engineer") >= 2 && getTalentConfig(mechA).engineerRemoveShield && (!pCfg.configured || pCfg.optRemoveShield)) {
+		const shieldMode = (mechA && talentRank(mechA, "t_engineer") >= 2 && (!pCfg.configured || pCfg.optRemoveShield))
+			? normalizePrototypeShieldMode(getTalentConfig(mechA).engineerRemoveShield, pCfg.weaponType)
+			: "";
+		ranges.length = 0;
+		if (shieldMode === "cone3") {
+			ranges.push({ type: "Cone", val: 3 });
+		} else if (shieldMode === "line5") {
+			ranges.push({ type: "Line", val: 5 });
+		} else if (shieldMode === "blast1") {
+			ranges.push({ type: "Range", val: 10 }, { type: "Blast", val: 1 });
+		} else if (shieldMode === "burst1") {
+			ranges.push({ type: "Burst", val: 1 });
+		} else if (shieldMode === "any") {
 			if (isProtoMelee) {
-				ranges.push({ type: "Burst", val: 1 });
+				ranges.push({ type: "Threat", val: 1 }, { type: "Burst", val: 1 });
 			} else {
-				ranges.push({ type: "Cone", val: 3 }, { type: "Line", val: 5 }, { type: "Blast", val: 1 });
+				ranges.push({ type: "Range", val: 10 }, { type: "Cone", val: 3 }, { type: "Line", val: 5 }, { type: "Blast", val: 1 });
 			}
+		} else {
+			ranges.push(isProtoMelee ? { type: "Threat", val: 1 } : { type: "Range", val: 10 });
 		}
 	}
 	const isTokugawa = Boolean(actor && mechFrameLid(actor) === "mf_tokugawa");
 	const tokugawaExposed = isTokugawa && Boolean(actor.statuses?.has?.("exposed"));
 	const profDmgTypes = (weaponProfileOf(item)?.damage ?? []).map(d => d?.type);
-	const printedEnergy = profDmgTypes.includes("Energy");
+	const printedEnergy = profDmgTypes.includes("Energy")
+		|| (Boolean(item && actor && itemHasVariableDamage(item)) && chosenVariableDamageType(actor, item) === "Energy");
 	const tokugawaRadiance = isTokugawa && isCoreActiveOn(actor, "mf_tokugawa") && (printedEnergy || tokugawaExposed);
-	const addRadiance = tokugawaRadiance && (!hasAllRange || !printedEnergy);
+	const addRadiance = tokugawaRadiance && (!hasAllRange || !profDmgTypes.includes("Energy"));
 	if (tokugawaExposed || addRadiance) {
 		for (const r of ranges) {
 			const n = Number(r.val);
@@ -2366,12 +2391,14 @@ function attackReach(flow) {
 			if (r.type === "Range" && Number.isFinite(Number(r.val))) r.val = Number(r.val) + 5;
 		}
 	}
-	// 外置电池（ms_external_batteries）：动态转为能量伤害（德川暴露 / 核骑兵 II / 弹药库电击·狱火）或缺少 all_range 时补齐远程 +5 射程 / 近战 +1 威胁
+	// 外置电池（ms_external_batteries）：动态转为能量伤害（德川暴露 / 核骑兵 II / 弹药库电击·狱火 / 可变伤型选能量）或缺少 all_range 时补齐远程 +5 射程 / 近战 +1 威胁
 	if (actor && item && hasMechSystem(actor, "ms_external_batteries")) {
 		const waAmmo = getTalentConfig(actor).walkingArmoryAmmo;
 		const nuCavEnergy = Boolean(itemBenefitsFromTalents(item) && actor.statuses?.has?.("dangerzone") && !getCombatState(actor).usedNuCavBonus && talentRank(actor, "t_nuclear_cavalier") >= 2);
-		const dynEnergy = Boolean(tokugawaExposed || nuCavEnergy || waAmmo === "shock" || waAmmo === "hellfire");
-		if ((printedEnergy && !hasAllRange) || (dynEnergy && !printedEnergy)) {
+		const rawPrintedEnergy = profDmgTypes.includes("Energy");
+		const varEnergy = Boolean(itemHasVariableDamage(item) && chosenVariableDamageType(actor, item) === "Energy");
+		const dynEnergy = Boolean(tokugawaExposed || nuCavEnergy || waAmmo === "shock" || waAmmo === "hellfire" || varEnergy);
+		if ((rawPrintedEnergy && !hasAllRange) || (dynEnergy && !rawPrintedEnergy)) {
 			if (isRangedWeaponItem(item)) {
 				for (const r of ranges) {
 					if (r.type === "Range" && Number.isFinite(Number(r.val))) r.val = Number(r.val) + 5;
@@ -2379,7 +2406,7 @@ function attackReach(flow) {
 			} else if (isMeleeWeaponItem(item)) {
 				const th = ranges.find(r => r.type === "Threat");
 				if (th && Number.isFinite(Number(th.val))) th.val = Number(th.val) + 1;
-				else ranges.push({ type: "Threat", val: 2 });
+				else if (!ranges.some(r => AOE_TYPES.includes(r.type))) ranges.push({ type: "Threat", val: 2 });
 			}
 		}
 	}
@@ -4466,8 +4493,8 @@ function talentRank(actor, lid) {
 	return Math.max(0, Number(item?.system?.curr_rank) || 0);
 }
 
-// 驾驶员天赋增删或升级时，同步重算并刷新其名下机甲的衍生属性（如猎人 II「匕首戏法」赋予副近战投掷 5、领袖领导骰上限同步）
-function onTalentItemChanged(item, changes = null) {
+// 驾驶员天赋增删或升级时，同步重算并刷新其名下机甲的衍生属性（如猎人 II「匕首戏法」赋予副近战投掷 5、领袖领导骰上限同步、工程师 I/II/III 原型武器自动安装与升阶替换）
+function onTalentItemChanged(item, changes = null, { deleted = false } = {}) {
 	if (!item || (item.type !== "talent" && !item.is_talent?.())) return;
 	const pilot = item.actor ?? item.parent;
 	if (!pilot) return;
@@ -4506,17 +4533,25 @@ function onTalentItemChanged(item, changes = null) {
 			return;
 		}
 	}
+	const itemLid = String(item.system?.lid ?? "");
 	for (const m of mechs) {
 		try {
 			if (m.sheet?.rendered) captureSheetScroll(m.sheet);
 			m.reset?.();
 			if (m.sheet?.rendered) m.sheet.render(false);
-			if (String(item.system?.lid ?? "") === "t_leader") {
+			if (itemLid === "t_leader") {
 				syncLeaderCounter(m).catch(() => {});
+			}
+			if (itemLid === "t_engineer") {
+				syncPrototypeWeaponOnMech(m, {
+					allowCreate: !deleted,
+					removeIfZero: deleted || talentRank(m, "t_engineer") <= 0,
+					promptOnUpgrade: !deleted,
+				}).catch(err => reportError("自动安装/升级原型武器", err));
 			}
 		} catch (err) { reportError("刷新天赋衍生属性", err); }
 	}
-	if (!mechs.size && String(item.system?.lid ?? "") === "t_leader") {
+	if (!mechs.size && itemLid === "t_leader") {
 		syncLeaderCounter(pilot).catch(() => {});
 	}
 }
@@ -4553,7 +4588,7 @@ Hooks.on("updateItem", (item, changes, opts) => {
 		item.update?.({ "system.selected_profile_index": 0 })?.catch?.(() => {});
 	}
 });
-Hooks.on("deleteItem", item => onTalentItemChanged(item));
+Hooks.on("deleteItem", item => onTalentItemChanged(item, null, { deleted: true }));
 
 function hasCoreBonus(actor, lid) {
 	const pilot = mechPilot(actor);
@@ -9206,6 +9241,11 @@ const ALLOWED_SOCKET_COMBAT_STATE_KEYS = new Set([
 	"usedJoustChargeScene", "joustShatteredUntilFullRepair",
 	"noFlyTurnsLeft", "garrisonLanceLocked", "usedGarrisonLanceRound", "usedAlpineHazardTurn",
 	"sharovskiUsedProfileRound", "rivetPinned",
+	// 跨权限 Socket 补齐（lint-fvtt 静态检查防遗漏）
+	"usedCustomPaintJob", "smokestackHeat", "usedExemplarMarkTurn",
+	"gladiatorActiveCombo", "gladiatorUsedCount", "gladiatorUsedOpts",
+	"spacebornFreeMoveTurn", "hackSlashLocked", "disableLifeSupport", "jamCockpit",
+	"emergencyRepairFullHealPending", "bracedUntilTurnEnd",
 ]);
 
 async function applyOvershieldCompat(actorOrUuid, targetAmount) {
@@ -11610,6 +11650,12 @@ function weaponAllTagsOf(item) {
 		if (isRangedWeaponItem(item)) out.push({ lid: "tg_ordnance", is_ordnance: true });
 		else if (isMeleeWeaponItem(item)) out.push({ lid: "tg_inaccurate", is_inaccurate: true });
 	}
+	// 工程师 II/III 原型武器「调整电脑」：注入智慧（tg_smart）标签供跨系统判定与界面一致
+	if (owner && /^mw_prototype_/i.test(weaponLidOf(item)) && talentRank(owner, "t_engineer") >= 2 && prototypeWeaponConfig(owner).optComputer) {
+		if (!out.some(t => String(t?.lid ?? t?.id ?? "").toLowerCase() === "tg_smart")) {
+			out.push({ lid: "tg_smart", val: "", is_smart: true, name: "智慧" });
+		}
+	}
 	return out;
 }
 
@@ -11683,8 +11729,10 @@ function overwatchThreatVal(item, actor = null) {
 		const isExp = Boolean(mech.statuses?.has?.("exposed"));
 		if (isExp) threat += 1;
 		const profDmgTypes = (prof?.damage ?? []).map(d => d?.type);
-		const printedEnergy = profDmgTypes.includes("Energy");
-		if (isCoreActiveOn(mech, "mf_tokugawa") && (printedEnergy || isExp) && (!hasAllRange || !printedEnergy)) {
+		const rawPrintedEnergy = profDmgTypes.includes("Energy");
+		const varEnergy = Boolean(itemHasVariableDamage(item) && chosenVariableDamageType(mech, item) === "Energy");
+		const printedEnergy = rawPrintedEnergy || varEnergy;
+		if (isCoreActiveOn(mech, "mf_tokugawa") && (printedEnergy || isExp) && (!hasAllRange || !rawPrintedEnergy)) {
 			threat += 2;
 		}
 	}
@@ -11703,12 +11751,14 @@ function overwatchThreatVal(item, actor = null) {
 	// 外置电池（ms_external_batteries）：近战能量或动态转能量武器（未吃原生 all_range）威胁 +1
 	if (mech && isMeleeWeaponItem(item) && hasMechSystem(mech, "ms_external_batteries")) {
 		const profDmgTypes = (prof?.damage ?? []).map(d => d?.type);
-		const printedEnergy = profDmgTypes.includes("Energy");
+		const rawPrintedEnergy = profDmgTypes.includes("Energy");
+		const varEnergy = Boolean(itemHasVariableDamage(item) && chosenVariableDamageType(mech, item) === "Energy");
 		const dynEnergy = Boolean(
-			(mechFrameLid(mech) === "mf_tokugawa" && mech.statuses?.has?.("exposed"))
+			varEnergy
+			|| (mechFrameLid(mech) === "mf_tokugawa" && mech.statuses?.has?.("exposed"))
 			|| (itemBenefitsFromTalents(item) && mech.statuses?.has?.("dangerzone") && !getCombatState(mech).usedNuCavBonus && talentRank(mech, "t_nuclear_cavalier") >= 2),
 		);
-		if ((printedEnergy && !hasAllRange) || (dynEnergy && !printedEnergy)) {
+		if ((rawPrintedEnergy && !hasAllRange) || (dynEnergy && !rawPrintedEnergy)) {
 			threat += 1;
 		}
 	}
@@ -14801,21 +14851,580 @@ function weaponProfileOf(item) {
 	return item?.system?.active_profile ?? item?.system?.profiles?.[item?.system?.selected_profile_index ?? 0] ?? item?.system ?? null;
 }
 
+const PROTOTYPE_WEAPON_SPECS = {
+	1: {
+		lid: "mw_prototype_1",
+		name: "原型武器 I",
+		dmgVal: "1d6+2",
+		limVal: "1d6+2",
+		description: "由天赋<i>“工程师”I级</i>获得",
+		effect: "这武器是一件根据你的特定需求定制的实验性原型。<br>安装时或进行全面维修时，你可以选择新的武器类型（近战、CQB、步枪、大炮、发射器或巢房）、伤害类型（动能、爆炸或能量），以及威胁1（近战）或射程10（其他所有类型）。此外，每次全面维修时，重新掷1d6+2决定这武器的受限次数。<p><i>【车卡器说明】天赋装备：由天赋「工程师」1 级获得，不需要牌照。</i></p>",
+	},
+	2: {
+		lid: "mw_prototype_2",
+		name: "原型武器 II",
+		dmgVal: "1d6+2",
+		limVal: "1d6+2",
+		description: "由天赋<i>“工程师”II级</i>获得",
+		effect: "这武器是一件根据你的特定需求定制的实验性原型。<br>安装时或进行全面维修时，你可以选择新的武器类型（近战、CQB、步枪、大炮、发射器或巢房）、伤害类型（动能、爆炸或能量），以及威胁1（近战）或射程10（其他所有类型）。此外，每次全面维修时，重新掷1d6+2决定这武器的受限次数，并选择两项：<ul><li><b>调整光学：</b>你的原型武器攻击永远得到+1准度。</li><li><b>调整电脑：</b>你的原型武器具有智慧标签。</li><li><b>移除反应炉屏蔽：</b>每次以原型武器攻击时，你可以选择——代价是2热度——依其武器类型改用以下其中一种攻击：<ul><li><b>远程武器：</b>锥形3、线形5，或［溅射1、射程10］。</li><li><b>近战武器：</b>爆发1。</li></ul></li></ul><p><i>【车卡器说明】天赋装备：由天赋「工程师」2 级获得，不需要牌照。</i></p>",
+	},
+	3: {
+		lid: "mw_prototype_3",
+		name: "原型武器 III",
+		dmgVal: "1d6+4",
+		limVal: "2d6",
+		description: "由天赋<i>“工程师”III级</i>获得",
+		effect: "这武器是一件根据你的特定需求定制的实验性原型。<br>安装时或进行全面维修时，你可以选择新的武器类型（近战、CQB、步枪、大炮、发射器或巢房）、伤害类型（动能、爆炸或能量），以及威胁1（近战）或射程10（其他所有类型）。此外，每次全面维修时，重新掷2d6决定这武器的受限次数，并选择两项：<ul><li><b>调整光学：</b>你的原型武器攻击永远得到+1准度。</li><li><b>调整电脑：</b>你的原型武器具有智慧标签。</li><li><b>移除反应炉屏蔽：</b>每次以原型武器攻击时，你可以选择——代价是2热度——依其武器类型改用以下其中一种攻击：<ul><li><b>远程武器：</b>锥形3、线形5，或［溅射1、射程10］。</li><li><b>近战武器：</b>爆发1。</li></ul></li></ul><p><i>【车卡器说明】天赋装备：由天赋「工程师」3 级获得，不需要牌照。</i></p>",
+	},
+};
+const PROTOTYPE_DMG_CN = { Kinetic: "动能", Energy: "能量", Explosive: "爆炸" };
+const PROTOTYPE_SHIELD_LABELS = { cone3: "锥形 3", line5: "线形 5", blast1: "溅射 1 · 射程 10", burst1: "爆发 1", any: "范围攻击" };
+const prototypeSyncInFlight = new WeakSet();
+
+function normalizePrototypeShieldMode(raw, weaponType = "Rifle") {
+	if (!raw) return "";
+	const isMelee = weaponType === "Melee";
+	if (raw === true) return "any";
+	const s = String(raw).trim().toLowerCase();
+	if (s === "true" || s === "any") return "any";
+	if (s === "cone3" || s === "line5" || s === "blast1") return isMelee ? "burst1" : s;
+	if (s === "burst1") return isMelee ? "burst1" : "any";
+	return "";
+}
+
+function parsePrototypeConfigFromNotes(notesHtml) {
+	const text = String(notesHtml ?? "").replace(/<[^>]+>/g, "\n");
+	const m = text.match(/原型武器(?:（[^）]*）|\([^)]*\))?配置[：:]\s*([^\n\r]+)/);
+	if (!m) return null;
+	const line = m[1].trim();
+	const parts = line.split(/[·・]/).map(s => s.trim()).filter(Boolean);
+	let weaponType = "Rifle";
+	const typePart = parts[0] || line;
+	if (/近战枪械|\bCQB\b/i.test(typePart)) weaponType = "CQB";
+	else if (/近战|\bMelee\b/i.test(typePart)) weaponType = "Melee";
+	else if (/步枪|\bRifle\b/i.test(typePart)) weaponType = "Rifle";
+	else if (/大炮|火炮|加农|\bCannon\b/i.test(typePart)) weaponType = "Cannon";
+	else if (/发射器|\bLauncher\b/i.test(typePart)) weaponType = "Launcher";
+	else if (/巢房|\bNexus\b/i.test(typePart)) weaponType = "Nexus";
+	let damageType = "Kinetic";
+	const dmgPart = parts[1] || line;
+	if (/能量|\bEnergy\b/i.test(dmgPart)) damageType = "Energy";
+	else if (/爆炸|\bExplosive\b/i.test(dmgPart)) damageType = "Explosive";
+	else if (/动能|\bKinetic\b/i.test(dmgPart)) damageType = "Kinetic";
+	const optOptics = /调整光学/.test(line);
+	const optComputer = /调整电脑/.test(line);
+	const optRemoveShield = /移除反应[炉堆]屏蔽/.test(line);
+	return {
+		weaponType,
+		rangeMode: weaponType === "Melee" ? "threat1" : "range10",
+		damageType,
+		optOptics,
+		optComputer,
+		optRemoveShield,
+	};
+}
+
 function prototypeWeaponConfig(actor) {
 	const mech = combatMechOf(actor) ?? actor;
-	const raw = mech ? getTalentConfig(mech).prototypeCfg : null;
+	const tCfg = mech ? getTalentConfig(mech) : {};
+	const raw = tCfg?.prototypeCfg;
+	const protoWpn = mech ? [...(mech.items ?? [])].find(w => /^mw_prototype_/i.test(weaponLidOf(w))) : null;
+	const savedDmg = (protoWpn && tCfg?.varDmgTypes?.[weaponTrackKey(protoWpn)]) || null;
 	if (raw && typeof raw === "object") {
 		const weaponType = ["Melee", "CQB", "Rifle", "Cannon", "Launcher", "Nexus"].includes(raw.weaponType) ? raw.weaponType : "Rifle";
+		const damageType = ["Kinetic", "Energy", "Explosive"].includes(raw.damageType)
+			? raw.damageType
+			: (["Kinetic", "Energy", "Explosive"].includes(savedDmg) ? savedDmg : "Kinetic");
 		return {
 			configured: true,
 			weaponType,
 			rangeMode: weaponType === "Melee" ? "threat1" : "range10",
+			damageType,
 			optOptics: Boolean(raw.optOptics),
 			optComputer: Boolean(raw.optComputer),
 			optRemoveShield: Boolean(raw.optRemoveShield),
 		};
 	}
-	return { configured: false, weaponType: "Rifle", rangeMode: "range10", optOptics: false, optComputer: false, optRemoveShield: true };
+	const fromNotes = mech?.system?.notes ? parsePrototypeConfigFromNotes(mech.system.notes) : null;
+	if (fromNotes) {
+		return { configured: true, fromNotes: true, ...fromNotes };
+	}
+	const damageType = ["Kinetic", "Energy", "Explosive"].includes(savedDmg) ? savedDmg : "Kinetic";
+	return { configured: false, weaponType: "Rifle", rangeMode: "range10", damageType, optOptics: false, optComputer: false, optRemoveShield: false };
+}
+
+function prototypeRankFromLid(lid) {
+	const m = String(lid ?? "").match(/^mw_prototype_([123])$/i);
+	return m ? Number(m[1]) : 0;
+}
+
+function isIntegratedMountedWeapon(actor, weapon) {
+	if (!weapon) return false;
+	const lid = weaponLidOf(weapon);
+	if (/^mw_prototype_/i.test(lid)) return true;
+	const mech = combatMechOf(actor) ?? actor;
+	const frame = mech ? mechFrame(mech) : null;
+	if (frame && (frame.system?.core_system?.integrated ?? []).includes(lid)) return true;
+	const mounts = mech?.system?.loadout?.weapon_mounts;
+	if (Array.isArray(mounts) && mounts.length) {
+		for (const mt of mounts) {
+			const isIntMount = String(mt?.type ?? "") === "Integrated";
+			for (const sl of mt?.slots ?? []) {
+				const refId = sl?.weapon?.id ?? sl?.weapon?.value?.id ?? (typeof sl?.weapon === "string" ? sl.weapon : null);
+				if (refId && (refId === weapon.id || refId === weapon.uuid)) {
+					return isIntMount || String(sl?.size ?? "") === "Integrated";
+				}
+			}
+		}
+	}
+	return false;
+}
+
+const PROTO_SUMMARY_RE = /<div class="lancer-cn-proto-summary"[\s\S]*?<\/div>/gi;
+function stripPrototypeSummaryHtml(html) {
+	return String(html ?? "").replace(PROTO_SUMMARY_RE, "").trim();
+}
+function buildPrototypeSummaryHtml(cfg, engRank) {
+	const wLbl = WEAPON_TYPE_CN[cfg.weaponType] ?? cfg.weaponType;
+	const rLbl = cfg.weaponType === "Melee" ? "威胁 1" : "射程 10";
+	const dLbl = PROTOTYPE_DMG_CN[cfg.damageType] ?? "动能";
+	const perks = [];
+	if (engRank >= 2) {
+		if (cfg.optOptics) perks.push("调整光学（+1 准度）");
+		if (cfg.optComputer) perks.push("调整电脑（智慧）");
+		if (cfg.optRemoveShield) perks.push(cfg.weaponType === "Melee" ? "移除反应炉屏蔽（+2热 · 爆发1）" : "移除反应炉屏蔽（+2热 · 锥3/线5/溅1）");
+	}
+	const perkText = perks.length ? ` · 强化：${perks.join("、")}` : (engRank >= 2 ? " · 强化：待配置（须选 2 项）" : "");
+	return `<div class="lancer-cn-proto-summary" style="margin-bottom:4px;padding:3px 6px;border-left:3px solid #1976d2;background:rgba(25,118,210,.08);font-size:.92em"><b>【当前配置】</b>${escHtml(wLbl)} · ${escHtml(rLbl)} · ${escHtml(dLbl)}伤害${escHtml(perkText)}</div>`;
+}
+
+function serializeTagPlain(t) {
+	if (!t) return null;
+	if (typeof t.save === "function") {
+		const s = t.save();
+		return { lid: String(s?.lid ?? ""), val: String(s?.val ?? "") };
+	}
+	const lid = String(t.lid ?? t.id ?? "");
+	return lid ? { lid, val: String(t.val ?? "") } : null;
+}
+
+function buildPrototypeProfileData(rawProf, cfg, engRank, rank) {
+	const spec = PROTOTYPE_WEAPON_SPECS[Math.max(1, Math.min(3, rank || engRank || 1))];
+	const prof = rawProf && typeof rawProf === "object" ? { ...rawProf } : {};
+	const nextType = ["Melee", "CQB", "Rifle", "Cannon", "Launcher", "Nexus"].includes(cfg.weaponType) ? cfg.weaponType : "Rifle";
+	const nextDmgType = ["Kinetic", "Energy", "Explosive"].includes(cfg.damageType) ? cfg.damageType : "Kinetic";
+	const nextRange = [nextType === "Melee" ? { type: "Threat", val: 1 } : { type: "Range", val: 10 }];
+	const existingDmg = Array.isArray(prof.damage) && prof.damage.length ? prof.damage : [{ type: nextDmgType, val: spec.dmgVal }];
+	const nextDamage = existingDmg.map((d, i) => ({
+		type: i === 0 ? nextDmgType : (d?.type || nextDmgType),
+		val: String((i === 0 && (!d?.val || d.val === "1d6+2") && rank >= 3) ? spec.dmgVal : (d?.val ?? spec.dmgVal)),
+	}));
+	const rawTags = Array.isArray(prof.tags) ? prof.tags.map(serializeTagPlain).filter(Boolean) : [
+		{ lid: "tg_limited", val: spec.limVal },
+		{ lid: "tg_overkill", val: "" },
+		{ lid: "tg_set_max_uses", val: "" },
+		{ lid: "tg_set_damage_type", val: "" },
+	];
+	const nextTags = rawTags.filter(t => t.lid.toLowerCase() !== "tg_smart");
+	if (engRank >= 2 && cfg.optComputer) {
+		nextTags.push({ lid: "tg_smart", val: "" });
+	}
+	const baseEffect = stripPrototypeSummaryHtml(prof.effect ?? spec.effect);
+	const nextEffect = `${buildPrototypeSummaryHtml(cfg, engRank)}${baseEffect}`;
+	return {
+		...prof,
+		name: prof.name || spec.name,
+		type: nextType,
+		range: nextRange,
+		damage: nextDamage,
+		tags: nextTags,
+		effect: nextEffect,
+	};
+}
+
+async function applyPrototypeConfigToItem(actor, item, cfg, engRankOverride = null) {
+	if (!item || !/^mw_prototype_/i.test(weaponLidOf(item))) return false;
+	const engRank = engRankOverride ?? talentRank(actor ?? item.actor ?? item.parent, "t_engineer");
+	const rank = prototypeRankFromLid(weaponLidOf(item)) || Math.max(1, Math.min(3, engRank || 1));
+	const srcProfiles = item.system?._source?.profiles ?? item.system?.profiles;
+	if (Array.isArray(srcProfiles) && srcProfiles.length) {
+		const idx = Math.max(0, Math.min(srcProfiles.length - 1, Number(item.system?.selected_profile_index) || 0));
+		const cloned = srcProfiles.map(p => ({
+			...p,
+			damage: Array.isArray(p?.damage) ? p.damage.map(d => ({ type: d?.type, val: d?.val })) : [],
+			range: Array.isArray(p?.range) ? p.range.map(r => ({ type: r?.type, val: r?.val })) : [],
+			tags: Array.isArray(p?.tags) ? p.tags.map(serializeTagPlain).filter(Boolean) : [],
+		}));
+		const nextProf = buildPrototypeProfileData(cloned[idx], cfg, engRank, rank);
+		const prevProf = cloned[idx];
+		const changed = prevProf.type !== nextProf.type
+			|| JSON.stringify(prevProf.range) !== JSON.stringify(nextProf.range)
+			|| JSON.stringify(prevProf.damage) !== JSON.stringify(nextProf.damage)
+			|| JSON.stringify(prevProf.tags) !== JSON.stringify(nextProf.tags)
+			|| String(prevProf.effect ?? "") !== String(nextProf.effect ?? "");
+		if (!changed) return false;
+		cloned[idx] = nextProf;
+		if (typeof item.update === "function") {
+			await item.update({ "system.profiles": cloned });
+		} else if (item.system) {
+			item.system.profiles = cloned;
+		}
+		if (item.system?.active_profile) {
+			Object.assign(item.system.active_profile, {
+				type: nextProf.type,
+				range: nextProf.range,
+				damage: nextProf.damage,
+				effect: nextProf.effect,
+			});
+		}
+		return true;
+	}
+	if (item.system?.active_profile) {
+		const nextProf = buildPrototypeProfileData(item.system.active_profile, cfg, engRank, rank);
+		Object.assign(item.system.active_profile, {
+			type: nextProf.type,
+			range: nextProf.range,
+			damage: nextProf.damage,
+			tags: nextProf.tags,
+			all_tags: nextProf.tags,
+			effect: nextProf.effect,
+		});
+		return true;
+	}
+	return false;
+}
+
+// 衍生属性轻量同步（prepareFinalAttributes 钩子）：即便武器尚未异步写回数据库，也确保原型武器的类型/射程/伤型/智慧标签实时一致
+function applyPrototypeDerivedFields(item, actorOverride = null) {
+	if (!item || (item.type !== "mech_weapon" && !item.is_mech_weapon?.())) return false;
+	if (!/^mw_prototype_/i.test(weaponLidOf(item))) return false;
+	const owner = actorOverride ?? item.actor ?? item.parent;
+	if (!owner) return false;
+	const pCfg = prototypeWeaponConfig(owner);
+	const engRank = talentRank(owner, "t_engineer");
+	if (!pCfg.configured && engRank < 2) return false;
+	const profs = [];
+	if (Array.isArray(item.system?.profiles)) profs.push(...item.system.profiles);
+	if (item.system?.active_profile && !profs.includes(item.system.active_profile)) profs.push(item.system.active_profile);
+	if (!profs.length) return false;
+	const TagCls = resolveLancerTagClass(item);
+	for (const p of profs) {
+		if (!p || typeof p !== "object") continue;
+		if (pCfg.configured) {
+			p.type = pCfg.weaponType;
+			const nextRange = [pCfg.weaponType === "Melee" ? { type: "Threat", val: 1 } : { type: "Range", val: 10 }];
+			if (!Array.isArray(p.all_range) || p.all_range.some(r => (pCfg.weaponType === "Melee" ? r?.type === "Range" : r?.type === "Threat"))) {
+				p.all_range = nextRange;
+			}
+			if (Array.isArray(p.all_damage) && p.all_damage.length && /^variable$/i.test(String(p.all_damage[0]?.type ?? ""))) {
+				p.all_damage = p.all_damage.map((d, i) => (i === 0 ? { ...d, type: pCfg.damageType } : d));
+			}
+		}
+		if (engRank >= 2 && pCfg.optComputer) {
+			if (!Array.isArray(p.all_tags)) p.all_tags = Array.isArray(p.tags) ? [...p.tags] : [];
+			if (!p.all_tags.some(t => String(t?.lid ?? t?.id ?? "").toLowerCase() === "tg_smart")) {
+				const smartTag = TagCls ? new TagCls({ lid: "tg_smart", val: "" }) : { lid: "tg_smart", val: "", is_smart: true, name: "智慧" };
+				p.all_tags.push(smartTag);
+			}
+		}
+	}
+	return true;
+}
+
+async function findCompendiumItemByLid(lid) {
+	if (!lid) return null;
+	try {
+		if (typeof globalThis.game?.lancer?.fromLid === "function") {
+			const doc = await globalThis.game.lancer.fromLid(lid);
+			if (doc) return typeof doc.toObject === "function" ? doc.toObject() : { ...doc };
+		}
+	} catch { /* fallback to packs scan */ }
+	for (const it of globalThis.game?.items ?? []) {
+		if (String(it?.system?.lid ?? "") === lid) {
+			return typeof it.toObject === "function" ? it.toObject() : { ...it };
+		}
+	}
+	const packs = [...(globalThis.game?.packs ?? [])].filter(p => p?.documentName === "Item");
+	packs.sort((a, b) => {
+		const score = p => (String(p.collection ?? "").includes("mech_weapon") ? 0 : String(p.collection ?? "").includes("mech") ? 1 : 2);
+		return score(a) - score(b);
+	});
+	for (const pack of packs) {
+		try {
+			const index = await pack.getIndex?.({ fields: ["system.lid"] });
+			const entry = index ? [...index].find(e => e?.system?.lid === lid) : null;
+			if (entry?._id) {
+				const doc = await pack.getDocument?.(entry._id);
+				if (doc) return typeof doc.toObject === "function" ? doc.toObject() : { ...doc };
+			}
+		} catch { /* ignore pack error */ }
+	}
+	return null;
+}
+
+function buildFallbackPrototypeItemData(rank, cfg, engRank) {
+	const spec = PROTOTYPE_WEAPON_SPECS[Math.max(1, Math.min(3, rank || 1))];
+	const prof = buildPrototypeProfileData({
+		name: spec.name,
+		type: cfg.configured ? cfg.weaponType : "Rifle",
+		damage: [{ type: cfg.configured ? cfg.damageType : "Kinetic", val: spec.dmgVal }],
+		range: [cfg.weaponType === "Melee" ? { type: "Threat", val: 1 } : { type: "Range", val: 10 }],
+		tags: [
+			{ lid: "tg_limited", val: spec.limVal },
+			{ lid: "tg_overkill", val: "" },
+			{ lid: "tg_set_max_uses", val: "" },
+			{ lid: "tg_set_damage_type", val: "" },
+		],
+		effect: spec.effect,
+		description: spec.description,
+		cost: 1,
+		skirmishable: true,
+		barrageable: true,
+		actions: [],
+		bonuses: [],
+		synergies: [],
+		counters: [],
+	}, cfg, engRank, rank);
+	return {
+		name: spec.name,
+		type: "mech_weapon",
+		system: {
+			lid: spec.lid,
+			size: "Main",
+			sp: 0,
+			loaded: true,
+			destroyed: false,
+			selected_profile_index: 0,
+			no_mods: true,
+			no_core_bonuses: false,
+			uses: { value: 0, max: 0 },
+			profiles: [prof],
+		},
+	};
+}
+
+function cloneRawMounts(mech) {
+	const src = mech?.system?._source?.loadout?.weapon_mounts ?? mech?.system?.loadout?.weapon_mounts ?? [];
+	if (!Array.isArray(src)) return [];
+	return src.map(mt => ({
+		bracing: Boolean(mt?.bracing),
+		type: mt?.type ?? "Main",
+		slots: (mt?.slots ?? []).map(sl => ({
+			size: sl?.size ?? "Main",
+			weapon: typeof sl?.weapon === "string" ? sl.weapon : (sl?.weapon?.id ?? sl?.weapon?.value?.id ?? null),
+			mod: typeof sl?.mod === "string" ? sl.mod : (sl?.mod?.id ?? sl?.mod?.value?.id ?? null),
+		})),
+	}));
+}
+
+// 工程师 I/II/III 原型武器自动安装、升阶替换、内建挂载维护及车卡器备注配置回填
+async function syncPrototypeWeaponOnMech(rawActor, { allowCreate = true, removeIfZero = false, promptOnUpgrade = false, forceReapply = false } = {}) {
+	const mech = combatMechOf(rawActor) ?? rawActor;
+	if (!mech || (mech.type !== "mech" && !mech.is_mech?.())) return { changed: false, action: "skip" };
+	const canModify = typeof mech.canUserModify === "function"
+		? mech.canUserModify(globalThis.game?.user, "update")
+		: Boolean(mech.isOwner || globalThis.game?.user?.isGM);
+	if (!canModify) return { changed: false, action: "no-perm" };
+	if (prototypeSyncInFlight.has(mech)) return { changed: false, action: "busy" };
+
+	prototypeSyncInFlight.add(mech);
+	try {
+		const engRank = Math.min(3, Math.max(0, talentRank(mech, "t_engineer")));
+		const existing = [...(mech.items ?? [])].filter(i => (i?.type === "mech_weapon" || i?.is_mech_weapon?.()) && /^mw_prototype_[123]$/i.test(weaponLidOf(i)));
+
+		if (engRank <= 0) {
+			if (!removeIfZero || !existing.length) return { changed: false, action: "none" };
+			const rmIds = new Set(existing.map(i => i.id).filter(Boolean));
+			const mounts = cloneRawMounts(mech);
+			let mountsChanged = false;
+			const nextMounts = [];
+			for (const mt of mounts) {
+				let hadRm = false;
+				const nextSlots = mt.slots.map(sl => {
+					if (sl.weapon && rmIds.has(sl.weapon)) {
+						hadRm = true;
+						mountsChanged = true;
+						return { ...sl, weapon: null, mod: null };
+					}
+					return sl;
+				});
+				if (hadRm && mt.type === "Integrated" && nextSlots.every(sl => !sl.weapon)) continue;
+				nextMounts.push({ ...mt, slots: nextSlots });
+			}
+			if (mountsChanged && typeof mech.update === "function") {
+				await mech.update({ "system.loadout.weapon_mounts": nextMounts });
+			}
+			if (rmIds.size && typeof mech.deleteEmbeddedDocuments === "function") {
+				await mech.deleteEmbeddedDocuments("Item", [...rmIds]);
+			}
+			await setTalentConfig(mech, { engineerRemoveShield: false });
+			return { changed: true, action: "removed" };
+		}
+
+		// 若尚未保存配置但机甲备注带有车卡器导出的原型武器配置，自动解析并落盘
+		const tCfg0 = getTalentConfig(mech);
+		let pCfg = prototypeWeaponConfig(mech);
+		if (!tCfg0.prototypeCfg && pCfg.fromNotes) {
+			await setTalentConfig(mech, {
+				prototypeCfg: {
+					weaponType: pCfg.weaponType,
+					rangeMode: pCfg.rangeMode,
+					damageType: pCfg.damageType,
+					optOptics: engRank >= 2 && pCfg.optOptics,
+					optComputer: engRank >= 2 && pCfg.optComputer,
+					optRemoveShield: engRank >= 2 && pCfg.optRemoveShield,
+				},
+			});
+			pCfg = prototypeWeaponConfig(mech);
+		}
+
+		const targetLid = `mw_prototype_${engRank}`;
+		let targetItem = existing.find(i => weaponLidOf(i).toLowerCase() === targetLid) ?? null;
+		const staleItems = existing.filter(i => i !== targetItem);
+		const prevBestRank = staleItems.reduce((m, i) => Math.max(m, prototypeRankFromLid(weaponLidOf(i))), 0);
+		let createdAction = null;
+
+		if (!targetItem && allowCreate && typeof mech.createEmbeddedDocuments === "function") {
+			let createData = await findCompendiumItemByLid(targetLid);
+			if (createData) {
+				delete createData._id;
+				if (Array.isArray(createData.system?.profiles) && createData.system.profiles.length && (pCfg.configured || forceReapply)) {
+					createData.system.profiles[0] = buildPrototypeProfileData(createData.system.profiles[0], pCfg, engRank, engRank);
+				}
+			} else {
+				createData = buildFallbackPrototypeItemData(engRank, pCfg, engRank);
+			}
+			// 1↔2 级受限公式均为 1d6+2，升级时沿用已掷结果与剩余次数；升 3 级公式变为 2d6，重置受限重掷
+			const donor = staleItems[0] ?? null;
+			if (donor) {
+				if (donor.system?.destroyed) createData.system.destroyed = true;
+				const donorRank = prototypeRankFromLid(weaponLidOf(donor));
+				if (donorRank < 3 && engRank < 3) {
+					const donorRoll = Number(donor.getFlag?.(MODULE_ID, "limitedRoll")) || 0;
+					const donorUses = Number(donor.system?.uses?.value);
+					if (donorRoll > 0) {
+						createData.flags = { ...(createData.flags ?? {}), [MODULE_ID]: { ...(createData.flags?.[MODULE_ID] ?? {}), limitedRoll: donorRoll } };
+						const donorMax = donorRoll + limitedBonus(mech);
+						createData.system.uses = { value: Number.isFinite(donorUses) ? Math.min(donorMax, donorUses) : donorMax, max: donorMax };
+					}
+				}
+			}
+			const created = await mech.createEmbeddedDocuments("Item", [createData]);
+			targetItem = created?.[0] ?? null;
+			createdAction = staleItems.length ? "upgraded" : "installed";
+		}
+
+		if (!targetItem) return { changed: false, action: "missing" };
+
+		// 确保 targetItem 挂载在 Integrated 挂载槽中，并替换所有旧级原型武器引用
+		let changed = Boolean(createdAction);
+		const staleIdSet = new Set(staleItems.map(i => i.id).filter(Boolean));
+		const mounts = cloneRawMounts(mech);
+		let mountsChanged = false;
+		let targetMounted = false;
+		const nextMounts = [];
+		for (const mt of mounts) {
+			let replacedInMount = false;
+			let clearedStale = false;
+			const nextSlots = mt.slots.map(sl => {
+				if (sl.weapon && sl.weapon === targetItem.id) {
+					targetMounted = true;
+					return sl;
+				}
+				if (sl.weapon && staleIdSet.has(sl.weapon)) {
+					mountsChanged = true;
+					if (!targetMounted) {
+						targetMounted = true;
+						replacedInMount = true;
+						return { ...sl, size: mt.type === "Integrated" ? "Integrated" : sl.size, weapon: targetItem.id, mod: null };
+					}
+					clearedStale = true;
+					return { ...sl, weapon: null, mod: null };
+				}
+				return sl;
+			});
+			if (clearedStale && !replacedInMount && mt.type === "Integrated" && nextSlots.every(sl => !sl.weapon)) continue;
+			nextMounts.push({ ...mt, slots: nextSlots });
+		}
+		if (!targetMounted && targetItem.id) {
+			nextMounts.unshift({
+				bracing: false,
+				type: "Integrated",
+				slots: [{ size: "Integrated", weapon: targetItem.id, mod: null }],
+			});
+			mountsChanged = true;
+		}
+		if (mountsChanged && typeof mech.update === "function") {
+			await mech.update({ "system.loadout.weapon_mounts": nextMounts });
+			changed = true;
+		}
+
+		// 删除旧级重复原型武器并迁移 varDmgTypes 键
+		if (staleItems.length) {
+			const curMap = { ...(getTalentConfig(mech).varDmgTypes ?? {}) };
+			let mapChanged = false;
+			const newKey = weaponTrackKey(targetItem);
+			for (const st of staleItems) {
+				const oldKey = weaponTrackKey(st);
+				if (curMap[oldKey] && !curMap[newKey]) {
+					curMap[newKey] = curMap[oldKey];
+					mapChanged = true;
+				}
+			}
+			if (mapChanged) await setTalentConfig(mech, { varDmgTypes: curMap });
+			if (typeof mech.deleteEmbeddedDocuments === "function") {
+				await mech.deleteEmbeddedDocuments("Item", staleItems.map(i => i.id).filter(Boolean));
+				changed = true;
+			}
+		}
+
+		// 同步 varDmgTypes 与武器本体 profiles[0]
+		if (pCfg.configured) {
+			const curMap = { ...(getTalentConfig(mech).varDmgTypes ?? {}) };
+			const wKey = weaponTrackKey(targetItem);
+			if (curMap[wKey] !== pCfg.damageType) {
+				curMap[wKey] = pCfg.damageType;
+				await setTalentConfig(mech, { varDmgTypes: curMap });
+			}
+		}
+		if (pCfg.configured || forceReapply || engRank < prevBestRank) {
+			const itemUpdated = await applyPrototypeConfigToItem(mech, targetItem, pCfg, engRank);
+			if (itemUpdated) changed = true;
+		}
+
+		if (promptOnUpgrade && createdAction) {
+			const roman = ["", "I", "II", "III"][engRank] || String(engRank);
+			if (createdAction === "installed") {
+				globalThis.ui?.notifications?.info?.(`已自动为「${mech.name}」安装内建「原型武器 ${roman}」，请在 <战斗//动作> 点击「🔧 原型配置」选择类型/伤型并掷受限次数。`);
+			} else if (engRank === 2) {
+				globalThis.ui?.notifications?.info?.(`已自动将「${mech.name}」升级为「原型武器 II」，请点击「🔧 原型配置」选择工程师 II 的两项定制调整！`);
+			} else if (engRank === 3) {
+				globalThis.ui?.notifications?.info?.(`已自动将「${mech.name}」升级为「原型武器 III」（伤害 1d6+4 / 受限 2d6），请重新掷 2d6 受限次数！`);
+			}
+		}
+		return { changed, action: createdAction ?? (changed ? "synced" : "noop"), item: targetItem };
+	} finally {
+		prototypeSyncInFlight.delete(mech);
+	}
+}
+
+function patchLoadoutResetMounts(actor) {
+	const helper = actor?.loadoutHelper;
+	const proto = helper ? Object.getPrototypeOf(helper) : null;
+	if (!proto || typeof proto.resetMounts !== "function" || proto.resetMounts.lancerCnPatched) return false;
+	const orig = proto.resetMounts;
+	const wrapped = async function (...args) {
+		const res = await orig.apply(this, args);
+		try {
+			if (this?.actor && (this.actor.type === "mech" || this.actor.is_mech?.()) && talentRank(this.actor, "t_engineer") >= 1) {
+				await syncPrototypeWeaponOnMech(this.actor, { allowCreate: true });
+			}
+		} catch (err) { reportError("重置挂载后恢复原型武器", err); }
+		return res;
+	};
+	wrapped.lancerCnPatched = true;
+	proto.resetMounts = wrapped;
+	return true;
 }
 
 function findDeployedGhastDrone(actor) {
@@ -15337,9 +15946,21 @@ function isRifleWeapon(item) {
 }
 
 function maxWeaponRangeVal(item, actor = null) {
-	if (weaponLidOf(item) === "mw_mimic_gun") {
+	const lid = weaponLidOf(item);
+	if (lid === "mw_mimic_gun") {
 		const mv = getCombatState(actor).mimicValues;
 		if (Array.isArray(mv) && Number.isFinite(Number(mv[0]))) return Number(mv[0]);
+	}
+	if (/^mw_prototype_/i.test(lid)) {
+		const owner = actor ?? item?.actor ?? item?.parent;
+		const pCfg = prototypeWeaponConfig(owner);
+		if (pCfg.weaponType === "Melee") return 0;
+		const shieldMode = owner && talentRank(owner, "t_engineer") >= 2 && (!pCfg.configured || pCfg.optRemoveShield)
+			? normalizePrototypeShieldMode(getTalentConfig(owner).engineerRemoveShield, pCfg.weaponType)
+			: "";
+		if (shieldMode === "cone3") return 3;
+		if (shieldMode === "line5") return 5;
+		return 10;
 	}
 	let best = 0;
 	for (const r of weaponProfileOf(item)?.range ?? []) {
@@ -22847,6 +23468,7 @@ async function executeCardRider(message, info, riderKind) {
 			const curHp = Number(tgAct.system?.hp?.value ?? 1);
 			const maxHp = Number(tgAct.system?.hp?.max ?? 1);
 			const canExec = !getCombatState(mech).usedChSaboteurExecScene && curSt <= 1 && maxHp > 0 && curHp <= Math.floor(maxHp / 2);
+			if (canExec) await patchCombatStateCompat(mech, { usedChSaboteurExecScene: true });
 			await postCpEffectCard(mech, "破坏者无人机 · 突破", `<p><b>${escHtml(tgAct.name)}</b> 必须通过<b>机体豁免（DC ${dcSb}）</b>，否则陷入<b>离散</b>直到其下一回合结束${canExec ? "；<b>满足 1/场景斩杀条件（≤1 结构且 ≤半血）</b>：豁免失败立即摧毁目标，成功则受到 <b>2 AP 动能伤害</b>" : ""}！</p>`, { allowAutoScan: true });
 		}
 		return;
@@ -24871,6 +25493,20 @@ function onRenderChatMessage(message, html) {
 			const rowEl = content.querySelector(".lancer-cn-status-row");
 			if (rowEl) { rowEl.remove(); onRenderChatMessage(message, root); }
 		});
+		return;
+	}
+	const protoReconfig = getObjectFlag(message, "prototypeReconfigPrompt");
+	if (protoReconfig.mechUuid) {
+		const pMech = resolveActor(protoReconfig.mechUuid);
+		if (!(game.user?.isGM || pMech?.isOwner)) return;
+		const content = root.querySelector?.(".message-content") ?? root;
+		if (!content.querySelector?.("[data-lancer-cn-proto-reconfig]")) {
+			content.insertAdjacentHTML("beforeend", `<div class="lancer-cn-status-row" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px;font-size:var(--font-size-12,12px)"><button type="button" data-lancer-cn-proto-reconfig="${escHtml(protoReconfig.mechUuid)}" style="${BTN_INLINE_STYLE}">🔧 重新配置原型武器</button></div>`);
+			content.querySelector(".lancer-cn-status-row")?.addEventListener("click", async ev => {
+				if (!ev.target.closest?.("[data-lancer-cn-proto-reconfig]") || !pMech) return;
+				await executeTalentSheetAction(pMech, "configurePrototype");
+			});
+		}
 		return;
 	}
 	const swPrompt = getObjectFlag(message, "chSwallowPrompt");
@@ -27386,7 +28022,12 @@ function chosenVariableDamageType(actor, item) {
 	const map = cfg?.varDmgTypes && typeof cfg.varDmgTypes === "object" ? cfg.varDmgTypes : {};
 	const key = weaponTrackKey(item);
 	const chosen = map[key] ?? map[item.id] ?? map[weaponLidOf(item)] ?? null;
-	return (chosen === "Kinetic" || chosen === "Energy" || chosen === "Explosive") ? chosen : null;
+	if (chosen === "Kinetic" || chosen === "Energy" || chosen === "Explosive") return chosen;
+	if (/^mw_prototype_/i.test(weaponLidOf(item))) {
+		const pDmg = prototypeWeaponConfig(holder).damageType;
+		if (pDmg === "Kinetic" || pDmg === "Energy" || pDmg === "Explosive") return pDmg;
+	}
+	return null;
 }
 
 function hasBiologicalTag(actor) {
@@ -28667,9 +29308,24 @@ function patchLancerFlows() {
 		const item = state.item ?? null;
 		const pilotWpnPost = isPilotWeaponItem(item);
 		const mech = pilotWpnPost ? state.actor : (canonicalCombatActor(state.actor) ?? state.actor);
-		// 修复原生 initAttackData / AccDiffHudData 对 NPC "Main Melee" 及步战近战武器（currentProfile().type = null）误判为远程吃掩护的缺陷
-		if (item && (item.type === "npc_feature" || item.is_npc_feature?.() || pilotWpnPost) && isMeleeWeaponItem(item)) {
+		// 修复原生 initAttackData / AccDiffHudData 对 NPC "Main Melee"、步战近战武器（currentProfile().type = null）及配置为近战的原型武器（原 type = Special）误判为远程吃掩护/交战/远程平直加值的缺陷
+		const isProtoWpnPost = Boolean(item && /^mw_prototype_/i.test(weaponLidOf(item)));
+		if (item && (item.type === "npc_feature" || item.is_npc_feature?.() || pilotWpnPost || isProtoWpnPost) && isMeleeWeaponItem(item)) {
+			const wasRanged = state.data.attack_type === "Ranged";
 			state.data.attack_type = "Melee";
+			if (isProtoWpnPost && wasRanged) {
+				let wrongFlat = Number(mech?.system?.bonuses?.flat?.ranged_attack) || 0;
+				const profRange = weaponProfileOf(item)?.range ?? [];
+				if (mechFrameLid(mech) === "mf_deaths_head" && profRange.some(r => r?.type && r.type !== "Threat")) {
+					wrongFlat += 1;
+				}
+				if (wrongFlat > 0) {
+					state.data.flat_bonus = Math.max(0, (Number(state.data.flat_bonus) || 0) - wrongFlat);
+					if (state.data.acc_diff?.base && Number.isFinite(Number(state.data.acc_diff.base.flatBonus))) {
+						state.data.acc_diff.base.flatBonus = Math.max(0, Number(state.data.acc_diff.base.flatBonus) - wrongFlat);
+					}
+				}
+			}
 			if (state.data.acc_diff?.weapon) {
 				state.data.acc_diff.weapon.melee = true;
 				state.data.acc_diff.weapon.engaged = false;
@@ -29458,15 +30114,21 @@ function patchLancerFlows() {
 			// 工程师 II/III「原型武器」定制项：调整光学（+1 准度）、调整电脑（智慧标签）、移除反应炉屏蔽（+2 热度改 锥3/线5/溅1/爆1）
 			if (wLid && /^mw_prototype_/i.test(wLid) && talentRank(mech, "t_engineer") >= 2) {
 				const pCfg = prototypeWeaponConfig(mech);
-				if (pCfg.optOptics) accBonus += 1;
+				if (pCfg.optOptics) {
+					accBonus += 1;
+					state.data._lancerCnProtoOptics = true;
+				}
 				if (pCfg.optComputer) {
 					state.data.is_smart = true;
 					if (state.data.acc_diff?.weapon) state.data.acc_diff.weapon.smart = true;
 				}
-				if (cfg.engineerRemoveShield && (!pCfg.configured || pCfg.optRemoveShield)) {
+				const shieldMode = normalizePrototypeShieldMode(cfg.engineerRemoveShield, pCfg.weaponType);
+				if (shieldMode && (!pCfg.configured || pCfg.optRemoveShield)) {
 					razormanHeat += 2;
 					await addHeatCompat(mech, 2, { external: false });
 					cfgPatch.engineerRemoveShield = false;
+					state.data._lancerCnProtoShieldMode = shieldMode;
+					outFlags.protoShieldMode = shieldMode;
 				}
 			}
 			// 拾荒者 III「异域弹药装药」：自由动作消耗装药，本次攻击 +1d6 额外伤害并自承 1d6 热度
@@ -30070,13 +30732,21 @@ function patchLancerFlows() {
 		});
 	}
 
-	// 0c-1b. 攻击标签补全：确保猎人 II「匕首戏法」赋予的「投掷 5」同步写入攻击卡标签栏
+	// 0c-1b. 攻击标签补全：确保猎人 II「匕首戏法」投掷 5 与工程师 II/III 原型武器「调整电脑」智慧标签同步写入攻击卡标签栏
 	wrap("setAttackTags", async (orig, state, options) => {
 		const ok = await orig(state, options);
 		if (ok !== false && state?.item && Array.isArray(state?.data?.tags)) {
 			const tv = weaponThrownVal(state.item, state.actor);
 			if (tv > 0) {
 				state.data.tags = upsertThrownTagInArray([...state.data.tags], tv, state.item);
+			}
+			if (/^mw_prototype_/i.test(weaponLidOf(state.item)) && talentRank(state.actor, "t_engineer") >= 2 && prototypeWeaponConfig(state.actor).optComputer) {
+				if (!state.data.tags.some(t => String(t?.lid ?? t?.id ?? "").toLowerCase() === "tg_smart")) {
+					const TagCls = resolveLancerTagClass(state.item);
+					const smartTag = TagCls ? new TagCls({ lid: "tg_smart", val: "" }) : { lid: "tg_smart", val: "", is_smart: true, name: "智慧" };
+					state.data.tags = [...state.data.tags, smartTag];
+				}
+				state.data.is_smart = true;
 			}
 		}
 		return ok;
@@ -30108,6 +30778,18 @@ function patchLancerFlows() {
 	wrap("printAttackCard", async (orig, state, options) => {
 		const isPilotWpnPrint = isPilotWeaponItem(state?.item);
 		const mech = isPilotWpnPrint ? state?.actor : (combatMechOf(state?.actor) ?? state?.actor);
+		if (!isPilotWpnPrint && state?.data && (state.data._lancerCnProtoShieldMode || state.data._lancerCnProtoOptics)) {
+			const protoNotes = [];
+			if (state.data._lancerCnProtoOptics) protoNotes.push("调整光学（+1 准度）");
+			if (state.data._lancerCnProtoShieldMode) {
+				const sLbl = PROTOTYPE_SHIELD_LABELS[state.data._lancerCnProtoShieldMode] ?? "范围攻击";
+				protoNotes.push(`移除反应炉屏蔽（${sLbl} · 自承 +2 热度）`);
+			}
+			const noteHtml = `<p><b>【原型武器强化】</b>${escHtml(protoNotes.join("；"))}</p>`;
+			if (!String(state.data.on_attack ?? "").includes("【原型武器强化】")) {
+				state.data.on_attack = `${String(state.data.on_attack ?? "")}${noteHtml}`;
+			}
+		}
 		const wasThrown = Boolean(
 			!isPilotWpnPrint
 			&& state?.item
@@ -32970,6 +33652,8 @@ const ALLOWED_SOCKET_MSG_FLAGS = new Set([
 	// v1.33.0 官方补充书武器交互提示卡
 	"cannibalReloadBlastPrompt", "kraulReelPrompt",
 	"chakramReturnPrompt", "demonsFangKillPrompt", "pulseShieldWallPrompt", "cometHoundPrompt",
+	// 跨权限消息标记补齐（lint-fvtt 静态检查防遗漏）
+	"chainWheelRelBonus", "samyeliArrows", "plasmaShieldBonus", "damageMod",
 ]);
 
 Hooks.on("renderChatMessageHTML", onRenderChatMessage);
@@ -34328,6 +35012,7 @@ function patchLimitedMax() {
 				this.system.uses.max = rolled ? rolled + limitedBonus(this.actor) : 0;
 			}
 			applyKnifeJugglerTags(this);
+			applyPrototypeDerivedFields(this);
 		} catch (err) { reportError("计算受限次数", err); }
 		return r;
 	};
@@ -34536,23 +35221,43 @@ async function resetCounters(mech, { roll = true } = {}) {
 	}
 }
 
-// 全面维修：重掷掷骰式受限，回满文字受限，重置全面维修级天赋/核心奖励状态，并重置核心协议状态（回满 1 CP）
+// 全面维修：重掷掷骰式受限，回满文字受限，重置全面维修级天赋/核心奖励状态，同步并提示重新配置原型武器，并重置核心协议状态（回满 1 CP）
 async function onFullRepair(flow, success) {
 	if (!success) return;
 	const actor = flow?.state?.actor;
 	const actors = [actor, actor?.system?.active_mech?.value].filter((a, i, arr) => a && arr.indexOf(a) === i);
 	for (const a of actors) {
 		if (!a.isOwner) continue;
-		for (const item of a.items ?? []) if (diceLimited(item)) await rollLimited(item);
 		if (a.type === "mech" || a.is_mech?.()) {
+			const engRank = talentRank(a, "t_engineer");
+			const hadProto = [...(a.items ?? [])].some(i => /^mw_prototype_/i.test(weaponLidOf(i)));
+			if (engRank >= 1) {
+				await syncPrototypeWeaponOnMech(a, { allowCreate: true }).catch(err => reportError("全面维修同步原型武器", err));
+			}
+			for (const item of a.items ?? []) if (diceLimited(item)) await rollLimited(item);
 			await resetCounters(a);
 			await resetFullRepairTalentState(a);
 			await endCorePower(a, { reason: "全面维修", refundOverride: true });
 			if (mechFrameLid(a) === "mf_sherman" || hasWeaponLidOnMech(a, "mw_sherman_integrated")) {
 				await syncShermanZf4(a, 1);
 			}
-		} else if (a.type === "npc" || a.is_npc?.()) {
-			await resetNpcCombatState(a);
+			if (engRank >= 1 || hadProto) {
+				const curP = prototypeWeaponConfig(a);
+				const wLbl = WEAPON_TYPE_CN[curP.weaponType] ?? curP.weaponType;
+				const dLbl = PROTOTYPE_DMG_CN[curP.damageType] ?? "动能";
+				const rankTip = engRank >= 2 ? "与工程师 II/III 三选二定制项" : "";
+				await postCpEffectCard(
+					a,
+					"工程师 · 全面维修原型武器重配",
+					`<p><b>${escHtml(a.name)}</b> 已完成全面维修并重掷原型武器受限次数。本次全面维修可重新选择武器类型、伤害类型${rankTip}（当前：<b>${escHtml(wLbl)} · ${escHtml(dLbl)}伤害</b>）。</p>`,
+					{ extraFlags: { prototypeReconfigPrompt: { mechUuid: a.uuid, rank: engRank } } },
+				);
+			}
+		} else {
+			for (const item of a.items ?? []) if (diceLimited(item)) await rollLimited(item);
+			if (a.type === "npc" || a.is_npc?.()) {
+				await resetNpcCombatState(a);
+			}
 		}
 	}
 }
@@ -34663,17 +35368,19 @@ function renderTalentControlHTML(actor, { inline = false } = {}) {
 		parts.push(`<button type="button" class="lancer-button lancer-secondary" data-lancer-cn-talent-act="adaptiveReactor" title="稳住阵脚选择散热时：消耗 2 点维修容量恢复 1 点反应炉压力" style="width:auto;flex:0 0 auto;padding:0 .55em;line-height:1.55">🔧 2维修→+1压力</button>`);
 	}
 
-	// 5. 挂载/弹药选择器（自稳定承力点、超功率口径、自走兵器库）
+	// 5. 挂载/弹药选择器（自稳定承力点、超功率口径、自走兵器库；按核心规则过滤不可装核心奖励的内建挂载武器）
 	const mechWeapons = (actor.items ?? []).filter(i => (i?.type === "mech_weapon" || i?.is_mech_weapon?.()) && !i.system?.destroyed);
-	const weaponOptionsHTML = selectedId => mechWeapons.map((w, idx) => {
+	const cbEligibleWeapons = mechWeapons.filter(w => !isIntegratedMountedWeapon(actor, w));
+	const cbWeaponPool = cbEligibleWeapons.length ? cbEligibleWeapons : mechWeapons;
+	const weaponOptionsHTML = selectedId => cbWeaponPool.map((w, idx) => {
 		const wid = w.id || w.uuid || String(idx);
 		const sel = (selectedId ? wid === selectedId : idx === 0) ? " selected" : "";
 		return `<option value="${escHtml(wid)}"${sel}>${escHtml(w.name)}</option>`;
 	}).join("");
-	if (hasCoreBonus(actor, "cb_auto_stabilizing_hardpoints") && mechWeapons.length) {
+	if (hasCoreBonus(actor, "cb_auto_stabilizing_hardpoints") && cbWeaponPool.length) {
 		parts.push(`<label style="display:inline-flex;align-items:center;gap:3px;font-size:.86em"><span>自稳定：</span><select data-lancer-cn-talent-sel="autoStabWeaponId" style="height:1.65em;padding:0 4px">${weaponOptionsHTML(cfg.autoStabWeaponId)}</select></label>`);
 	}
-	if (hasCoreBonus(actor, "cb_overpower_caliber") && mechWeapons.length) {
+	if (hasCoreBonus(actor, "cb_overpower_caliber") && cbWeaponPool.length) {
 		parts.push(`<label style="display:inline-flex;align-items:center;gap:3px;font-size:.86em"><span>超功率：</span><select data-lancer-cn-talent-sel="overpowerWeaponId" style="height:1.65em;padding:0 4px">${weaponOptionsHTML(cfg.overpowerWeaponId)}</select></label>`);
 	}
 	const waRank = talentRank(actor, "t_walking_armory");
@@ -34694,8 +35401,8 @@ function renderTalentControlHTML(actor, { inline = false } = {}) {
 		parts.push(`<label style="display:inline-flex;align-items:center;gap:3px;font-size:.86em"><span>弹药箱：</span><select data-lancer-cn-talent-sel="walkingArmoryAmmo" style="height:1.65em;padding:0 4px">${ammoOpts}</select></label>`);
 	}
 
-	// 5b. B11 可变伤害类型武器选择器（食尸鬼巢房 / 原型武器 I–III / 快循环导弹支架等）
-	for (const vw of mechWeapons.filter(itemHasVariableDamage)) {
+	// 5b. B11 可变伤害类型武器选择器（食尸鬼巢房 / 快循环导弹支架等；原型武器已由「🔧 原型配置」统一管理，不重复渲染）
+	for (const vw of mechWeapons.filter(w => itemHasVariableDamage(w) && !/^mw_prototype_/i.test(weaponLidOf(w)))) {
 		const wk = weaponTrackKey(vw);
 		const curDt = chosenVariableDamageType(actor, vw) ?? "Kinetic";
 		const dtOpts = [["Kinetic", "动能"], ["Energy", "能量"], ["Explosive", "爆炸"]]
@@ -34905,17 +35612,40 @@ function renderTalentControlHTML(actor, { inline = false } = {}) {
 		parts.push(`<label style="display:inline-flex;align-items:center;gap:3px;font-size:.86em" title="寺岛之刃架势切换（协定切换 / 自由解除）"><span>寺岛架势：</span><select data-lancer-cn-talent-sel="terashimaStance" style="height:1.65em;padding:0 4px">${teraOpts}</select></label>`);
 	}
 	const protoWpn = mechWeapons.find(w => /^mw_prototype_/i.test(weaponLidOf(w)));
-	if (protoWpn) {
+	const engRank = talentRank(actor, "t_engineer");
+	if (protoWpn || engRank >= 1) {
 		const pCfg = prototypeWeaponConfig(actor);
-		const engRank = talentRank(actor, "t_engineer");
+		const wantLid = engRank >= 1 ? `mw_prototype_${Math.min(3, engRank)}` : "";
+		const needInstallOrUpgrade = Boolean(engRank >= 1 && (!protoWpn || weaponLidOf(protoWpn).toLowerCase() !== wantLid));
+		if (needInstallOrUpgrade) {
+			const roman = ["", "I", "II", "III"][Math.min(3, engRank)] || "";
+			parts.push(`<button type="button" class="lancer-button lancer-primary" data-lancer-cn-talent-act="syncPrototype" title="自动在机甲内建挂载槽安装或升级至原型武器 ${roman}（工程师 ${engRank} 级）" style="width:auto;flex:0 0 auto;padding:0 .55em;line-height:1.55">⚙️ ${protoWpn ? `升级原型武器 ${roman}` : `安装原型武器 ${roman}`}</button>`);
+		}
 		const pTypeLbl = WEAPON_TYPE_CN[pCfg.weaponType] ?? pCfg.weaponType;
+		const pDmgLbl = PROTOTYPE_DMG_CN[pCfg.damageType] ?? "动能";
 		const pMods = [];
 		if (engRank >= 2 && pCfg.optOptics) pMods.push("光学+1准");
 		if (engRank >= 2 && pCfg.optComputer) pMods.push("智慧");
 		if (engRank >= 2 && pCfg.optRemoveShield) pMods.push("移除屏蔽");
-		parts.push(`<button type="button" class="lancer-button lancer-secondary" data-lancer-cn-talent-act="configurePrototype" title="安装/全面维修时配置原型武器类型（近战威胁1 / 其余射程10）、伤害类型与工程师 II/III 三选二定制项" style="width:auto;flex:0 0 auto;padding:0 .55em;line-height:1.55">🔧 原型配置：${escHtml(pTypeLbl)}${pMods.length ? `（${escHtml(pMods.join("+"))}）` : ""}</button>`);
-		if (engRank >= 2 && (!pCfg.configured || pCfg.optRemoveShield)) {
-			addToggle("engineerRemoveShield", "移除屏蔽 (+2热)", "工程师 II：原型武器攻击时自承 +2 热度并改为 锥3 / 线5 / 溅1 / 爆1");
+		const needR2Pick = Boolean(engRank >= 2 && (!pCfg.configured || pMods.length !== 2));
+		const cfgBtnCls = needR2Pick ? "lancer-primary" : "lancer-secondary";
+		const cfgSuffix = needR2Pick ? "（待选二级 2 项）" : (pMods.length ? `（${pMods.join("+")}）` : "");
+		parts.push(`<button type="button" class="lancer-button ${cfgBtnCls}" data-lancer-cn-talent-act="configurePrototype" title="安装/全面维修时配置原型武器类型（近战威胁1 / 其余射程10）、伤害类型与工程师 II/III 三选二定制项，并同步写回武器卡片" style="width:auto;flex:0 0 auto;padding:0 .55em;line-height:1.55">🔧 原型配置：${escHtml(pTypeLbl)}·${escHtml(pDmgLbl)}${escHtml(cfgSuffix)}</button>`);
+		if (engRank >= 2 && pCfg.configured && pCfg.optRemoveShield) {
+			const curShield = normalizePrototypeShieldMode(cfg.engineerRemoveShield, pCfg.weaponType);
+			if (pCfg.weaponType === "Melee") {
+				const on = Boolean(curShield);
+				parts.push(`<button type="button" class="lancer-button ${on ? "lancer-primary" : "lancer-secondary"}" data-lancer-cn-talent-act="toggleProtoMeleeShield" title="工程师 II「移除反应炉屏蔽」：近战原型武器攻击时自承 +2 热度并改为爆发 1" style="width:auto;flex:0 0 auto;padding:0 .55em;line-height:1.55;opacity:${on ? "1" : ".8"}">移除屏蔽：爆发1 (+2热)${on ? " ✓" : ""}</button>`);
+			} else {
+				const curSelVal = curShield === "any" ? "cone3" : curShield;
+				const shieldOpts = [
+					["", "屏蔽：关（射程10）"],
+					["cone3", "移除屏蔽：锥形3 (+2热)"],
+					["line5", "移除屏蔽：线形5 (+2热)"],
+					["blast1", "移除屏蔽：溅射1·射程10 (+2热)"],
+				].map(([v, l]) => `<option value="${v}"${curSelVal === v ? " selected" : ""}>${l}</option>`).join("");
+				parts.push(`<label style="display:inline-flex;align-items:center;gap:3px;font-size:.86em" title="工程师 II「移除反应炉屏蔽」：本次远程原型武器攻击自承 +2 热度并改为所选范围形态（射后自动复归关闭）"><select data-lancer-cn-talent-sel="engineerRemoveShield" style="height:1.65em;padding:0 4px">${shieldOpts}</select></label>`);
+			}
 		}
 	}
 	if (talentRank(actor, "t_ext_blade_dancer") >= 1) {
@@ -36476,33 +37206,68 @@ async function executeTalentSheetAction(rawActor, act, value) {
 		});
 		return true;
 	}
+	if (kind === "syncPrototype") {
+		await syncPrototypeWeaponOnMech(actor, { allowCreate: true, promptOnUpgrade: true, forceReapply: true });
+		refresh();
+		return true;
+	}
+	if (kind === "toggleProtoMeleeShield") {
+		const curOn = Boolean(normalizePrototypeShieldMode(getTalentConfig(actor).engineerRemoveShield, "Melee"));
+		await setTalentConfig(actor, { engineerRemoveShield: curOn ? false : "burst1" });
+		refresh();
+		return true;
+	}
 	if (kind === "configurePrototype") {
-		const protoWpn = [...(actor.items ?? [])].find(w => /^mw_prototype_/i.test(weaponLidOf(w)));
 		const engRank = talentRank(actor, "t_engineer");
+		let protoWpn = [...(actor.items ?? [])].find(w => /^mw_prototype_/i.test(weaponLidOf(w)));
+		if (engRank >= 1 && (!protoWpn || weaponLidOf(protoWpn).toLowerCase() !== `mw_prototype_${Math.min(3, engRank)}`)) {
+			const synced = await syncPrototypeWeaponOnMech(actor, { allowCreate: true });
+			if (synced?.item) protoWpn = synced.item;
+			else protoWpn = [...(actor.items ?? [])].find(w => /^mw_prototype_/i.test(weaponLidOf(w)));
+		}
 		const curCfg = prototypeWeaponConfig(actor);
-		const curDmg = (protoWpn && chosenVariableDamageType(actor, protoWpn)) || "Kinetic";
+		const curDmg = (protoWpn && chosenVariableDamageType(actor, protoWpn)) || curCfg.damageType || "Kinetic";
 		const applyProtoCfg = async next => {
 			const wType = ["Melee", "CQB", "Rifle", "Cannon", "Launcher", "Nexus"].includes(next.weaponType) ? next.weaponType : "Rifle";
-			let optOptics = engRank >= 2 && Boolean(next.optOptics);
-			let optComputer = engRank >= 2 && Boolean(next.optComputer);
-			let optRemoveShield = engRank >= 2 && Boolean(next.optRemoveShield);
-			if ([optOptics, optComputer, optRemoveShield].filter(Boolean).length > 2) {
-				optRemoveShield = false;
-				globalThis.ui?.notifications?.warn?.("工程师 II/III 定制项最多选择 2 项，已自动保留前两项。");
+			const dmgType = ["Kinetic", "Energy", "Explosive"].includes(next.damageType) ? next.damageType : curDmg;
+			const optOptics = engRank >= 2 && Boolean(next.optOptics);
+			const optComputer = engRank >= 2 && Boolean(next.optComputer);
+			const optRemoveShield = engRank >= 2 && Boolean(next.optRemoveShield);
+			const pickedCount = [optOptics, optComputer, optRemoveShield].filter(Boolean).length;
+			if (engRank >= 2 && pickedCount !== 2) {
+				globalThis.ui?.notifications?.warn?.(`工程师 II/III 须恰好选择 2 项定制调整（当前已选 ${pickedCount} 项）！`);
+				return false;
 			}
+			const nextCfg = {
+				configured: true,
+				weaponType: wType,
+				rangeMode: wType === "Melee" ? "threat1" : "range10",
+				damageType: dmgType,
+				optOptics,
+				optComputer,
+				optRemoveShield,
+			};
 			const cfgUpdate = {
 				prototypeCfg: {
-					weaponType: wType,
-					rangeMode: wType === "Melee" ? "threat1" : "range10",
-					optOptics,
-					optComputer,
-					optRemoveShield,
+					weaponType: nextCfg.weaponType,
+					rangeMode: nextCfg.rangeMode,
+					damageType: nextCfg.damageType,
+					optOptics: nextCfg.optOptics,
+					optComputer: nextCfg.optComputer,
+					optRemoveShield: nextCfg.optRemoveShield,
 				},
 			};
-			if (protoWpn && ["Kinetic", "Energy", "Explosive"].includes(next.damageType)) {
-				cfgUpdate.varDmgTypes = { ...(getTalentConfig(actor).varDmgTypes ?? {}), [weaponTrackKey(protoWpn)]: next.damageType };
+			const prevShield = getTalentConfig(actor).engineerRemoveShield;
+			if (!optRemoveShield || (prevShield && ((curCfg.weaponType === "Melee") !== (wType === "Melee")))) {
+				cfgUpdate.engineerRemoveShield = false;
+			}
+			if (protoWpn) {
+				cfgUpdate.varDmgTypes = { ...(getTalentConfig(actor).varDmgTypes ?? {}), [weaponTrackKey(protoWpn)]: dmgType };
 			}
 			await setTalentConfig(actor, cfgUpdate);
+			if (protoWpn) {
+				await applyPrototypeConfigToItem(actor, protoWpn, nextCfg, engRank);
+			}
 			refresh();
 			return true;
 		};
@@ -36515,11 +37280,15 @@ async function executeTalentSheetAction(rawActor, act, value) {
 			.map(([v, l]) => `<option value="${v}"${curCfg.weaponType === v ? " selected" : ""}>${l}</option>`).join("");
 		const dmgOpts = [["Kinetic", "动能"], ["Energy", "能量"], ["Explosive", "爆炸"]]
 			.map(([v, l]) => `<option value="${v}"${curDmg === v ? " selected" : ""}>${l}</option>`).join("");
+		const initOptics = curCfg.configured ? curCfg.optOptics : true;
+		const initComputer = curCfg.configured ? curCfg.optComputer : true;
+		const initShield = curCfg.configured ? curCfg.optRemoveShield : false;
 		const r2Html = engRank >= 2
-			? `<fieldset style="margin-top:6px;padding:6px 8px;border:1px solid rgba(128,128,128,.4)"><legend>工程师 II/III 定制项（最多选 2 项）</legend>`
-				+ `<label style="display:block;margin:2px 0"><input type="checkbox" name="optOptics"${curCfg.optOptics ? " checked" : ""}> <b>调整光学</b>：原型武器攻击永久 +1 准度</label>`
-				+ `<label style="display:block;margin:2px 0"><input type="checkbox" name="optComputer"${curCfg.optComputer ? " checked" : ""}> <b>调整电脑</b>：原型武器获得「智慧」标签</label>`
-				+ `<label style="display:block;margin:2px 0"><input type="checkbox" name="optRemoveShield"${curCfg.optRemoveShield ? " checked" : ""}> <b>移除反应炉屏蔽</b>：+2 自热改为 锥3/线5/溅1（远程）或 爆1（近战）</label></fieldset>`
+			? `<fieldset style="margin-top:6px;padding:6px 8px;border:1px solid rgba(128,128,128,.4)"><legend>工程师 II/III 定制项（须选满 2 项）</legend>`
+				+ `<label style="display:block;margin:2px 0"><input type="checkbox" name="optOptics" data-proto-r2="1"${initOptics ? " checked" : ""}> <b>调整光学</b>：原型武器攻击永久 +1 准度</label>`
+				+ `<label style="display:block;margin:2px 0"><input type="checkbox" name="optComputer" data-proto-r2="1"${initComputer ? " checked" : ""}> <b>调整电脑</b>：原型武器获得「智慧」标签</label>`
+				+ `<label style="display:block;margin:2px 0"><input type="checkbox" name="optRemoveShield" data-proto-r2="1"${initShield ? " checked" : ""}> <b>移除反应炉屏蔽</b>：+2 自热改为 锥3/线5/溅1（远程）或 爆1（近战）</label>`
+				+ `<div data-proto-r2-hint style="margin-top:4px;font-size:.86em;opacity:.85">已选 2 / 2 项</div></fieldset>`
 			: "";
 		const formHtml = `<form style="display:flex;flex-direction:column;gap:6px">`
 			+ `<label>武器类型：<select name="weaponType">${typeOpts}</select></label>`
@@ -36529,6 +37298,24 @@ async function executeTalentSheetAction(rawActor, act, value) {
 			picked = await DialogV2.wait({
 				window: { title: "配置工程师原型武器" },
 				content: formHtml,
+				render: (_ev, dlg) => {
+					const el = dlg?.element ?? dlg;
+					if (!el?.querySelectorAll || engRank < 2) return;
+					const boxes = [...el.querySelectorAll('input[data-proto-r2="1"]')];
+					const hint = el.querySelector("[data-proto-r2-hint]");
+					const saveBtn = el.querySelector('button[data-action="save"]');
+					const syncChecks = () => {
+						const cnt = boxes.filter(b => b.checked).length;
+						for (const b of boxes) b.disabled = cnt >= 2 && !b.checked;
+						if (hint) {
+							hint.textContent = cnt === 2 ? "已选 2 / 2 项 ✓" : `已选 ${cnt} / 2 项（须选满 2 项）`;
+							hint.style.color = cnt === 2 ? "#2e7d32" : "#c62828";
+						}
+						if (saveBtn) saveBtn.disabled = cnt !== 2;
+					};
+					for (const b of boxes) b.addEventListener("change", syncChecks);
+					syncChecks();
+				},
 				buttons: [{
 					action: "save",
 					label: "保存配置",
@@ -37701,9 +38488,22 @@ function onRenderActorSheet(app, html) {
 	const root = (typeof HTMLElement === "function" && html instanceof HTMLElement) ? html : (html?.[0] ?? html);
 	const actor = app?.actor;
 	if (!root || !actor) return;
+	patchLoadoutResetMounts(actor);
 	// 领袖天赋：自动初始化 3/5/6 领导骰并同步 ctr_leader 上限（未手动写入前不再默认为 0）
 	if ((actor.type === "mech" || actor.type === "pilot") && actor.isOwner && talentRank(actor, "t_leader") >= 1) {
 		syncLeaderCounter(actor).catch(() => {});
+	}
+	// 工程师天赋：机甲表打开时自检原型武器是否缺装、等级落后、脱挂或尚未回填车卡器备注配置
+	if (actor.type === "mech" && actor.isOwner && talentRank(actor, "t_engineer") >= 1) {
+		const eRank = Math.min(3, talentRank(actor, "t_engineer"));
+		const wantLid = `mw_prototype_${eRank}`;
+		const curProto = [...(actor.items ?? [])].find(i => (i?.type === "mech_weapon" || i?.is_mech_weapon?.()) && /^mw_prototype_[123]$/i.test(weaponLidOf(i)));
+		const pCfg0 = prototypeWeaponConfig(actor);
+		const mounts0 = actor.system?.loadout?.weapon_mounts;
+		const mountedOk = Boolean(curProto && (!Array.isArray(mounts0) || mounts0.some(mt => (mt?.slots ?? []).some(sl => (sl?.weapon?.id ?? sl?.weapon?.value?.id ?? sl?.weapon) === curProto.id))));
+		if (!curProto || weaponLidOf(curProto).toLowerCase() !== wantLid || !mountedOk || pCfg0.fromNotes) {
+			syncPrototypeWeaponOnMech(actor, { allowCreate: true }).catch(() => {});
+		}
 	}
 	// 掷骰式受限：为所有含掷骰式受限标签的物品（原型武器 I/II/III 等）注入/增强掷骰按钮与 +/- 剩余计数（未掷前亦可见）
 	enhanceDiceLimitedElements(root, actor);
@@ -38379,6 +39179,7 @@ Hooks.on("collapseSidebar", () => addChatDiceButton());
 Hooks.on("changeSidebarTab", () => addChatDiceButton());
 Hooks.once("ready", () => {
 	if (game.system?.id !== "lancer") return;
+	for (const a of game.actors ?? []) if (patchLoadoutResetMounts(a)) break;
 	patchWeaponRangeTemplate();
 	patchSheetScrollPreservation();
 	if (typeof document === "undefined") return;
@@ -38404,7 +39205,7 @@ globalThis.LancerCN = {
 	actorBaseSize, hasSyntheticMuscleNetting, effectiveGrappleSize, findActiveGrappleFor, isGrappleImmobilized, endGrapple,
 	mechPilot, findActiveMechForPilot, combatMechOf, TALENT_LID_ALIASES, SYSTEM_LID_ALIASES, talentItemOf, talentRank, hasCoreBonus, hasMechSystem, findCustomPaintJobSystem, canTriggerCustomPaintJob, checkCustomPaintJobOnStructure, listMechNHPs, countMechNHPs, onTalentItemChanged,
 	weaponModOf, weaponLidOf, weaponModLidOf, itemBenefitsFromTalents, itemBenefitsFromCoreBonuses,
-	isPilotWeaponItem, itemHasVariableDamage, chosenVariableDamageType, prototypeWeaponConfig, findDeployedGhastDrone,
+	isPilotWeaponItem, itemHasVariableDamage, chosenVariableDamageType, prototypeWeaponConfig, normalizePrototypeShieldMode, parsePrototypeConfigFromNotes, applyPrototypeConfigToItem, applyPrototypeDerivedFields, syncPrototypeWeaponOnMech, isIntegratedMountedWeapon, patchLoadoutResetMounts, findDeployedGhastDrone,
 	findDeployedLegionDrones, cannibalShellsOf, fusionRifleDistanceDmg, dischargeDd288, releaseFerrofluidPin, JAMMED_ALLOWED_WEAPON_LIDS, canWeaponFireWhileJammed,
 	findDeployedScytheDrone, findDeployedChimeraClawDrones, findDeployedWeaponDrone, setWodengMk12Stabilizer,
 	coronaOutpouringDamage, maximizeDiceFormula, advanceFlareBowHeat, rollIfritScimitarThreat,
@@ -38412,7 +39213,7 @@ globalThis.LancerCN = {
 	findActiveTetherBeaconFor, recordBullMissileTrigger, triggerVirusDaggerIfInfected, findOathPartnerMeleeWeapon,
 	countActiveSixes, rollMarkovChainBonus, applyWolfFangSixesBonus,
 	runWithPreResistedHeat, launchFreeRerollWeaponAttack, launchSpecialWeaponAttack, OPTIONAL_LIMITED_ATTACK_WEAPON_LIDS, NON_OVERWATCH_WEAPON_LIDS,
-	weaponTypesOf, isRangedWeaponItem, isMeleeWeaponItem, weaponAllTagsOf, transformWeaponBaseDamage, buildCardAutomationHTML, pickSaveActors,
+	weaponTypesOf, isRangedWeaponItem, isMeleeWeaponItem, maxWeaponRangeVal, weaponAllTagsOf, transformWeaponBaseDamage, buildCardAutomationHTML, pickSaveActors,
 	resolveLancerTagClass, makeThrownTag, applyKnifeJugglerTags, weaponThreatVal, weaponThrownVal, weaponTrackKey, getThrownWeapons, isWeaponThrownOut, markWeaponThrown, retrieveThrownWeapon, eligibleDisdainfulWeapons, syncWeaponThrownMode, triggerHunterDisdainful, hasWalkingArmoryCharges,
 	resetCachedTagClass: () => { cachedLancerTagClass = null; },
 	isActiveCombat, maxReactionsPerTurn, canReactWhileGrappled, canonicalCombatActor, unlimitedOverwatchReason, hasUnlimitedOverwatchPerRound, checkReactionAvailability, syncActorReactionTracker, consumeReaction, refundReaction,

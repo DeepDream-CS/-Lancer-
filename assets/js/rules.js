@@ -601,6 +601,7 @@ function buildWeaponNote(p, m, entry) {
   if (!w.no_bonus && !w.no_bonuses && mechHasTrait(m, '啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊') && isRanged && !noAtkRoll) notes.push('远程攻击 +2 难度');
   if (m.frame === 'mf_deaths_head' && isRanged && !noAtkRoll) notes.push('远程攻击掷骰+1');
   if (w.id.startsWith('mw_prototype_') && w.talent_rank >= 2 && m.prototypeOptics === 'yes') notes.push('+1准度（调整光学）');
+  if (w.id.startsWith('mw_prototype_') && w.talent_rank >= 2 && m.prototypeReactor === 'yes') notes.push(w.type === 'Melee' ? '移除反应炉屏蔽（+2热度改爆发1）' : '移除反应炉屏蔽（+2热度改锥3/线5/溅1）');
   return notes.join('；');
 }
 function creationChecks(p) {

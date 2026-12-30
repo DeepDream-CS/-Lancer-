@@ -7,6 +7,7 @@
 // 4. 核心规则书 v3.5 术语红线与术语库防误标边界检查
 // 5. 机甲图鉴 220 张正式透明 PNG 真实 Alpha 通道 & 展示库磁盘文件头/大小写校验 & 零数据串扰
 // 6. 冻结上游快照（source/faq/upstream.md）完整性校验 & 全部网页/文档本地链接防断链检查
+// 7. Foundry VTT 模组（lancer-cn.mjs）静态检查与符号定位表覆盖率校验（tools/lint-fvtt.js）
 
 const fs = require("fs");
 const path = require("path");
@@ -462,6 +463,14 @@ if (ctx) {
 			check(existsCaseSensitive(resolved), `文档断链：${relMd} -> ${target}（解析路径 ${resolved} 不存在）`);
 		}
 	}
+}
+
+// 8. Foundry VTT 模组静态不变量与符号定位表校验
+{
+	const { runFvttLint } = require("./lint-fvtt");
+	const fvttRes = runFvttLint();
+	checks += fvttRes.checks;
+	for (const err of fvttRes.errors) errors.push(`[lint-fvtt] ${err}`);
 }
 
 if (errors.length) {
